@@ -9,5 +9,7 @@ roots = [
   "GoldbachATG.Corpus",
   "GoldbachATG.Checks",
   "GoldbachATG.W1W2",
+  "GoldbachATG.Dictionary",
   "Rounds.RoundL",
+  "Rounds.RoundM",
 ]
