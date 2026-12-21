@@ -2,12 +2,13 @@ name: lean-ci
 
 on:
   push:
+    paths-ignore:
+      - 'ci-logs/**'
   pull_request:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  issues: write
+  contents: write
 
 jobs:
   build:
@@ -37,12 +38,14 @@ jobs:
 
       - name: Publish build log on failure
         if: failure() && steps.build.outcome == 'failure'
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/issues" \
-            -f title="CI compile failure $(git rev-parse --short HEAD)" \
-            -f body="$(cat /tmp/build.log)" > /dev/null
+          git config user.name "lean-ci"
+          git config user.email "lean-ci@users.noreply.github.com"
+          mkdir -p ci-logs
+          cp /tmp/build.log "ci-logs/$(git rev-parse --short HEAD).txt"
+          git add ci-logs
+          git commit -m "ci: compile log for $(git rev-parse --short HEAD)" || true
+          git push
 
       - name: "Guard: no unconditional Result2 theorem"
         run: |
