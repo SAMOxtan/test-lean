@@ -40,7 +40,11 @@ axiom gammaZero : Gamma
 /-- `ι_Γ(b_j)=Σ_i b_{ji}τ_i = L_{jk_*}(b_j)`. `[SHA Def 28.3]`: "**the last sum
     L_{jk_*} to give a bijection from the set of values of b_j onto Γ**". -/
 axiom digitExp : (Fin kStarM → Fin rVal) → Gamma
-axiom digitExp_bijective : Function.Bijective digitExp
+/-- Core-Lean rendering of "bijection `[r]^{k_*}→Γ`": injective + surjective. -/
+def Injective (f : α → β) : Prop := ∀ ⦃a₁ a₂ : α⦄, f a₁ = f a₂ → a₁ = a₂
+def Surjective (f : α → β) : Prop := ∀ b : β, ∃ a : α, f a = b
+axiom digitExp_injective : Injective digitExp
+axiom digitExp_surjective : Surjective digitExp
 axiom zeroDigit : Fin kStarM → Fin rVal
 axiom digitExp_zero : digitExp zeroDigit = gammaZero
 

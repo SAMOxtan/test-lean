@@ -21,7 +21,7 @@ open GoldbachATG.Dictionary
     in the bijection `ι_Γ:[r]^{k_*}→Γ`. Genuine proof from injectivity. -/
 theorem zero_digit_unique (b : Fin kStarM → Fin rVal)
     (h : digitExp b = gammaZero) : b = zeroDigit := by
-  apply digitExp_bijective.1
+  apply digitExp_injective
   rw [← digitExp_zero]
   exact h
 
