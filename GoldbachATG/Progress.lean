@@ -111,4 +111,40 @@ theorem progressR_dmin : dMinSHA = 2 ∧ dMinATG = 3 := by decide
 #eval closureNumR statusR
 #eval historyR.length
 
+
+/- ---------- Deep Study S: extended ledger (18 nodes) ---------- -/
+/-- Node 16 = `[LEO Thm 9.1]` + `[ATG Cor 16.9]` + `L_P/b` template (CORPUS);
+    node 17 = Z37' hyperplane condition (OPEN). -/
+def claimsS : List Claim := List.range 18
+
+def statusS : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16
+
+def frontierSizeS (s : Claim → Bool) : Nat :=
+  (claimsS.filter (fun c => !(s c))).length
+def provedCountS (s : Claim → Bool) : Nat :=
+  (claimsS.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumS (s : Claim → Bool) : Nat := 100 * provedCountS s / claimsS.length
+
+def historyS : List (Nat × Nat) := historyR ++ [(5,13)]
+
+theorem progressS_frontier : frontierSizeS statusS = 13 := by decide
+theorem progressS_proved : provedCountS statusS = 5 := by decide
+theorem progressS_closure : closureNumS statusS = 27 := by decide
+theorem progressS_history : historyS.length = 13 := by decide
+theorem progressS_partition : provedCountS statusS + frontierSizeS statusS = claimsS.length := by
+  decide
+
+/-- Paths: pi_SHA (2 open), pi_LEO (3 open), pi_rank (1 open, Z43).
+    Node counts do NOT encode difficulty. -/
+def dMinLEO : Nat := 3
+def dMinRank : Nat := 1
+theorem progressS_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧ dMinRank = 1 := by decide
+
+#eval frontierSizeS statusS
+#eval provedCountS statusS
+#eval closureNumS statusS
+#eval historyS.length
+
 end GoldbachATG.Progress
