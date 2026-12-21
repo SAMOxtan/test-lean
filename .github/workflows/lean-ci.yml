@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: write   # only used by the failure-log fallback commit (ci-logs/**)
+      actions: read     # read this run's own step logs for diagnostics
     steps:
       - name: Checkout code
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, SHA-pinned
@@ -62,6 +63,15 @@ jobs:
           done
           echo "guard passed: all round files are registered roots"
 
+      - name: Capture action step log
+        if: failure() && steps.lean.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JOB_ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs" --jq '.jobs[0].databaseId')
+          gh api "repos/$GITHUB_REPOSITORY/actions/jobs/$JOB_ID/logs" > action-step.log 2>&1 || true
+          tail -c 12000 action-step.log > action-step-tail.txt || true
+
       # Re-run the build to capture the full compiler output on failure.
       - name: Capture compiler output
         if: failure() && steps.lean.outcome == 'failure'
@@ -74,7 +84,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: lean-build-log-${{ github.sha }}
-          path: build.log
+          path: |
+            build.log
+            action-step-tail.txt
           if-no-files-found: ignore
           retention-days: 3
 
@@ -93,6 +105,8 @@ jobs:
             echo "action: leanprover/lean-action@v1 (lake build)"
             echo "--- compiler output ---"
             cat build.log 2>/dev/null || echo "(no build.log captured)"
+            echo "--- action step log (tail) ---"
+            cat action-step-tail.txt 2>/dev/null || echo "(no action log captured)"
           } > "ci-logs/$(git rev-parse --short HEAD).txt"
           git add ci-logs
           git commit -m "ci: build failure notice for $(git rev-parse --short HEAD)" || true
