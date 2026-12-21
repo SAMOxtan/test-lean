@@ -12,8 +12,10 @@ roots = [
   "GoldbachATG.Dictionary",
   "GoldbachATG.Transposition",
   "GoldbachATG.TwoReductions",
+  "GoldbachATG.Collision",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
   "Rounds.RoundO",
+  "Rounds.RoundP",
 ]
