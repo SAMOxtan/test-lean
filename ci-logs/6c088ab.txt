@@ -1,0 +1,113 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 6c088ab
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/45] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+✖ [41/45] Building GoldbachATG.Methodology (235ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/Methodology.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Methodology.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Methodology.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Methodology.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Methodology.setup.json --json
+warning: GoldbachATG/Methodology.lean:40:39: Variable name `W` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _W
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/Methodology.lean:94:44: Application type mismatch: The argument
+  u_is_unit
+has type
+  uNorm ≠ 0
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  SmallAtDistinguished ∧ u_is_unit
+error: GoldbachATG/Methodology.lean:132:25: type expected, got
+  (prop43_hypotheses : jointHeight > 0 ∧ nSamples > 0 ∧ sampleHeight > 0 ∧ prop43_uniform)
+error: GoldbachATG/Methodology.lean:134:30: type expected, got
+  (prop43_hypotheses : jointHeight > 0 ∧ nSamples > 0 ∧ sampleHeight > 0 ∧ prop43_uniform)
+warning: GoldbachATG/Methodology.lean:151:5: Variable name `A` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _A
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/Methodology.lean:151:7: Variable name `ell` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _ell
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/Methodology.lean:151:11: Variable name `b0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _b0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/Methodology.lean:151:14: Variable name `u` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _u
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/Methodology.lean:156:2: Application type mismatch: The argument
+  prop43_hypotheses
+has type
+  jointHeight > 0 ∧ nSamples > 0 ∧ sampleHeight > 0 ∧ prop43_uniform
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And prop43_hypotheses
+error: GoldbachATG/Methodology.lean:156:22: Application type mismatch: The argument
+  place_weight_enough
+has type
+  placeWeight ≥ weightThreshold
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And place_weight_enough
+error: GoldbachATG/Methodology.lean:162:47: Application type mismatch: The argument
+  prop43_hypotheses
+has type
+  jointHeight > 0 ∧ nSamples > 0 ∧ sampleHeight > 0 ∧ prop43_uniform
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And prop43_hypotheses
+error: GoldbachATG/Methodology.lean:163:2: Application type mismatch: The argument
+  place_weight_enough
+has type
+  placeWeight ≥ weightThreshold
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And place_weight_enough
+warning: GoldbachATG/Methodology.lean:179:31: Variable name `g` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _g
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- GoldbachATG.Methodology
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
