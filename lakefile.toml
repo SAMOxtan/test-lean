@@ -16,6 +16,7 @@ roots = [
   "GoldbachATG.Progress",
   "GoldbachATG.Engines",
   "GoldbachATG.Compression",
+  "GoldbachATG.Methodology",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -24,4 +25,5 @@ roots = [
   "Rounds.RoundQ",
   "Rounds.RoundR",
   "Rounds.RoundS",
+  "Rounds.RoundT",
 ]
