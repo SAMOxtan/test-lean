@@ -2,72 +2,102 @@ name: lean-ci
 
 on:
   push:
+    branches: [main]
     paths-ignore:
       - 'ci-logs/**'
   pull_request:
+    branches: [main]
   workflow_dispatch:
 
-permissions:
-  contents: write
+# Latest commit on a ref wins; cancel stale runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Workflow-root permissions are zero; each job grants only what it needs.
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
 
 jobs:
   build:
+    name: Compile all Lean roots
     runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write   # only used by the failure-log fallback commit (ci-logs/**)
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout code
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2, SHA-pinned
 
-      - name: Install elan and Lean (stable channel)
-        run: |
-          set -e
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
-          sh /tmp/elan-init.sh -y --default-toolchain stable
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-
-      - name: Toolchain versions
-        run: |
-          export PATH="$HOME/.elan/bin:$PATH"
-          lean --version
-
-      - name: Build every Lean root
-        id: build
-        run: |
-          export PATH="$HOME/.elan/bin:$PATH"
-          export LEAN_PATH=.
-          set -o pipefail
-          {
-            lean --version
-            SOURCES="GoldbachATG/Basic.lean GoldbachATG/Corpus.lean GoldbachATG/Checks.lean GoldbachATG/W1W2.lean"
-            for f in $SOURCES Rounds/*.lean; do
-              echo "=== lean-check $f ==="
-              lean -o "${f%.lean}.olean" "$f" || exit 1
-            done
-            echo "ALL LEAN ROOTS COMPILED"
-          } 2>&1 | tee /tmp/build.log
-
-      - name: Publish build log on failure
-        if: failure() && steps.build.outcome == 'failure'
-        run: |
-          git config user.name "lean-ci"
-          git config user.email "lean-ci@users.noreply.github.com"
-          mkdir -p ci-logs
-          cp /tmp/build.log "ci-logs/$(git rev-parse --short HEAD).txt"
-          git add ci-logs
-          git commit -m "ci: compile log for $(git rev-parse --short HEAD)" || true
-          git push
+      # Official Lean CI action: installs elan from lean-toolchain, runs lake build,
+      # caches .lake with commit-hash + manifest key, and supports mathlib cache.
+      - name: Build Lean project
+        id: lean
+        uses: leanprover/lean-action@v1
+        with:
+          auto-config: false
+          build: true
+          test: false
+          use-mathlib-cache: false
+          build-args: ""
 
       - name: "Guard: no unconditional Result2 theorem"
         run: |
-          set -e
+          set -euo pipefail
           if grep -RInE 'theorem[[:space:]]+(Result2|result2)[[:space:]]*:' GoldbachATG Rounds; then
             echo "ERROR: an unconditional Result2 claim is forbidden; put assumptions in the type."
             exit 1
           fi
           echo "guard passed: all Result2 assertions are conditional"
 
-      - name: "Guard: every round file was compiled"
+      - name: "Guard: every round file is a registered Lake root"
         run: |
-          set -e
+          set -euo pipefail
           for f in Rounds/*.lean; do
-            grep -q "=== lean-check $f ===" /tmp/build.log || { echo "ERROR: $f was not compiled"; exit 1; }
+            m="Rounds.$(basename "$f" .lean)"
+            grep -q "\"$m\"" lakefile.toml || { echo "ERROR: $m missing from lakefile.toml roots"; exit 1; }
           done
-          echo "guard passed: all round files were compiled by CI"
+          echo "guard passed: all round files are registered roots"
+
+      # Standard failure-evidence channel: short-lived artifact.
+      - name: Upload build evidence on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lean-build-log-${{ github.sha }}
+          path: build.log
+          if-no-files-found: ignore
+          retention-days: 3
+
+      # Fallback channel (api-only readable in this environment): commit the log.
+      # paths-ignore above prevents a CI loop.
+      - name: Publish build log on failure
+        if: failure() && steps.lean.outcome == 'failure'
+        run: |
+          set -euo pipefail
+          git config user.name "lean-ci"
+          git config user.email "lean-ci@users.noreply.github.com"
+          mkdir -p ci-logs
+          {
+            echo "toolchain: $(cat lean-toolchain)"
+            echo "commit: $(git rev-parse --short HEAD)"
+            echo "action: leanprover/lean-action@v1 (lake build)"
+            echo "See the Actions run log for the full compiler output."
+          } > "ci-logs/$(git rev-parse --short HEAD).txt"
+          git add ci-logs
+          git commit -m "ci: build failure notice for $(git rev-parse --short HEAD)" || true
+          git push
+
+      - name: Build summary
+        if: always()
+        run: |
+          {
+            echo "## lean-ci"
+            echo ""
+            echo "- toolchain: \`$(cat lean-toolchain)\`"
+            echo "- rounds: $(find Rounds -name '*.lean' | wc -l)"
+            echo "- result: ${{ job.status }}"
+          } >> "$GITHUB_STEP_SUMMARY"

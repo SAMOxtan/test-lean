@@ -11,6 +11,17 @@ The point is to make the recurring "Result 2 achieved / retracted / achieved aga
 oscillation **unrepresentable**: the compiler checks types, namespaces, quantifier
 order, and the status of every assertion.
 
+## CI (official Lean tooling)
+
+- `lean-toolchain` pins `leanprover/lean4:v4.37.1`; elan installs exactly that version.
+- `lakefile.toml` declares one `lean_lib` with explicit `roots` (no Lake DSL parsing).
+- `.github/workflows/lean-ci.yml` uses **`leanprover/lean-action@v1`**, which runs
+  `lake build` and caches `.lake` (key = OS + arch + manifest + commit hash).
+- Workflow-root `permissions: {}`, job-level least privilege, `timeout-minutes`,
+  `concurrency` with `cancel-in-progress`, SHA-pinned `actions/checkout`,
+  `defaults.run.shell: bash` (pipefail), `if: failure()` artifact + fallback log,
+  and `paths-ignore: ci-logs/**` to avoid CI loops.
+
 ## Hard rules (enforced by CI)
 
 1. `axiom CorpusAxioms : Prop` and one `axiom` per load-bearing source statement,
@@ -22,10 +33,10 @@ order, and the status of every assertion.
 3. Every namespace keeps its own `L`. The four meanings of `L` are four
    different declarations (`SHA.L`, `ERH.L : Band`, `SYM.L`, `GoldbachATG.ℓ`).
    `Λ` (label group) and `q` (digit prime) have different types.
-4. Each round's Lean goes into `Rounds/RoundNN.lean`. CI compiles every module
-   directly with `lean -o <file>.olean <file>.lean` in dependency order, so every
+4. Each round's Lean goes into `Rounds/RoundNN.lean` AND is registered in
+   `lakefile.toml`'s `roots`. CI's `lake build` compiles every root, so any
    elaboration error, missing instance, or broken quantifier fails the build.
-   `Rounds/*.lean` is globbed, so new rounds are picked up automatically.
+   A guard step checks that no round file is missing from `roots`.
 5. A failing CI means a logical or code defect: fix the axiom/statement/proof,
    do not restate the English summary.
 

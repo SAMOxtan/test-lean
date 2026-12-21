@@ -14,8 +14,9 @@ axiom atg_16_4_geometricallyIntegral : Prop
 
 /-- `[ATG Thm 16.7 (iii)]`: explicit quantifier order. `J` depends on `C`, while
     `F_v`, `g` and all certificate bounds must be independent of `C`. -/
+axiom CertIndependentOf : Nat → Nat → Prop
 def Thm16_7_iii : Prop :=
-  ∀ C : Nat, ∃ J₀ : Nat, ∀ J ≥ J₀, Prop
+  ∀ C : Nat, ∃ J₀ : Nat, ∀ J : Nat, J ≥ J₀ → CertIndependentOf C J
 
 /-- `[ATG Lemma 16.2]`: geometric lower bound `P(Z₀) ≥ t w − O(1)`. The bad
     hypothesis supplies the UPPER bound (e.g. `[ERH Lemma 3.3]` prime excess). -/
