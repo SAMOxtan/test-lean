@@ -1,0 +1,2 @@
+error: /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/lakefile.lean:4:0: unexpected identifier; expected command
+error: /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/lakefile.lean: package configuration has errors
