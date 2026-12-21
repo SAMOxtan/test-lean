@@ -62,6 +62,12 @@ jobs:
           done
           echo "guard passed: all round files are registered roots"
 
+      # Re-run the build to capture the full compiler output on failure.
+      - name: Capture compiler output
+        if: failure() && steps.lean.outcome == 'failure'
+        run: |
+          lake build 2>&1 | tee build.log || true
+
       # Standard failure-evidence channel: short-lived artifact.
       - name: Upload build evidence on failure
         if: failure()
@@ -85,7 +91,8 @@ jobs:
             echo "toolchain: $(cat lean-toolchain)"
             echo "commit: $(git rev-parse --short HEAD)"
             echo "action: leanprover/lean-action@v1 (lake build)"
-            echo "See the Actions run log for the full compiler output."
+            echo "--- compiler output ---"
+            cat build.log 2>/dev/null || echo "(no build.log captured)"
           } > "ci-logs/$(git rev-parse --short HEAD).txt"
           git add ci-logs
           git commit -m "ci: build failure notice for $(git rev-parse --short HEAD)" || true
