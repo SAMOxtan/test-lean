@@ -1,0 +1,8 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 1cff0f8
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+info: downloading installer
+/home/runner/work/_temp/13721a57-294d-4193-b7bc-d6fec97998fd.sh: line 6: lake: command not found
+--- action step log (tail) ---
+(no action log captured)
