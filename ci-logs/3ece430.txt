@@ -1,0 +1,33 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 3ece430
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+✖ [15/17] Building Rounds.RoundM (197ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/Rounds/RoundM.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/Rounds/RoundM.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/Rounds/RoundM.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/Rounds/RoundM.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/Rounds/RoundM.setup.json --json
+error: Rounds/RoundM.lean:25:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  gammaZero
+in the target expression
+  digitExp b = digitExp zeroDigit
+
+b : Fin kStarM → Fin rVal
+h : digitExp b = gammaZero
+⊢ digitExp b = digitExp zeroDigit
+error: Rounds/RoundM.lean:54:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  a ≥ 0
+  a + b - c ≥ 5
+where
+ a := ↑carrySize
+ b := ↑gammaBits
+ c := ↑pScale102
+Some required targets logged failures:
+- Rounds.RoundM
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
