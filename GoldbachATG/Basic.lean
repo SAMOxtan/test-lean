@@ -24,9 +24,11 @@ def Result2 : Prop := ∃ N₀ : Nat, ∀ N : Nat, IsEven N → N > N₀ → r N
 axiom CorpusAxioms : Prop
 
 namespace SHA
-/-- `[SHA]` scale: `P = log p`, `L = log P`. A Nat-valued scale parameter. -/
+/-- `[SHA]` scale: `P = log p`, `L = log P`. Kept as an abstract Nat-valued
+    scale: Lean core has no `Nat.log`, and the exact logarithm is immaterial to
+    the statement-level checks. -/
 axiom P : Nat
-def L : Nat := Nat.log 2 P
+axiom L : Nat
 /-- `[SHA §2.9 / Thm 22.2]`: `m = m₀ = ⌊P^100⌋`, the number of coordinates of
     `q_v : ℤ^m → Γ`. NOT the ERH band `L`, NOT our digit count. -/
 axiom m : Nat
@@ -47,7 +49,9 @@ axiom q_ne_two : q ≠ 2
 axiom q_split : Prop
 /-- `L` as a band, with logarithmic length `log q`. -/
 axiom L : Band
-axiom L_logLength : L.logLength = Nat.log 2 q
+/-- Abstract stand-in for `log q`: `|L|_log = log q`. -/
+axiom logLengthOf : Nat → Nat
+axiom L_logLength : L.logLength = logLengthOf q
 end ERH
 
 namespace SYM

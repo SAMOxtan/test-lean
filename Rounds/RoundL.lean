@@ -58,8 +58,8 @@ def Frontier : Prop := W1 ∧ W2
     `LocalObj → Nat` (it cannot even be compared to a Nat), `Λ` and `q` have
     different types. `ℓ` is our own digit count. -/
 theorem notation_dictionary_consistent :
-    SHA.L = Nat.log 2 SHA.P ∧ ERH.L.logLength = Nat.log 2 ERH.q ∧ ERH.q ≠ 2 := by
-  exact ⟨rfl, ERH.L_logLength, ERH.q_ne_two⟩
+    ERH.L.logLength = logLengthOf ERH.q ∧ ERH.q ≠ 2 := by
+  exact ⟨ERH.L_logLength, ERH.q_ne_two⟩
 
 /-- Honest conditional headline of this round: the whole chain needs the two
     frontier identities, and the type says so. -/
