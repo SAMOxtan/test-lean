@@ -34,14 +34,15 @@ theorem roundO_two_reductions :
 
 /-- Z26: correction rank = 0 <= s^-3000. -/
 theorem roundO_rank_zero : rankRelCorrection ≤ sPow3000 := correction_rank_is_zero
-theorem roundO_scales_match : letters19_1 < levels20_7_2 := scales_match
+theorem roundO_scales_match : letters19_1 < levels20_7_2 :=
+  scales_match letter_scale level_scale k_pos
 
 /-- `(O.6.2)` exact cancellation. -/
 theorem roundO_penalty (s f P Q : Nat) (hQ : Q = f * P) :
     4 * EtC s ≤ 4 * s * (f * P) * R := penalty_cancellation s f P Q hQ
 
 /-- `(O.6.4)` contradiction. -/
-theorem roundO_no_upper : ¬ OGP_upper := ogp_contradiction
+theorem roundO_no_upper : ¬ OGP_upper := ogp_contradiction pUpper_lt lower_all
 
 /-- Honest conditional headline. -/
 theorem roundO_headline

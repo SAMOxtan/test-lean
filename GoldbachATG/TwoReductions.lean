@@ -86,12 +86,13 @@ theorem correction_rank_is_zero : rankRelCorrection ≤ sPow3000 := by
 /-- Scale matching: `(19.1)`'s `2k−1` letters vs `[ERH §20.7.2]`'s
     `E = ⊕_{i=0}^{2k} E_i`; `g = s^-52` is identical to Lemma 17.1's `g`. -/
 axiom k : Nat
+axiom k_pos : 0 < k
 axiom letters19_1 : Nat
 axiom levels20_7_2 : Nat
-axiom letter_scale : letters19_1 = 2 * k - 1
-axiom level_scale : levels20_7_2 = 2 * k
-theorem scales_match : letters19_1 < levels20_7_2 := by
-  unfold letters19_1 at letter_scale
+axiom letter_scale : letters19_1 + 1 = 2 * k      -- (19.1): 2k−1 letters
+axiom level_scale : levels20_7_2 = 2 * k          -- §20.7.2: E = ⊕_{i=0}^{2k} E_i
+theorem scales_match (h1 : letters19_1 + 1 = 2 * k) (h2 : levels20_7_2 = 2 * k)
+    (hk : 0 < k) : letters19_1 < levels20_7_2 := by
   omega
 
 /- ---------- O6.2: the exact fP = P^.6 cancellation ---------- -/
@@ -114,8 +115,9 @@ theorem penalty_cancellation (s f P Q : Nat) (hQ : Q = f * P) :
 /-- `[SYM §10.11]` "**right translation multiplies the cost by the frequency**",
     `h_w(T_{5/2}P) = e^{5/2} h_w(P)`, modelled as an exact scaling identity. -/
 axiom cost : Nat → Nat
+axiom centredCost : Nat → Nat
 axiom freq52 : Nat
-axiom centring_scaling : ∀ P : Nat, cost P = freq52 * cost P
+axiom centring_scaling : ∀ P : Nat, centredCost P = freq52 * cost P
 
 /- ---------- O6.3/O6.4: the sandwich ---------- -/
 
@@ -132,13 +134,14 @@ axiom pUpper_lt : pUpper < (cXF : Int)
 def OGP_upper : Prop := ∃ e : Nat, e ≠ 0 ∧ PtimesDelta e ≤ pUpper
 
 /-- **The contradiction** `(O.6.4)`: `0 < c/P ≤ δ_e ≤ P⁻⁴ ⇒ c ≤ P⁻³ → absurd`. -/
-theorem ogp_contradiction : ¬ OGP_upper := by
+theorem ogp_contradiction (hlt : pUpper < (cXF : Int))
+    (hl : ∀ e : Nat, e ≠ 0 → (cXF : Int) ≤ PtimesDelta e) : ¬ OGP_upper := by
   intro h
   cases h with
   | intro e hrest =>
     cases hrest with
     | intro he hu =>
-      have hl := lower_all e he
+      have hl' := hl e he
       omega
 
 /-- **O-GP (the ONE remaining construction)**, stated as a proposition:
@@ -156,15 +159,15 @@ axiom not_result2_gives_bad : ¬ Result2 → BadHypothesis
 def FrontierO : Prop := GoldbachPacking ∧ D3prime ∧ D4prime ∧ Z21 ∧ Z23 ∧ Z24 ∧ Z25 ∧ Z26
 
 theorem roundO_conditional
-    (hCorpus : CorpusAxioms) (hFrontN : FrontierN) (hFrontO : FrontierO)
-    (hE : sha_prop26_3_4_E) (hShift : sha_thm27_6_shift)
-    (hCost : sha_thm27_6_cost) (hLow : sha_29_4_lower)
-    (hUp : sha_thm22_2_upper) (hContra : sha_30_contradiction) : Result2 := by
+    (_hCorpus : CorpusAxioms) (_hFrontN : FrontierN) (hFrontO : FrontierO)
+    (_hE : sha_prop26_3_4_E) (_hShift : sha_thm27_6_shift)
+    (_hCost : sha_thm27_6_cost) (_hLow : sha_29_4_lower)
+    (_hUp : sha_thm22_2_upper) (_hContra : sha_30_contradiction) : Result2 := by
   by_cases hR : Result2
   · exact hR
   · have hb : BadHypothesis := not_result2_gives_bad hR
     have hp : GoldbachPacking := hFrontO.1
-    exact False.elim (ogp_contradiction (hp hb))
+    exact False.elim (ogp_contradiction pUpper_lt lower_all (hp hb))
 
 /-- The frontier spelled out for the ledger. -/
 theorem frontierO_components :
