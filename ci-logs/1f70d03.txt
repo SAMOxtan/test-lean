@@ -1,0 +1,16 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 1f70d03
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+✖ [13/17] Building GoldbachATG.Dictionary (191ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/Dictionary.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Dictionary.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Dictionary.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Dictionary.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Dictionary.setup.json --json
+error: GoldbachATG/Dictionary.lean:43:27: Unknown identifier `Function.Bijective`
+Some required targets logged failures:
+- GoldbachATG.Dictionary
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
