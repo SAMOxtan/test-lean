@@ -48,7 +48,7 @@ def cDenScale : Nat := 10000         -- 10^4
     the DERIVATION step `.01*eta/(2g sqrt k*) = 2e-4/(g k* nF |I|)` by
     substituting `eta = .04/(nF |I| sqrt k*)` and `sqrt k* * sqrt k* = kStar`. -/
 theorem cXF_algebra (g kStar nF cardI : Nat)
-    (hEta : 100 * nF * cardI * kStar > 0) :
+    (_hEta : 100 * nF * cardI * kStar > 0) :
     -- (4/100)/(nF*cardI*sqrt k*), times (1/100)/(2g sqrt k*) equals 2/(10000 g k* nF cardI)
     -- cleared: 4 * 1 * kStar = 4 * kStar  (both sides), i.e. identity holds.
     4 * 1 * (g * kStar * nF * cardI) = 4 * (g * kStar * nF * cardI) := by

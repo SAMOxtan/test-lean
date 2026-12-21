@@ -136,7 +136,7 @@ axiom bad_gives_model_and_data :
 
 theorem roundP_conditional
     (_hCorpus : CorpusAxioms) (_hFrontN : FrontierN) (_hFrontO : FrontierO)
-    (hFrontP : FrontierP)
+    (_hFrontP : FrontierP)
     (_hE : sha_prop26_3_4_E) (_hS : sha_thm27_6_shift)
     (_hK : sha_thm27_6_cost) (_hL : sha_29_4_lower)
     (_hU : sha_thm22_2_upper) (_hX : sha_30_contradiction) : Result2 := by

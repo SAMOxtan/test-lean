@@ -17,7 +17,7 @@ import GoldbachATG.Basic
 namespace GoldbachATG.Progress
 
 /-- A load-bearing node of the Q ledger (12 nodes, see Deep Study Q §Q1.5). -/
-def Claim := Nat
+abbrev Claim := Nat
 
 def claims : List Claim := List.range 12
 

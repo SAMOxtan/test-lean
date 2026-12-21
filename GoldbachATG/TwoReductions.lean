@@ -92,7 +92,7 @@ axiom levels20_7_2 : Nat
 axiom letter_scale : letters19_1 + 1 = 2 * k      -- (19.1): 2k−1 letters
 axiom level_scale : levels20_7_2 = 2 * k          -- §20.7.2: E = ⊕_{i=0}^{2k} E_i
 theorem scales_match (h1 : letters19_1 + 1 = 2 * k) (h2 : levels20_7_2 = 2 * k)
-    (hk : 0 < k) : letters19_1 < levels20_7_2 := by
+    (_hk : 0 < k) : letters19_1 < levels20_7_2 := by
   omega
 
 /- ---------- O6.2: the exact fP = P^.6 cancellation ---------- -/
