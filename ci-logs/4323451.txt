@@ -1,0 +1,75 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 4323451
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+✖ [21/25] Building GoldbachATG.TwoReductions (273ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/TwoReductions.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/TwoReductions.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/TwoReductions.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/TwoReductions.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/TwoReductions.setup.json --json
+error: GoldbachATG/TwoReductions.lean:94:24: Unexpected term `letter_scale`; expected single reference to variable
+error: GoldbachATG/TwoReductions.lean:142:6: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  d ≥ 1
+  c ≥ 0
+  b - c ≥ 0
+  a - b ≥ 0
+where
+ a := pUpper
+ b := PtimesDelta e
+ c := ↑cXF
+ d := ↑e
+warning: GoldbachATG/TwoReductions.lean:159:5: Variable name `hCorpus` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCorpus
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:159:30: Variable name `hFrontN` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hFrontN
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:160:5: Variable name `hE` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hE
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:160:29: Variable name `hShift` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hShift
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:161:5: Variable name `hCost` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCost
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:161:32: Variable name `hLow` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hLow
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:162:5: Variable name `hUp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hUp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/TwoReductions.lean:162:31: Variable name `hContra` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hContra
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- GoldbachATG.TwoReductions
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
