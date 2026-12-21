@@ -14,6 +14,8 @@ import GoldbachATG.Progress
 import GoldbachATG.Engines
 namespace GoldbachATG.Compression
 
+open GoldbachATG.Engines
+
 /- ---------- S3.5/S3.6: the corpus template L_P / b / W = ker L_P ---------- -/
 
 /-- Symbolic model of the fixed direction space. `dimW0` is FIXED (absolute),
@@ -85,7 +87,7 @@ axiom bLat_pos : 1 ≤ bLat
 
 /-- `[LEO §10.1]` "Since dim W0 ≤ b, at least one of the b inclusions is an
     equality" ⇒ the descent has at most `b` steps: an ABSOLUTE bound. -/
-def descentSteps : Nat := bLat
+noncomputable def descentSteps : Nat := bLat
 theorem descent_absolute : descentSteps = bLat := rfl
 
 /-- `[LEO Prop 3.3]` `d_W(S') ≥ Λ^{dim W0 − w} ≥ D`, with `w = dimW0 − 1`
