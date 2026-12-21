@@ -37,13 +37,16 @@ jobs:
       # reproducibility in projects with dependencies). This project has no
       # dependencies, so generate it with the pinned toolchain on first use.
       - name: Generate lake manifest
+        id: manifest
         run: |
           set -euo pipefail
-          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf \
-            | sh -s -- -y --default-toolchain none --no-modify-path
-          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
-          lake update
-          cat lake-manifest.json
+          {
+            curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf \
+              | sh -s -- -y --default-toolchain none --no-modify-path
+            echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+            lake update
+            cat lake-manifest.json
+          } 2>&1 | tee build.log
 
       # Official Lean CI action: installs elan from lean-toolchain, runs lake build,
       # caches .lake with commit-hash + manifest key, and supports mathlib cache.
@@ -105,7 +108,7 @@ jobs:
       # Fallback channel (api-only readable in this environment): commit the log.
       # paths-ignore above prevents a CI loop.
       - name: Publish build log on failure
-        if: failure() && steps.lean.outcome == 'failure'
+        if: failure()
         run: |
           set -euo pipefail
           git config user.name "lean-ci"
