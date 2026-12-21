@@ -1,0 +1,62 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 81aaa5f
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/37] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+✖ [33/37] Building GoldbachATG.Engines (293ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/Engines.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Engines.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Engines.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Engines.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Engines.setup.json --json
+error: GoldbachATG/Engines.lean:41:74: Type mismatch
+  True.intro
+has type
+  True
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type`
+warning: GoldbachATG/Engines.lean:69:30: Variable name `hgap` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hgap
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/Engines.lean:88:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  f ≥ 0
+  e ≥ 0
+  d ≥ 0
+  d - e + f ≤ 0
+  c ≥ 0
+  c + d - e ≥ 0
+  b ≥ 0
+  b - c ≥ 1
+  a ≥ 1
+where
+ a := ↑g
+ b := ↑t * ↑gap
+ c := ↑dropBound
+ d := ↑(PZ t)
+ e := ↑t * ↑wY
+ f := ↑t * ↑g
+warning: GoldbachATG/Engines.lean:108:47: Variable name `w` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _w
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- GoldbachATG.Engines
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
