@@ -1,0 +1,12 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: c5c3334
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+info: goldbach-atg-lean: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/13] Built GoldbachATG.Basic (232ms)
+✔ [5/13] Built GoldbachATG.Checks (349ms)
+✔ [7/13] Built GoldbachATG.Corpus (381ms)
+✔ [9/13] Built GoldbachATG.W1W2 (303ms)
+✔ [11/13] Built Rounds.RoundL (171ms)
+Build completed successfully (13 jobs).
