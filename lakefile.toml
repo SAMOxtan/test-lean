@@ -13,9 +13,11 @@ roots = [
   "GoldbachATG.Transposition",
   "GoldbachATG.TwoReductions",
   "GoldbachATG.Collision",
+  "GoldbachATG.Progress",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
   "Rounds.RoundO",
   "Rounds.RoundP",
+  "Rounds.RoundQ",
 ]
