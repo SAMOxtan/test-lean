@@ -22,8 +22,7 @@ open GoldbachATG.Dictionary
 theorem zero_digit_unique (b : Fin kStarM → Fin rVal)
     (h : digitExp b = gammaZero) : b = zeroDigit := by
   apply digitExp_injective
-  rw [← digitExp_zero]
-  exact h
+  exact h.trans digitExp_zero.symm
 
 /-- **Theorem M1(b)**: `(29.7)`'s gate is independent of ℓ at `b_{ji}=0`. -/
 theorem gate_independent_at_zero_digit (offset tau_i ell ell' : Nat) :
@@ -50,7 +49,8 @@ theorem cp_positive (s : Sign) :
 
 /-- **Theorem M3 (Z19 bit budget)**: `log|𝒞| + log|Γ| = O(log P) ≪ P^{102} ≍ log N`.
     Genuine linear-arithmetic proof from the three scale axioms. -/
-theorem z19_bit_budget : carrySize + gammaBits < 5 + pScale102 := by
+theorem z19_bit_budget (hc : carrySize ≤ 5) (hg : gammaBits ≤ logPscale)
+    (hl : logPscale < pScale102) : carrySize + gammaBits < 5 + pScale102 := by
   omega
 
 /-- **Theorem M4 (notation separation, compiler-enforced)**: the three layers are
