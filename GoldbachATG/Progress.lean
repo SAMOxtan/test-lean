@@ -181,4 +181,37 @@ theorem progressT_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNumT statusT
 #eval historyT.length
 
+
+/- ---------- Deep Study U: extended ledger (22 nodes) ---------- -/
+/-- Node 20 = M7 + `[LEO §3.1-3.3]` / `[ERH §13.1,20.5.2]` / `[SYM 9.5]`
+    anchored corpus; node 21 = Z50b/Z56 (OPEN). -/
+def claimsU : List Claim := List.range 22
+
+def statusU : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 || c == 20
+
+def frontierSizeU (s : Claim → Bool) : Nat :=
+  (claimsU.filter (fun c => !(s c))).length
+def provedCountU (s : Claim → Bool) : Nat :=
+  (claimsU.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumU (s : Claim → Bool) : Nat := 100 * provedCountU s / claimsU.length
+
+def historyU : List (Nat × Nat) := historyT ++ [(7,15)]
+
+theorem progressU_frontier : frontierSizeU statusU = 15 := by decide
+theorem progressU_proved : provedCountU statusU = 7 := by decide
+theorem progressU_closure : closureNumU statusU = 31 := by decide
+theorem progressU_history : historyU.length = 15 := by decide
+theorem progressU_partition : provedCountU statusU + frontierSizeU statusU = claimsU.length := by
+  decide
+
+theorem progressU_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+
+#eval frontierSizeU statusU
+#eval provedCountU statusU
+#eval closureNumU statusU
+#eval historyU.length
+
 end GoldbachATG.Progress
