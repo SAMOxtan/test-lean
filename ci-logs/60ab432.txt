@@ -1,0 +1,47 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 60ab432
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+✖ [17/21] Building GoldbachATG.Transposition (254ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/Transposition.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Transposition.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Transposition.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Transposition.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Transposition.setup.json --json
+error: GoldbachATG/Transposition.lean:36:73: unsolved goals
+u : Int
+⊢ -(u + -5) + 5 = 10 - u
+error: GoldbachATG/Transposition.lean:40:63: unsolved goals
+u : Int
+⊢ 10 - (10 - u) = u
+error: GoldbachATG/Transposition.lean:51:48: unsolved goals
+u : Int
+⊢ 4 - (10 - u) = u - 6
+error: GoldbachATG/Transposition.lean:52:48: unsolved goals
+u : Int
+⊢ 10 - u - 6 = 4 - u
+error: GoldbachATG/Transposition.lean:58:4: `GoldbachATG.Transposition.combine` not supported by code generator; consider marking definition as `noncomputable`
+error: GoldbachATG/Transposition.lean:61:54: unsolved goals
+u : Int
+⊢ combine (A u) (B u) = F u
+error: GoldbachATG/Transposition.lean:77:3: unknown tactic
+error: GoldbachATG/Transposition.lean:75:73: unsolved goals
+P Q : Profile
+h : 0 < Cp P Q
+hlt : band P < band Q
+⊢ Cp Q P = 0
+error: GoldbachATG/Transposition.lean:89:3: unknown tactic
+error: GoldbachATG/Transposition.lean:88:72: unsolved goals
+s : Sign
+⊢ Cp (orderedPair (flipSign s)).fst (orderedPair (flipSign s)).snd = 0
+warning: GoldbachATG/Transposition.lean:130:52: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- GoldbachATG.Transposition
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
