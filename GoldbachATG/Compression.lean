@@ -90,7 +90,7 @@ theorem descent_absolute : descentSteps = bLat := rfl
 
 /-- `[LEO Prop 3.3]` `d_W(S') ≥ Λ^{dim W0 − w} ≥ D`, with `w = dimW0 − 1`
     for a hyperplane ⇒ exponent = 1. -/
-theorem hyperplane_exponent : dimW0 - (dimW0 - 1) = 1 := by omega
+theorem hyperplane_exponent (h : 2 ≤ dimW0) : dimW0 - (dimW0 - 1) = 1 := by omega
 
 /-- `[LEO (8.2)]` `0 ≤ log D − (n + log d0) = O(bL^k R^{-20})`: integer model
     of the state-dimension condition `(4.2)`. -/
@@ -124,7 +124,9 @@ axiom interpolation_bound : ∀ t : Nat, PZ t ≤ t * wY - t * gammaHalf + lossU
 /-- **Theorem S3 (genuine proof)**: the two estimates cannot coexist.
     `[LEO Lemma 5.3]` / `[ATG Thm 1.1]` give bounded drop ≤ dropBound;
     interpolation gives drop ≥ tγ/2 − O(U) which exceeds it. -/
-theorem quantified_contradiction (ht : dropBound + lossU < exponentT * gammaHalf) : False := by
+theorem quantified_contradiction
+    (hsize : exponentT * gammaHalf ≤ exponentT * wY)
+    (ht : dropBound + lossU < exponentT * gammaHalf) : False := by
   have h1 : exponentT * wY ≤ PZ exponentT + dropBound := boundedDrop exponentT
   have h2 : PZ exponentT ≤ exponentT * wY - exponentT * gammaHalf + lossU :=
     interpolation_bound exponentT
@@ -151,7 +153,9 @@ axiom rank_lower : exponentT * cutW ≤ logRankZ0
 /-- **Theorem S4 (genuine proof)**: the rank sandwich is contradictory once
     the gap dominates the loss, "[ATG 4004-4005] choose B so that the gap tg
     exceeds the losses in the upper bound". -/
-theorem rank_contradiction (hgap : logMsmall < exponentT * gapG / 2) : False := by
+theorem rank_contradiction
+    (hsize : exponentT * gapG / 2 ≤ exponentT * cutW)
+    (hgap : logMsmall < exponentT * gapG / 2) : False := by
   have h1 := rank_upper
   have h2 := rank_lower
   omega

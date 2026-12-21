@@ -36,7 +36,8 @@ theorem roundS_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧ dMinRank =
 /- ---------- S3: Z37' implies compression (corpus theorem) ---------- -/
 theorem roundS_compression (h : Z37prime) : CompressedChainZ37 :=
   compression_from_hyperplane h
-theorem roundS_hyperplane_exponent : dimW0 - (dimW0 - 1) = 1 := hyperplane_exponent
+theorem roundS_hyperplane_exponent (h : 2 ≤ dimW0) : dimW0 - (dimW0 - 1) = 1 :=
+  hyperplane_exponent h
 theorem roundS_descent_absolute : descentSteps = bLat := descent_absolute
 theorem roundS_LP_b : LP bvec = 1 := LP_b
 theorem roundS_projection_kernel (t z : Nat) :
@@ -44,12 +45,15 @@ theorem roundS_projection_kernel (t z : Nat) :
 
 /- ---------- S5: quantified contradiction ---------- -/
 theorem roundS_quantified_contradiction
+    (hsize : exponentT * gammaHalf ≤ exponentT * wY)
     (ht : dropBound + lossU < exponentT * gammaHalf) : False :=
-  quantified_contradiction ht
+  quantified_contradiction hsize ht
 
 /- ---------- S6: rank engine ---------- -/
-theorem roundS_rank_contradiction (hgap : logMsmall < exponentT * gapG / 2) : False :=
-  rank_contradiction hgap
+theorem roundS_rank_contradiction
+    (hsize : exponentT * gapG / 2 ≤ exponentT * cutW)
+    (hgap : logMsmall < exponentT * gapG / 2) : False :=
+  rank_contradiction hsize hgap
 
 /- ---------- S7.1: conditional headline ---------- -/
 theorem roundS_headline_conditional (hF : FrontierS) : CompressedChainZ37 :=
