@@ -1,0 +1,64 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 21aad20
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/41] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+✖ [37/41] Building GoldbachATG.Compression (311ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/Compression.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Compression.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/Compression.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Compression.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/Compression.setup.json --json
+error: GoldbachATG/Compression.lean:66:0: type of theorem `GoldbachATG.Compression.compression_from_hyperplane` is not a proposition
+  {CompressedChainZ37 : Sort u_1} → Z37prime → CompressedChainZ37
+error: GoldbachATG/Compression.lean:88:4: `GoldbachATG.Compression.bLat` not supported by code generator; consider marking definition as `noncomputable`
+error: GoldbachATG/Compression.lean:122:39: Function expected at
+  PZ
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  t
+
+Hint: The identifier `PZ` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/Compression.lean:130:29: Unknown identifier `PZ`
+error: GoldbachATG/Compression.lean:130:57: Unknown identifier `boundedDrop`
+error: GoldbachATG/Compression.lean:131:12: Unknown identifier `PZ`
+error: GoldbachATG/Compression.lean:129:64: unsolved goals
+wY dropBound : Nat
+hsize : exponentT * gammaHalf ≤ exponentT * wY
+ht : dropBound + lossU < exponentT * gammaHalf
+h1 : exponentT * wY ≤ sorry + dropBound
+⊢ False
+error: GoldbachATG/Compression.lean:165:35: Unknown identifier `TraceZ38`
+error: GoldbachATG/Compression.lean:165:46: Unknown identifier `UniformityZ41`
+error: GoldbachATG/Compression.lean:167:0: type of theorem `GoldbachATG.Compression.headline_conditional` is not a proposition
+  {CompressedChainZ37 : Sort u_1} → FrontierS → CompressedChainZ37
+error: GoldbachATG/Compression.lean:171:0: Not a definitional equality: the left-hand side
+  FrontierS
+is not definitionally equal to the right-hand side
+  Z37prime ∧ TraceZ38 ∧ UniformityZ41
+error: GoldbachATG/Compression.lean:171:81: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  FrontierS = (Z37prime ∧ TraceZ38 ∧ UniformityZ41)
+Some required targets logged failures:
+- GoldbachATG.Compression
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
