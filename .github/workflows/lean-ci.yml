@@ -29,7 +29,7 @@ jobs:
           export PATH="$HOME/.elan/bin:$PATH"
           lake build
 
-      - name: Guard: no unconditional Result2 theorem
+      - name: "Guard: no unconditional Result2 theorem"
         run: |
           set -e
           if grep -RInE 'theorem[[:space:]]+(Result2|result2)[[:space:]]*:' GoldbachATG Rounds; then
@@ -38,7 +38,7 @@ jobs:
           fi
           echo "guard passed: all Result2 assertions are conditional"
 
-      - name: Guard: every round file is a lake root
+      - name: "Guard: every round file is a lake root"
         run: |
           set -e
           for f in Rounds/*.lean; do
