@@ -1,0 +1,48 @@
+name: lean-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and Lean (stable channel)
+        run: |
+          set -e
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o /tmp/elan-init.sh
+          sh /tmp/elan-init.sh -y --default-toolchain stable
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Toolchain versions
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lean --version
+          lake --version
+
+      - name: Build every Lean root
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build
+
+      - name: Guard: no unconditional Result2 theorem
+        run: |
+          set -e
+          if grep -RInE 'theorem[[:space:]]+(Result2|result2)[[:space:]]*:' GoldbachATG Rounds; then
+            echo "ERROR: an unconditional Result2 claim is forbidden; put assumptions in the type."
+            exit 1
+          fi
+          echo "guard passed: all Result2 assertions are conditional"
+
+      - name: Guard: every round file is a lake root
+        run: |
+          set -e
+          for f in Rounds/*.lean; do
+            m="Rounds.$(basename "$f" .lean)"
+            grep -q "\`$m" lakefile.lean || { echo "ERROR: $m missing from lakefile roots"; exit 1; }
+          done
+          echo "guard passed: all rounds compile"
