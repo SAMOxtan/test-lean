@@ -46,7 +46,7 @@ theorem roundT_u_unit_small_primes (p : Nat) (hp : p ≤ kRel) : uNorm ≠ 0 :=
   u_unit_small_primes p hp
 
 /- ---------- T4: Z38 derived ---------- -/
-theorem roundT_z38_derived (h1 : prop43_hypotheses) (h2 : place_weight_enough) :
+theorem roundT_z38_derived (h1 : prop43Hyp) (h2 : placeWeightEnough) :
     Z38Mechanism := z38_from_corpus h1 h2
 theorem roundT_excluded_approximation (he : exact_interpolation) (hs : sample_heights) : False :=
   excluded_approximation he hs

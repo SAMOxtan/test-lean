@@ -37,7 +37,7 @@ def M3_OneCenterTwoDescriptions : Prop :=
 
 /-- M4 "We will construct it by grouping frequencies according to their
     restrictions to W" (`LEO 2346-2350`); NOT a per-point gate. -/
-def M4_GroupByRestriction : Prop := ∃ (W : Nat → Nat), True
+def M4_GroupByRestriction : Prop := ∃ (_W : Nat → Nat), True
 
 /-- M5 "First round the parameters and put their signed binary expansions in
     a common variable" (`ATG 3794`); "a denominator common to several entries
@@ -62,10 +62,10 @@ axiom LA : Nat → Nat
 axiom Acoeff : Nat → Nat          -- primitive integer coefficients A_ν
 axiom orbitSum : Nat → Nat        -- b_0, the orbit sum for the chosen ν
 axiom uNorm : Nat                 -- u = L_A(b_0), a p-adic UNIT
+axiom νChoice : Nat               -- the index ν with p ∤ A_ν, chosen BEFORE u
 
 /-- "`u = L_A(b₀) ∈ Z, |u|_p = 1`" (`LEO 3044`); integer model of unit-ness. -/
 axiom u_is_LA_b0 : uNorm = LA (orbitSum νChoice)
-axiom νChoice : Nat
 axiom u_is_unit : uNorm ≠ 0
 /-- "The absence of multinomial factors ensures this for primes p ≤ k as well"
     (`LEO 3045`). -/
@@ -91,7 +91,7 @@ def SmallAtDistinguished : Prop := ∃ z : Nat, Acoeff z = 0
 
 def ExactHyperplaneMechanism : Prop :=
   WAker ∧ WA_small_basis ∧ WA_dim_proper ∧ WA_index_all_images ∧
-  ExactContainment ∧ SmallAtDistinguished ∧ u_is_unit
+  ExactContainment ∧ SmallAtDistinguished ∧ (uNorm ≠ 0)
 
 /-- **Theorem T1 (genuine proof from corpus axioms)**: the exact containment +
     p-unit normalizer + smallness at ℓ + index bound verify `(3.7)`; then
@@ -111,8 +111,10 @@ axiom sampleHeight : Nat
 axiom placeWeight : Nat
 axiom weightThreshold : Nat
 axiom prop43_uniform : Prop
-axiom prop43_hypotheses : jointHeight > 0 ∧ nSamples > 0 ∧ sampleHeight > 0 ∧ prop43_uniform
-axiom place_weight_enough : placeWeight ≥ weightThreshold
+axiom prop43Hyp : Prop
+axiom prop43_hypotheses : prop43Hyp
+axiom placeWeightEnough : Prop
+axiom place_weight_enough : placeWeightEnough
 
 /-- `§11.3` "The interpolation is exact" and `≤2^{−P}` with loss
     `2^{−min(30P,M²)+mR^{O(1)}}`; `§11.4` joint height `P R^{O(1)}`. -/
@@ -129,9 +131,9 @@ axiom modular_obstruction : Prop
 def Z38Mechanism : Prop :=
   exact_interpolation ∧ sample_heights ∧ modular_obstruction ∧ TraceZ38
 
-axiom corpus_gives_z38 : prop43_hypotheses → place_weight_enough → Z38Mechanism
+axiom corpus_gives_z38 : prop43Hyp → placeWeightEnough → Z38Mechanism
 
-theorem z38_from_corpus (h1 : prop43_hypotheses) (h2 : place_weight_enough) :
+theorem z38_from_corpus (h1 : prop43Hyp) (h2 : placeWeightEnough) :
     Z38Mechanism := corpus_gives_z38 h1 h2
 
 /- ---------- T5: eight settled problems, machine-checkable ---------- -/
@@ -148,19 +150,19 @@ theorem settledT_all : ∀ b ∈ settledT, b = true := by decide
 /-- **Z50 (OPEN)**: dictionary `A ↔ (r_N=0)`, `ℓ ↔ h_N`, `b₀ ↔` orbit sum,
     `u ↔` p-unit normalizer. -/
 def Z50_Dictionary : Prop :=
-  ∃ (A ell b0 u : Nat → Nat), True
+  ∃ (_A _ell _b0 _u : Nat → Nat), True
 
 /-- **Z51 (OPEN)**: the Goldbach family satisfies `(4.3)`, place weight
     `≥ D^{−a}`, and the uniform hypotheses of Prop 3.3/4.3/Thm 9.1. -/
 def Z51_Instantiation : Prop :=
-  prop43_hypotheses ∧ place_weight_enough ∧ prop43_uniform
+  prop43Hyp ∧ placeWeightEnough ∧ prop43_uniform
 
 def FrontierT : Prop := Z50_Dictionary ∧ Z51_Instantiation
 
 /-- **Theorem T3 (conditional)**. Every assumption is visible in the type. -/
 def CorpusT : Prop :=
-  MethodologyLaws ∧ ExactHyperplaneMechanism ∧ prop43_hypotheses ∧
-  place_weight_enough ∧ modular_obstruction ∧ TraceZ38 ∧ UniformityZ41
+  MethodologyLaws ∧ ExactHyperplaneMechanism ∧ prop43Hyp ∧
+  placeWeightEnough ∧ modular_obstruction ∧ TraceZ38 ∧ UniformityZ41
 
 axiom corpusT_gives_frontier : CorpusT → Z50_Dictionary → Z51_Instantiation →
   CompressedChainZ37 ∧ Z38Mechanism ∧ UniformityZ41
@@ -176,6 +178,6 @@ theorem frontierT_spelled : FrontierT = (Z50_Dictionary ∧ Z51_Instantiation) :
 def Z52_LA_orbit_formula : Prop := ∃ n : Nat, n = νChoice
 def Z53_unit_normalizer : Prop := uNorm ≠ 0
 def Z54_scale_relations : Prop := ∃ t : Nat, t = exponentT
-def Z55_relabeling : Prop := ∃ g : Nat → Nat, True
+def Z55_relabeling : Prop := ∃ _g : Nat → Nat, True
 
 end GoldbachATG.Methodology
