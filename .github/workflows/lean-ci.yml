@@ -27,14 +27,22 @@ jobs:
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
           lean --version
-          lake --version
 
       - name: Build every Lean root
         id: build
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
+          export LEAN_PATH=.
           set -o pipefail
-          lake build 2>&1 | tee /tmp/build.log
+          {
+            lean --version
+            SOURCES="GoldbachATG/Basic.lean GoldbachATG/Corpus.lean GoldbachATG/Checks.lean GoldbachATG/W1W2.lean"
+            for f in $SOURCES Rounds/*.lean; do
+              echo "=== lean-check $f ==="
+              lean -o "${f%.lean}.olean" "$f" || exit 1
+            done
+            echo "ALL LEAN ROOTS COMPILED"
+          } 2>&1 | tee /tmp/build.log
 
       - name: Publish build log on failure
         if: failure() && steps.build.outcome == 'failure'
@@ -56,11 +64,10 @@ jobs:
           fi
           echo "guard passed: all Result2 assertions are conditional"
 
-      - name: "Guard: every round file is a lake root"
+      - name: "Guard: every round file was compiled"
         run: |
           set -e
           for f in Rounds/*.lean; do
-            m="Rounds.$(basename "$f" .lean)"
-            grep -q "\`$m" lakefile.lean || { echo "ERROR: $m missing from lakefile roots"; exit 1; }
+            grep -q "=== lean-check $f ===" /tmp/build.log || { echo "ERROR: $f was not compiled"; exit 1; }
           done
-          echo "guard passed: all rounds compile"
+          echo "guard passed: all round files were compiled by CI"

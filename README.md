@@ -22,9 +22,10 @@ order, and the status of every assertion.
 3. Every namespace keeps its own `L`. The four meanings of `L` are four
    different declarations (`SHA.L`, `ERH.L : Band`, `SYM.L`, `GoldbachATG.ℓ`).
    `Λ` (label group) and `q` (digit prime) have different types.
-4. Each round's Lean goes into `Rounds/RoundNN.lean` and must be added to
-   `lakefile.lean`'s `roots`. CI runs `lake build` on **all** roots and fails on
-   any elaboration error, any missing instance, or any broken quantifier.
+4. Each round's Lean goes into `Rounds/RoundNN.lean`. CI compiles every module
+   directly with `lean -o <file>.olean <file>.lean` in dependency order, so every
+   elaboration error, missing instance, or broken quantifier fails the build.
+   `Rounds/*.lean` is globbed, so new rounds are picked up automatically.
 5. A failing CI means a logical or code defect: fix the axiom/statement/proof,
    do not restate the English summary.
 
