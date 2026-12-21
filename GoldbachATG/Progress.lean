@@ -77,4 +77,38 @@ theorem progressQ_dmin : dMin = 2 := rfl
 #eval history.length
 #eval dMin
 
+
+/- ---------- Deep Study R: extended ledger (16 nodes) ---------- -/
+/-- Node 12 = `[ATG Thm 1.1 / Cor 1.2]` two-error bound (CORPUS, anchored);
+    nodes 13, 14, 15 = Z37, Z38, Z41 (open constructions). -/
+def claimsR : List Claim := List.range 16
+
+def statusR : Claim → Bool := fun c => c == 0 || c == 1 || c == 2 || c == 12
+
+def frontierSizeR (s : Claim → Bool) : Nat :=
+  (claimsR.filter (fun c => !(s c))).length
+def provedCountR (s : Claim → Bool) : Nat :=
+  (claimsR.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumR (s : Claim → Bool) : Nat := 100 * provedCountR s / claimsR.length
+
+def historyR : List (Nat × Nat) := history ++ [(4,12)]
+
+theorem progressR_frontier : frontierSizeR statusR = 12 := by decide
+theorem progressR_proved : provedCountR statusR = 4 := by decide
+theorem progressR_closure : closureNumR statusR = 25 := by decide
+theorem progressR_history : historyR.length = 12 := by decide
+theorem progressR_partition : provedCountR statusR + frontierSizeR statusR = claimsR.length := by
+  decide
+
+/-- Two dependency paths; `d_min` counts open NODES, not difficulty. -/
+def dMinSHA : Nat := 2
+def dMinATG : Nat := 3
+theorem progressR_dmin : dMinSHA = 2 ∧ dMinATG = 3 := by decide
+
+#eval frontierSizeR statusR
+#eval provedCountR statusR
+#eval closureNumR statusR
+#eval historyR.length
+
 end GoldbachATG.Progress
