@@ -5,6 +5,10 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -25,9 +29,20 @@ jobs:
           lake --version
 
       - name: Build every Lean root
+        id: build
         run: |
           export PATH="$HOME/.elan/bin:$PATH"
-          lake build
+          set -o pipefail
+          lake build 2>&1 | tee /tmp/build.log
+
+      - name: Publish build log on failure
+        if: failure() && steps.build.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues" \
+            -f title="CI compile failure $(git rev-parse --short HEAD)" \
+            -f body="$(cat /tmp/build.log)" > /dev/null
 
       - name: "Guard: no unconditional Result2 theorem"
         run: |
