@@ -1,0 +1,48 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 08c9b7e
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+info: goldbach-atg-lean: no previous manifest, creating one from scratch
+info: toolchain not updated; already up-to-date
+✔ [3/13] Built GoldbachATG.Basic (235ms)
+✔ [5/13] Built GoldbachATG.Corpus (361ms)
+✔ [7/13] Built GoldbachATG.Checks (407ms)
+✔ [9/13] Built GoldbachATG.W1W2 (278ms)
+✖ [11/13] Building Rounds.RoundL (289ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/Rounds/RoundL.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/Rounds/RoundL.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/Rounds/RoundL.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/Rounds/RoundL.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/Rounds/RoundL.setup.json --json
+error: Rounds/RoundL.lean:61:22: Function expected at
+  logLengthOf
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  ERH.q
+
+Hint: The identifier `logLengthOf` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+warning: Rounds/RoundL.lean:67:25: Variable name `h945` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h945
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Rounds/RoundL.lean:67:58: Variable name `hCp` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hCp
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Rounds/RoundL.lean:68:29: Variable name `h104` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h104
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: Rounds/RoundL.lean:69:34: Variable name `hDigit` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hDigit
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- Rounds.RoundL
+error: build failed
