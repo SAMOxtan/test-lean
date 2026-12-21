@@ -58,15 +58,15 @@ def Frontier : Prop := W1 ∧ W2
     `LocalObj → Nat` (it cannot even be compared to a Nat), `Λ` and `q` have
     different types. `ℓ` is our own digit count. -/
 theorem notation_dictionary_consistent :
-    ERH.L.logLength = logLengthOf ERH.q ∧ ERH.q ≠ 2 := by
+    ERH.L.logLength = ERH.logLengthOf ERH.q ∧ ERH.q ≠ 2 := by
   exact ⟨ERH.L_logLength, ERH.q_ne_two⟩
 
 /-- Honest conditional headline of this round: the whole chain needs the two
     frontier identities, and the type says so. -/
 theorem roundL_headline
-    (hC : CorpusAxioms) (h945 : sym_ex9_45_orderedBands) (hCp : sym_9_11_Cp)
-    (hE : sha_prop26_3_4_E) (h104 : sym_10_4_excess)
-    (hShift : sha_thm27_6_shift) (hDigit : sha_27_3_digit)
+    (hC : CorpusAxioms) (_h945 : sym_ex9_45_orderedBands) (_hCp : sym_9_11_Cp)
+    (hE : sha_prop26_3_4_E) (_h104 : sym_10_4_excess)
+    (hShift : sha_thm27_6_shift) (_hDigit : sha_27_3_digit)
     (hCost : sha_thm27_6_cost) (hLow : sha_29_4_lower)
     (hUp : sha_thm22_2_upper) (hContra : sha_30_contradiction)
     (hW1 : W1) (hW2 : W2) : Result2 :=
