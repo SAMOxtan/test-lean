@@ -10,6 +10,8 @@ roots = [
   "GoldbachATG.Checks",
   "GoldbachATG.W1W2",
   "GoldbachATG.Dictionary",
+  "GoldbachATG.Transposition",
   "Rounds.RoundL",
   "Rounds.RoundM",
+  "Rounds.RoundN",
 ]
