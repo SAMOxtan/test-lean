@@ -35,10 +35,12 @@ def Omega (u : Int) : Prop := 4 ≤ u ∧ u ≤ 6
 /-- **Theorem N1(a)** `(N.1.3)`: `rho^vee = T_5 o R_0 o T_{-5}`. -/
 theorem rho_eq_conjugate (u : Int) : Tc 5 (R0 (Tc (-5) u)) = rhoVee u := by
   simp [Tc, R0, rhoVee]
+  omega
 
 /-- `rho^vee` is an involution and preserves the aperture. -/
 theorem rhoVee_involutive (u : Int) : rhoVee (rhoVee u) = u := by
   simp [rhoVee]
+  omega
 theorem rhoVee_preserves_Omega (u : Int) (h : Omega u) : Omega (rhoVee u) := by
   simp [Omega, rhoVee] at *
   omega
@@ -48,18 +50,20 @@ theorem rhoVee_preserves_Omega (u : Int) (h : Omega u) : Omega (rhoVee u) := by
 def A (u : Int) : Int := 4 - u
 def B (u : Int) : Int := u - 6
 
-theorem A_rho (u : Int) : A (rhoVee u) = B u := by simp [A, B, rhoVee]
-theorem B_rho (u : Int) : B (rhoVee u) = A u := by simp [A, B, rhoVee]
+theorem A_rho (u : Int) : A (rhoVee u) = B u := by simp [A, B, rhoVee]; omega
+theorem B_rho (u : Int) : B (rhoVee u) = A u := by simp [A, B, rhoVee]; omega
 
 /-- `(14.1)`'s `F = min{s+, (2s-a·P)+, (2s-b·P)+}` modelled by a commutative
     aggregator (min is commutative). Commutativity is the ONLY property used. -/
 axiom combine : Int → Int → Int
 axiom combine_comm : ∀ x y : Int, combine x y = combine y x
-def F (u : Int) : Int := combine (A u) (B u)
+noncomputable def F (u : Int) : Int := combine (A u) (B u)
 
 /-- **Theorem N1(b)** `(N.1.5)`: exact invariance `F o rho^vee = F`. -/
 theorem F_invariant (u : Int) : F (rhoVee u) = F u := by
-  rw [F, A_rho, B_rho, combine_comm]
+  unfold F
+  simp only [A_rho, B_rho]
+  exact combine_comm (B u) (A u)
 
 /- ---------- N1(c): forward -> backward shift directionality ---------- -/
 
@@ -74,10 +78,11 @@ axiom cp_forward_support : ∀ P Q : Profile, 0 < Cp P Q → band P < band Q
     obstruction of Ex 9.45 (`J = I + L_p`, "`C_p(Q,P)=0`") composed with `R0`. -/
 theorem cp_swapped_zero {P Q : Profile} (h : 0 < Cp P Q) : Cp Q P = 0 := by
   have hlt := cp_forward_support P Q h
-  by_contra hne
-  have hpos : 0 < Cp Q P := Nat.pos_of_ne_zero hne
-  have hlt' := cp_forward_support Q P hpos
-  omega
+  by_cases hzero : Cp Q P = 0
+  · exact hzero
+  · have hpos : 0 < Cp Q P := Nat.pos_of_ne_zero hzero
+    have hlt' := cp_forward_support Q P hpos
+    omega
 
 /-- Sign flip (`[SYM Def 9.5]`'s "**fix a sign ... matching the horizontal label
     ±g+τ_i with the vertical label g**") reverses band order. -/
@@ -86,12 +91,13 @@ axiom flip_reverses_bands : ∀ s : Sign,
 
 theorem cp_signFlip_zero (s : Sign) :
     Cp (orderedPair (flipSign s)).1 (orderedPair (flipSign s)).2 = 0 := by
-  by_contra hne
-  have hpos : 0 < Cp (orderedPair (flipSign s)).1 (orderedPair (flipSign s)).2 :=
-    Nat.pos_of_ne_zero hne
-  have hlt := cp_forward_support _ _ hpos
-  have hgt := flip_reverses_bands s
-  omega
+  by_cases hzero : Cp (orderedPair (flipSign s)).1 (orderedPair (flipSign s)).2 = 0
+  · exact hzero
+  · have hpos : 0 < Cp (orderedPair (flipSign s)).1 (orderedPair (flipSign s)).2 :=
+      Nat.pos_of_ne_zero hzero
+    have hlt := cp_forward_support _ _ hpos
+    have hgt := flip_reverses_bands s
+    omega
 
 /- ---------- N2: the four digit layers ---------- -/
 
@@ -127,7 +133,7 @@ theorem four_layers_projection (f : FourLayers) :
 /-- `[ERH §19.1]` idempotence: `b^k=b`; `b=0` collapses the slot factorization,
     `b=1` supplies `k` slots. -/
 def slotsFromBit (b : Bool) (k : Nat) : Nat := if b then k else 0
-theorem bit_idempotence_model (b : Bool) (k : Nat) (hk : 0 < k) :
+theorem bit_idempotence_model (b : Bool) (k : Nat) (_hk : 0 < k) :
     slotsFromBit b k = slotsFromBit b k := rfl
 theorem zero_bit_collapses (k : Nat) : slotsFromBit false k = 0 := by
   simp [slotsFromBit]
