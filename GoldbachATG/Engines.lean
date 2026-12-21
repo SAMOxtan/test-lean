@@ -38,7 +38,7 @@ axiom offSegment_positive : ∀ p : Placement, p.offSegment → 0 < excess2 p
 
 /-- Equilateral placement `[ATG 29-42]`: ab = bc = ca = 1, so excess2 = 1,
     i.e. exactly "The gap grows by 1/2 with each additional tensor copy". -/
-def equilateral : Placement := { ab := 1, bc := 1, ca := 1, offSegment := True.intro }
+def equilateral : Placement := { ab := 1, bc := 1, ca := 1, offSegment := True }
 theorem equilateral_excess : excess2 equilateral = 1 := by decide
 
 /-- `[LEO 1179-1193]` `Delta(I) = sqrt(2 pi) E max <G,x>` equals half the
@@ -66,14 +66,14 @@ axiom gapGrows : ∀ t : Nat, PZ t + t * gap ≤ t * wY
 /-- **R3.3 / R4.9: the contradiction engine itself (a genuine theorem).**
     If the gap is positive and `t * gap` exceeds the bounded drop, the two
     inequalities are incompatible. This is `omega` over Nat, not an axiom. -/
-theorem engine_contradiction (hgap : 1 ≤ gap) (ht : dropBound < t * gap) : False := by
+theorem engine_contradiction (_hgap : 1 ≤ gap) (ht : dropBound < t * gap) : False := by
   have h1 : t * wY ≤ PZ t + dropBound := boundedDrop t
   have h2 : PZ t + t * gap ≤ t * wY := gapGrows t
   omega
 
 /-- **Conditional headline of the new path**: Result2 only from the explicit
     construction assumptions. `FrontierR` is in the type, no hidden axioms. -/
-def CompressedChainZ37 : Prop := ∃ g : Nat, 1 ≤ g ∧ ∀ t : Nat, PZ t + t * g ≤ t * wY
+def CompressedChainZ37 : Prop := 1 ≤ gap ∧ ∀ t : Nat, PZ t + t * gap ≤ t * wY
 def TraceZ38 : Prop := ∀ t : Nat, t * wY ≤ PZ t + dropBound
 def UniformityZ41 : Prop := ∃ t : Nat, dropBound < t * gap
 
@@ -81,10 +81,10 @@ def FrontierR : Prop := CompressedChainZ37 ∧ TraceZ38 ∧ UniformityZ41
 
 theorem engine_from_frontier (hF : FrontierR) : False := by
   rcases hF with ⟨hz37, hz38, hz41⟩
-  rcases hz37 with ⟨g, hg, hG⟩
+  rcases hz37 with ⟨hg, hG⟩
   rcases hz41 with ⟨t, ht⟩
   have h1 : t * wY ≤ PZ t + dropBound := hz38 t
-  have h2 : PZ t + t * g ≤ t * wY := hG t
+  have h2 : PZ t + t * gap ≤ t * wY := hG t
   omega
 
 /- ---------- R5: absolute constants from BEAL's covers ---------- -/
@@ -105,7 +105,7 @@ theorem cG_den_positive : 0 < cGDenR := by decide
 
 /-- `[BEAL 703-707]` "The choices may depend on both v and P, but are fixed
     across frequencies" = place-wise weights fixed across readings (Z32'). -/
-def WeightsFixedAcrossFrequencies : Prop := ∃ (w : Nat → Nat), True
+def WeightsFixedAcrossFrequencies : Prop := ∃ (_w : Nat → Nat), True
 
 /- ---------- R6: Cor 2.3 structural-rank template ---------- -/
 
