@@ -382,4 +382,38 @@ theorem progress25_chi_rise : closureNum25 status25 > closureNumZ statusZ := by 
 #eval closureNum25 status25
 #eval history25.length
 
+
+/- ---------- Deep Study 26: extended ledger (34 nodes) ---------- -/
+/-- Node 32 = entropy-unit / rho=1 / engine re-partition (anchored);
+    node 33 = instantiation (OPEN). Study #26, history entry #21. -/
+def claims26 : List Claim := List.range 34
+
+def status26 : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28 || c == 30 || c == 32
+
+def frontierSize26 (s : Claim → Bool) : Nat :=
+  (claims26.filter (fun c => !(s c))).length
+def provedCount26 (s : Claim → Bool) : Nat :=
+  (claims26.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum26 (s : Claim → Bool) : Nat := 100 * provedCount26 s / claims26.length
+
+def history26 : List (Nat × Nat) := history25 ++ [(13,21)]
+
+theorem progress26_frontier : frontierSize26 status26 = 21 := by decide
+theorem progress26_proved : provedCount26 status26 = 13 := by decide
+theorem progress26_closure : closureNum26 status26 = 38 := by decide
+theorem progress26_history : history26.length = 21 := by decide
+theorem progress26_partition : provedCount26 status26 + frontierSize26 status26 = claims26.length := by
+  decide
+theorem progress26_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress26_chi_rise : closureNum26 status26 > closureNum25 status25 := by decide
+
+#eval frontierSize26 status26
+#eval provedCount26 status26
+#eval closureNum26 status26
+#eval history26.length
+
 end GoldbachATG.Progress
