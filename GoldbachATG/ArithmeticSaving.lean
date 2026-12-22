@@ -207,7 +207,9 @@ theorem explicit_frontier_is_sufficient45 (p : FrontierParams45) (BKG : Nat)
 theorem kg_quantitative45 (B KG required : Nat)
     (hB : 0 < B) (h : required ≤ B * KG) (hr : 0 < required) : 0 < KG := by
   by_cases hK : KG = 0
-  · omega
+  · subst KG
+    simp at h
+    omega
   · omega
 
 /-- Explicit transfer parameter (M20: NOT an axiom). The claim that the
