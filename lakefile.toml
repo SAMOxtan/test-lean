@@ -37,6 +37,7 @@ roots = [
   "GoldbachATG.Conservation36",
   "GoldbachATG.DivisibilityExcess",
   "GoldbachATG.ValuationLadder",
+  "GoldbachATG.SignedUnit",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -66,4 +67,5 @@ roots = [
   "Rounds.Round36",
   "Rounds.Round37",
   "Rounds.Round38",
+  "Rounds.Round39",
 ]
