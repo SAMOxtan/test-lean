@@ -34,11 +34,11 @@ open GoldbachATG.SharedLink
     (`PAPER 191`: `1_P(m)=1_{Omega(m)=1}`). -/
 def AdditiveMeasurement (label : Nat → Nat) (shift : Nat) : Prop :=
   ∀ m : Nat, label (m + 1) = label m + shift
+-- The multiplicative predicate is supplied separately; schematic, never asserted.
+axiom omega31 : Nat → Nat
 /-- Selectivity would mean: the measurement detects `Omega(m)=1`. -/
 def DetectsOmega (meas : Nat → Nat) : Prop :=
   ∃ (thr : Nat), ∀ m : Nat, (meas m ≥ thr ↔ omega31 m = 1)
--- `omega` is supplied separately; this def is schematic (never asserted).
-axiom omega31 : Nat → Nat
 
 /-- **Theorem 31.2a (additive translation cannot be a selector, `[derived]`
     consistent-model no-go).** If `meas` is an additive-translation functional
@@ -74,7 +74,7 @@ theorem additive_blindness_conditional
     (hzero : shift = 0)
     (hadd : ∀ m : Nat, meas (m + 1) = meas m + shift)
     (hOm1 : omega31 1 = 1) (hOm2 : omega31 2 = 2) :
-    ¬ DetectsOmega meas omega31 := by
+    ¬ DetectsOmega meas := by
   intro h
   obtain ⟨thr, hthr⟩ := h
   exact additive_blind_to_omega meas shift hadd hzero hOm1 hOm2 ⟨thr, hthr⟩
@@ -156,7 +156,7 @@ def Z105_AdditiveNoGo : Prop :=
   ∀ (meas : Nat → Nat) (shift : Nat),
     shift = 0 → (∀ m : Nat, meas (m + 1) = meas m + shift) →
     omega31 1 = 1 → omega31 2 = 2 →
-    ¬ DetectsOmega meas omega31
+    ¬ DetectsOmega meas
 def Frontier31 : Prop := Z102_MultiplierJet ∧ Z103_TwoRoles ∧
   Z104_Routes ∧ Z105_AdditiveNoGo ∧ M16_Law
 theorem Z103_holds : Z103_TwoRoles := ⟨multiplier_has_two_roles, roles_distinct⟩
