@@ -82,7 +82,7 @@ def CountAloneModel44 (count C index threshold : Nat) : Prop :=
 
 theorem count_alone_cannot_bound_index44 :
     CountAloneModel44 3 10 1000 7 := by
-  unfold CountAloneModel44 CountBound44 Threshold44
+  unfold CountAloneModel44 CountBound44
   decide
 
 theorem count_alone_consistent44 (count C index threshold : Nat)
@@ -91,7 +91,7 @@ theorem count_alone_consistent44 (count C index threshold : Nat)
 theorem count_alone_no_threshold44 (count C index threshold : Nat)
     (h : CountAloneModel44 count C index threshold) : ¬ Threshold44 index threshold := by
   unfold Threshold44
-  unfold CountAloneModel44 CountBound44 Threshold44 at h
+  unfold CountAloneModel44 CountBound44 at h
   omega
 
 /-- **Threshold implies count**: with an index bound, the number of dyadic
@@ -124,7 +124,7 @@ theorem two_source_closure44 (count C index threshold : Nat)
 theorem two_source_needs_effective44 (count C index threshold : Nat)
     (h : CountAloneModel44 count C index threshold) :
     ¬ TwoSourceClosure44 count C index threshold := by
-  unfold CountAloneModel44 CountBound44 Threshold44 at h
+  unfold CountAloneModel44 CountBound44 at h
   unfold TwoSourceClosure44 Threshold44 CountBound44
   omega
 
