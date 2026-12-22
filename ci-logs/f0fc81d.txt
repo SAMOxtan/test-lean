@@ -1,0 +1,78 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: f0fc81d
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/69] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+info: GoldbachATG/Progress.lean:279:0: 17
+info: GoldbachATG/Progress.lean:280:0: 9
+info: GoldbachATG/Progress.lean:281:0: 34
+info: GoldbachATG/Progress.lean:282:0: 17
+info: GoldbachATG/Progress.lean:312:0: 18
+info: GoldbachATG/Progress.lean:313:0: 10
+info: GoldbachATG/Progress.lean:314:0: 35
+info: GoldbachATG/Progress.lean:315:0: 18
+info: GoldbachATG/Progress.lean:346:0: 19
+info: GoldbachATG/Progress.lean:347:0: 11
+info: GoldbachATG/Progress.lean:348:0: 36
+info: GoldbachATG/Progress.lean:349:0: 19
+✖ [65/69] Building GoldbachATG.ReadingIncrement (219ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/ReadingIncrement.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/ReadingIncrement.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/ReadingIncrement.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/ReadingIncrement.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/ReadingIncrement.setup.json --json
+error: GoldbachATG/ReadingIncrement.lean:63:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 1
+  b ≥ 0
+  b - c ≥ 0
+  a ≥ 0
+  a ≥ 0
+  a + 2*c ≥ 0
+  a + b + c ≥ 0
+where
+ a := ↑(coneAttached - (coneBase + seedValue))
+ b := ↑coneBase
+ c := ↑seedValue
+error: GoldbachATG/ReadingIncrement.lean:121:70: Tactic `decide` proved that the proposition
+  surplus3 > triple09A0 ∧ jInfMinusY > one801A0 ∧ triple09A0 = 309 * A0Z / 100 ∧ one801A0 = 1801 * A0Z / 1000
+is false
+error: GoldbachATG/ReadingIncrement.lean:127:36: Application type mismatch: The argument
+  coneBase_ge_seed
+has type
+  seedValue ≤ coneBase
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And coneBase_ge_seed
+warning: GoldbachATG/ReadingIncrement.lean:134:8: declaration uses `sorry`
+Some required targets logged failures:
+- GoldbachATG.ReadingIncrement
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
