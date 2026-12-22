@@ -22,6 +22,7 @@ roots = [
   "GoldbachATG.MethodologyCompare",
   "GoldbachATG.KJChannel",
   "GoldbachATG.FirstOrderJet",
+  "GoldbachATG.ReadingIncrement",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -36,4 +37,5 @@ roots = [
   "Rounds.RoundW",
   "Rounds.RoundX",
   "Rounds.RoundY",
+  "Rounds.RoundZ",
 ]

@@ -314,4 +314,38 @@ theorem progressY_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNumY statusY
 #eval historyY.length
 
+
+/- ---------- Deep Study Z: extended ledger (30 nodes) ---------- -/
+/-- Node 28 = Z1/Z2/Z3 + increment isomorphism (anchored);
+    node 29 = Z50bTriplePrime (OPEN). Study #24, history entry #19. -/
+def claimsZ : List Claim := List.range 30
+
+def statusZ : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28
+
+def frontierSizeZ (s : Claim → Bool) : Nat :=
+  (claimsZ.filter (fun c => !(s c))).length
+def provedCountZ (s : Claim → Bool) : Nat :=
+  (claimsZ.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumZ (s : Claim → Bool) : Nat := 100 * provedCountZ s / claimsZ.length
+
+def historyZ : List (Nat × Nat) := historyY ++ [(11,19)]
+
+theorem progressZ_frontier : frontierSizeZ statusZ = 19 := by decide
+theorem progressZ_proved : provedCountZ statusZ = 11 := by decide
+theorem progressZ_closure : closureNumZ statusZ = 36 := by decide
+theorem progressZ_history : historyZ.length = 19 := by decide
+theorem progressZ_partition : provedCountZ statusZ + frontierSizeZ statusZ = claimsZ.length := by
+  decide
+theorem progressZ_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progressZ_chi_rise : closureNumZ statusZ > closureNumY statusY := by decide
+
+#eval frontierSizeZ statusZ
+#eval provedCountZ statusZ
+#eval closureNumZ statusZ
+#eval historyZ.length
+
 end GoldbachATG.Progress
