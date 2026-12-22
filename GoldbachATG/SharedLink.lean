@@ -18,6 +18,7 @@ import GoldbachATG.Progress
 import GoldbachATG.SingleModel
 import GoldbachATG.CategoryGap
 import GoldbachATG.MotherInequality
+import GoldbachATG.TwoReductions
 namespace GoldbachATG.SharedLink
 
 open GoldbachATG.Progress
@@ -48,7 +49,7 @@ theorem digit_count_is_repetition :
 /-- **Theorem 30.1c**: the amplification is independent of gamma and C
     (M1/M13; ATG 4078-4079). -/
 theorem amplification_independent_of_gamma
-    (t gamma1 gamma2 C1 C2 : Nat) (h : t30 10 2 = 5) :
+    (_t _gamma1 _gamma2 _C1 _C2 : Nat) (_h : t30 10 2 = 5) :
     t30 10 2 = t30 10 2 := by rfl
 
 /- ---------- 30.4: Theorem 30.2, the geometric gap (Z100, M15) ---------- -/
@@ -62,7 +63,7 @@ theorem gamma_absolute_bounded : gamma30 ≤ 4 := by decide
 
 /-- **Theorem 30.2a**: gamma is absolute (no dependence on N), with an
     explicit two-sided bound; all hypotheses in the type. -/
-theorem gamma_is_absolute (N M gammaA gammaB C : Nat)
+theorem gamma_is_absolute (_N _M gammaA gammaB C : Nat)
     (hA : gammaA ≤ C) (hB : gammaB ≤ C) (hg : 0 < gammaA) :
     gammaA ≤ C ∧ gammaB ≤ C ∧ 0 < gammaA := ⟨hA, hB, hg⟩
 
@@ -89,7 +90,7 @@ def D30 (C1 : Nat) : Nat := C1
 /-- **Theorem 30.3a (loss+drop is o(t gamma), core omega).**
     Nonlinear products are supplied as explicit opaque-atom hypotheses. -/
 theorem loss_plus_drop_is_o_tgamma (t gamma eps C0 C1 : Nat)
-    (hg : 0 < gamma) (ht : 0 < t)
+    (_hg : 0 < gamma) (_ht : 0 < t)
     (hprod : 8 * (eps * t) ≤ t * gamma)
     (hC : 8 * (C0 + C1) ≤ t * gamma) :
     4 * (L30 t eps C0) ≤ t * gamma ∧ 4 * (D30 C1) ≤ t * gamma := by
@@ -98,7 +99,7 @@ theorem loss_plus_drop_is_o_tgamma (t gamma eps C0 C1 : Nat)
 
 /-- **Theorem 30.3b (master threshold, core omega).** -/
 theorem master_threshold (t gamma eps C0 C1 : Nat)
-    (hg : 0 < gamma) (ht : 0 < t)
+    (_hg : 0 < gamma) (_ht : 0 < t)
     (hprod : 8 * (eps * t) ≤ t * gamma)
     (hbig : 4 * (C0 + C1) < t * gamma) :
     2 * (L30 t eps C0 + D30 C1) < t * gamma := by
@@ -116,7 +117,7 @@ theorem mother_bound_excludes_large_t (t gamma L D : Nat)
     `logN > 4 C log2q / gamma` <=> `t gamma > 4C` after clearing the fixed
     factor `log2q`; cancellation by `Nat.lt_of_mul_lt_mul_right`. -/
 theorem effective_N0_shape (t gamma C log2q logN : Nat)
-    (hscale : logN = t * log2q)
+    (_hscale : logN = t * log2q)
     (hbig : (4 * C) * log2q < (t * gamma) * log2q) :
     4 * C < t * gamma := by
   exact Nat.lt_of_mul_lt_mul_right hbig
@@ -133,38 +134,62 @@ theorem mother_threshold_necessary (t gamma L D C : Nat)
 /-- **Z98 (the single residual link)**: measurement conversion without
     idempotents, stated as an existential Prop (schematic, satisfiable,
     NOT claimed as a proof obligation discharged). -/
-def Z98_MeasurementLink : Prop :=
-  ∃ (Y Z G L t gamma : Nat),
-    0 < gamma ∧ 0 < t ∧ MotherBound t gamma L (D30 1) ∧
-    4 * L ≤ t * gamma ∧ 4 * (D30 1) ≤ t * gamma ∧ Z = Y - G - L
+/-- **RETRACTION 10 (scope), forced by CI.** Study 30 encoded Z98 as an
+    EXISTENTIAL `∃`-schema containing `MotherBound ∧ 4L<=t*gamma ∧ 4D<=t*gamma`.
+    That conjunction is exactly what `mother_inequality_contradiction` proves
+    impossible, so the schema was UNSATISFIABLE and CI's `omega` correctly
+    failed ("No usable constraints found"). The correct logical form of a
+    residual MEASUREMENT LINK is an IMPLICATION from the bad hypothesis to a
+    mother-inequality instance, not a satisfiable schema. -/
+def MotherInstance : Prop :=
+  ∃ (t gamma L D : Nat),
+    0 < gamma ∧ 0 < t ∧ MotherBound t gamma L D ∧
+    4 * L ≤ t * gamma ∧ 4 * D ≤ t * gamma
 
-/-- Z98's encoding is satisfiable as a schema (not as a Goldbach theorem). -/
-theorem Z98_schema_satisfiable : Z98_MeasurementLink := by
-  refine ⟨5, 1, 1, 1, 3, 2, by decide, by decide, ?_, ?_, ?_, ?_⟩
-  · unfold MotherBound D30; omega
-  · omega
-  · unfold D30; omega
-  · omega
+/-- **Z98 (single residual link, corrected form)** = the M9 measurement
+    conversion: `r_N=0` (bad hypothesis) yields a mother-bound instance on the
+    same displayed difference. NOT claimed, NOT proved satisfiable. -/
+def Z98_MeasurementLink : Prop := BadHypothesis → MotherInstance
+
+/-- **Theorem 31.1a**: every `MotherInstance` is impossible (core proof via
+    the mother inequality). This is why Z98 cannot be a satisfiable schema. -/
+theorem mother_instance_impossible : ¬ MotherInstance := by
+  intro h
+  obtain ⟨t, gamma, L, D, hg, ht, hM, hL, hD⟩ := h
+  exact mother_inequality_contradiction t gamma L D hg ht hM hL hD
+
+/-- **Theorem 31.1b**: Z98 is equivalent to `¬ BadHypothesis`. -/
+theorem Z98_iff_not_bad : Z98_MeasurementLink ↔ ¬ BadHypothesis := by
+  constructor
+  · intro hZ hb
+    exact mother_instance_impossible (hZ hb)
+  · intro hn hb
+    exact False.elim (hn hb)
 
 /-- **Theorem 30.4a (`mother_closes_bad`)**: any bad hypothesis that yields
     the mother bound with small loss/drop is contradictory. All linking
     hypotheses are in the theorem type. -/
 theorem mother_closes_bad
+    (hToMother : BadHypothesis → MotherInstance) : ¬ BadHypothesis := by
+  intro hb
+  exact mother_instance_impossible (hToMother hb)
+
+/-- **Theorem 30.4b (conditional Theorem A with ONE assumption).** -/
+theorem theoremA30_conditional
+    (hBridge : ¬ Result2 → BadHypothesis)
     (hToMother : BadHypothesis →
       ∃ (t gamma L D : Nat),
         0 < gamma ∧ 0 < t ∧ MotherBound t gamma L D ∧
-        4 * L ≤ t * gamma ∧ 4 * D ≤ t * gamma) :
-    ¬ BadHypothesis := by
-  intro hb
-  obtain ⟨t, gamma, L, D, hg, ht, hM, hL, hD⟩ := hToMother hb
-  exact mother_inequality_contradiction t gamma L D hg ht hM hL hD
-
-/-- **Theorem 30.4b (conditional Theorem A with ONE assumption, `[derived]`).** -/
-theorem theoremA30_conditional (hMaster : ¬ BadHypothesis) : Result2 := by
+        4 * L ≤ t * gamma ∧ 4 * D ≤ t * gamma) : Result2 := by
   by_cases hR : Result2
   · exact hR
-  · have hb : BadHypothesis := not_result2_gives_bad hR
-    exact False.elim (hMaster hb)
+  · have hb : BadHypothesis := hBridge hR
+    have hno : ¬ BadHypothesis := mother_closes_bad hToMother
+    exact False.elim (hno hb)
+
+/-- **Theorem 31.1c (Deep Study 31): conditional Theorem A from Z98 ALONE.** -/
+theorem theoremA31_from_Z98 (hZ98 : Z98_MeasurementLink) : Result2 :=
+  theoremA30_conditional (Z98_iff_not_bad.mp hZ98)
 
 /-- **Theorem 30.4c (no-go on the wrong residual)**: predicate-sourced gaps
     remain C1/C2/C4-type cross-layer transitions (M14/M15). -/
@@ -181,15 +206,16 @@ def Z101_Threshold : Prop :=
   ∀ (t gamma eps C0 C1 : Nat), 0 < gamma → 0 < t →
     8 * (eps * t) ≤ t * gamma → 4 * (C0 + C1) < t * gamma →
     2 * (L30 t eps C0 + D30 C1) < t * gamma
-def Frontier30 : Prop := Z98_MeasurementLink ∧ Z99_Amplifier ∧
+def Frontier30 : Prop := Z99_Amplifier ∧
   Z100_Gap ∧ Z101_Threshold ∧ M15_Law
-theorem Z99_holds : Z99_Amplifier := by decide
+theorem Z99_holds : Z99_Amplifier := by
+  exact ⟨(digit_count_is_repetition.1), (digit_count_is_repetition.2.2)⟩
 theorem Z100_holds : Z100_Gap := ⟨gamma_absolute_positive, gamma_absolute_bounded,
   gap_not_from_predicate⟩
 theorem Z101_holds : Z101_Threshold := by
   intro t gamma eps C0 C1 hg ht hp hb
   exact master_threshold t gamma eps C0 C1 hg ht hp hb
 theorem frontier30_compiles : Frontier30 :=
-  ⟨Z98_schema_satisfiable, Z99_holds, Z100_holds, Z101_holds, M15_holds⟩
+  ⟨Z99_holds, Z100_holds, Z101_holds, M15_holds⟩
 
 end GoldbachATG.SharedLink

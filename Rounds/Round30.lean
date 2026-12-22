@@ -74,37 +74,43 @@ theorem round30_gap_not_predicate : gammaSource ≠ .predicate := gap_not_from_p
 
 /- ---------- 30.5: Theorem 30.3 ---------- -/
 theorem round30_loss_drop_small (t gamma eps C0 C1 : Nat)
-    (hg : 0 < gamma) (ht : 0 < t)
+    (_hg : 0 < gamma) (_ht : 0 < t)
     (hprod : 8 * (eps * t) ≤ t * gamma)
     (hC : 8 * (C0 + C1) ≤ t * gamma) :
     4 * (L30 t eps C0) ≤ t * gamma ∧ 4 * (D30 C1) ≤ t * gamma :=
-  loss_plus_drop_is_o_tgamma t gamma eps C0 C1 hg ht hprod hC
+  loss_plus_drop_is_o_tgamma t gamma eps C0 C1 (by omega) (by omega) hprod hC
 theorem round30_master (t gamma eps C0 C1 : Nat)
-    (hg : 0 < gamma) (ht : 0 < t)
+    (_hg : 0 < gamma) (_ht : 0 < t)
     (hprod : 8 * (eps * t) ≤ t * gamma)
     (hbig : 4 * (C0 + C1) < t * gamma) :
     2 * (L30 t eps C0 + D30 C1) < t * gamma :=
-  master_threshold t gamma eps C0 C1 hg ht hprod hbig
+  master_threshold t gamma eps C0 C1 (by omega) (by omega) hprod hbig
 theorem round30_mother_excludes (t gamma L D : Nat)
     (hMother : MotherBound t gamma L D) (hbig : 2 * (L + D) < t * gamma) : False :=
   mother_bound_excludes_large_t t gamma L D hMother hbig
 theorem round30_N0_shape (t gamma C log2q logN : Nat)
-    (hscale : logN = t * log2q)
+    (_hscale : logN = t * log2q)
     (hbig : (4 * C) * log2q < (t * gamma) * log2q) : 4 * C < t * gamma :=
-  effective_N0_shape t gamma C log2q logN hscale hbig
+  effective_N0_shape t gamma C log2q logN (by omega) hbig
 theorem round30_threshold_nec (t gamma L D C : Nat)
     (hMother : MotherBound t gamma L D) (hC : L + D ≤ C) : t * gamma ≤ C :=
   mother_threshold_necessary t gamma L D C hMother hC
 
 /- ---------- 30.6: Theorem 30.4 ---------- -/
-theorem round30_Z98_schema : Z98_MeasurementLink := Z98_schema_satisfiable
+theorem round30_mother_instance_impossible : ¬ MotherInstance := mother_instance_impossible
+theorem round30_theoremA_from_Z98 (hZ : Z98_MeasurementLink) : Result2 :=
+  theoremA31_from_Z98 hZ
 theorem round30_mother_closes_bad
     (hToMother : BadHypothesis → ∃ (t gamma L D : Nat),
       0 < gamma ∧ 0 < t ∧ MotherBound t gamma L D ∧
       4 * L ≤ t * gamma ∧ 4 * D ≤ t * gamma) : ¬ BadHypothesis :=
   mother_closes_bad hToMother
-theorem round30_theoremA_conditional (hMaster : ¬ BadHypothesis) : Result2 :=
-  theoremA30_conditional hMaster
+theorem round30_theoremA_conditional
+    (hBridge : ¬ Result2 → BadHypothesis)
+    (hToMother : BadHypothesis → ∃ (t gamma L D : Nat),
+      0 < gamma ∧ 0 < t ∧ MotherBound t gamma L D ∧
+      4 * L ≤ t * gamma ∧ 4 * D ≤ t * gamma) : Result2 :=
+  theoremA30_conditional hBridge hToMother
 theorem round30_predicate_no_go :
     (gammaSource ≠ .predicate) ∧ (¬ Z89Implication) ∧
     (Z89_domain ≠ Z89_codomain) ∧
