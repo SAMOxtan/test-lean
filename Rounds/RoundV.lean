@@ -22,6 +22,9 @@ open GoldbachATG
 open GoldbachATG.PaperAudit
 open GoldbachATG.ExactDictionary
 open GoldbachATG.Progress
+open GoldbachATG.Methodology
+open GoldbachATG.Engines
+open GoldbachATG.TwoReductions
 open GoldbachATG.Collision
 
 /- ---------- V3-V6: genuine core proofs, re-exported for the round ---------- -/
