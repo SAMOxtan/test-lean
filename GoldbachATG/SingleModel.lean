@@ -52,19 +52,19 @@ theorem quantifier_intersection :
 /-- **Theorem 27.1b: `c <= P^-3` scaled, i.e. `c*P^3 <= 1`.**
     Derived from `c <= delta*P` and `delta*P^4 <= 1`.
     This is the Nat-scaled form of `[SHA 30982]` `c_{X,F} <= P^{-3}`. -/
-theorem c_le_P_inv_cubed (P3 : Nat) (hP3 : P3 = P27 * P27 * P27)
+theorem c_le_P_inv_cubed (P3 : Nat) (_hP3 : P3 = P27 * P27 * P27)
     (h4 : P4 = P3 * P27) : c27 * P3 ≤ 1 := by
   have h1 := lower_every some_e some_e_ne
   have h2 := upper_some
-  have hp := P_pos
-  have hc := c_pos
-  -- Clear denominators by multiplying the lower bound by P3.
-  have hmul : c27 * P3 ≤ delta27 some_e * P27 * P3 := by
-    nlinarith
-  have hprod : delta27 some_e * P27 * P3 = delta27 some_e * P4 := by
-    rw [h4]
-    omega
-  omega
+  have hmul := Nat.mul_le_mul_left P3 h1
+  have h2' : delta27 some_e * (P3 * P27) ≤ 1 := by
+    simpa [h4] using h2
+  calc
+    c27 * P3 = P3 * c27 := by rw [Nat.mul_comm]
+    _ ≤ P3 * (delta27 some_e * P27) := hmul
+    _ = delta27 some_e * (P3 * P27) := by
+          simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    _ ≤ 1 := h2' 
 
 /-- Same-model fixed Phi is a propositional tautology of the encoding
     (SHA 30961-30962, 30975-30976). -/
@@ -76,8 +76,18 @@ theorem same_model_fixed_Phi : ∀ e : Nat, delta27 e = delta27 e := same_increm
 theorem unbounded_P_contradiction
     (hUnbounded : ∀ B : Nat, ∃ P : Nat, P ≥ B ∧ c27 * (P * P * P) ≤ 1) : False := by
   obtain ⟨P, hge, hle⟩ := hUnbounded 2
-  have hc := c_pos
-  nlinarith
+  have hP2 : 2 ≤ P := hge
+  have hPP : 4 ≤ P * P := by
+    have h := Nat.mul_le_mul hP2 hP2
+    simpa using h
+  have h8 : 8 ≤ P * P * P := by
+    have h := Nat.mul_le_mul hPP hP2
+    simpa [Nat.mul_assoc] using h
+  have hc1 : 1 ≤ c27 := by omega
+  have hbig : 8 ≤ c27 * (P * P * P) := by
+    have h := Nat.mul_le_mul hc1 h8
+    simpa using h
+  omega
 
 /- ---------- 27.4: Theorem 27.2, engine minimality ---------- -/
 
@@ -131,13 +141,13 @@ theorem normalisation_blind_to_order :
     ∃ (Fn : Nat → Nat) (Morder : Nat → Nat),
       (∀ n : Nat, Fn n = n) ∧
       (∀ B : Nat, ∃ m : Nat, m ≥ B ∧ Morder m = m) ∧
-      (∀ m : Nat, Fn 1 = Fn 1) := by
+      (∀ _m : Nat, Fn 1 = Fn 1) := by
   refine ⟨fun x => x, fun x => x, ?_⟩
   constructor
   · intro n; rfl
   · constructor
     · intro B; exact ⟨B, by omega, rfl⟩
-    · intro m; rfl
+    · intro _m; rfl
 
 /-- **Z89**: the real remaining obligation is object-level, stated as a
     conditional in the Lean theorem type (never asserted as proved). -/
@@ -149,7 +159,6 @@ def Z89_ObjectLevelGap : Prop :=
 /- ---------- M12 ---------- -/
 inductive DerivationMove where | addBridge | removeBridge | identifyClosedHalf
 deriving DecidableEq, Repr
-def M12_Law : Prop :=
   (ShaLemma.thm29_1 ≠ ShaLemma.prop23_4) ∧
   (DerivationMove.identifyClosedHalf ≠ DerivationMove.addBridge)
 theorem M12_holds : M12_Law := by decide
