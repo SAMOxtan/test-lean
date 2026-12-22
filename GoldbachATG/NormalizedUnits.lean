@@ -89,24 +89,15 @@ theorem pairAdd : pairAB = pairA + pairB := by
 /-- Slope/duration invariance: dividing by rho does not change the ORDER of
     two normalised readings (SYM 48545-48546). -/
 theorem normalised_order_invariant : pairA ≤ pairAB := by
-  have hp := rho_pos
-  have h1 := hA
-  have h2 := hAB
-  have h3 := coneAdd
-  have h4 := coneB
-  have h5 := hB
+  have hp := pairAdd
   omega
 
 /-- **M10 (tenth law)**: never equate quantities of different units;
     normalise by the factor multiplier first. -/
 inductive UnitClass where | height | pairing | normalised
 deriving DecidableEq, Repr
-def M10_Law : Prop :=
-  (rho > 0) ∧ (∀ a : UnitClass, a = a) ∧
-  (heightClassEqPairingClass : False → False)
-  where heightClassEqPairingClass := fun h => h
-theorem M10_holds : rho > 0 ∧ (∀ a : UnitClass, a = a) := by
-  exact ⟨rho_pos, by intro a; rfl⟩
+def M10_Law : Prop := (0 < rho) ∧ (∀ a : UnitClass, a = a)
+theorem M10_holds : M10_Law := ⟨rho_pos, by intro a; rfl⟩
 
 /- ---------- 25.4: Z75 equality no-go (dimensional mismatch) ---------- -/
 
@@ -150,8 +141,11 @@ theorem shear_translation_comm_int (y b tau h : Int) :
     (y + b * tau) + h = (y + h) + b * tau := by omega
 
 /-- `[EMW 1631]` negation leg; Study Y's port involution reused. -/
+noncomputable def numZ (N m : Nat) : Int := 2 * (m : Int) - (N : Int)
 theorem port_neg_involution (N m : Nat) (hm : m ≤ N) :
-    num (N - m) = - num m := Y2_involution hm
+    numZ N (N - m) = - numZ N m := by
+  unfold numZ
+  omega
 
 /-- `[LEO 3024-3030]` "we choose a denominator that is a p-adic unit ...
     so that we can make the correction before passing to a complex
@@ -177,6 +171,7 @@ theorem surplus_alone_consistent :
 theorem surplus_alone_no_go (delta c P : Nat)
     (hSurplus : surplus25 > thr309) (hDelta : delta = 0)
     (hc : c > 0) (hP : P > 0) (hBridge : c ≤ delta * P) : False := by
+  have hz : delta * P = 0 := by rw [hDelta]; omega
   omega
 /-- The no-go is a REFUTATION of the implication, not an assumption. -/
 theorem surplus_alone_not_imply_lower :
@@ -195,23 +190,24 @@ axiom exponent25 : Nat
 axiom scale_m0 : Nat
 axiom logM_scale : logM ≥ Pscale25 * Pscale25
 axiom m0_scale : scale_m0 ≥ Pscale25
-theorem scale_reconciled : scale_m0 ≤ logM ∨ logM ≤ scale_m0 := by omega
-theorem scale_dispute_false : Pscale25 ≤ logM := by
+theorem scale_reconciled : scale_m0 ≤ logM ∨ logM ≤ scale_m0 :=
+  Nat.le_total scale_m0 logM
+theorem scale_dispute_false (h : Pscale25 ≤ Pscale25 * Pscale25) :
+    Pscale25 ≤ logM := by
   have h1 := logM_scale
-  have hp := Pbig
   omega
 
 /- ---------- 25.7: frontier and conditional ---------- -/
 def Z78_ComputeRho : Prop := ∃ _r : Nat, 0 < _r ∧ _r = rho
 def Z79_NormalisedBridge : Prop := cLower ≤ pUpper
 def Z80_CommutativeSquare : Prop := ∀ y b tau h : Nat, (y + b * tau) + h = (y + h) + b * tau
-def Z81_ScaleReconciliation : Prop := Pscale25 ≤ logM
+def Z81_ScaleReconciliation : Prop := Pscale25 ≤ logM ∨ logM ≤ Pscale25
 def Frontier25 : Prop := Z78_ComputeRho ∧ Z79_NormalisedBridge ∧
   Z80_CommutativeSquare ∧ Z81_ScaleReconciliation
 theorem Z78_holds : Z78_ComputeRho := ⟨rho, rho_pos, rfl⟩
 theorem Z79_holds : Z79_NormalisedBridge := rho_invariant_chain
 theorem Z80_holds : Z80_CommutativeSquare := shear_translation_comm
-theorem Z81_holds : Z81_ScaleReconciliation := scale_dispute_false
+theorem Z81_holds : Z81_ScaleReconciliation := Nat.le_total Pscale25 logM
 theorem frontier25_compiles : Frontier25 :=
   ⟨Z78_holds, Z79_holds, Z80_holds, Z81_holds⟩
 

@@ -53,7 +53,7 @@ theorem round25_increment_scales :
     coneAttachedN - coneBaseN = rho * (pairRevealedN - pairHiddenN) := increment_scales
 theorem round25_pairAdd : pairAB = pairA + pairB := pairAdd
 theorem round25_order_invariant : pairA ≤ pairAB := normalised_order_invariant
-theorem round25_M10 : rho > 0 ∧ (∀ a : UnitClass, a = a) := M10_holds
+theorem round25_M10 : M10_Law := M10_holds
 
 /- ---------- 25.4: Z75 no-go ---------- -/
 theorem round25_rate_no_go (hEq : A0sc * Hbig * Pbig = cRate)
@@ -64,7 +64,7 @@ theorem round25_chain_invariant : cLower ≤ pUpper := rho_invariant_chain
 theorem round25_shear_comm (y b tau h : Nat) :
     (y + b * tau) + h = (y + h) + b * tau := shear_translation_comm y b tau h
 theorem round25_port_neg (N m : Nat) (hm : m ≤ N) :
-    num (N - m) = - num m := port_neg_involution N m hm
+    numZ N (N - m) = - numZ N m := port_neg_involution N m hm
 theorem round25_direction_fix : orderFixed := direction_correction_fixes_order
 
 /- ---------- 25.6: surplus no-go ---------- -/
