@@ -74,6 +74,7 @@ axiom rN_zero_iff_strict : P_left * P_right < mL * mR
 def kappaN_pos : Prop := 0 < mL * mR - P_left * P_right
 theorem Y3_gap_positive : kappaN_pos := by
   unfold kappaN_pos
+  have h := rN_zero_iff_strict
   omega
 
 /-- `(Y.3.6)-(Y.3.8)`: 2 eta c_p(eta) = r p^{r-1} c + p^r u;
@@ -117,7 +118,9 @@ axiom thm153 : gainLogN + extraGain < c2Const + yPenalty + rPenalty + dPenalty
     kappa (Y.3.4), which is incompatible with Theorem 15.3's shape. No
     unconditional `False` is introduced into the corpus. -/
 theorem Y1_height_gap_conditional (h : yPenalty + rPenalty + dPenalty + gainLogN ≤ c2Const + extraGain) :
-    False := by omega
+    False := by
+  have ht := thm153
+  omega
 
 /- ---------- Y4: SYM two-sidedness, SHA pigeonhole scale ---------- -/
 
@@ -160,7 +163,7 @@ theorem Y2_correct_pigeonhole_grows : log2M - log2n_correct = log2n_correct := b
 axiom N0 : Nat
 axiom m0 : Nat
 axiom m_le_N : m0 ≤ N0
-def num (m : Nat) : Int := (2 * (m : Int) - (N0 : Int))
+noncomputable def num (m : Nat) : Int := (2 * (m : Int) - (N0 : Int))
 theorem Y2_involution (hm : m0 ≤ N0) : num (N0 - m0) = - num m0 := by
   unfold num
   omega
@@ -206,8 +209,12 @@ theorem Y3_closed_chain : cXF_scaled * Pscale ≤ boundConst := by
   omega
 theorem Y3_P_bounded (h : cXF_scaled * Pscale ≤ boundConst) :
     Pscale ≤ boundConst := by
-  have hc := c_pos
-  omega
+  have hc1 : 1 ≤ cXF_scaled := by omega
+  have hm : 1 * Pscale ≤ cXF_scaled * Pscale := Nat.mul_le_mul_right Pscale hc1
+  calc
+    Pscale = 1 * Pscale := by omega
+    _ ≤ cXF_scaled * Pscale := hm
+    _ ≤ boundConst := h
 
 /-- `[SHA 188-189]` "We measure the effect of revealing b by the change in
     a pairing of filtrations": b=0 => delta_N = 0. -/
@@ -226,6 +233,7 @@ axiom lower_positive : 0 < lower_all_nonzero
 theorem Y3_FJP_contradiction (h : rN_zero_implies_b_zero)
     (hdelta : lower_all_nonzero ≤ deltaN) : False := by
   have hz := Y3_YGATE_conditional h
+  have hp := lower_positive
   omega
 
 /- ---------- Y6: frontier ---------- -/
