@@ -1006,4 +1006,39 @@ theorem progress42_chi_flat : closureNum42 status42 = closureNum41 status41 := b
 #eval closureNum42 status42
 #eval history42.length
 
+
+/- ---------- Deep Study 41: extended ledger (64 nodes) ---------- -/
+/-- Node 62 = SAC adelic charge conservation, two-loss intensive bound,
+    spectator extensivity, AdelicEscape41 parameter, 26-link chain,
+    M35*/M36*, 17th mechanism, 14-stage anatomy; node 63 = single survivor.
+    Study #41, history entry #36. -/
+def claims41 : List Claim := List.range 64
+
+def status41 : Claim → Bool :=
+  fun c => status40 c || c == 62
+
+def frontierSize41 (s : Claim → Bool) : Nat :=
+  (claims41.filter (fun c => !(s c))).length
+def provedCount41 (s : Claim → Bool) : Nat :=
+  (claims41.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum41 (s : Claim → Bool) : Nat := 100 * provedCount41 s / claims41.length
+
+def history41 : List (Nat × Nat) := history40 ++ [(28,36)]
+
+theorem progress41_frontier : frontierSize41 status41 = 36 := by decide
+theorem progress41_proved : provedCount41 status41 = 28 := by decide
+theorem progress41_closure : closureNum41 status41 = 43 := by decide
+theorem progress41_history : history41.length = 36 := by decide
+theorem progress41_partition : provedCount41 status41 + frontierSize41 status41 = claims41.length := by
+  decide
+theorem progress41_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress41_chi_flat : closureNum41 status41 = closureNum40 status40 := by decide
+
+#eval frontierSize41 status41
+#eval provedCount41 status41
+#eval closureNum41 status41
+#eval history41.length
+
 end GoldbachATG.Progress
