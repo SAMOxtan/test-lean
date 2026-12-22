@@ -21,6 +21,7 @@ roots = [
   "GoldbachATG.PaperAudit",
   "GoldbachATG.MethodologyCompare",
   "GoldbachATG.KJChannel",
+  "GoldbachATG.FirstOrderJet",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -34,4 +35,5 @@ roots = [
   "Rounds.RoundV",
   "Rounds.RoundW",
   "Rounds.RoundX",
+  "Rounds.RoundY",
 ]

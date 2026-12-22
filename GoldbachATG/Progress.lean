@@ -281,4 +281,37 @@ theorem progressX_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNumX statusX
 #eval historyX.length
 
+
+/- ---------- Deep Study Y: extended ledger (28 nodes) ---------- -/
+/-- Node 26 = M9 + Y1/Y2 + FJP engine (anchored); node 27 = Z50b''/Y-GATE
+    (OPEN). -/
+def claimsY : List Claim := List.range 28
+
+def statusY : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26
+
+def frontierSizeY (s : Claim → Bool) : Nat :=
+  (claimsY.filter (fun c => !(s c))).length
+def provedCountY (s : Claim → Bool) : Nat :=
+  (claimsY.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumY (s : Claim → Bool) : Nat := 100 * provedCountY s / claimsY.length
+
+def historyY : List (Nat × Nat) := historyX ++ [(10,18)]
+
+theorem progressY_frontier : frontierSizeY statusY = 18 := by decide
+theorem progressY_proved : provedCountY statusY = 10 := by decide
+theorem progressY_closure : closureNumY statusY = 35 := by decide
+theorem progressY_history : historyY.length = 18 := by decide
+theorem progressY_partition : provedCountY statusY + frontierSizeY statusY = claimsY.length := by
+  decide
+theorem progressY_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+
+#eval frontierSizeY statusY
+#eval provedCountY statusY
+#eval closureNumY statusY
+#eval historyY.length
+
 end GoldbachATG.Progress
