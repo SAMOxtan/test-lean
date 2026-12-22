@@ -348,4 +348,38 @@ theorem progressZ_chi_rise : closureNumZ statusZ > closureNumY statusY := by dec
 #eval closureNumZ statusZ
 #eval historyZ.length
 
+
+/- ---------- Deep Study 25: extended ledger (32 nodes) ---------- -/
+/-- Node 30 = Normalisation Structure + M10 + three no-gos (anchored);
+    node 31 = bridge trio (OPEN). Study #25, history entry #20. -/
+def claims25 : List Claim := List.range 32
+
+def status25 : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28 || c == 30
+
+def frontierSize25 (s : Claim → Bool) : Nat :=
+  (claims25.filter (fun c => !(s c))).length
+def provedCount25 (s : Claim → Bool) : Nat :=
+  (claims25.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum25 (s : Claim → Bool) : Nat := 100 * provedCount25 s / claims25.length
+
+def history25 : List (Nat × Nat) := historyZ ++ [(12,20)]
+
+theorem progress25_frontier : frontierSize25 status25 = 20 := by decide
+theorem progress25_proved : provedCount25 status25 = 12 := by decide
+theorem progress25_closure : closureNum25 status25 = 37 := by decide
+theorem progress25_history : history25.length = 20 := by decide
+theorem progress25_partition : provedCount25 status25 + frontierSize25 status25 = claims25.length := by
+  decide
+theorem progress25_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress25_chi_rise : closureNum25 status25 > closureNumZ statusZ := by decide
+
+#eval frontierSize25 status25
+#eval provedCount25 status25
+#eval closureNum25 status25
+#eval history25.length
+
 end GoldbachATG.Progress
