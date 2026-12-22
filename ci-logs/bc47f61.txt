@@ -1,0 +1,144 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: bc47f61
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/101] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+info: GoldbachATG/Progress.lean:279:0: 17
+info: GoldbachATG/Progress.lean:280:0: 9
+info: GoldbachATG/Progress.lean:281:0: 34
+info: GoldbachATG/Progress.lean:282:0: 17
+info: GoldbachATG/Progress.lean:312:0: 18
+info: GoldbachATG/Progress.lean:313:0: 10
+info: GoldbachATG/Progress.lean:314:0: 35
+info: GoldbachATG/Progress.lean:315:0: 18
+info: GoldbachATG/Progress.lean:346:0: 19
+info: GoldbachATG/Progress.lean:347:0: 11
+info: GoldbachATG/Progress.lean:348:0: 36
+info: GoldbachATG/Progress.lean:349:0: 19
+info: GoldbachATG/Progress.lean:380:0: 20
+info: GoldbachATG/Progress.lean:381:0: 12
+info: GoldbachATG/Progress.lean:382:0: 37
+info: GoldbachATG/Progress.lean:383:0: 20
+info: GoldbachATG/Progress.lean:414:0: 21
+info: GoldbachATG/Progress.lean:415:0: 13
+info: GoldbachATG/Progress.lean:416:0: 38
+info: GoldbachATG/Progress.lean:417:0: 21
+info: GoldbachATG/Progress.lean:449:0: 22
+info: GoldbachATG/Progress.lean:450:0: 14
+info: GoldbachATG/Progress.lean:451:0: 38
+info: GoldbachATG/Progress.lean:452:0: 22
+info: GoldbachATG/Progress.lean:484:0: 23
+info: GoldbachATG/Progress.lean:485:0: 15
+info: GoldbachATG/Progress.lean:486:0: 39
+info: GoldbachATG/Progress.lean:487:0: 23
+info: GoldbachATG/Progress.lean:519:0: 24
+info: GoldbachATG/Progress.lean:520:0: 16
+info: GoldbachATG/Progress.lean:521:0: 40
+info: GoldbachATG/Progress.lean:522:0: 24
+info: GoldbachATG/Progress.lean:554:0: 25
+info: GoldbachATG/Progress.lean:555:0: 17
+info: GoldbachATG/Progress.lean:556:0: 40
+info: GoldbachATG/Progress.lean:557:0: 25
+info: GoldbachATG/Progress.lean:589:0: 26
+info: GoldbachATG/Progress.lean:590:0: 18
+info: GoldbachATG/Progress.lean:591:0: 40
+info: GoldbachATG/Progress.lean:592:0: 26
+info: GoldbachATG/Progress.lean:624:0: 27
+info: GoldbachATG/Progress.lean:625:0: 19
+info: GoldbachATG/Progress.lean:626:0: 41
+info: GoldbachATG/Progress.lean:627:0: 27
+⚠ [47/101] Replayed GoldbachATG.MotherInequality
+warning: GoldbachATG/MotherInequality.lean:113:48: Variable name `hGypos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGypos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [87/101] Replayed Rounds.Round27
+warning: Rounds/Round27.lean:79:9: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [97/101] Building GoldbachATG.HardCore (457ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/HardCore.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/HardCore.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/HardCore.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/HardCore.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/HardCore.setup.json --json
+warning: GoldbachATG/HardCore.lean:65:5: Variable name `hBad` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBad
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/HardCore.lean:157:4: Application type mismatch: The argument
+  predicate_gap_no_go
+has type
+  gammaSource ≠ GapSource.predicate ∧
+    ¬Z89Implication ∧ Z89_domain ≠ Z89_codomain ∧ UnificationLevel.inequality ≠ UnificationLevel.object
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And predicate_gap_no_go
+error: GoldbachATG/HardCore.lean:157:26: Application type mismatch: The argument
+  M15_holds
+has type
+  M15_Law
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And M15_holds
+error: GoldbachATG/HardCore.lean:157:38: Application type mismatch: The argument
+  M17_holds
+has type
+  M17_Law
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And M17_holds
+error: GoldbachATG/HardCore.lean:157:50: Application type mismatch: The argument
+  M18_holds
+has type
+  M18_Law
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And M18_holds
+warning: GoldbachATG/HardCore.lean:169:5: Variable name `hBad` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBad
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- GoldbachATG.HardCore
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
