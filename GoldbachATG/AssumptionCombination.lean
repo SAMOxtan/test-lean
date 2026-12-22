@@ -216,7 +216,6 @@ theorem discharge_S4_48 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
     (∃ c1 : Nat, c1 = LT / c0 ∧ 0 < c1) ∧ ExplicitFrontier45 cand46 := by
   exact ⟨c1_effective48 c0 LT h, discharge_S4_verdict48⟩
 
-theorem discharge_S4_verdict48 : ExplicitFrontier45 cand46 := by decide
 
 /- ---------- 48.5 k DROP: 7 -> 5 ---------- -/
 
