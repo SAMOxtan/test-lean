@@ -32,6 +32,7 @@ import GoldbachATG.Collision
 namespace GoldbachATG.PaperAudit
 
 open GoldbachATG.Collision
+open GoldbachATG.Engines
 open GoldbachATG.Progress
 open GoldbachATG.Methodology
 open GoldbachATG.ExactDictionary
