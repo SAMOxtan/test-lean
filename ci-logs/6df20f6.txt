@@ -1,0 +1,52 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 6df20f6
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/57] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+✖ [53/57] Building GoldbachATG.MethodologyCompare (274ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/MethodologyCompare.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/MethodologyCompare.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/MethodologyCompare.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/MethodologyCompare.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/MethodologyCompare.setup.json --json
+error: GoldbachATG/MethodologyCompare.lean:165:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  c ≥ 0
+  b ≥ 0
+  b - c ≥ 0
+  a ≥ 0
+  a - b ≥ 1
+where
+ a := ↑goldbachScale_W
+ b := ↑bealLossConst_W
+ c := ↑goldbachLoss_W
+Some required targets logged failures:
+- GoldbachATG.MethodologyCompare
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
