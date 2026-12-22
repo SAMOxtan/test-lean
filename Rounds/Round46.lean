@@ -97,10 +97,10 @@ theorem round46_result1_of_result2 (hR2 : Result2) (bound steps : Nat)
   result1_of_result2_46 hR2 bound steps hv
 theorem round46_KEY_result1_implies_result2 (h : Result1) : Result2 :=
   result1_implies_result2_46 h
-theorem round46_iff (N0 bound steps : Nat) :
+theorem round46_iff (N0 bound steps : Nat) (hN0 : 2 ≤ N0) :
     Result1 ↔ ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
                (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)) :=
-  result1_head_tail_iff46 N0 bound steps
+  result1_head_tail_iff46 N0 bound steps hN0
 theorem round46_core_point (h : Result1) : Result2 ∧ Result1 := core_point46 h
 
 /- ---------- Theorem 46.3: closing conditional ---------- -/

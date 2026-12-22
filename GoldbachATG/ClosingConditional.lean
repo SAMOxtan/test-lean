@@ -149,7 +149,7 @@ theorem result1_implies_result2_46 (h : Result1) : Result2 := by
 
 /-- **Genuine equivalence**: Result 1 <=> (finite head at N0) AND (tail at N0).
     The only missing finite computation is the head. -/
-theorem result1_head_tail_iff46 (N0 bound steps : Nat) :
+theorem result1_head_tail_iff46 (N0 bound steps : Nat) (hN0 : 2 ≤ N0) :
     Result1 ↔
       ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
        (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)) := by
@@ -227,7 +227,8 @@ theorem chain46_real
     (h18 : BKG ≤ funded45 cand46)
     (h19 : ¬ Result2 → BadHypothesis)
     (h20 : EffectiveVerification46 N0 bound steps)
-    (h21 : ∀ N : Nat, IsEven N → N > N0 → r N ≥ 1) : Result2 ∧ Result1 := by
+    (h21 : ∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)
+    (h22 : 2 ≤ N0) : Result2 ∧ Result1 := by
   have c1 : 0 < H := h1
   have c2 : H - R ≤ bd := arithmetic_saving45 H R bd h2s
   have c3 : ¬ (H ≤ R) := by
@@ -264,7 +265,7 @@ theorem chain46_real
   have c29 : Result1 ↔
       ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
        (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)) :=
-    result1_head_tail_iff46 N0 bound steps
+    result1_head_tail_iff46 N0 bound steps h22
   have c30 : Result1 := result1_reduction46 N0 bound steps h21 h20
   have c31 : Result2 := result1_implies_result2_46 c30
   have c32 : Result2 ∧ Result1 := core_point46 c30
@@ -281,7 +282,7 @@ theorem chain46_real
 def M46s_Law : Prop :=
   M45s_Law ∧
   (∀ (h : Result1), Result2) ∧
-  (∀ (N0 bound steps : Nat),
+  (∀ (N0 bound steps : Nat), 2 ≤ N0 →
     Result1 ↔ ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
                (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1))) ∧
   (∀ (N0 bound steps : Nat) (hTail : ∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)
@@ -292,7 +293,7 @@ theorem M46s_holds : M46s_Law := by
   constructor
   · intro h; exact result1_implies_result2_46 h
   constructor
-  · intro a b c; exact result1_head_tail_iff46 a b c
+  · intro a b c hN; exact result1_head_tail_iff46 a b c hN
   · intro a b c ht hv; exact result1_reduction46 a b c ht hv
 
 def M47s_Law : Prop :=
@@ -378,7 +379,7 @@ def Z163_ShortestConditional : Prop :=
      Result2 ∧ Result1)
 def Z164_Result1Reduction : Prop :=
   (∀ (h : Result1), Result2) ∧
-  (∀ (N0 bound steps : Nat), Result1 ↔
+  (∀ (N0 bound steps : Nat), 2 ≤ N0 → Result1 ↔
     ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
      (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1))) ∧
   finiteSteps46 1000 = 998 ∧ (1000 : Nat) ≤ 2 ^ 64
@@ -394,7 +395,7 @@ theorem Z163_holds : Z163_ShortestConditional :=
    (fun a b c d h => closing46 a b c d h)⟩
 theorem Z164_holds : Z164_Result1Reduction :=
   ⟨(fun h => result1_implies_result2_46 h),
-   (fun a b c => result1_head_tail_iff46 a b c),
+   (fun a b c hN => result1_head_tail_iff46 a b c hN),
    finite_steps_count46, finite_bound46⟩
 theorem Z165_holds : Z165_Methods :=
   ⟨methodology_laws46_count, mechanism_matrix46_size, stages46_count,
