@@ -80,11 +80,12 @@ theorem pairAdd : pairAB = pairA + pairB := by
   have h2 := hA
   have h3 := hB
   have h4 := coneAdd
-  have hm : rho * pairAB = rho * (pairA + pairB) := by omega
-  have hm' : rho * pairAB = rho * (pairA + pairB) := hm
-  -- Nat.mul_right_distrib turns RHS into rho*pairA + rho*pairB
-  rw [Nat.mul_add] at hm'
-  exact Nat.eq_of_mul_eq_mul_left hp hm'
+  apply Nat.eq_of_mul_eq_mul_left hp
+  calc
+    rho * pairAB = coneAB := by omega
+    _ = coneA + coneB := h4
+    _ = rho * pairA + rho * pairB := by omega
+    _ = rho * (pairA + pairB) := by rw [Nat.mul_add]
 
 /-- Slope/duration invariance: dividing by rho does not change the ORDER of
     two normalised readings (SYM 48545-48546). -/
