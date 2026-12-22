@@ -28,10 +28,12 @@ import GoldbachATG.Engines
 import GoldbachATG.Compression
 import GoldbachATG.Methodology
 import GoldbachATG.ExactDictionary
+import GoldbachATG.Collision
 namespace GoldbachATG.PaperAudit
 
-open GoldbachATG.Corpus
 open GoldbachATG.Collision
+open GoldbachATG.Progress
+open GoldbachATG.Methodology
 open GoldbachATG.ExactDictionary
 
 /- ---------- V2: what the paper claims ---------- -/
@@ -125,8 +127,8 @@ theorem zero_error_iii_fails (hNo : Paper_NoSequence)
 /-- Corollary C4.1, in the design used by the paper: (iii) is unavailable
     for the exact-identity `F_v` design, so Theorem 6.1 cannot fire. -/
 theorem paper_iii_unavailable
-    (hNo : Paper_NoSequence) (hi : Paper_i) (hii : Paper_ii)
-    (hExact : Paper_FvExact) : ¬ PaperChain := by
+    (hNo : Paper_NoSequence) (_hi : Paper_i) (_hii : Paper_ii)
+    (_hExact : Paper_FvExact) : ¬ PaperChain := by
   intro hc
   rcases hc with ⟨_hE, _hD, _hP, _hT, _hF, hi', hii', hiii⟩
   exact (zero_error_iii_fails hNo hi' hii') hiii
@@ -138,7 +140,7 @@ theorem paper_iii_unavailable
     `Theorem 6.1` and `Theorem A` do not fire. -/
 theorem paper_chain_refuted
     (hC1 : Paper_eGlobalIdempotent → ¬ Paper_eDetectsRN)
-    (hC4 : ¬ Thm16_7_iii)
+    (_hC4 : ¬ Thm16_7_iii)
     (hc : PaperChain) : False := by
   rcases hc with ⟨hE, hD, _hP, _hT, _hF, _hi, _hii, _hiii⟩
   exact (hC1 hE) hD
