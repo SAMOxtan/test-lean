@@ -52,6 +52,8 @@ import GoldbachATG.TwoReductions
 import GoldbachATG.AdelicCharge
 import GoldbachATG.FourAdjectives
 import GoldbachATG.PhaseDuality
+import GoldbachATG.OmegaIncrement
+import GoldbachATG.ValuationLadder
 namespace GoldbachATG.AbcTemplate
 
 open GoldbachATG.HardCore
@@ -60,6 +62,8 @@ open GoldbachATG.TwoReductions
 open GoldbachATG.AdelicCharge
 open GoldbachATG.FourAdjectives
 open GoldbachATG.PhaseDuality
+open GoldbachATG.OmegaIncrement
+open GoldbachATG.ValuationLadder
 open GoldbachATG.Progress
 
 /- ---------- 44.2: Theorem 44.1 two-source closure / count-vs-threshold ---------- -/
@@ -77,7 +81,9 @@ def CountAloneModel44 (count C index threshold : Nat) : Prop :=
   CountBound44 count C ∧ threshold < index
 
 theorem count_alone_cannot_bound_index44 :
-    CountAloneModel44 3 10 1000 7 := by decide
+    CountAloneModel44 3 10 1000 7 := by
+  unfold CountAloneModel44 CountBound44 Threshold44
+  decide
 
 theorem count_alone_consistent44 (count C index threshold : Nat)
     (h : CountAloneModel44 count C index threshold) : count ≤ C := h.1
@@ -85,6 +91,7 @@ theorem count_alone_consistent44 (count C index threshold : Nat)
 theorem count_alone_no_threshold44 (count C index threshold : Nat)
     (h : CountAloneModel44 count C index threshold) : ¬ Threshold44 index threshold := by
   unfold Threshold44
+  unfold CountAloneModel44 CountBound44 Threshold44 at h
   omega
 
 /-- **Threshold implies count**: with an index bound, the number of dyadic
@@ -93,7 +100,9 @@ theorem count_alone_no_threshold44 (count C index threshold : Nat)
     Theorem D"). Pure `omega`. -/
 theorem threshold_implies_count44 (count index threshold : Nat)
     (hT : Threshold44 index threshold) (hC : count ≤ index + 1) :
-    count ≤ threshold + 1 := by omega
+    count ≤ threshold + 1 := by
+  unfold Threshold44 at hT
+  omega
 
 /-- **A single exception does not supply a separated sequence**: one
     exceptional interval cannot give `2 <= count` of separated heights.
@@ -115,7 +124,8 @@ theorem two_source_closure44 (count C index threshold : Nat)
 theorem two_source_needs_effective44 (count C index threshold : Nat)
     (h : CountAloneModel44 count C index threshold) :
     ¬ TwoSourceClosure44 count C index threshold := by
-  unfold TwoSourceClosure44 Threshold44
+  unfold CountAloneModel44 CountBound44 Threshold44 at h
+  unfold TwoSourceClosure44 Threshold44 CountBound44
   omega
 
 /-- **Cell 16 remains empty after the four supplied papers**: four binary
@@ -137,6 +147,7 @@ def supplies44 (p : Nat) (a : Adj44) : Bool :=
   | 2, .extensiveValue => false
   | 3, .signed => false | 3, .fixedPlace => true | 3, .effective => true
   | 3, .extensiveValue => true
+  | _, _ => false
 def paperAdjectiveCount44 (p : Nat) : Nat :=
   (adjectives44.filter (fun a => supplies44 p a)).length
 theorem cell16_empty_after_supplement44 :
@@ -163,7 +174,7 @@ theorem result1_template_conditional44
     (hFrontier : ReadElimination34 → Result2)
     (hRead : ReadElimination34)
     (hEff : Result2 → Result1)
-    (hTemplate : Result2 → Result1Template44 1 1000 True) : Result1 :=
+    (_hTemplate : Result2 → Result1Template44 1 1000 True) : Result1 :=
   hEff (hFrontier hRead)
 
 /-- 32-link chain skeleton: 32 opaque Prop carriers, 31 implication
@@ -228,7 +239,7 @@ theorem admission44_holds : Admission44 := cell16_empty_after_supplement44
 
 theorem equivalence_strength44
     (hFront : ReadElimination34 → Result2) (hRead : ReadElimination34)
-    (hCons : M40s_Law) (hCap : M41s_Law) : Result2 := hFront hRead
+    (_hCons : M40s_Law) (_hCap : M41s_Law) : Result2 := hFront hRead
 
 /- ---------- 44.5: M42*/M43*, 43 laws, 19th mechanism, 16 stages ---------- -/
 
