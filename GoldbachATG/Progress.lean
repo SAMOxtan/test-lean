@@ -416,4 +416,39 @@ theorem progress26_chi_rise : closureNum26 status26 > closureNum25 status25 := b
 #eval closureNum26 status26
 #eval history26.length
 
+
+/- ---------- Deep Study 27: extended ledger (36 nodes) ---------- -/
+/-- Node 34 = single-model intersection + minimality + M12 (anchored);
+    node 35 = object-level gap Z89 (OPEN). Study #27, history entry #22. -/
+def claims27 : List Claim := List.range 36
+
+def status27 : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28 || c == 30 ||
+    c == 32 || c == 34
+
+def frontierSize27 (s : Claim → Bool) : Nat :=
+  (claims27.filter (fun c => !(s c))).length
+def provedCount27 (s : Claim → Bool) : Nat :=
+  (claims27.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum27 (s : Claim → Bool) : Nat := 100 * provedCount27 s / claims27.length
+
+def history27 : List (Nat × Nat) := history26 ++ [(14,22)]
+
+theorem progress27_frontier : frontierSize27 status27 = 22 := by decide
+theorem progress27_proved : provedCount27 status27 = 14 := by decide
+theorem progress27_closure : closureNum27 status27 = 38 := by decide
+theorem progress27_history : history27.length = 22 := by decide
+theorem progress27_partition : provedCount27 status27 + frontierSize27 status27 = claims27.length := by
+  decide
+theorem progress27_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress27_chi_flat : closureNum27 status27 = closureNum26 status26 := by decide
+
+#eval frontierSize27 status27
+#eval provedCount27 status27
+#eval closureNum27 status27
+#eval history27.length
+
 end GoldbachATG.Progress

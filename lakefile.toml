@@ -25,6 +25,7 @@ roots = [
   "GoldbachATG.ReadingIncrement",
   "GoldbachATG.NormalizedUnits",
   "GoldbachATG.EntropyUnits",
+  "GoldbachATG.SingleModel",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -42,4 +43,5 @@ roots = [
   "Rounds.RoundZ",
   "Rounds.Round25",
   "Rounds.Round26",
+  "Rounds.Round27",
 ]
