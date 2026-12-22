@@ -40,6 +40,7 @@ roots = [
   "GoldbachATG.SignedUnit",
   "GoldbachATG.PlaceFixedness",
   "GoldbachATG.FourAdjectives",
+  "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -72,4 +73,5 @@ roots = [
   "Rounds.Round39",
   "Rounds.Round40",
   "Rounds.Round41",
+  "Rounds.Round42",
 ]
