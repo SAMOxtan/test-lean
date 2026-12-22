@@ -1041,4 +1041,38 @@ theorem progress43_chi_rises : closureNum42 status42 < closureNum43 status43 := 
 #eval closureNum43 status43
 #eval history43.length
 
+
+/- ---------- Deep Study 44: extended ledger (70 nodes) ---------- -/
+/-- Node 68 = abc two-source effective closure, count-vs-threshold dichotomy,
+    Result 1 template analogy, 4x4 admission audit, 32-link chain,
+    M42*/M43*, 19th mechanism, 16-stage anatomy; node 69 = single survivor.
+    Study #44, history entry #39. -/
+def claims44 : List Claim := List.range 70
+
+def status44 : Claim → Bool := fun c => status43 c || c == 68
+
+def frontierSize44 (s : Claim → Bool) : Nat :=
+  (claims44.filter (fun c => !(s c))).length
+def provedCount44 (s : Claim → Bool) : Nat :=
+  (claims44.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum44 (s : Claim → Bool) : Nat := 100 * provedCount44 s / claims44.length
+
+def history44 : List (Nat × Nat) := history43 ++ [(31,39)]
+
+theorem progress44_frontier : frontierSize44 status44 = 39 := by decide
+theorem progress44_proved : provedCount44 status44 = 31 := by decide
+theorem progress44_closure : closureNum44 status44 = 44 := by decide
+theorem progress44_history : history44.length = 39 := by decide
+theorem progress44_partition : provedCount44 status44 + frontierSize44 status44 = claims44.length := by
+  decide
+theorem progress44_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress44_chi_flat : closureNum44 status44 = closureNum43 status43 := by decide
+
+#eval frontierSize44 status44
+#eval provedCount44 status44
+#eval closureNum44 status44
+#eval history44.length
+
 end GoldbachATG.Progress
