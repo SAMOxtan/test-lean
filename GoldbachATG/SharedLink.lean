@@ -24,6 +24,7 @@ namespace GoldbachATG.SharedLink
 open GoldbachATG.Progress
 open GoldbachATG.CategoryGap
 open GoldbachATG.MotherInequality
+open GoldbachATG.TwoReductions
 
 /- ---------- 30.3: Theorem 30.1, the amplifier (Z99) ---------- -/
 
@@ -131,9 +132,6 @@ theorem mother_threshold_necessary (t gamma L D C : Nat)
 
 /- ---------- 30.6: Theorem 30.4, Z98 and conditional Theorem A ---------- -/
 
-/-- **Z98 (the single residual link)**: measurement conversion without
-    idempotents, stated as an existential Prop (schematic, satisfiable,
-    NOT claimed as a proof obligation discharged). -/
 /-- **RETRACTION 10 (scope), forced by CI.** Study 30 encoded Z98 as an
     EXISTENTIAL `∃`-schema containing `MotherBound ∧ 4L<=t*gamma ∧ 4D<=t*gamma`.
     That conjunction is exactly what `mother_inequality_contradiction` proves
@@ -189,7 +187,7 @@ theorem theoremA30_conditional
 
 /-- **Theorem 31.1c (Deep Study 31): conditional Theorem A from Z98 ALONE.** -/
 theorem theoremA31_from_Z98 (hZ98 : Z98_MeasurementLink) : Result2 :=
-  theoremA30_conditional (Z98_iff_not_bad.mp hZ98)
+  theoremA30_conditional not_result2_gives_bad hZ98
 
 /-- **Theorem 30.4c (no-go on the wrong residual)**: predicate-sourced gaps
     remain C1/C2/C4-type cross-layer transitions (M14/M15). -/
