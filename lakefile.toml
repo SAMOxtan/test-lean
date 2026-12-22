@@ -35,6 +35,7 @@ roots = [
   "GoldbachATG.ChannelLocalization",
   "GoldbachATG.BetaBudget",
   "GoldbachATG.Conservation36",
+  "GoldbachATG.DivisibilityExcess",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -62,4 +63,5 @@ roots = [
   "Rounds.Round34",
   "Rounds.Round35",
   "Rounds.Round36",
+  "Rounds.Round37",
 ]
