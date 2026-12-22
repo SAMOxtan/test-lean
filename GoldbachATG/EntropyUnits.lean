@@ -134,11 +134,11 @@ theorem large_scale_surplus_does_not_transfer :
   constructor
   · intro s t h; omega
   · constructor
-    · omega
+    · decide
     · constructor
-      · omega
+      · decide
       · constructor
-        · omega
+        · decide
         · decide
 
 /-- Corollary: monotonicity alone cannot prove the small-scale lower bound. -/
