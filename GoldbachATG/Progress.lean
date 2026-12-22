@@ -699,4 +699,41 @@ theorem progress34_chi_rises : closureNum34 status34 = closureNum33 status33 + 1
 #eval closureNum34 status34
 #eval history34.length
 
+
+/- ---------- Deep Study 35: extended ledger (52 nodes) ---------- -/
+/-- Node 50 = Thm 8.1 spectral-excess dictionary + quantitative beta budget
+    + symbol audit + M23/11th mechanism; node 51 = the single surviving
+    condition (signed spectral excess) open. Study #35, history entry #30. -/
+def claims35 : List Claim := List.range 52
+
+def status35 : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28 || c == 30 ||
+    c == 32 || c == 34 || c == 36 || c == 38 || c == 40 || c == 42 ||
+    c == 44 || c == 46 || c == 48 || c == 50
+
+def frontierSize35 (s : Claim → Bool) : Nat :=
+  (claims35.filter (fun c => !(s c))).length
+def provedCount35 (s : Claim → Bool) : Nat :=
+  (claims35.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum35 (s : Claim → Bool) : Nat := 100 * provedCount35 s / claims35.length
+
+def history35 : List (Nat × Nat) := history34 ++ [(22,30)]
+
+theorem progress35_frontier : frontierSize35 status35 = 30 := by decide
+theorem progress35_proved : provedCount35 status35 = 22 := by decide
+theorem progress35_closure : closureNum35 status35 = 42 := by decide
+theorem progress35_history : history35.length = 30 := by decide
+theorem progress35_partition : provedCount35 status35 + frontierSize35 status35 = claims35.length := by
+  decide
+theorem progress35_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress35_chi_flat : closureNum35 status35 = closureNum34 status34 := by decide
+
+#eval frontierSize35 status35
+#eval provedCount35 status35
+#eval closureNum35 status35
+#eval history35.length
+
 end GoldbachATG.Progress
