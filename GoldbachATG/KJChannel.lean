@@ -41,7 +41,7 @@ axiom coveringThreshold_X : Nat
 axiom weightedRadii_X : Nat
 /-- `[ATG Lemma 16.3]`: exists xi iff `sum_v d_v r_v >= log(r|disc K|^{1/r})`. -/
 axiom covering_met_X : weightedRadii_X ≥ coveringThreshold_X
-axiom xi_chosen_by_covering : covering_met_X → ∃ _xi : Nat, True
+axiom xi_chosen_by_covering : weightedRadii_X ≥ coveringThreshold_X → ∃ _xi : Nat, True
 
 /-- `[ATG 4085]` `U = T^{tensor t}`; `(16.10)` trace identity. -/
 axiom traceIdentity_X : Prop
@@ -99,6 +99,7 @@ axiom extra_positive : 0 < extraBudget_X
 theorem product_formula_no_slack (hg : gateInXiNeedsExtra) : False := by
   have h1 := gate_needs_budget hg
   have h2 := scalar_equality
+  have h3 := extra_positive
   omega
 
 /-- `[LEO 1136-1139]`: "Once the samples are fixed, we choose a trace
@@ -116,7 +117,7 @@ theorem order_of_choices_blocks_gate (hfixed : samplesFixedFirst_X)
     (hg : gateInXiNeedsExtra) : False :=
   (gateInXiNeedsDependence hg) (order_of_choices_X hfixed)
 
-theorem Z62_closed (hfixed : samplesFixedFirst_X) : ¬ gateInXiNeedsExtra := by
+theorem Z62_closed (_hfixed : samplesFixedFirst_X) : ¬ gateInXiNeedsExtra := by
   intro hg
   exact product_formula_no_slack hg
 
@@ -190,6 +191,7 @@ theorem z51prime_budget_closed : lossExp_X < budgetExp_X ∧
 theorem z51prime_no_budget_failure : ¬ z51prime_needs := by
   intro h
   have h1 := z51prime_requires_budget h
+  have h2 := loss_lt_budget
   omega
 
 /-- `[LEO 3177]` "The interpolation is exact, so the sizes of the
@@ -207,15 +209,13 @@ def Z56_X : Prop := theta_realization_X ∧ (∃ _d : Nat, True)
 def FrontierX : Prop := Z50bPrime_X ∧ Z56_X ∧
   (∃ _site : GateSite, !(excluded _site))
 
+axiom exactHyperplaneMechanism_X : Prop
+
 def CorpusX : Prop :=
   CorpusW ∧ M8_Law ∧ anatomyX.multiplier ∧ anatomyX.polynomialFamily ∧
   (lossSum_X = lambdaHinf_X) ∧ (patternBits_X ≤ capacityBits_X) ∧
   (¬ signedFrobeniusInput_X) ∧ (lossExp_X < budgetExp_X) ∧
   exactHyperplaneMechanism_X
-
-/-- Placeholder for the hyperplane mechanism in this namespace (CorpusU
-    already carries it; recorded so the assumption is visible). -/
-axiom exactHyperplaneMechanism_X : Prop
 
 axiom corpusX_gives_compression : CorpusX → Z50bPrime_X → Z56_X →
   (∃ _site : GateSite, !(excluded _site)) → CompressedChainZ37
