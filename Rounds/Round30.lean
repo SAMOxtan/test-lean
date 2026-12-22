@@ -74,24 +74,24 @@ theorem round30_gap_not_predicate : gammaSource ≠ .predicate := gap_not_from_p
 
 /- ---------- 30.5: Theorem 30.3 ---------- -/
 theorem round30_loss_drop_small (t gamma eps C0 C1 : Nat)
-    (_hg : 0 < gamma) (_ht : 0 < t)
+    (hg : 0 < gamma) (ht : 0 < t)
     (hprod : 8 * (eps * t) ≤ t * gamma)
     (hC : 8 * (C0 + C1) ≤ t * gamma) :
     4 * (L30 t eps C0) ≤ t * gamma ∧ 4 * (D30 C1) ≤ t * gamma :=
-  loss_plus_drop_is_o_tgamma t gamma eps C0 C1 (by omega) (by omega) hprod hC
+  loss_plus_drop_is_o_tgamma t gamma eps C0 C1 hg ht hprod hC
 theorem round30_master (t gamma eps C0 C1 : Nat)
-    (_hg : 0 < gamma) (_ht : 0 < t)
+    (hg : 0 < gamma) (ht : 0 < t)
     (hprod : 8 * (eps * t) ≤ t * gamma)
     (hbig : 4 * (C0 + C1) < t * gamma) :
     2 * (L30 t eps C0 + D30 C1) < t * gamma :=
-  master_threshold t gamma eps C0 C1 (by omega) (by omega) hprod hbig
+  master_threshold t gamma eps C0 C1 hg ht hprod hbig
 theorem round30_mother_excludes (t gamma L D : Nat)
     (hMother : MotherBound t gamma L D) (hbig : 2 * (L + D) < t * gamma) : False :=
   mother_bound_excludes_large_t t gamma L D hMother hbig
 theorem round30_N0_shape (t gamma C log2q logN : Nat)
-    (_hscale : logN = t * log2q)
+    (hscale : logN = t * log2q)
     (hbig : (4 * C) * log2q < (t * gamma) * log2q) : 4 * C < t * gamma :=
-  effective_N0_shape t gamma C log2q logN (by omega) hbig
+  effective_N0_shape t gamma C log2q logN hscale hbig
 theorem round30_threshold_nec (t gamma L D C : Nat)
     (hMother : MotherBound t gamma L D) (hC : L + D ≤ C) : t * gamma ≤ C :=
   mother_threshold_necessary t gamma L D C hMother hC
