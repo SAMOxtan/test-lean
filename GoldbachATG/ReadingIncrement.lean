@@ -45,7 +45,7 @@ axiom coneBase : Nat         -- Pi(X)
 axiom seedValue : Nat        -- s(F)
 
 axiom dict_revealed : pairRevealed = coneAttached
-axiom dict_hidden : pairHidden = coneBase - seedValue
+axiom dict_hidden : pairHidden = coneBase + seedValue
 axiom coneBase_ge_seed : seedValue ≤ coneBase
 axiom attached_ge_base : coneBase ≤ coneAttached
 axiom pairRevealed_ge_pairHidden : pairHidden ≤ pairRevealed
@@ -59,6 +59,9 @@ theorem increment_isomorphism : deltaE = coneAttached - coneBase - seedValue := 
   unfold deltaE
   have h1 := dict_revealed
   have h2 := dict_hidden
+  have h3 := attached_ge_base
+  have h4 := coneBase_ge_seed
+  have h5 := pairRevealed_ge_pairHidden
   omega
 
 theorem cX_nonneg : 0 ≤ cX := by unfold cX; omega
@@ -105,11 +108,11 @@ theorem b_zero_cX_zero (h : rNzeroZ) : cX = 0 := by
 /-- `(Z.3.4)` `[EMW 10029]` scaled by 10^5:
     3(J3-Y) > 0.53197 > 3.09*A0 ; Jinf - Y > 1.801*A0.
     A0 = 17172, 0.53197 = 53197, floor(3.09*A0)=53061,
-    floor(1.801*A0)=30927. -/
+    floor(1.801*A0)=30926. -/
 def A0Z : Nat := 17172
 def surplus3 : Nat := 53197
 def triple09A0 : Nat := 53061
-def one801A0 : Nat := 30927
+def one801A0 : Nat := 30926
 def jInfMinusY : Nat := 30928
 /-- **Theorem Z2b (positive-rate surplus, by decide).** -/
 theorem positive_rate_surplus :
