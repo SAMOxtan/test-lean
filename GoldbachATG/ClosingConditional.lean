@@ -283,8 +283,8 @@ def M46s_Law : Prop :=
   M45s_Law ∧
   (∀ (h : Result1), Result2) ∧
   (∀ (N0 bound steps : Nat), 2 ≤ N0 →
-    Result1 ↔ ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
-               (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1))) ∧
+    (Result1 ↔ ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
+               (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)))) ∧
   (∀ (N0 bound steps : Nat) (hTail : ∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)
      (hv : EffectiveVerification46 N0 bound steps), Result1)
 theorem M46s_holds : M46s_Law := by
@@ -293,7 +293,7 @@ theorem M46s_holds : M46s_Law := by
   constructor
   · intro h; exact result1_implies_result2_46 h
   constructor
-  · intro a b c hN; exact result1_head_tail_iff46 a b c hN
+  · exact fun a b c hN => result1_head_tail_iff46 a b c hN
   · intro a b c ht hv; exact result1_reduction46 a b c ht hv
 
 def M47s_Law : Prop :=
@@ -379,9 +379,10 @@ def Z163_ShortestConditional : Prop :=
      Result2 ∧ Result1)
 def Z164_Result1Reduction : Prop :=
   (∀ (h : Result1), Result2) ∧
-  (∀ (N0 bound steps : Nat), 2 ≤ N0 → Result1 ↔
+  (∀ (N0 bound steps : Nat), 2 ≤ N0 →
+    (Result1 ↔
     ((∀ N : Nat, IsEven N → N > 2 → N ≤ N0 → r N ≥ 1) ∧
-     (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1))) ∧
+     (∀ N : Nat, IsEven N → N > N0 → r N ≥ 1)))) ∧
   finiteSteps46 1000 = 998 ∧ (1000 : Nat) ≤ 2 ^ 64
 def Z165_Methods : Prop :=
   methodology_laws46.length = 46 ∧ mechanisms46.length * systems32.length = 126 ∧
