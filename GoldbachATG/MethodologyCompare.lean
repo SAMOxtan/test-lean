@@ -162,6 +162,7 @@ theorem order_one_loss_blocks (hN : bealLossConst_W < goldbachScale_W) :
     ¬ transplantBoundWorks := by
   intro h
   have h1 := transplantNeeds h
+  have hfull : goldbachScale_W ≤ goldbachLoss_W := orderOneLossFull
   omega
 theorem W5_beal_no_transplant : ¬ transplantBoundWorks :=
   order_one_loss_blocks scale_exceeds_const_W
