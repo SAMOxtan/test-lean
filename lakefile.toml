@@ -31,6 +31,7 @@ roots = [
   "GoldbachATG.SharedLink",
   "GoldbachATG.JetMeasurement",
   "GoldbachATG.HardCore",
+  "GoldbachATG.OmegaIncrement",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -54,4 +55,5 @@ roots = [
   "Rounds.Round30",
   "Rounds.Round31",
   "Rounds.Round32",
+  "Rounds.Round33",
 ]
