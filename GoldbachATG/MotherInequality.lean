@@ -102,7 +102,7 @@ theorem denominator_identity (h gdim L Gy kstar logr : Nat)
     (hH : 100 * h * gdim = L) (hGy : Gy = kstar * logr) :
     100 * h * gdim * Gy = L * kstar * logr := by
   rw [hH, hGy]
-  omega
+  simp [Nat.mul_assoc]
 
 /-- `gamma_SHA = 10 c sqrt(gdim*L*kstar/logr)` Nat-scaled as the inequality
     `gammaSHA * sqrt(hGy) >= kstar*L*c` with `hGy` an opaque atom; closed-form
@@ -112,17 +112,16 @@ theorem gammaSHA_closed_form
     (hform : gammaSHA * hGy = kstar * L * c)
     (hc : 0 < c) (hk : 0 < kstar) (hL : 0 < L) (hGypos : 0 < hGy) :
     0 < gammaSHA := by
-  by_contra hz
-  have hg0 : gammaSHA = 0 := by omega
-  rw [hg0] at hform
-  have hpos : 0 < kstar * L * c := by
-    exact Nat.mul_pos (Nat.mul_pos hk hL) hc
-  omega
+  by_cases hz : gammaSHA = 0
+  · rw [hz] at hform
+    have hpos : 0 < kstar * L * c := Nat.mul_pos (Nat.mul_pos hk hL) hc
+    omega
+  · omega
 
 /-- Uniform positivity/uniformity in N (`SHA 27187`: 2 <= r <= P). -/
 theorem gammaSHA_uniform_positive (c gdim kstar logr logP : Nat)
     (hc : 0 < c) (hg : 0 < gdim) (hk : 0 < kstar)
-    (hlr : 0 < logr) (hle : logr ≤ logP) :
+    (_hlr : 0 < logr) (hle : logr ≤ logP) :
     0 < 100 * c * gdim * kstar ∧ logr ≤ logP := by
   constructor
   · exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by decide : 0 < 100) hc) hg) hk
@@ -172,7 +171,9 @@ theorem Z97_is_satisfiable : Z97_SharedGap := by
 inductive UnificationLevel where | object | inequality
 deriving DecidableEq, Repr
 def M14_Law : Prop := UnificationLevel.inequality ≠ UnificationLevel.object
-theorem M14_holds : M14_Law := by decide
+theorem M14_holds : M14_Law := by
+  intro h
+  cases h
 
 /-- **Theorem 29.4 (no-go on object-level unification).** Combines #28's
     consistent-model refutation, the cross-layer audit and M13's type split. -/
