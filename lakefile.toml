@@ -44,6 +44,7 @@ roots = [
   "GoldbachATG.ArithmeticSaving",
   "GoldbachATG.ClosingConditional",
   "GoldbachATG.RouteGraph",
+  "GoldbachATG.AssumptionCombination",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -84,4 +85,5 @@ roots = [
   "Rounds.Round45",
   "Rounds.Round46",
   "Rounds.Round47",
+  "Rounds.Round48",
 ]
