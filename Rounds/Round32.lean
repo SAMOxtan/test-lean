@@ -87,7 +87,10 @@ theorem round32_six_systems : systems32.length = 6 := systems_count
 
 /- ---------- 32.5: Theorem 32.4 ---------- -/
 theorem round32_no_go_synthesis :
-    predicate_gap_no_go ∧ M15_holds ∧ M17_holds ∧ M18_holds ∧
+    (gammaSource ≠ .predicate) ∧ (¬ Z89Implication) ∧
+    (Z89_domain ≠ Z89_codomain) ∧
+    (UnificationLevel.inequality ≠ UnificationLevel.object) ∧
+    M15_Law ∧ M17_Law ∧ M18_Law ∧
     (detectorKind ≠ .additiveTranslation) ∧ Z105_AdditiveNoGo ∧
     (incrementIdentitySource ≠ .notation) := no_go_synthesis
 

@@ -62,7 +62,7 @@ theorem contradiction_chain (hZ : Z98_MeasurementLink)
     leaves its truth value unchanged; ledger growth and proof progress are
     mathematically decoupled. All three components are already proved. -/
 def LedgerProofDecoupling : Prop :=
-  ∀ (hBad : BadHypothesis → ¬ Result2),
+  ∀ (_hBad : BadHypothesis → ¬ Result2),
     (Z98_MeasurementLink ↔ Result2) ∧
     (¬ MotherInstance) ∧ (Z98_MeasurementLink ↔ ¬ BadHypothesis)
 theorem ledger_proof_decoupling : LedgerProofDecoupling := by
@@ -154,11 +154,15 @@ theorem no_go_five : noGoComponents.length = 5 := by decide
 /-- Propositional synthesis of C1/C2/C4, M14, M15, M16, M17, M18,
     additive blindness and the object-level unification no-go. -/
 theorem no_go_synthesis :
-    predicate_gap_no_go ∧ M15_holds ∧ M17_holds ∧ M18_holds ∧
+    (gammaSource ≠ .predicate) ∧ (¬ Z89Implication) ∧
+    (Z89_domain ≠ Z89_codomain) ∧
+    (UnificationLevel.inequality ≠ UnificationLevel.object) ∧
+    M15_Law ∧ M17_Law ∧ M18_Law ∧
     (detectorKind ≠ .additiveTranslation) ∧ Z105_AdditiveNoGo ∧
     (incrementIdentitySource ≠ .notation) :=
-  ⟨predicate_gap_no_go, M15_holds, M17_holds, M18_holds,
-   detector_is_not_pure_translation, Z105_holds, by intro h; cases h⟩
+  ⟨gap_not_from_predicate, z89_not_forced, z89_is_cross_layer.1, M14_holds,
+   M15_holds, M17_holds, M18_holds, detector_is_not_pure_translation,
+   Z105_holds, by intro h; cases h⟩
 
 /- ---------- 32.6: frontier ---------- -/
 def Z106_IdentityTable : Prop :=
@@ -166,7 +170,7 @@ def Z106_IdentityTable : Prop :=
   blank_items.length = 3
 def Z107_M17 : Prop := M17_Law
 def Z108_HardCore : Prop :=
-  ∀ (hBad : BadHypothesis → ¬ Result2), Z98_MeasurementLink ↔ Result2
+  ∀ (_hBad : BadHypothesis → ¬ Result2), Z98_MeasurementLink ↔ Result2
 def Z109_Matrix : Prop := mechanisms.length * systems32.length = 48
 def Frontier32 : Prop := Z106_IdentityTable ∧ Z107_M17 ∧
   Z108_HardCore ∧ Z109_Matrix ∧ M18_Law
