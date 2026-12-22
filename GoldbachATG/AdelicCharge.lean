@@ -60,6 +60,8 @@ open GoldbachATG.DivisibilityExcess
 open GoldbachATG.ValuationLadder
 open GoldbachATG.SignedUnit
 open GoldbachATG.PlaceFixedness
+open GoldbachATG.FourAdjectives
+open GoldbachATG.PhaseDuality
 open GoldbachATG.TwoReductions
 open GoldbachATG.Progress
 
@@ -214,6 +216,7 @@ theorem chain43
   have c28 := h2728 c27
   have c29 := h2829 c28
   have c30 := h2930 c29
+  exact c30
 
 /- ---------- 43.6 laws / mechanisms / stages / rejected ---------- -/
 
