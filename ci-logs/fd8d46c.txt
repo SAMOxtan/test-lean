@@ -1,0 +1,103 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: fd8d46c
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/81] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+info: GoldbachATG/Progress.lean:279:0: 17
+info: GoldbachATG/Progress.lean:280:0: 9
+info: GoldbachATG/Progress.lean:281:0: 34
+info: GoldbachATG/Progress.lean:282:0: 17
+info: GoldbachATG/Progress.lean:312:0: 18
+info: GoldbachATG/Progress.lean:313:0: 10
+info: GoldbachATG/Progress.lean:314:0: 35
+info: GoldbachATG/Progress.lean:315:0: 18
+info: GoldbachATG/Progress.lean:346:0: 19
+info: GoldbachATG/Progress.lean:347:0: 11
+info: GoldbachATG/Progress.lean:348:0: 36
+info: GoldbachATG/Progress.lean:349:0: 19
+info: GoldbachATG/Progress.lean:380:0: 20
+info: GoldbachATG/Progress.lean:381:0: 12
+info: GoldbachATG/Progress.lean:382:0: 37
+info: GoldbachATG/Progress.lean:383:0: 20
+info: GoldbachATG/Progress.lean:414:0: 21
+info: GoldbachATG/Progress.lean:415:0: 13
+info: GoldbachATG/Progress.lean:416:0: 38
+info: GoldbachATG/Progress.lean:417:0: 21
+info: GoldbachATG/Progress.lean:449:0: 22
+info: GoldbachATG/Progress.lean:450:0: 14
+info: GoldbachATG/Progress.lean:451:0: 38
+info: GoldbachATG/Progress.lean:452:0: 22
+✖ [77/81] Building GoldbachATG.SingleModel (315ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/SingleModel.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/SingleModel.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/SingleModel.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/SingleModel.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/SingleModel.setup.json --json
+error: GoldbachATG/SingleModel.lean:63:5: unknown tactic
+error: GoldbachATG/SingleModel.lean:62:54: unsolved goals
+P3 : Nat
+hP3 : P3 = P27 * P27 * P27
+h4 : P4 = P3 * P27
+h1 : c27 ≤ delta27 some_e * P27
+h2 : delta27 some_e * P4 ≤ 1
+hp : 0 < P27
+hc : 0 < c27
+⊢ c27 * P3 ≤ delta27 some_e * P27 * P3
+error: GoldbachATG/SingleModel.lean:56:43: unsolved goals
+P3 : Nat
+hP3 : P3 = P27 * P27 * P27
+h4 : P4 = P3 * P27
+h1 : c27 ≤ delta27 some_e * P27
+h2 : delta27 some_e * P4 ≤ 1
+hp : 0 < P27
+hc : 0 < c27
+hmul : c27 * P3 ≤ delta27 some_e * P27 * P3
+⊢ c27 * P3 ≤ 1
+error: GoldbachATG/SingleModel.lean:80:3: unknown tactic
+error: GoldbachATG/SingleModel.lean:77:82: unsolved goals
+hUnbounded : ∀ (B : Nat), ∃ P, P ≥ B ∧ c27 * (P * P * P) ≤ 1
+P : Nat
+hge : P ≥ 2
+hle : c27 * (P * P * P) ≤ 1
+hc : 0 < c27
+⊢ False
+warning: GoldbachATG/SingleModel.lean:134:9: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/SingleModel.lean:155:34: failed to synthesize
+  Decidable M12_Law
+
+Hint: Additional diagnostic information may be available using the `set_option diagnostics true` command.
+Some required targets logged failures:
+- GoldbachATG.SingleModel
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
