@@ -63,8 +63,8 @@ axiom LA_on_orbit : ∀ nu : Nat, LAbasisValue nu = AcoeffU nu
 def Z52_OrbitFormula : Prop := ∀ nu : Nat, LAbasisValue nu = AcoeffU nu
 theorem Z52_settled : Z52_OrbitFormula := LA_on_orbit
 
-def Z57_dimension_口径 : Prop := dimL = dDim ^ kDeg ∧ kGstarU = dimW0U ∧ dimW0U ≤ dimL
-theorem Z57_settled : Z57_dimension_口径 := ⟨dimL_is_b, kGstar_is_dimW0, dimW0_le_dimL⟩
+def Z57_dimensionCaliber : Prop := dimL = dDim ^ kDeg ∧ kGstarU = dimW0U ∧ dimW0U ≤ dimL
+theorem Z57_settled : Z57_dimensionCaliber := ⟨dimL_is_b, kGstar_is_dimW0, dimW0_le_dimL⟩
 
 /- ---------- U4: Z54 strict scale inequalities ---------- -/
 
@@ -77,7 +77,7 @@ axiom logBudget : Nat     -- log_2 (m R^{O(1)}) - log_2 m
 axiom logPexcess : Nat    -- log_2 (P/m) = 2a log_2 D
 axiom cFix : Nat
 
-axiom scale_R : logR = logX ^ 2
+axiom scale_R : logR = logX * logX
 axiom scale_U : logU101 = 1010 * kDeg * logX
 axiom scale_loss : logBudget = cFix * logR
 axiom scale_D : logPexcess ≥ cFix * logR + 1
@@ -87,12 +87,14 @@ axiom logX_positive : 1 ≤ logX
     `log U^{101} / log R -> 0`; the Nat model proves `logU101 < logR`. -/
 theorem Z54_U_dominated_by_R (hbig : 1010 * kDeg < logX) : logU101 < logR := by
   rw [scale_R, scale_U]
-  nlinarith
+  have hp : 0 < logX := by omega
+  exact Nat.mul_lt_mul_of_pos_right hbig hp
 
 /-- **Theorem U2b**: `m R^{O(1)} = o(P)` at the exponent level.
     `LEO 3159` "the total loss is still mR^{O(1)} = o(P) bits". -/
 theorem Z54_loss_is_o_P : logBudget < logPexcess := by
-  rw [scale_loss]
+  have h1 : logBudget = cFix * logR := scale_loss
+  have h2 : logPexcess ≥ cFix * logR + 1 := scale_D
   omega
 
 def Z54_ScaleRelations : Prop := logU101 < logR ∧ logBudget < logPexcess
@@ -179,7 +181,7 @@ theorem settledU_all : ∀ b ∈ settledU, b = true := by decide
 def CorpusU : Prop :=
   MethodologyLaws ∧ M7_Law ∧ ExactHyperplaneMechanism ∧
   prop43Hyp ∧ placeWeightEnough ∧ modular_obstruction ∧
-  TraceZ38 ∧ UniformityZ41 ∧ Z52_OrbitFormula ∧ Z57_dimension_口径 ∧
+  TraceZ38 ∧ UniformityZ41 ∧ Z52_OrbitFormula ∧ Z57_dimensionCaliber ∧
   Z55_Relabeling ∧ Z53_pUnit ∧ Z50a_Skeleton
 
 axiom corpusU_gives_frontier : CorpusU → Z50b_ExplicitAN → Z51_Instantiation →

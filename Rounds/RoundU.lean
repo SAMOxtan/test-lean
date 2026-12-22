@@ -41,7 +41,7 @@ theorem roundU_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 theorem roundU_six_settled : settledCountU = 6 := settledU_six
 theorem roundU_all_settled : ∀ b ∈ settledU, b = true := settledU_all
 theorem roundU_Z52 : Z52_OrbitFormula := Z52_settled
-theorem roundU_Z57 : Z57_dimension_口径 := Z57_settled
+theorem roundU_Z57 : Z57_dimensionCaliber := Z57_settled
 theorem roundU_Z55 : Z55_Relabeling := Z55_settled
 theorem roundU_Z53 : Z53_pUnit := Z53_settled
 theorem roundU_Z50a : Z50a_Skeleton := Z50a_settled
