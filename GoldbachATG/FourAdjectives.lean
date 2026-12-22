@@ -30,6 +30,7 @@ import GoldbachATG.MotherInequality
 import GoldbachATG.CategoryGap
 import GoldbachATG.SharedLink
 import GoldbachATG.HardCore
+import GoldbachATG.OmegaIncrement
 import GoldbachATG.ChannelLocalization
 import GoldbachATG.BetaBudget
 import GoldbachATG.Conservation36
@@ -44,6 +45,7 @@ open GoldbachATG.MotherInequality
 open GoldbachATG.CategoryGap
 open GoldbachATG.SharedLink
 open GoldbachATG.HardCore
+open GoldbachATG.OmegaIncrement
 open GoldbachATG.ChannelLocalization
 open GoldbachATG.BetaBudget
 open GoldbachATG.Conservation36
