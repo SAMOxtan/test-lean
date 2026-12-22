@@ -1,0 +1,53 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: dcda4ec
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/49] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+✖ [45/49] Building GoldbachATG.ExactDictionary (289ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/ExactDictionary.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/ExactDictionary.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/ExactDictionary.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/ExactDictionary.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/ExactDictionary.setup.json --json
+error: GoldbachATG/ExactDictionary.lean:66:18: expected token
+error: GoldbachATG/ExactDictionary.lean:67:36: expected token
+error: GoldbachATG/ExactDictionary.lean:90:3: unknown tactic
+error: GoldbachATG/ExactDictionary.lean:88:77: unsolved goals
+hbig : 1010 * kDeg < logX
+⊢ 1010 * kDeg * logX < logX ^ 2
+error: GoldbachATG/ExactDictionary.lean:96:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑cFix * ↑logR
+ b := ↑logPexcess
+error: GoldbachATG/ExactDictionary.lean:182:48: Unknown identifier `Z57_dimension_`
+error: GoldbachATG/ExactDictionary.lean:182:62: expected token
+Some required targets logged failures:
+- GoldbachATG.ExactDictionary
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
