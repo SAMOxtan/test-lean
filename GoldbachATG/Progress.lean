@@ -214,4 +214,38 @@ theorem progressU_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNumU statusU
 #eval historyU.length
 
+
+/- ---------- Deep Study W: extended ledger (24 nodes) ---------- -/
+/-- Node 22 = M8 + six-engine classification + W2/W3/W5 no-go sharpenings
+    anchored in the corpus; node 23 = Z50b'/Z51' (OPEN). -/
+def claimsW : List Claim := List.range 24
+
+def statusW : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22
+
+def frontierSizeW (s : Claim → Bool) : Nat :=
+  (claimsW.filter (fun c => !(s c))).length
+def provedCountW (s : Claim → Bool) : Nat :=
+  (claimsW.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumW (s : Claim → Bool) : Nat := 100 * provedCountW s / claimsW.length
+
+def historyW : List (Nat × Nat) := historyU ++ [(8,16)]
+
+theorem progressW_frontier : frontierSizeW statusW = 16 := by decide
+theorem progressW_proved : provedCountW statusW = 8 := by decide
+theorem progressW_closure : closureNumW statusW = 33 := by decide
+theorem progressW_history : historyW.length = 16 := by decide
+theorem progressW_partition : provedCountW statusW + frontierSizeW statusW = claimsW.length := by
+  decide
+
+theorem progressW_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+
+#eval frontierSizeW statusW
+#eval provedCountW statusW
+#eval closureNumW statusW
+#eval historyW.length
+
 end GoldbachATG.Progress
