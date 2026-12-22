@@ -126,8 +126,8 @@ theorem two_error_channel_dichotomy
   have hR' : (A + B) * K + 1000 * D ≤ 2 * K + 1000 * D :=
     Nat.add_le_add_right hR (1000 * D)
   have hfinal : 998 * (t * gamma) ≤ 2 * K + 1000 * D :=
-    le_trans hchain hR'
-  exact (not_lt_of_ge hfinal) hLarge
+    Nat.le_trans hchain hR'
+  exact (Nat.lt_irrefl (998 * (t * gamma))) (Nat.lt_of_le_of_lt hfinal hLarge)
 
 /-- **Theorem 34.3b (CHANNEL LOCALISATION — the round's sharpest result).**
     The prime-pair fibre has vanishing relative Frobenius density
@@ -167,10 +167,11 @@ theorem signed_beta_is_consistent : ∃ (B Pgap K D t gamma : Nat),
     2 ≤ B ∧ t * gamma ≤ Pgap ∧ TwoErrorInequality34 1 B Pgap K D ∧
     2 * K + 1000 * D < 998 * (t * gamma) := by
   -- a schematic model showing the surviving condition is not contradictory
-  refine ⟨2, 1000, 1, 1, 1, 1, ?_, ?_, ?_, ?_⟩
+  refine ⟨2, 3, 1000, 0, 1, 3, ?_, ?_, ?_, ?_⟩
   · decide
   · decide
-  · decide
+  · unfold TwoErrorInequality34
+    decide
   · decide
 
 /- ---------- 34.5: M21/M22, 22 laws, 10th mechanism, 4 no-gos ---------- -/
