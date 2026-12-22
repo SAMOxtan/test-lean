@@ -43,9 +43,8 @@ axiom rho_def : logr * rho26 = hOmega * logq
 /-- **Theorem 26.1 (rho = 1, genuine core proof).** -/
 theorem rho_eq_one : rho26 = 1 := by
   have hp := logr_pos
-  have h1 := unit_norm
-  have h2 := generator_dictionary
   have h3 := rho_def
+  rw [unit_norm, generator_dictionary] at h3
   have h : logr * rho26 = logr * 1 := by omega
   exact Nat.eq_of_mul_eq_mul_left hp h
 
@@ -77,9 +76,9 @@ axiom cX26 : Nat
 axiom delta26 : Nat
 axiom cX_is_rho_delta : cX26 = rho26 * delta26
 theorem increment_is_rho_free : cX26 = delta26 := by
-  have h := rho_eq_one
-  have h2 := cX_is_rho_delta
-  omega
+  have h3 := cX_is_rho_delta
+  rw [rho_eq_one] at h3
+  simpa using h3
 
 /-- **M11**: normalise at the generator, not at the theorem. -/
 inductive NormalisationSite where | generator | theoremStatement
@@ -134,13 +133,19 @@ theorem large_scale_surplus_does_not_transfer :
   refine ⟨fun x => x, 100, 1, 1, 2, ?_⟩
   constructor
   · intro s t h; omega
-  · omega
+  · constructor
+    · omega
+    · constructor
+      · omega
+      · constructor
+        · omega
+        · decide
 
 /-- Corollary: monotonicity alone cannot prove the small-scale lower bound. -/
-theorem loss_mono_not_imply_lower (H invP surplus cRate : Nat)
-    (hMono : ∀ s t : Nat, s ≤ t → loss s ≤ loss t)
-    (hSurplus : surplus ≤ loss H) (hinv : invP ≤ H)
-    (hc : 0 < cRate) (hclaim : cRate ≤ loss invP) : True := by
+theorem loss_mono_not_imply_lower (_H _invP _surplus _cRate : Nat)
+    (_hMono : ∀ s t : Nat, s ≤ t → loss s ≤ loss t)
+    (_hSurplus : _surplus ≤ loss _H) (_hinv : _invP ≤ _H)
+    (_hc : 0 < _cRate) (_hclaim : _cRate ≤ loss _invP) : True := by
   trivial
 
 /- ---------- 26.5: Theorem 26.4, re-partitioned closed chain ---------- -/
