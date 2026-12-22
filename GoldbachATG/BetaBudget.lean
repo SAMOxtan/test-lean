@@ -84,7 +84,8 @@ theorem spectral_excess_forced
       have h := Nat.le_trans hGap hchain
       simp [hKG] at h
       exact h
-    exact (Nat.lt_irrefl (t * gamma)) (Nat.lt_of_le_of_lt hsmall hLarge)
+    exact False.elim ((Nat.lt_irrefl (t * gamma))
+      (Nat.lt_of_le_of_lt hsmall hLarge))
   · exact Nat.pos_of_ne_zero hKG
 
 /-- **Theorem 35.1b (quantitative lower bound).** Under the same
@@ -159,7 +160,7 @@ theorem beta_not_free (B q : Nat) (hB : 2 ≤ B) (hrel : BetaRelation B 0 q) :
     the excess, not capacity. Sharpens Study X's dichotomy quantitatively. -/
 theorem budget_model_consistent : ∃ (B b q : Nat),
     2 ≤ B ∧ BetaRelation B b q ∧ q ≤ 499 * b := by
-  refine ⟨400, 3, 2, ?_, ?_, ?_⟩
+  refine ⟨600, 3, 2, ?_, ?_, ?_⟩
   · decide
   · unfold BetaRelation
     decide
@@ -170,11 +171,15 @@ theorem budget_model_consistent : ∃ (B b q : Nat),
 theorem inner_rate_preserves_beta (B b q c : Nat) (hc : 0 < c)
     (hrel : BetaRelation B b q) : BetaRelation B (c*b) (c*q) := by
   unfold BetaRelation at hrel ⊢
-  calc
-    B * (c * b + c * q) = B * (c * (b + q)) := by rw [Nat.mul_add]
-    _ = c * (B * (b + q)) := by simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
-    _ = c * (1000 * b) := by rw [hrel]
-    _ = 1000 * (c * b) := by simp [Nat.mul_assoc, Nat.mul_left_comm, Nat.mul_comm]
+  have hs : c * b + c * q = c * (b + q) := by rw [Nat.mul_add]
+  rw [hs]
+  rw [← Nat.mul_assoc]
+  rw [Nat.mul_comm B c]
+  rw [Nat.mul_assoc]
+  rw [hrel]
+  rw [← Nat.mul_assoc]
+  rw [Nat.mul_comm c 1000]
+  rw [Nat.mul_assoc]
 
 /- ---------- 35.4: Theorem 35.3, Thm 8.1's G=0 / beta=0 case ---------- -/
 
@@ -198,14 +203,13 @@ theorem G_zero_forbids_gap
     have h' : A * KL ≤ KL := by simpa using h
     exact Nat.le_trans h' hKL
   have hR : A * KL + 0 * 0 + 1000 * Dh ≤ K + 1000 * Dh := by
-    simp
-    exact Nat.add_le_add_right hAKL (1000 * Dh)
+    simpa using (Nat.add_le_add_right hAKL (1000 * Dh))
   have hgapmul : 999 * (t * gamma) ≤ 999 * gap :=
     Nat.mul_le_mul_left 999 hGap
   have hchain : 999 * (t * gamma) ≤ K + 1000 * Dh :=
     Nat.le_trans (Nat.le_trans hgapmul (Nat.le_trans hL hI)) hR
   have hle : t * gamma ≤ 999 * (t * gamma) := by
-    have h := Nat.mul_le_mul_left 999 (Nat.zero_le (t * gamma))
+    have h := Nat.mul_le_mul_right (t * gamma) (by decide : 1 ≤ 999)
     simpa using h
   have hfinal : t * gamma ≤ K + 1000 * Dh := Nat.le_trans hle hchain
   exact (Nat.lt_irrefl (t * gamma)) (Nat.lt_of_le_of_lt hfinal hLarge)
@@ -227,9 +231,9 @@ def symbols35 : List Sym35 :=
     .hDyadicHeight, .hEntropy81 ]
 theorem eleven_colliding_symbols : symbols35.length = 11 := by decide
 theorem q_collisions_distinct :
-    .qCongruenceModulus ≠ (.qRadixCarry : Sym35) ∧
-    .qCongruenceModulus ≠ .qCongruenceExponent81 ∧
-    .QPrecision16_7 ≠ (.qCongruenceModulus : Sym35) := by decide
+    (Sym35.qCongruenceModulus ≠ Sym35.qRadixCarry) ∧
+    (Sym35.qCongruenceModulus ≠ Sym35.qCongruenceExponent81) ∧
+    (Sym35.QPrecision16_7 ≠ Sym35.qCongruenceModulus) := by decide
 
 /-- **M23 (spectral-excess law).** The bad hypothesis must leave a SPECTRAL
     EXCESS `K_G > 0` in the divisible channel (`ATG 1296`), not merely a
@@ -283,7 +287,7 @@ theorem inner_rate_rejected :
     ∀ (B b q c : Nat), 0 < c → BetaRelation B b q → BetaRelation B (c*b) (c*q) :=
   inner_rate_preserves_beta
 theorem q_symbols_rejected :
-    .qCongruenceModulus ≠ (.qRadixCarry : Sym35) := by decide
+    Sym35.qCongruenceModulus ≠ Sym35.qRadixCarry := by decide
 
 /- ---------- 35.6: frontier ---------- -/
 def Z118_SpectralExcess : Prop := M23_Law
@@ -291,7 +295,7 @@ def Z119_BetaBudget : Prop :=
   (∀ (B b q : Nat), 2 ≤ B → BetaRelation B b q → q ≤ 499 * b) ∧
   (∀ (B q : Nat), 2 ≤ B → BetaRelation B 0 q → q = 0)
 def Z120_SymbolAudit : Prop :=
-  symbols35.length = 11 ∧ .QPrecision16_7 ≠ (.qCongruenceModulus : Sym35)
+  symbols35.length = 11 ∧ (Sym35.QPrecision16_7 ≠ Sym35.qCongruenceModulus)
 def Z121_Methods : Prop :=
   methodology_laws35.length = 23 ∧ mechanisms35.length * systems32.length = 66 ∧
   rejected35.length = 4
