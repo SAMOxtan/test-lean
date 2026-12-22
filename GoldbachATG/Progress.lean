@@ -928,4 +928,43 @@ theorem progress40_chi_flat : closureNum40 status40 = closureNum39 status39 := b
 #eval closureNum40 status40
 #eval history40.length
 
+
+/- ---------- Deep Study 41: extended ledger (64 nodes) ---------- -/
+/-- Node 62 = four new papers read (abc, p-adic Schanuel, ACH, GEOM),
+    four-adjective obstruction, 26-link chain, M35*/M36*/M37*, 17th
+    mechanism, 13-stage anatomy; node 63 = single survivor.
+    Study #41, history entry #36. -/
+def claims41 : List Claim := List.range 64
+
+def status41 : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28 || c == 30 ||
+    c == 32 || c == 34 || c == 36 || c == 38 || c == 40 || c == 42 ||
+    c == 44 || c == 46 || c == 48 || c == 50 || c == 52 || c == 54 ||
+    c == 56 || c == 58 || c == 60 || c == 62
+
+def frontierSize41 (s : Claim → Bool) : Nat :=
+  (claims41.filter (fun c => !(s c))).length
+def provedCount41 (s : Claim → Bool) : Nat :=
+  (claims41.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum41 (s : Claim → Bool) : Nat := 100 * provedCount41 s / claims41.length
+
+def history41 : List (Nat × Nat) := history40 ++ [(28,36)]
+
+theorem progress41_frontier : frontierSize41 status41 = 36 := by decide
+theorem progress41_proved : provedCount41 status41 = 28 := by decide
+theorem progress41_closure : closureNum41 status41 = 43 := by decide
+theorem progress41_history : history41.length = 36 := by decide
+theorem progress41_partition : provedCount41 status41 + frontierSize41 status41 = claims41.length := by
+  decide
+theorem progress41_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress41_chi_flat : closureNum41 status41 = closureNum40 status40 := by decide
+
+#eval frontierSize41 status41
+#eval provedCount41 status41
+#eval closureNum41 status41
+#eval history41.length
+
 end GoldbachATG.Progress

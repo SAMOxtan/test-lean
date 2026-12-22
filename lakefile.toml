@@ -39,6 +39,7 @@ roots = [
   "GoldbachATG.ValuationLadder",
   "GoldbachATG.SignedUnit",
   "GoldbachATG.PlaceFixedness",
+  "GoldbachATG.FourAdjectives",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -70,4 +71,5 @@ roots = [
   "Rounds.Round38",
   "Rounds.Round39",
   "Rounds.Round40",
+  "Rounds.Round41",
 ]
