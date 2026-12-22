@@ -1,0 +1,95 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: a83ddea
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/53] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+✖ [49/53] Building GoldbachATG.PaperAudit (291ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/PaperAudit.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/PaperAudit.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/PaperAudit.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/PaperAudit.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/PaperAudit.setup.json --json
+error: GoldbachATG/PaperAudit.lean:33:5: unknown namespace `GoldbachATG.Corpus`
+error: GoldbachATG/PaperAudit.lean:34:5: unknown namespace `GoldbachATG.Collision`
+warning: GoldbachATG/PaperAudit.lean:128:30: Variable name `hi` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hi
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/PaperAudit.lean:128:45: Variable name `hii` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hii
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/PaperAudit.lean:129:5: Variable name `hExact` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hExact
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/PaperAudit.lean:141:5: Variable name `hC4` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hC4
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/PaperAudit.lean:175:62: Application type mismatch: The argument
+  h51
+has type
+  Z51_Instantiation
+of sort `Sort u_1` but is expected to have type
+  Methodology.Z51_Instantiation
+of sort `Prop` in the application
+  frontierU_yields_compression hC h50 h51
+error: GoldbachATG/PaperAudit.lean:170:0: type of theorem `GoldbachATG.PaperAudit.conditional_compression_available` is not a proposition
+  {Z51_Instantiation : Sort u_1} →
+    {CompressedChainZ37 : Sort u_2} →
+      CorpusU → Z50b_ExplicitAN → Z51_Instantiation → Z56_Consistency → CompressedChainZ37
+error: GoldbachATG/PaperAudit.lean:180:24: Unknown identifier `FrontierP`
+error: GoldbachATG/PaperAudit.lean:218:36: Function expected at
+  closureNumU
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  statusU
+
+Hint: The identifier `closureNumU` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/PaperAudit.lean:221:39: Function expected at
+  closureNumU
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  statusU
+
+Hint: The identifier `closureNumU` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/PaperAudit.lean:221:67: Unknown identifier `progressU_closure`
+Some required targets logged failures:
+- GoldbachATG.PaperAudit
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
