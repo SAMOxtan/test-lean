@@ -42,6 +42,7 @@ roots = [
   "GoldbachATG.AdelicCharge",
   "GoldbachATG.AbcTemplate",
   "GoldbachATG.ArithmeticSaving",
+  "GoldbachATG.ClosingConditional",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -80,4 +81,5 @@ roots = [
   "Rounds.Round43",
   "Rounds.Round44",
   "Rounds.Round45",
+  "Rounds.Round46",
 ]

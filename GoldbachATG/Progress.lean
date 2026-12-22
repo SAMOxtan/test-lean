@@ -1110,4 +1110,40 @@ theorem progress45_chi_flat : closureNum45 status45 = closureNum44 status44 := b
 #eval closureNum45 status45
 #eval history45.length
 
+
+/- ---------- Deep Study 46: extended ledger (74 nodes) ---------- -/
+/-- Node 72 = explicit candidate increment G_46, shortest conditional proof of
+    Result 2, reduction of Result 1 to one effective verification,
+    ClosingHypothesis46 -> Result2 AND Result1, chain46_real (36-step REAL proof
+    terminating in both results under explicit hypotheses), M46*/M47*,
+    21st mechanism, 18-stage anatomy; node 73 = single survivor.
+    Study #46, history entry #41. -/
+def claims46 : List Claim := List.range 74
+
+def status46 : Claim → Bool := fun c => status45 c || c == 72
+
+def frontierSize46 (s : Claim → Bool) : Nat :=
+  (claims46.filter (fun c => !(s c))).length
+def provedCount46 (s : Claim → Bool) : Nat :=
+  (claims46.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum46 (s : Claim → Bool) : Nat := 100 * provedCount46 s / claims46.length
+
+def history46 : List (Nat × Nat) := history45 ++ [(33,41)]
+
+theorem progress46_frontier : frontierSize46 status46 = 41 := by decide
+theorem progress46_proved : provedCount46 status46 = 33 := by decide
+theorem progress46_closure : closureNum46 status46 = 44 := by decide
+theorem progress46_history : history46.length = 41 := by decide
+theorem progress46_partition : provedCount46 status46 + frontierSize46 status46 = claims46.length := by
+  decide
+theorem progress46_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress46_chi_flat : closureNum46 status46 = closureNum45 status45 := by decide
+
+#eval frontierSize46 status46
+#eval provedCount46 status46
+#eval closureNum46 status46
+#eval history46.length
+
 end GoldbachATG.Progress
