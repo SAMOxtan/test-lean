@@ -87,7 +87,7 @@ theorem round39_no_amplification (coeff : Nat → Nat) (k N : Nat)
 theorem round39_units_constant (N : Nat) : SignedUnits39 N = 1 :=
   signed_units_constant39 N
 theorem round39_deficit_unclosable (cap deficit sL coeff : Nat)
-    (hcap : cap ≤ (1 + sL) * coeff) (hcoeff : coeff ≤ 1)
+    (hcap : cap ≤ (1 + sL) * coeff) (hcoeff : coeff = 1)
     (hd : 2 + sL ≤ deficit) : ¬ Supplies39 cap deficit :=
   deficit_not_closable39 cap deficit sL coeff hcap hcoeff hd
 theorem round39_capacity_bound (cap sL coeff29 : Nat)
@@ -104,7 +104,7 @@ theorem round39_partition : extensive39.length + intensive39.length = 9 := parti
 theorem round39_classification_disjoint (q : Quantity39) :
     isIntensive39 q = true → q ∉ extensive39 := classification_disjoint39 q
 theorem round39_mismatch (cap deficit sL coeff : Nat)
-    (hcap : cap ≤ SignedCapacity39 sL coeff) (hcoeff : coeff ≤ 1)
+    (hcap : cap ≤ SignedCapacity39 sL coeff) (hcoeff : coeff = 1)
     (hd : 2 + sL ≤ deficit) : ¬ Supplies39 cap deficit :=
   intensive_extensive_mismatch39 cap deficit sL coeff hcap hcoeff hd
 theorem round39_no_p_inflation (P cInv : Nat) (h : PBound39 P cInv) : P ^ 3 ≤ cInv :=

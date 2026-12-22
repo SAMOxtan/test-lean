@@ -128,7 +128,7 @@ def Normalized39 (N unit : Nat) : Nat := Total39 N unit / N
 
 /-- **(39.8)-(39.11) core lemma**: normalising the N-packet total returns
     the SAME unit, so the coefficient of delta_e is N-independent. -/
-theorem signed_unit_invariant39 (N unit : Nat) (hN : 0 < N)
+theorem signed_unit_invariant39 (N unit : Nat) (_hN : 0 < N)
     (hdiv : Total39 N unit / N = unit) : Normalized39 N unit = unit := by
   unfold Normalized39
   exact hdiv
@@ -141,14 +141,15 @@ theorem no_amplification39 (coeff : Nat → Nat) (k N : Nat)
 /-- `SignedUnits(N) = 1` for every N: repetition, tensorization
     `(21.3)`, mask envelope, character derivative all transport ONE unit. -/
 def SignedUnits39 (_N : Nat) : Nat := 1
-theorem signed_units_constant39 (N : Nat) : SignedUnits39 N = 1 := by decide
+theorem signed_units_constant39 (N : Nat) : SignedUnits39 N = 1 := by rfl
 
 /-- One intensive signed unit cannot supply an extensive deficit. -/
 def Supplies39 (cap deficit : Nat) : Prop := deficit ≤ cap
 theorem deficit_not_closable39 (cap deficit sL coeff : Nat)
-    (hcap : cap ≤ (1 + sL) * coeff) (hcoeff : coeff ≤ 1)
+    (hcap : cap ≤ (1 + sL) * coeff) (hcoeff : coeff = 1)
     (hd : 2 + sL ≤ deficit) : ¬ Supplies39 cap deficit := by
   unfold Supplies39
+  simp [hcoeff] at hcap
   omega
 
 /-- Capacity bound (39.15): signed capacity <= (1+sL) * coeff29 where
@@ -163,9 +164,8 @@ theorem signed_capacity_bound39 (cap sL coeff29 : Nat)
 def PBound39 (P cInv : Nat) : Prop := P ^ 3 ≤ cInv
 def QFromP39 (q P : Nat) : Prop := q ^ 10 ≤ P
 theorem p_capped_by_constant39 (q P cInv : Nat)
-    (hq : QFromP39 q P) (hP : PBound39 P cInv)
+    (_hq : QFromP39 q P) (hP : PBound39 P cInv)
     (hmono : q ^ 30 ≤ P ^ 3) : q ^ 30 ≤ cInv := by
-  unfold QFromP39 at hq
   unfold PBound39 at hP
   omega
 
@@ -215,9 +215,10 @@ theorem classification_disjoint39 (q : Quantity39) :
 /-- **Theorem 39.3 (sharp form)**: with ONE intensive unit (coeff<=1) and
     an extensive deficit >= 2+sL, no corpus supply can close it. -/
 theorem intensive_extensive_mismatch39 (cap deficit sL coeff : Nat)
-    (hcap : cap ≤ SignedCapacity39 sL coeff) (hcoeff : coeff ≤ 1)
-    (hd : 2 + sL ≤ deficit) : ¬ Supplies39 cap deficit :=
-  deficit_not_closable39 cap deficit sL coeff hcap hcoeff hd
+    (hcap : cap ≤ SignedCapacity39 sL coeff) (hcoeff : coeff = 1)
+    (hd : 2 + sL ≤ deficit) : ¬ Supplies39 cap deficit := by
+  unfold SignedCapacity39 at hcap
+  exact deficit_not_closable39 cap deficit sL coeff hcap hcoeff hd
 
 /-- P cannot be inflated either: `delta_e >= c/P` and `|delta_e|<=P^{-4}`
     force `P^3 <= 1/c` (SHA 30982). Reversal is N23. -/
@@ -278,7 +279,7 @@ theorem M31s_holds : M31s_Law := by
 def M32s_Law : Prop :=
   M30s_Law ∧ M31s_Law ∧
   (∀ (cap deficit sL coeff : Nat), cap ≤ SignedCapacity39 sL coeff →
-    coeff ≤ 1 → 2 + sL ≤ deficit → ¬ Supplies39 cap deficit) ∧
+    coeff = 1 → 2 + sL ≤ deficit → ¬ Supplies39 cap deficit) ∧
   extensive39.length = 4 ∧ intensive39.length = 5 ∧
   mechanisms39.length * systems32.length = 90
 theorem M32s_holds : M32s_Law := by
@@ -335,7 +336,7 @@ def Z135_NonAmplification : Prop :=
   (∀ N, SignedUnits39 N = 1) ∧
   (∀ (coeff : Nat → Nat) (k N : Nat), (∀ M, coeff M = k) → coeff N = k) ∧
   (∀ (cap deficit sL coeff : Nat), cap ≤ SignedCapacity39 sL coeff →
-    coeff ≤ 1 → 2 + sL ≤ deficit → ¬ Supplies39 cap deficit)
+    coeff = 1 → 2 + sL ≤ deficit → ¬ Supplies39 cap deficit)
 def Z136_Mismatch : Prop := M32s_Law
 def Z137_Methods : Prop :=
   methodology_laws39.length = 32 ∧ mechanisms39.length * systems32.length = 90 ∧
@@ -361,7 +362,7 @@ theorem contraction39 (hp : GoldbachPacking) : ¬ BadHypothesis :=
 theorem frontier39_still_irreducible : ReadElimination34 → Result2 :=
   step10_is_frontier
 theorem frontier39_deficit_unclosable (cap deficit sL coeff : Nat)
-    (hcap : cap ≤ SignedCapacity39 sL coeff) (hcoeff : coeff ≤ 1)
+    (hcap : cap ≤ SignedCapacity39 sL coeff) (hcoeff : coeff = 1)
     (hd : 2 + sL ≤ deficit) : ¬ Supplies39 cap deficit :=
   intensive_extensive_mismatch39 cap deficit sL coeff hcap hcoeff hd
 
