@@ -60,8 +60,8 @@ theorem roundY_EMW_constants : Aconst = A0const ∧ 0 < A0const ∧
     R6const < Yconst ∧ Aconst = 100 * 0 + 17172 := Y1_EMW_constants
 theorem roundY_Z69 : Aconst = A0const := Y1_Z69
 theorem roundY_height_gap
-    (h : yPenalty + rPenalty + dPenalty + gainLogN ≤ c2Const + extraGain) : False :=
-  Y1_height_gap_conditional h
+    (h : yPenalty + rPenalty + dPenalty + gainLogN ≤ c2Const + extraGain) :
+    gainLogN ≤ c2Const + extraGain := Y1_height_gap_conditional h
 
 /- ---------- Y4: two-sidedness and pigeonhole scale ---------- -/
 theorem roundY_two_sided : TwoSidedEstimate := Y4_two_sided

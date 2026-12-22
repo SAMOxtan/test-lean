@@ -114,11 +114,13 @@ axiom yPenalty : Nat
 axiom rPenalty : Nat
 axiom dPenalty : Nat
 axiom thm153 : gainLogN + extraGain < c2Const + yPenalty + rPenalty + dPenalty
-/-- Honest CONDITIONAL form only: under r_N=0 the P-penalties shrink by
-    kappa (Y.3.4), which is incompatible with Theorem 15.3's shape. No
-    unconditional `False` is introduced into the corpus. -/
+/-- Honest CONDITIONAL bound only: under r_N=0 the P-penalties shrink by
+    kappa (Y.3.4); Theorem 15.3's shape then bounds the gain by the constant
+    plus the extra gain. These two alone are CONSISTENT (checked by omega);
+    the contradiction needs the two-sided estimate and the bounded drop, as
+    in Y3c. No unconditional `False` is introduced into the corpus. -/
 theorem Y1_height_gap_conditional (h : yPenalty + rPenalty + dPenalty + gainLogN ≤ c2Const + extraGain) :
-    False := by
+    gainLogN ≤ c2Const + extraGain := by
   have ht := thm153
   omega
 
@@ -211,10 +213,8 @@ theorem Y3_P_bounded (h : cXF_scaled * Pscale ≤ boundConst) :
     Pscale ≤ boundConst := by
   have hc1 : 1 ≤ cXF_scaled := by omega
   have hm : 1 * Pscale ≤ cXF_scaled * Pscale := Nat.mul_le_mul_right Pscale hc1
-  calc
-    Pscale = 1 * Pscale := by omega
-    _ ≤ cXF_scaled * Pscale := hm
-    _ ≤ boundConst := h
+  have h1 : Pscale ≤ cXF_scaled * Pscale := by simpa using hm
+  exact le_trans h1 h
 
 /-- `[SHA 188-189]` "We measure the effect of revealing b by the change in
     a pairing of filtrations": b=0 => delta_N = 0. -/
