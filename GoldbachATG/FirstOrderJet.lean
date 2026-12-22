@@ -211,10 +211,11 @@ theorem Y3_closed_chain : cXF_scaled * Pscale ≤ boundConst := by
   omega
 theorem Y3_P_bounded (h : cXF_scaled * Pscale ≤ boundConst) :
     Pscale ≤ boundConst := by
+  have hc := c_pos
   have hc1 : 1 ≤ cXF_scaled := by omega
   have hm : 1 * Pscale ≤ cXF_scaled * Pscale := Nat.mul_le_mul_right Pscale hc1
   have h1 : Pscale ≤ cXF_scaled * Pscale := by simpa using hm
-  exact le_trans h1 h
+  exact Nat.le_trans h1 h
 
 /-- `[SHA 188-189]` "We measure the effect of revealing b by the change in
     a pairing of filtrations": b=0 => delta_N = 0. -/
