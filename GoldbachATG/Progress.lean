@@ -248,4 +248,37 @@ theorem progressW_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNumW statusW
 #eval historyW.length
 
+
+/- ---------- Deep Study X: extended ledger (26 nodes) ---------- -/
+/-- Node 24 = K_J-channel anatomy + product-formula saturation +
+    capacity/signedness dichotomy (anchored); node 25 = X-GATE (OPEN). -/
+def claimsX : List Claim := List.range 26
+
+def statusX : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24
+
+def frontierSizeX (s : Claim → Bool) : Nat :=
+  (claimsX.filter (fun c => !(s c))).length
+def provedCountX (s : Claim → Bool) : Nat :=
+  (claimsX.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNumX (s : Claim → Bool) : Nat := 100 * provedCountX s / claimsX.length
+
+def historyX : List (Nat × Nat) := historyW ++ [(9,17)]
+
+theorem progressX_frontier : frontierSizeX statusX = 17 := by decide
+theorem progressX_proved : provedCountX statusX = 9 := by decide
+theorem progressX_closure : closureNumX statusX = 34 := by decide
+theorem progressX_history : historyX.length = 17 := by decide
+theorem progressX_partition : provedCountX statusX + frontierSizeX statusX = claimsX.length := by
+  decide
+theorem progressX_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+
+#eval frontierSizeX statusX
+#eval provedCountX statusX
+#eval closureNumX statusX
+#eval historyX.length
+
 end GoldbachATG.Progress

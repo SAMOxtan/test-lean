@@ -20,6 +20,7 @@ roots = [
   "GoldbachATG.ExactDictionary",
   "GoldbachATG.PaperAudit",
   "GoldbachATG.MethodologyCompare",
+  "GoldbachATG.KJChannel",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -32,4 +33,5 @@ roots = [
   "Rounds.RoundU",
   "Rounds.RoundV",
   "Rounds.RoundW",
+  "Rounds.RoundX",
 ]
