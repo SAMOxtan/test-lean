@@ -1,0 +1,53 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: e022be7
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/53] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+✖ [51/53] Building Rounds.RoundV (248ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/Rounds/RoundV.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/Rounds/RoundV.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/Rounds/RoundV.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/Rounds/RoundV.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/Rounds/RoundV.setup.json --json
+error: Rounds/RoundV.lean:50:67: Application type mismatch: The argument
+  h51
+has type
+  Z51_Instantiation
+of sort `Sort u_1` but is expected to have type
+  Methodology.Z51_Instantiation
+of sort `Prop` in the application
+  conditional_compression_available hC h50 h51
+error: Rounds/RoundV.lean:48:0: type of theorem `GoldbachATG.Rounds.RoundV.roundV_conditional_compression` is not a proposition
+  {Z51_Instantiation : Sort u_1} →
+    {CompressedChainZ37 : Sort u_2} →
+      CorpusU → Z50b_ExplicitAN → Z51_Instantiation → Z56_Consistency → CompressedChainZ37
+error: Rounds/RoundV.lean:75:14: Unknown identifier `BadHypothesis`
+error: Rounds/RoundV.lean:75:31: Unknown identifier `not_result2_gives_bad`
+error: Rounds/RoundV.lean:77:14: Unknown identifier `OGP_upper`
+error: Rounds/RoundV.lean:78:22: Unknown identifier `ogp_contradiction`
+Some required targets logged failures:
+- Rounds.RoundV
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
