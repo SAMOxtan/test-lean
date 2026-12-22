@@ -1,0 +1,46 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 69e38dc
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/53] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+✖ [49/53] Building GoldbachATG.PaperAudit (243ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/PaperAudit.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/PaperAudit.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/PaperAudit.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/PaperAudit.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/PaperAudit.setup.json --json
+error: GoldbachATG/PaperAudit.lean:177:26: Type mismatch
+  frontierU_yields_compression hC h50 h51 h56
+has type
+  Engines.CompressedChainZ37
+of sort `Prop` but is expected to have type
+  CompressedChainZ37
+of sort `Sort u_1`
+error: GoldbachATG/PaperAudit.lean:172:0: type of theorem `GoldbachATG.PaperAudit.conditional_compression_available` is not a proposition
+  {CompressedChainZ37 : Sort u_1} → CorpusU → Z50b_ExplicitAN → Z51_Instantiation → Z56_Consistency → CompressedChainZ37
+Some required targets logged failures:
+- GoldbachATG.PaperAudit
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
