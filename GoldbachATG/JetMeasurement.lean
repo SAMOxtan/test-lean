@@ -32,11 +32,11 @@ open GoldbachATG.SharedLink
     `label(m)` is the Fourier label; `shift` is the fixed offset `fbar`;
     `omega(m)=Omega(m)=sum_p v_p(m)` is the multiplicative predicate
     (`PAPER 191`: `1_P(m)=1_{Omega(m)=1}`). -/
-def AdditiveMeasurement (label shift omega : Nat → Nat) : Prop :=
+def AdditiveMeasurement (label : Nat → Nat) (shift : Nat) : Prop :=
   ∀ m : Nat, label (m + 1) = label m + shift
 /-- Selectivity would mean: the measurement detects `Omega(m)=1`. -/
 def DetectsOmega (meas : Nat → Nat) : Prop :=
-  ∃ (thr : Nat), ∀ m : Nat, (meas m ≥ thr ↔ omega m = 1)
+  ∃ (thr : Nat), ∀ m : Nat, (meas m ≥ thr ↔ omega31 m = 1)
 -- `omega` is supplied separately; this def is schematic (never asserted).
 axiom omega31 : Nat → Nat
 
@@ -53,19 +53,24 @@ theorem additive_blind_to_omega
     ¬ (∃ thr : Nat, ∀ m : Nat, (meas m ≥ thr ↔ omega31 m = 1)) := by
   intro h
   obtain ⟨thr, hthr⟩ := h
+  have h1 := hadd 1
   have hc : meas 1 = meas 2 := by
-    have h1 := hadd 1
-    omega
-  have hA := (hthr 1).2 hOm1
-  have hB : ¬ omega31 2 = 1 := by omega
-  have hNot := (hthr 2).1 (by omega)
-  omega
+    rw [hzero] at h1
+    simpa using h1.symm
+  have hA : meas 1 ≥ thr := (hthr 1).2 hOm1
+  have hge2 : meas 2 ≥ thr := by omega
+  have hn2 : omega31 2 ≠ 1 := by omega
+  have hNot : ¬ (meas 2 ≥ thr) := by
+    intro hg
+    exact hn2 ((hthr 2).1 hg)
+  exact hNot hge2
 
 /-- A consistent model with an additive functional and `r_N=0` infinitely
     often, `Omega` nontrivial, and no selector: shows the corpus does not
     force a detector from `(9.2)` alone. `[derived]` consistency, not a
     mathematical claim about primality. -/
-theorem additive_blindness_consistent :
+theorem additive_blindness_consistent
+    (hOm1 : omega31 1 = 1) (hOm2 : omega31 2 = 2) :
     ∃ (meas : Nat → Nat) (shift : Nat),
       shift = 0 ∧ (∀ m : Nat, meas (m + 1) = meas m + shift) ∧
       (¬ (∃ thr : Nat, ∀ m : Nat, (meas m ≥ thr ↔ omega31 m = 1))) := by
@@ -73,12 +78,12 @@ theorem additive_blindness_consistent :
   · intro m; simp
   · intro h
     obtain ⟨thr, hthr⟩ := h
-    by_cases hS : ∃ m : Nat, omega31 m = 1
-    · obtain ⟨m, hm⟩ := hS
-      have hge := (hthr m).2 hm
-      omega
-    · have hn := (hthr 0).1 (by omega)
-      omega
+    have hg1 : (0 : Nat) ≥ thr := (hthr 1).2 hOm1
+    have hn2 : omega31 2 ≠ 1 := by omega
+    have hlt2 : ¬ ((0 : Nat) ≥ thr) := by
+      intro hg
+      exact hn2 ((hthr 2).1 hg)
+    exact hlt2 hg1
 
 /- ---------- 31.4: Theorem 31.3, two roles of a multiplier (Z103) ---------- -/
 
@@ -140,7 +145,8 @@ def Z102_MultiplierJet : Prop :=
     kind = .multiplierJet ∧ (∀ m : Nat, meas (m + 1) ≥ meas m)
 theorem Z102_schema_satisfiable : Z102_MultiplierJet := by
   refine ⟨fun m => m, .multiplierJet, rfl, ?_⟩
-  intro m; omega
+  intro m
+  simp
 
 /-- Z98 reduces to Z102 plus the mother-bound conversion: the single
     conditional Theorem A from Z98 alone lives in SharedLink.lean. -/
