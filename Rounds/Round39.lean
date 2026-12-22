@@ -100,7 +100,7 @@ theorem round39_p_capped (q P cInv : Nat) (hq : QFromP39 q P)
 /- ---------- 39.4: Theorem 39.3 ---------- -/
 theorem round39_four_extensive : extensive39.length = 4 := four_extensive39
 theorem round39_five_intensive : intensive39.length = 5 := five_intensive39
-theorem round39_partition : extensive39.length + intensive39.length = 9 := partition39
+theorem round39_qty_partition : extensive39.length + intensive39.length = 9 := partition39
 theorem round39_classification_disjoint (q : Quantity39) :
     isIntensive39 q = true → q ∉ extensive39 := classification_disjoint39 q
 theorem round39_mismatch (cap deficit sL coeff : Nat)
