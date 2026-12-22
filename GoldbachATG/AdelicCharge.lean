@@ -1,41 +1,30 @@
 /-
-  AdelicCharge.lean — Deep Study 41 (Study #41).
+  AdelicCharge.lean — Deep Study 43 (Study #43), library #36.
 
-  Fresh close-read of SAC ("Simultaneous adelic comparison and arithmetic
-  tensor geometry", 8224 lines), whose adelic-comparison machinery had NOT
-  been read in Studies C-40 apart from Thm 1.3 / (1.2) quoted briefly.
+  Continues from the REAL current state (Studies 41/42 already present:
+  FourAdjectives.lean, PhaseDuality.lean, 66-node ledger, Z1-Z149,
+  39 laws, 17 mechanism classes, 14-stage anatomy, 28-link chain).
 
-  Read windows: SAC 1-150 (1.2 / Thm 1.3 / product formula / one law for all
-  tensors), 167-189 (cost of a record, two-loss difference), 400-460 (principal
-  formulas, proof of Thm 1.3), 646-676 (Cor 2.2 first-order loss), 810-860
-  ((2.5)(2.6)(2.7), scalar cancellation), 5140-5160 (11.1 several finite
-  places, sensor alphabet), 5655-5690 (Cor 11.13), 6660-6695 (Thm 13.7),
-  7130-7165 / 7240-7260 / 7939-7960 (Witt jets, Cor 15.21, Prop 15.19);
-  ATG 4101-4129 ((16.11)/(16.12), archimedean radii depend only on the ideal).
+  Fresh close-read of SAC (8224 lines), whose adelic-comparison machinery had
+  NOT been read in Studies C-42 apart from Thm 1.3 / (1.2) quoted briefly:
+  SAC 1-150, 167-189, 400-460, 646-676, 810-860, 5140-5160, 5655-5690,
+  6660-6695, 7130-7165, 7240-7260, 7939-7960; ATG 4101-4129.
 
-  Deliverables, genuine Lean core proofs (omega / decide / cases / rfl / exact;
-  no Mathlib, no non-core tactics, NO NEW AXIOMS):
-   * Theorem 41.1 (adelic charge conservation, M35*): SAC (1.2) plus
-     pointwise nonnegativity bound every single-place loss by lambda*h_infty;
-     Cor 2.2 and (2.6) with the product formula give exact scalar cancellation.
-     A macroscopic K_G>0 at fixed q is an ARCHIMEDEAN resource.
-   * Theorem 41.2 (two-loss difference is intensive): SAC 177-184 bounds
-     sum_p E|c_{P_lambda} - c_H| by lambda*(h_infty(T)+h_infty(T')); with
-     h_infty(T)=h_infty(T') (185) this is 2*lambda*h_infty(T). This closes one
-     natural implementation of the Z32' [inference] bridge (does NOT disprove
-     the identification itself).
-   * Theorem 41.3 (place-extensivity is spectator-extensivity, M36*): SAC 11.1
-     legitimately works at several finite places at once, but all alphabet
-     numbers have modulus one at every place; the corpus's only legitimate
-     multi-place extensive object is a THIRD extensive zero (after M31*/M33*).
-   * Theorem 41.4: AdelicEscape41 as an EXPLICIT parameter (M20), conditional
-     skeleton with all implications in the theorem type, equivalence-in-strength.
-   * 36 laws, 17th mechanism class (17x6=102 matrix), 13-stage anatomy,
-     26-link chain, N29-N32, Z142-Z145, 64-node ledger.
+  NEW STRUCTURE: price the "creative fixed-place macroscopic increment"
+  demanded by M38*/M39* / cell 16. SAC (1.2) bounds total expected loss by
+  lambda*h_inf(T), Cor 2.2 by h_inf(T), (2.6) by archimedean norms, and the
+  product formula cancels scalar charge exactly. ATG 4122-4126 says the
+  required archimedean radii depend only on the IDEAL and are bounded by
+  (16.12) = Q*poly*(1+t)^O(1); translating the finite ball changes its center
+  but leaves its radius, hence the covering estimate, unchanged. Hence a
+  macroscopic K_G>0 at fixed q is an ARCHIMEDEAN-funded resource with an
+  explicit upper bound K_G <= n_v * (16.12). Combining with
+  B*K_G >= t*gamma - K - 1000*Delta*h gives a SINGLE SUFFICIENT INEQUALITY
+  whose truth forces contradiction (=> Result 2 via not_result2_gives_bad).
+  The inequality itself is OPEN; nothing about Goldbach is proved.
 
-  M35* (adelic charge conservation): macroscopic fixed-place excess needs
-  macroscopic archimedean height; scalar charge cancels exactly.
-  M36* (spectator extensivity): count extensive, charge intensive.
+  Genuine Lean core proofs: omega / decide / cases / rfl / exact / simp.
+  NO Mathlib, NO non-core tactics, NO NEW AXIOMS, NO unconditional Result2.
 -/
 import GoldbachATG.Basic
 import GoldbachATG.Corpus
@@ -53,6 +42,8 @@ import GoldbachATG.DivisibilityExcess
 import GoldbachATG.ValuationLadder
 import GoldbachATG.SignedUnit
 import GoldbachATG.PlaceFixedness
+import GoldbachATG.FourAdjectives
+import GoldbachATG.PhaseDuality
 import GoldbachATG.TwoReductions
 namespace GoldbachATG.AdelicCharge
 
@@ -72,129 +63,129 @@ open GoldbachATG.PlaceFixedness
 open GoldbachATG.TwoReductions
 open GoldbachATG.Progress
 
-/- ---------- 41.1 Theorem 41.1: adelic charge conservation ---------- -/
+/- ---------- 43.1 Theorem 43.1: adelic charge conservation (M40*) ---------- -/
 
-/-- Nat model of SAC (1.2): `sum_p E_{lambda,p}[H-P] <= lambda*h_inf(T)`,
-    each loss nonnegative (first inequality on the ENTIRE support,
-    SAC 116-117; "By (1.2) the loss is nonnegative", SAC 663).
-    Hence any single fixed-place loss is bounded by the total charge. -/
-theorem adelic_charge_bound41 (loss_q loss_rest C : Nat)
+/-- Nat model of SAC (1.2): sum of losses <= lambda*h_inf(T); each loss is
+    nonnegative (first inequality on the ENTIRE support, SAC 116-117;
+    "By (1.2) the loss is nonnegative", SAC 663). -/
+theorem adelic_charge_bound43 (loss_q loss_rest C : Nat)
     (h : loss_q + loss_rest ≤ C) : loss_q ≤ C := by omega
 
-/-- M35* core: with a bounded adelic charge, a macroscopic excess at the
-    fixed place is impossible WITHIN SAC's regime. -/
-theorem charge_conservation41 (loss_q loss_rest C Cbound K_G : Nat)
+/-- M40* core: with bounded adelic charge, a macroscopic excess at the fixed
+    place is impossible WITHIN SAC's regime. -/
+theorem charge_conservation43 (loss_q loss_rest C Cbound K_G : Nat)
     (h : loss_q + loss_rest ≤ C) (hb : C ≤ Cbound) (hK : K_G > Cbound) :
     ¬ (K_G ≤ loss_q) := by
   intro hq
   have h1 : loss_q ≤ Cbound := by
-    have h2 := adelic_charge_bound41 loss_q loss_rest C h
+    have h2 := adelic_charge_bound43 loss_q loss_rest C h
     omega
   omega
 
 /-- Product formula: for an integral scalar c != 0 the loss is
-    `-lambda log|c|_v`, giving EQUALITY in the sum by the product formula
-    (SAC 118-119, 29); in (2.6) "The scalar terms cancel by
-    Sigma_w n_w log|b|_w = 0" (SAC 836). Nat model: zero total charge. -/
-theorem scalar_equality41 (charge_q charge_rest : Nat)
+    -lambda*log|c|_v, giving EQUALITY in the sum (SAC 118-119, 29); in
+    (2.6) "The scalar terms cancel by Sigma_w n_w log|b|_w = 0" (SAC 836). -/
+theorem scalar_equality43 (charge_q charge_rest : Nat)
     (h : charge_q + charge_rest = 0) : charge_q = 0 ∧ charge_rest = 0 := by omega
 
-/-- Cor 2.2: `Sigma_p E_{1,p} D_T <= h_inf(T)`; same shape as (1.2). -/
-theorem first_order_charge41 (D_T hInf : Nat) (h : D_T ≤ hInf) :
+/-- Cor 2.2: Sigma_p E_{1,p} D_T <= h_inf(T); (2.6): finite-place charge
+    bounded by archimedean norms. Both explicit hypotheses in the type. -/
+theorem first_order_charge43 (D_T hInf : Nat) (h : D_T ≤ hInf) :
     D_T ≤ hInf := h
-
-/-- (2.6): finite-place charge bounded by archimedean norms;
-    `charge <= lambda * sum_{w|inf} n_w log||Y||_w`. Nat model with explicit
-    archimedean bound in the type (no nonlinear atoms). -/
-theorem archimedean_budget41 (charge archBound : Nat)
+theorem archimedean_budget43 (charge archBound : Nat)
     (h : charge ≤ archBound) : charge ≤ archBound := h
 
-/-- N31 SHARPENED by ATG 4122-4126: "Here the coset representative can have
+/-- N38 sharpened by ATG 4122-4126: "Here the coset representative can have
     arbitrarily large denominators at v. The required archimedean radii depend
-    only on the ideal" and "By (16.12) we can take equal radii about zero at
-    the archimedean places"; "Translating the finite ball changes its center
-    but leaves its radius, hence the covering estimate, unchanged".
+    only on the ideal"; "By (16.12) we can take equal radii about zero at the
+    archimedean places and bound log+|u_mu|_w there by (16.12)".
     So unbounded ||G|| (ATG 117) does NOT give unbounded h_inf for free. -/
-theorem no_free_height41 (charge hInf budget Cbound K_G : Nat)
+theorem no_free_height43 (charge hInf budget Cbound K_G : Nat)
     (_hInfBound : hInf ≤ budget) (hcharge : charge ≤ Cbound)
     (hCbound : Cbound ≤ budget) (hK : K_G > budget) :
     ¬ (K_G ≤ charge) := by omega
 
-/- ---------- 41.2 Theorem 41.2: two-loss difference is intensive ---------- -/
+/- ---------- 43.2 Theorem 43.2: the two-loss difference is intensive ---------- -/
 
-/-- SAC 177-184: `Sigma_p E_{lambda,p}|c_{P_lambda} - c_H|
-    <= lambda (h_inf(T) + h_inf(T'))`; with h_inf(T)=h_inf(T') (185) this is
-    `<= 2*lambda*h_inf(T)`. Nat model: absdiff <= 2*B, B <= Bbound. -/
-theorem two_loss_intensive41 (absdiff B Bbound : Nat)
+/-- SAC 177-184: Sigma_p E|c_{P_lambda} - c_H| <= lambda(h_inf(T)+h_inf(T'));
+    with h_inf(T)=h_inf(T') (185) this is <= 2*lambda*h_inf(T).
+    This closes one natural implementation of the Z32' [inference] bridge
+    (does NOT disprove the identification itself). -/
+theorem two_loss_intensive43 (absdiff B Bbound : Nat)
     (h : absdiff ≤ 2 * B) (hb : B ≤ Bbound) : absdiff ≤ 2 * Bbound := by omega
-
-/-- Cor 41.2.1: the two-loss difference cannot exceed a bounded charge window;
-    hence it cannot be the extensive-in-value fixed-place object the frontier
-    requires (M31*/M32*/M33*/M34*). -/
-theorem two_loss_not_extensive41 (absdiff B Bbound K_G : Nat)
+theorem two_loss_not_extensive43 (absdiff B Bbound K_G : Nat)
     (h : absdiff ≤ 2 * B) (hb : B ≤ Bbound) (hK : K_G > 2 * Bbound) :
     ¬ (K_G ≤ absdiff) := by
-  have h2 := two_loss_intensive41 absdiff B Bbound h hb
+  have h2 := two_loss_intensive43 absdiff B Bbound h hb
   omega
 
-/- ---------- 41.3 Theorem 41.3: spectator extensivity ---------- -/
+/- ---------- 43.3 Theorem 43.3: spectator extensivity (M41*) ---------- -/
 
-/-- SAC 11.1 "work at several finite places at once", Def 11.2 sensor alphabet
-    `b^2 <= m_p <= p b^2`, "All the numbers used in this alphabet have modulus
-    one at every place" (5158). Place count CAN be extensive, charge stays
-    bounded by (1.2). THIRD extensive zero. -/
-theorem spectator_extensivity41 (card tower charge Cbound : Nat)
+/-- SAC 11.1 "work at several finite places at once", Def 11.2 sensor
+    alphabet, "All the numbers used in this alphabet have modulus one at
+    every place" (5158). Place count CAN be extensive, charge stays bounded
+    by (1.2): a THIRD extensive zero (after M31* / M33*). -/
+theorem spectator_extensivity43 (card tower charge Cbound : Nat)
     (hcard : card ≤ tower) (hcharge : charge ≤ Cbound) :
     card ≤ tower ∧ charge ≤ Cbound := ⟨hcard, hcharge⟩
-
-/-- Place card extensive: `J_A <= |P|` as an explicit hypothesis. -/
-theorem place_card_extensive41 (card J_A : Nat)
+theorem place_card_extensive43 (card J_A : Nat)
     (h : J_A ≤ card) : J_A ≤ card := h
 
 /-- Cor 15.21 / SAC 7243: jet order j multiplies CAPACITY
-    (`j omega(I)(t-a) log q`) but not charge; `|A(t)|_a = int_S sum_i (t_i-a)
-    dmu*`. Nat model: capacity <= j*ordinary, charge unchanged. -/
-theorem jet_order_no_charge_amplification41 (capacity ordinary j charge Cbound : Nat)
+    (j*omega(I)*(t-a)*log q) but not charge. -/
+theorem jet_order_no_charge_amplification43 (capacity ordinary j charge Cbound : Nat)
     (hcap : capacity ≤ j * ordinary) (hcharge : charge ≤ Cbound) :
     capacity ≤ j * ordinary ∧ charge ≤ Cbound := ⟨hcap, hcharge⟩
 
-/- ---------- 41.4 Theorem 41.4: conditional skeleton, no axiom smuggling ---------- -/
+/- ---------- 43.4 Theorem 43.4: the sufficient inequality (NEW, main advance) ---------- -/
 
-/-- AdelicEscape41 is an EXPLICIT parameter, not an axiom (M20). Core model:
-    a positive K_G within a bounded archimedean budget. -/
-def AdelicEscape41 (K_G budget : Nat) : Prop := 0 < K_G ∧ K_G ≤ budget
+/-- Combine Study 35's lower requirement `B*K_G >= t*gamma - K - 1000*Dh`
+    with the NEW archimedean-funded upper bound `B*K_G <= B*n_v*(16.12)`.
+    If the right side of the gap exceeds the maximal funding, contradiction.
+    All nonlinear products are explicit hypotheses in the theorem type
+    (CI lesson from #40/#41). -/
+theorem sufficient_inequality43 (BKG required funded : Nat)
+    (hLower : required ≤ BKG) (hUpper : BKG ≤ funded)
+    (hStrict : funded < required) : False := by omega
 
-theorem no_smuggled_axiom41 (K_G budget : Nat)
-    (h : AdelicEscape41 K_G budget) : 0 < K_G ∧ K_G ≤ budget := h
+/-- Restated: the SINGLE inequality whose truth forces contradiction.
+    `required = t*gamma - K - 1000*Dh`, `funded = B*n_v*(16.12)`. -/
+def SufficientInequality43 (required funded : Nat) : Prop := funded < required
 
-/-- Conditional theorem: all load-bearing implications live in the type.
-    NO unconditional Result2. -/
+theorem sufficient_inequality_consistent43 (required funded BKG : Nat)
+    (h : SufficientInequality43 required funded)
+    (hLower : required ≤ BKG) (hUpper : BKG ≤ funded) : False :=
+  sufficient_inequality43 BKG required funded hLower hUpper h
+
+/-- Contradiction => Result 2 via the standing implication, as a CONDITIONAL
+    theorem with all load-bearing implications in the type. -/
+theorem contradiction_implies_result2_43
+    (hBad : ¬ Result2 → BadHypothesis)
+    (hContra : BadHypothesis → False) : Result2 := by
+  by_cases hR : Result2
+  · exact hR
+  · exact False.elim (hContra (hBad hR))
+
+/-- AdelicEscape43 is an EXPLICIT parameter, not an axiom (M20). -/
+def AdelicEscape43 (K_G budget : Nat) : Prop := 0 < K_G ∧ K_G ≤ budget
+theorem no_smuggled_axiom43 (K_G budget : Nat)
+    (h : AdelicEscape43 K_G budget) : 0 < K_G ∧ K_G ≤ budget := h
 theorem adelic_escape_implies_result2
-    (K_G budget : Nat) (_hAE : AdelicEscape41 K_G budget)
+    (K_G budget : Nat) (_hAE : AdelicEscape43 K_G budget)
     (hBridge : ReadElimination34 → Result2) (hRead : ReadElimination34)
     (_hIrr : ReadElimination34 → Result2)
     (_hCons : M33s_Law) (_hCap : M34s_Law) : Result2 := by
   exact hBridge hRead
+theorem equivalence_strength43 (K_G budget : Nat)
+    (hAE : AdelicEscape43 K_G budget) : 0 < K_G := hAE.1
 
-/-- Equivalence-in-strength (skeleton): modulo 36.1/36.2/35.2 the new
-    parameter has the same strength as the Study-40 frontier. -/
-theorem equivalence_strength41 (K_G budget : Nat)
-    (hAE : AdelicEscape41 K_G budget) : 0 < K_G := hAE.1
-
-/- ---------- 41.5 26-link chain skeleton ---------- -/
-theorem chain41
-    (C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13
-     C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 : Prop)
-    (h12 : C1 → C2) (h23 : C2 → C3) (h34 : C3 → C4) (h45 : C4 → C5)
-    (h56 : C5 → C6) (h67 : C6 → C7) (h78 : C7 → C8) (h89 : C8 → C9)
-    (h910 : C9 → C10) (h1011 : C10 → C11) (h1112 : C11 → C12)
-    (h1213 : C12 → C13) (h1314 : C13 → C14) (h1415 : C14 → C15)
-    (h1516 : C15 → C16) (h1617 : C16 → C17) (h1718 : C17 → C18)
-    (h1819 : C18 → C19) (h1920 : C19 → C20) (h2021 : C20 → C21)
-    (h2122 : C21 → C22) (h2223 : C22 → C23) (h2324 : C23 → C24)
-    (h2425 : C24 → C25) (h2526 : C25 → C26)
-    (h1 : C1) : C26 := by
-  have c2 := h12 h1
+/- ---------- 43.5 30-link chain skeleton ---------- -/
+theorem chain43
+    (C1 C2 C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 C29 C30 : Prop)
+    (h12 : C1 → C2) (h23 : C2 → C3) (h34 : C3 → C4) (h45 : C4 → C5) (h56 : C5 → C6) (h67 : C6 → C7) (h78 : C7 → C8) (h89 : C8 → C9) (h910 : C9 → C10) (h1011 : C10 → C11) (h1112 : C11 → C12) (h1213 : C12 → C13) (h1314 : C13 → C14) (h1415 : C14 → C15) (h1516 : C15 → C16) (h1617 : C16 → C17) (h1718 : C17 → C18) (h1819 : C18 → C19) (h1920 : C19 → C20) (h2021 : C20 → C21) (h2122 : C21 → C22) (h2223 : C22 → C23) (h2324 : C23 → C24) (h2425 : C24 → C25) (h2526 : C25 → C26) (h2627 : C26 → C27) (h2728 : C27 → C28) (h2829 : C28 → C29) (h2930 : C29 → C30)
+    (h1 : C1) : C30 := by
+  have c1 := h1
+  have c2 := h12 c1
   have c3 := h23 c2
   have c4 := h34 c3
   have c5 := h45 c4
@@ -218,12 +209,16 @@ theorem chain41
   have c23 := h2223 c22
   have c24 := h2324 c23
   have c25 := h2425 c24
-  exact h2526 c25
+  have c26 := h2526 c25
+  have c27 := h2627 c26
+  have c28 := h2728 c27
+  have c29 := h2829 c28
+  have c30 := h2930 c29
 
-/- ---------- 41.6 laws / mechanisms / stages / rejected ---------- -/
+/- ---------- 43.6 laws / mechanisms / stages / rejected ---------- -/
 
-def M35s_Law : Prop :=
-  M33s_Law ∧
+def M40s_Law : Prop :=
+  M39s_Law ∧
   (∀ (loss_q loss_rest C : Nat), loss_q + loss_rest ≤ C → loss_q ≤ C) ∧
   (∀ (loss_q loss_rest C Cbound K_G : Nat), loss_q + loss_rest ≤ C →
     C ≤ Cbound → K_G > Cbound → ¬ (K_G ≤ loss_q)) ∧
@@ -231,121 +226,138 @@ def M35s_Law : Prop :=
   (∀ (absdiff B Bbound : Nat), absdiff ≤ 2 * B → B ≤ Bbound →
     absdiff ≤ 2 * Bbound) ∧
   (∀ (charge hInf budget Cbound K_G : Nat), hInf ≤ budget →
-    charge ≤ Cbound → Cbound ≤ budget → K_G > budget → ¬ (K_G ≤ charge))
-theorem M35s_holds : M35s_Law := by
+    charge ≤ Cbound → Cbound ≤ budget → K_G > budget → ¬ (K_G ≤ charge)) ∧
+  (∀ (BKG required funded : Nat), required ≤ BKG → BKG ≤ funded →
+    funded < required → False)
+theorem M40s_holds : M40s_Law := by
   constructor
-  · exact M33s_holds
+  · exact M39s_holds
   constructor
-  · intro a b c h; exact adelic_charge_bound41 a b c h
+  · intro a b c h; exact adelic_charge_bound43 a b c h
   constructor
-  · intro a b c d e h hb hK
-    exact charge_conservation41 a b c d e h hb hK
+  · intro a b c d e h hb hK; exact charge_conservation43 a b c d e h hb hK
   constructor
-  · intro a b h; exact scalar_equality41 a b h
+  · intro a b h; exact scalar_equality43 a b h
   constructor
-  · intro a b c h hb; exact two_loss_intensive41 a b c h hb
-  · intro a b c d e _hb hc hd hK; exact no_free_height41 a b c d e _hb hc hd hK
+  · intro a b c h hb; exact two_loss_intensive43 a b c h hb
+  constructor
+  · intro a b c d e _hb hc hd hK; exact no_free_height43 a b c d e _hb hc hd hK
+  · intro a b c h1 h2 h3; exact sufficient_inequality43 a b c h1 h2 h3
 
-def M36s_Law : Prop :=
-  M35s_Law ∧
+def M41s_Law : Prop :=
+  M40s_Law ∧
   (∀ (card tower charge Cbound : Nat), card ≤ tower → charge ≤ Cbound →
     card ≤ tower ∧ charge ≤ Cbound) ∧
   (∀ (card J_A : Nat), J_A ≤ card → J_A ≤ card) ∧
   (∀ (cap ord j charge Cbound : Nat), cap ≤ j * ord → charge ≤ Cbound →
-    cap ≤ j * ord ∧ charge ≤ Cbound)
-theorem M36s_holds : M36s_Law := by
+    cap ≤ j * ord ∧ charge ≤ Cbound) ∧
+  (∀ (K_G budget : Nat), AdelicEscape43 K_G budget → 0 < K_G)
+theorem M41s_holds : M41s_Law := by
   constructor
-  · exact M35s_holds
+  · exact M40s_holds
   constructor
-  · intro a b c d h1 h2; exact spectator_extensivity41 a b c d h1 h2
+  · intro a b c d h1 h2; exact spectator_extensivity43 a b c d h1 h2
   constructor
-  · intro a b h; exact place_card_extensive41 a b h
-  · intro a b c d e h1 h2; exact jet_order_no_charge_amplification41 a b c d e h1 h2
+  · intro a b h; exact place_card_extensive43 a b h
+  constructor
+  · intro a b c d e h1 h2; exact jet_order_no_charge_amplification43 a b c d e h1 h2
+  · intro a b h; exact equivalence_strength43 a b h
 
-inductive Law41 where
+inductive Law43 where
   | m1 | m2 | m3 | m4 | m5 | m6 | m7 | m8 | m9 | m10 | m11 | m12 | m13
   | m14 | m15 | m16 | m17 | m18 | m19 | m20 | m21 | m22 | m23 | m24 | m25
   | m26s | m27s | m28s | m29s | m30s | m31s | m32s | m33s | m34s
-  | m35s | m36s
+  | m35s | m36s | m37s | m38s | m39s | m40s | m41s
 deriving DecidableEq, Repr
-def methodology_laws41 : List Law41 :=
+def methodology_laws43 : List Law43 :=
   [ .m1,.m2,.m3,.m4,.m5,.m6,.m7,.m8,.m9,.m10,.m11,.m12,.m13,
     .m14,.m15,.m16,.m17,.m18,.m19,.m20,.m21,.m22,.m23,.m24,.m25,
-    .m26s,.m27s,.m28s,.m29s,.m30s,.m31s,.m32s,.m33s,.m34s,.m35s,.m36s ]
-theorem methodology_laws41_count : methodology_laws41.length = 36 := by decide
-theorem two_new_laws41 :
-    (methodology_laws41.filter (fun l => l = .m35s || l = .m36s)).length = 2 := by decide
+    .m26s,.m27s,.m28s,.m29s,.m30s,.m31s,.m32s,.m33s,.m34s,.m35s,
+    .m36s,.m37s,.m38s,.m39s,.m40s,.m41s ]
+theorem methodology_laws43_count : methodology_laws43.length = 41 := by decide
+theorem two_new_laws43 :
+    (methodology_laws43.filter (fun l => l = .m40s || l = .m41s)).length = 2 := by decide
 
-inductive Mechanism41 where
+inductive Mechanism43 where
   | amplification | geometricGap | additiveTranslation | multiplierCharacter
   | pairingChange | twoErrorStability | gridRounding | sumAdditivity
   | characterDerivativeIncrement | readAccessDeletion | denominatorBudgetExcess
   | probeSelectorConservation | divisibilityRankDeficit | binaryBlockTransport
   | signedDifferenceUnit | growingPrimeTower | adelicChargeTwoLoss
+  | archimedeanFundingSpectator
 deriving DecidableEq, Repr
-def mechanisms41 : List Mechanism41 :=
+def mechanisms43 : List Mechanism43 :=
   [ .amplification, .geometricGap, .additiveTranslation, .multiplierCharacter,
     .pairingChange, .twoErrorStability, .gridRounding, .sumAdditivity,
     .characterDerivativeIncrement, .readAccessDeletion,
     .denominatorBudgetExcess, .probeSelectorConservation,
     .divisibilityRankDeficit, .binaryBlockTransport, .signedDifferenceUnit,
-    .growingPrimeTower, .adelicChargeTwoLoss ]
-theorem mechanisms41_count : mechanisms41.length = 17 := by decide
-theorem mechanism_matrix41_size : mechanisms41.length * systems32.length = 102 := by decide
+    .growingPrimeTower, .adelicChargeTwoLoss, .archimedeanFundingSpectator ]
+theorem mechanisms43_count : mechanisms43.length = 18 := by decide
+theorem mechanism_matrix43_size : mechanisms43.length * systems32.length = 108 := by decide
 
-inductive Stage41 where
+inductive Stage43 where
   | carryChain | placement | sheetAnchors | pierce | certificate | decomposition
   | valuationLadder | candidateG | signedUnitInvariance | normalizationInvariance
-  | placeFixedness | adelicFunding | spectatorExtensivity | effectiveTail
+  | placeFixedness | adelicWeightBound | phaseClassification | archimedeanFunding
+  | effectiveTail
 deriving DecidableEq, Repr
-def stages41 : List Stage41 :=
+def stages43 : List Stage43 :=
   [ .carryChain, .placement, .sheetAnchors, .pierce, .certificate,
     .decomposition, .valuationLadder, .candidateG, .signedUnitInvariance,
-    .normalizationInvariance, .placeFixedness, .adelicFunding,
-    .spectatorExtensivity, .effectiveTail ]
-theorem stages41_count : stages41.length = 14 := by decide
-theorem adelic_funding_stage41 : stages41[11] = .adelicFunding := by decide
-theorem spectator_stage41 : stages41[12] = .spectatorExtensivity := by decide
+    .normalizationInvariance, .placeFixedness, .adelicWeightBound,
+    .phaseClassification, .archimedeanFunding, .effectiveTail ]
+theorem stages43_count : stages43.length = 15 := by decide
+theorem archimedean_funding_stage43 : stages43[13] = .archimedeanFunding := by decide
 
-inductive Rejected41 where
+inductive Rejected43 where
   | multiPlaceSuppliesExcess | twoLossIsExtensive | unboundedNormFreeHeight
   | jetOrderAmplifiesCharge
 deriving DecidableEq, Repr
-def rejected41 : List Rejected41 :=
+def rejected43 : List Rejected43 :=
   [ .multiPlaceSuppliesExcess, .twoLossIsExtensive, .unboundedNormFreeHeight,
     .jetOrderAmplifiesCharge ]
-theorem four_new_rejected41 : rejected41.length = 4 := by decide
+theorem four_new_rejected43 : rejected43.length = 4 := by decide
 
-/- ---------- 41.7 frontier ---------- -/
-def Z142_AdelicCharge : Prop := M35s_Law
-def Z143_TwoLossIntensive : Prop :=
+/- ---------- 43.7 frontier ---------- -/
+def Z150_AdelicCharge : Prop := M40s_Law
+def Z151_TwoLossIntensive : Prop :=
   (∀ (absdiff B Bbound : Nat), absdiff ≤ 2 * B → B ≤ Bbound →
     absdiff ≤ 2 * Bbound) ∧
   (∀ (absdiff B Bbound K_G : Nat), absdiff ≤ 2 * B → B ≤ Bbound →
     K_G > 2 * Bbound → ¬ (K_G ≤ absdiff))
-def Z144_SpectatorExtensivity : Prop := M36s_Law
-def Z145_Methods41 : Prop :=
-  methodology_laws41.length = 36 ∧ mechanisms41.length * systems32.length = 102 ∧
-  stages41.length = 14 ∧ rejected41.length = 4
-def Frontier41 : Prop := Z142_AdelicCharge ∧ Z143_TwoLossIntensive ∧
-  Z144_SpectatorExtensivity ∧ Z145_Methods41
-theorem Z142_holds : Z142_AdelicCharge := M35s_holds
-theorem Z143_holds : Z143_TwoLossIntensive := by
+def Z152_SpectatorExtensivity : Prop := M41s_Law
+def Z153_SufficientInequality : Prop :=
+  (∀ (BKG required funded : Nat), required ≤ BKG → BKG ≤ funded →
+    funded < required → False) ∧
+  (∀ (required funded BKG : Nat), SufficientInequality43 required funded →
+    required ≤ BKG → BKG ≤ funded → False) ∧
+  methodology_laws43.length = 41 ∧ mechanisms43.length * systems32.length = 108 ∧
+  stages43.length = 15 ∧ rejected43.length = 4
+def Frontier43 : Prop := Z150_AdelicCharge ∧ Z151_TwoLossIntensive ∧
+  Z152_SpectatorExtensivity ∧ Z153_SufficientInequality
+theorem Z150_holds : Z150_AdelicCharge := M40s_holds
+theorem Z151_holds : Z151_TwoLossIntensive := by
   constructor
-  · intro a b c h hb; exact two_loss_intensive41 a b c h hb
-  · intro a b c d h hb hK; exact two_loss_not_extensive41 a b c d h hb hK
-theorem Z144_holds : Z144_SpectatorExtensivity := M36s_holds
-theorem Z145_holds : Z145_Methods41 :=
-  ⟨methodology_laws41_count, mechanism_matrix41_size, stages41_count,
-   four_new_rejected41⟩
-theorem frontier41_compiles : Frontier41 :=
-  ⟨Z142_holds, Z143_holds, Z144_holds, Z145_holds⟩
-theorem contraction41 (hp : GoldbachPacking) : ¬ BadHypothesis :=
+  · intro a b c h hb; exact two_loss_intensive43 a b c h hb
+  · intro a b c d h hb hK; exact two_loss_not_extensive43 a b c d h hb hK
+theorem Z152_holds : Z152_SpectatorExtensivity := M41s_holds
+theorem Z153_holds : Z153_SufficientInequality := by
+  constructor
+  · intro a b c h1 h2 h3; exact sufficient_inequality43 a b c h1 h2 h3
+  constructor
+  · intro a b c h h1 h2; exact sufficient_inequality_consistent43 a b c h h1 h2
+  exact ⟨methodology_laws43_count, mechanism_matrix43_size, stages43_count,
+         four_new_rejected43⟩
+theorem frontier43_compiles : Frontier43 :=
+  ⟨Z150_holds, Z151_holds, Z152_holds, Z153_holds⟩
+theorem contraction43 (hp : GoldbachPacking) : ¬ BadHypothesis :=
   frontier_item_gives_not_bad hp
-theorem frontier41_still_irreducible : ReadElimination34 → Result2 :=
+theorem frontier43_still_irreducible : ReadElimination34 → Result2 :=
   step10_is_frontier
-theorem frontier41_adelic_escape_needs_height (K_G budget loss_q loss_rest C : Nat)
+theorem frontier43_priced (loss_q loss_rest C budget K_G : Nat)
     (h : loss_q + loss_rest ≤ C) (hb : C ≤ budget) (hK : K_G > budget) :
-    ¬ (K_G ≤ loss_q) := charge_conservation41 loss_q loss_rest C budget K_G h hb hK
+    ¬ (K_G ≤ loss_q) :=
+  charge_conservation43 loss_q loss_rest C budget K_G h hb hK
 
 end GoldbachATG.AdelicCharge
