@@ -65,25 +65,19 @@ theorem additive_blind_to_omega
     exact hn2 ((hthr 2).1 hg)
   exact hNot hge2
 
-/-- A consistent model with an additive functional and `r_N=0` infinitely
-    often, `Omega` nontrivial, and no selector: shows the corpus does not
-    force a detector from `(9.2)` alone. `[derived]` consistency, not a
-    mathematical claim about primality. -/
-theorem additive_blindness_consistent
+/-- **Theorem 31.2b (conditional consistency model, `[derived]`).** With an
+    additive functional and a nontrivial `Omega` (`omega31 1 = 1`,
+    `omega31 2 = 2`), no additive-translation selector exists. Every body
+    hypothesis is in the theorem type; no claim about actual primality. -/
+theorem additive_blindness_conditional
+    (meas : Nat → Nat) (shift : Nat)
+    (hzero : shift = 0)
+    (hadd : ∀ m : Nat, meas (m + 1) = meas m + shift)
     (hOm1 : omega31 1 = 1) (hOm2 : omega31 2 = 2) :
-    ∃ (meas : Nat → Nat) (shift : Nat),
-      shift = 0 ∧ (∀ m : Nat, meas (m + 1) = meas m + shift) ∧
-      (¬ (∃ thr : Nat, ∀ m : Nat, (meas m ≥ thr ↔ omega31 m = 1))) := by
-  refine ⟨fun _ => 0, 0, rfl, ?_, ?_⟩
-  · intro m; simp
-  · intro h
-    obtain ⟨thr, hthr⟩ := h
-    have hg1 : (0 : Nat) ≥ thr := (hthr 1).2 hOm1
-    have hn2 : omega31 2 ≠ 1 := by omega
-    have hlt2 : ¬ ((0 : Nat) ≥ thr) := by
-      intro hg
-      exact hn2 ((hthr 2).1 hg)
-    exact hlt2 hg1
+    ¬ DetectsOmega meas omega31 := by
+  intro h
+  obtain ⟨thr, hthr⟩ := h
+  exact additive_blind_to_omega meas shift hadd hzero hOm1 hOm2 ⟨thr, hthr⟩
 
 /- ---------- 31.4: Theorem 31.3, two roles of a multiplier (Z103) ---------- -/
 
@@ -162,14 +156,14 @@ def Z105_AdditiveNoGo : Prop :=
   ∀ (meas : Nat → Nat) (shift : Nat),
     shift = 0 → (∀ m : Nat, meas (m + 1) = meas m + shift) →
     omega31 1 = 1 → omega31 2 = 2 →
-    ¬ (∃ thr : Nat, ∀ m : Nat, (meas m ≥ thr ↔ omega31 m = 1))
+    ¬ DetectsOmega meas omega31
 def Frontier31 : Prop := Z102_MultiplierJet ∧ Z103_TwoRoles ∧
   Z104_Routes ∧ Z105_AdditiveNoGo ∧ M16_Law
 theorem Z103_holds : Z103_TwoRoles := ⟨multiplier_has_two_roles, roles_distinct⟩
 theorem Z104_holds : Z104_Routes := ⟨nine_idempotent_free_routes, multiplier_routes_majority⟩
 theorem Z105_holds : Z105_AdditiveNoGo := by
   intro meas shift hz hadd h1 h2
-  exact additive_blind_to_omega meas shift hadd hz h1 h2
+  exact additive_blindness_conditional meas shift hz hadd h1 h2
 theorem frontier31_compiles : Frontier31 :=
   ⟨Z102_schema_satisfiable, Z103_holds, Z104_holds, Z105_holds, M16_holds⟩
 
