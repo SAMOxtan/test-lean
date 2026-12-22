@@ -1,0 +1,179 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 0efa3e7
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/113] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+info: GoldbachATG/Progress.lean:279:0: 17
+info: GoldbachATG/Progress.lean:280:0: 9
+info: GoldbachATG/Progress.lean:281:0: 34
+info: GoldbachATG/Progress.lean:282:0: 17
+info: GoldbachATG/Progress.lean:312:0: 18
+info: GoldbachATG/Progress.lean:313:0: 10
+info: GoldbachATG/Progress.lean:314:0: 35
+info: GoldbachATG/Progress.lean:315:0: 18
+info: GoldbachATG/Progress.lean:346:0: 19
+info: GoldbachATG/Progress.lean:347:0: 11
+info: GoldbachATG/Progress.lean:348:0: 36
+info: GoldbachATG/Progress.lean:349:0: 19
+info: GoldbachATG/Progress.lean:380:0: 20
+info: GoldbachATG/Progress.lean:381:0: 12
+info: GoldbachATG/Progress.lean:382:0: 37
+info: GoldbachATG/Progress.lean:383:0: 20
+info: GoldbachATG/Progress.lean:414:0: 21
+info: GoldbachATG/Progress.lean:415:0: 13
+info: GoldbachATG/Progress.lean:416:0: 38
+info: GoldbachATG/Progress.lean:417:0: 21
+info: GoldbachATG/Progress.lean:449:0: 22
+info: GoldbachATG/Progress.lean:450:0: 14
+info: GoldbachATG/Progress.lean:451:0: 38
+info: GoldbachATG/Progress.lean:452:0: 22
+info: GoldbachATG/Progress.lean:484:0: 23
+info: GoldbachATG/Progress.lean:485:0: 15
+info: GoldbachATG/Progress.lean:486:0: 39
+info: GoldbachATG/Progress.lean:487:0: 23
+info: GoldbachATG/Progress.lean:519:0: 24
+info: GoldbachATG/Progress.lean:520:0: 16
+info: GoldbachATG/Progress.lean:521:0: 40
+info: GoldbachATG/Progress.lean:522:0: 24
+info: GoldbachATG/Progress.lean:554:0: 25
+info: GoldbachATG/Progress.lean:555:0: 17
+info: GoldbachATG/Progress.lean:556:0: 40
+info: GoldbachATG/Progress.lean:557:0: 25
+info: GoldbachATG/Progress.lean:589:0: 26
+info: GoldbachATG/Progress.lean:590:0: 18
+info: GoldbachATG/Progress.lean:591:0: 40
+info: GoldbachATG/Progress.lean:592:0: 26
+info: GoldbachATG/Progress.lean:624:0: 27
+info: GoldbachATG/Progress.lean:625:0: 19
+info: GoldbachATG/Progress.lean:626:0: 41
+info: GoldbachATG/Progress.lean:627:0: 27
+info: GoldbachATG/Progress.lean:660:0: 28
+info: GoldbachATG/Progress.lean:661:0: 20
+info: GoldbachATG/Progress.lean:662:0: 41
+info: GoldbachATG/Progress.lean:663:0: 28
+info: GoldbachATG/Progress.lean:697:0: 29
+info: GoldbachATG/Progress.lean:698:0: 21
+info: GoldbachATG/Progress.lean:699:0: 42
+info: GoldbachATG/Progress.lean:700:0: 29
+info: GoldbachATG/Progress.lean:734:0: 30
+info: GoldbachATG/Progress.lean:735:0: 22
+info: GoldbachATG/Progress.lean:736:0: 42
+info: GoldbachATG/Progress.lean:737:0: 30
+⚠ [47/113] Replayed GoldbachATG.MotherInequality
+warning: GoldbachATG/MotherInequality.lean:113:48: Variable name `hGypos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGypos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [55/113] Replayed GoldbachATG.OmegaIncrement
+warning: GoldbachATG/OmegaIncrement.lean:106:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/OmegaIncrement.lean:155:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/OmegaIncrement.lean:203:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [93/113] Replayed Rounds.Round27
+warning: Rounds/Round27.lean:79:9: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [109/113] Building GoldbachATG.BetaBudget (646ms)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/BetaBudget.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/BetaBudget.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/BetaBudget.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/BetaBudget.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/BetaBudget.setup.json --json
+error: GoldbachATG/BetaBudget.lean:87:4: Type mismatch
+  Nat.lt_irrefl (t * gamma) (Nat.lt_of_le_of_lt hsmall hLarge)
+has type
+  False
+but is expected to have type
+  0 < KG
+error: GoldbachATG/BetaBudget.lean:165:4: Tactic `decide` proved that the proposition
+  400 * (3 + 2) = 1000 * 3
+is false
+error: GoldbachATG/BetaBudget.lean:174:47: unsolved goals
+B b q c : Nat
+hc : 0 < c
+hrel : B * (b + q) = 1000 * b
+⊢ B * (c * b) + B * (c * q) = B * (c * (b + q))
+warning: GoldbachATG/BetaBudget.lean:175:38: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_left_comm, Nat.mul_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/BetaBudget.lean:175:72: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.mul_assoc, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: GoldbachATG/BetaBudget.lean:202:4: Type mismatch
+  Nat.add_le_add_right hAKL (1000 * Dh)
+has type
+  A * KL + 1000 * Dh ≤ K + 1000 * Dh
+but is expected to have type
+  A * KL ≤ K
+error: GoldbachATG/BetaBudget.lean:209:4: Type mismatch: After simplification, term
+  h
+ has type
+  True
+but is expected to have type
+  t * gamma ≤ 999 * (t * gamma)
+error: GoldbachATG/BetaBudget.lean:231:4: Invalid dotted identifier notation: The expected type of `.qCongruenceModulus` could not be determined
+
+Hint: Using `Sym35.qCongruenceModulus would be unambiguous:
+  [apply] `Sym35.qCongruenceModulus`
+error: GoldbachATG/BetaBudget.lean:231:26: Invalid dotted identifier notation: The expected type of `.qCongruenceExponent81` could not be determined
+
+Hint: Using `Sym35.qCongruenceExponent81 would be unambiguous:
+  [apply] `Sym35.qCongruenceExponent81`
+error: GoldbachATG/BetaBudget.lean:303:30: Unknown identifier `q_collisions_distinct`
+Some required targets logged failures:
+- GoldbachATG.BetaBudget
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
