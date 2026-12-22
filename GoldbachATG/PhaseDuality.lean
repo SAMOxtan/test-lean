@@ -114,7 +114,8 @@ def coordOfAdj42 : Adj41 → Coord42
   | .effective => .macroscopicValue
   | .extensiveValue => .extensiveCount
 theorem coordOfAdj42_injective42 : ∀ a b : Adj41, coordOfAdj42 a = coordOfAdj42 b → a = b := by
-  intro a b h; cases a <;> cases b <;> decide
+  intro a b h
+  cases a <;> cases b <;> simp [coordOfAdj42] at h ⊢
 theorem coordOfAdj42_surjective42 :
     (coords42.filter (fun c => c ∈ (adjectives41.map coordOfAdj42))).length = 4 := by decide
 theorem duality_coordinate_count42 : coords42.length = adjectives41.length := by decide
@@ -294,7 +295,7 @@ def M39s_Law : Prop :=
     B * K_G ≥ gap - K - 1000 * Dh → 0 < K_G)
 theorem M39s_holds : M39s_Law :=
   ⟨M38s_holds, coords42_four, duality_coordinate_count42,
-   coordOfAdj42_surjective42, rfl, no_object_has_all_four41,
+   coordOfAdj42_surjective42, coordOfAdj42_injective42, no_object_has_all_four41,
    fun K_G B gap K Dh hgap hineq => frontier_requires_creative42 K_G B gap K Dh hgap hineq⟩
 
 inductive Law42 where
