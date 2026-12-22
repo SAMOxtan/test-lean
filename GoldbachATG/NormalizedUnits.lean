@@ -170,8 +170,8 @@ theorem surplus_alone_consistent :
   exact ⟨0, 1, 2, by decide⟩
 /-- **Theorem 25.4 (no-go)**: adding `c/P <= delta_N` makes it inconsistent. -/
 theorem surplus_alone_no_go (delta c P : Nat)
-    (hSurplus : surplus25 > thr309) (hDelta : delta = 0)
-    (hc : c > 0) (hP : P > 0) (hBridge : c ≤ delta * P) : False := by
+    (_hSurplus : surplus25 > thr309) (hDelta : delta = 0)
+    (hc : c > 0) (_hP : P > 0) (hBridge : c ≤ delta * P) : False := by
   have hz : delta * P = 0 := by rw [hDelta]; omega
   omega
 /-- The no-go is a REFUTATION of the implication, not an assumption. -/

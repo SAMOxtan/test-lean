@@ -58,7 +58,7 @@ theorem round25_M10 : M10_Law := M10_holds
 /- ---------- 25.4: Z75 no-go ---------- -/
 theorem round25_rate_no_go (hEq : A0sc * Hbig * Pbig = cRate)
     (hLower : 2 ≤ A0sc * Hbig * Pbig) : False := rate_equality_no_go hEq hLower
-theorem round25_chain_invariant : cLower ≤ pUpper := rho_invariant_chain
+theorem round25_chain_invariant : cLower ≤ NormalizedUnits.pUpper := rho_invariant_chain
 
 /- ---------- 25.5: Z76 direction correction ---------- -/
 theorem round25_shear_comm (y b tau h : Nat) :
