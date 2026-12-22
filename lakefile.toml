@@ -30,6 +30,7 @@ roots = [
   "GoldbachATG.MotherInequality",
   "GoldbachATG.SharedLink",
   "GoldbachATG.JetMeasurement",
+  "GoldbachATG.HardCore",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -52,4 +53,5 @@ roots = [
   "Rounds.Round29",
   "Rounds.Round30",
   "Rounds.Round31",
+  "Rounds.Round32",
 ]

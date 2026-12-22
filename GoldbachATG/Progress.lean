@@ -591,4 +591,39 @@ theorem progress31_chi_flat : closureNum31 status31 = closureNum30 status30 := b
 #eval closureNum31 status31
 #eval history31.length
 
+
+/- ---------- Deep Study 32: extended ledger (46 nodes) ---------- -/
+/-- Node 44 = hard-core equivalence + selector decoupled + M17/M18 + matrix;
+    node 45 = Z102 open. Study #32, history entry #27. -/
+def claims32 : List Claim := List.range 46
+
+def status32 : Claim → Bool :=
+  fun c => c == 0 || c == 1 || c == 2 || c == 12 || c == 16 || c == 18 ||
+    c == 20 || c == 22 || c == 24 || c == 26 || c == 28 || c == 30 ||
+    c == 32 || c == 34 || c == 36 || c == 38 || c == 40 || c == 42 || c == 44
+
+def frontierSize32 (s : Claim → Bool) : Nat :=
+  (claims32.filter (fun c => !(s c))).length
+def provedCount32 (s : Claim → Bool) : Nat :=
+  (claims32.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum32 (s : Claim → Bool) : Nat := 100 * provedCount32 s / claims32.length
+
+def history32 : List (Nat × Nat) := history31 ++ [(19,27)]
+
+theorem progress32_frontier : frontierSize32 status32 = 27 := by decide
+theorem progress32_proved : provedCount32 status32 = 19 := by decide
+theorem progress32_closure : closureNum32 status32 = 41 := by decide
+theorem progress32_history : history32.length = 27 := by decide
+theorem progress32_partition : provedCount32 status32 + frontierSize32 status32 = claims32.length := by
+  decide
+theorem progress32_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress32_chi_rises : closureNum32 status32 = closureNum31 status31 + 1 := by decide
+
+#eval frontierSize32 status32
+#eval provedCount32 status32
+#eval closureNum32 status32
+#eval history32.length
+
 end GoldbachATG.Progress
