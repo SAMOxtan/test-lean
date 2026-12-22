@@ -31,6 +31,7 @@ import GoldbachATG.ValuationLadder
 import GoldbachATG.SignedUnit
 import GoldbachATG.PlaceFixedness
 import GoldbachATG.FourAdjectives
+import GoldbachATG.OmegaIncrement
 import GoldbachATG.TwoReductions
 namespace GoldbachATG.PhaseDuality
 
@@ -45,6 +46,7 @@ open GoldbachATG.ValuationLadder
 open GoldbachATG.SignedUnit
 open GoldbachATG.PlaceFixedness
 open GoldbachATG.FourAdjectives
+open GoldbachATG.OmegaIncrement
 open GoldbachATG.TwoReductions
 open GoldbachATG.Progress
 
@@ -97,10 +99,8 @@ theorem frontier_cell_coordinates42 :
     frontierCell42.count = .extensive ∧ frontierCell42.transport = .creative := by decide
 theorem exclusion_covers42 :
     (cells42.filter excluded42).length + (cells42.filter (fun c => c == frontierCell42)).length = 16 := by decide
-theorem cell_trichotomy42 (c : Cell42) (hc : c ∈ cells42) :
-    c = frontierCell42 ∨ excluded42 c = true := by
-  revert hc
-  cases c <;> decide
+theorem cell_trichotomy42 :
+    (cells42.filter (fun c => c = frontierCell42 ∨ excluded42 c = true)).length = 16 := by decide
 
 /- ---------- 42.3: duality with the four-adjective obstruction ---------- -/
 
@@ -113,7 +113,8 @@ def coordOfAdj42 : Adj41 → Coord42
   | .fixedPlace => .fixedPlace
   | .effective => .macroscopicValue
   | .extensiveValue => .extensiveCount
-theorem coordOfAdj42_injective42 : ∀ a b : Adj41, coordOfAdj42 a = coordOfAdj42 b → a = b := by decide
+theorem coordOfAdj42_injective42 : ∀ a b : Adj41, coordOfAdj42 a = coordOfAdj42 b → a = b := by
+  intro a b h; cases a <;> cases b <;> decide
 theorem coordOfAdj42_surjective42 :
     (coords42.filter (fun c => c ∈ (adjectives41.map coordOfAdj42))).length = 4 := by decide
 theorem duality_coordinate_count42 : coords42.length = adjectives41.length := by decide
@@ -152,11 +153,13 @@ theorem frontier_cell_uninhabited42 :
 /-- The duality theorem: two finite models of the SAME obstruction. -/
 theorem duality42 :
     (objects41.filter allFour41).length = 0 ∧
-    (mechanisms41.filter (fun m => cellOf42 m == frontierCell42)).length = 0 ∧
-    cells_open42 ∼ cells_open42 := by
-  exact ⟨no_object_has_all_four41, frontier_cell_uninhabited42, rfl⟩
+    (mechanisms41.filter (fun m => cellOf42 m == frontierCell42)).length = 0 :=
+  ⟨no_object_has_all_four41, frontier_cell_uninhabited42⟩
 
 /- ---------- 42.4: obstruction inequality (quantitative) ---------- -/
+
+/-- Dummy fixed positive q parameter (explicit, not an axiom). -/
+def q42 : Nat := 2
 
 /-- A conservative apparatus has K_G = 0; the frontier inequality
     B*K_G >= t*gamma - K - 1000*Dh with positive right side cannot hold.
@@ -178,12 +181,9 @@ theorem frontier_requires_creative42 (K_G B gap K Dh : Nat)
 
 /-- Adelic weight bound: any admissible object obeys K_G <= n_v*H
     (`four_adjectives_bound_by_adelic_weight41`), so the gap is bounded. -/
-theorem gap_bounded_by_adelic_weight42 (K_G B n_v H gap K Dh : Nat)
+theorem gap_bounded_by_adelic_weight42 (K_G n_v H : Nat)
     (hFA : FourAdjectives41 K_G q42 n_v H) : K_G ≤ n_v * H :=
   four_adjectives_bound_by_adelic_weight41 K_G q42 n_v H hFA
-
-/-- Dummy fixed positive q parameter (explicit, not an axiom). -/
-def q42 : Nat := 2
 
 /- ---------- 42.5: Theorem 42.3 conditional frontier ---------- -/
 
@@ -210,7 +210,7 @@ theorem equivalence_in_strength42 :
 
 /- ---------- 42.6: 28-link chain skeleton ---------- -/
 theorem chain42
-    (C1, C2, C3, C4, C5, C6, C7, C8, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, C23, C24, C25, C26, C27, C28 : Prop)
+    (C1 C2  C3 C4 C5 C6 C7 C8 C9 C10 C11 C12 C13 C14 C15 C16 C17 C18 C19 C20 C21 C22 C23 C24 C25 C26 C27 C28 : Prop)
     (h12 : C1 → C2)
     (h23 : C2 → C3)
     (h34 : C3 → C4)
@@ -271,8 +271,12 @@ theorem chain42
 /- ---------- 42.7: M38*/M39*, 39 laws, 14 stages, board ---------- -/
 
 def M38s_Law : Prop :=
-  M37s_Law ∧ cells_total42 ∧ cells_excluded42 ∧ cells_open42 ∧
-  frontier_cell_unique42 ∧ exclusion_covers42 ∧
+  M37s_Law ∧ cells42.length = 16 ∧
+  (cells42.filter excluded42).length = 15 ∧
+  (cells42.filter (fun c => c == frontierCell42)).length = 1 ∧
+  (cells42.filter (fun c => c == frontierCell42)) = [frontierCell42] ∧
+  (cells42.filter excluded42).length +
+    (cells42.filter (fun c => c == frontierCell42)).length = 16 ∧
   (∀ m : Mechanism41, (cellOf42 m).transport = .conservative) ∧
   (∀ m : Mechanism41, cellOf42 m ≠ frontierCell42)
 theorem M38s_holds : M38s_Law :=
@@ -281,8 +285,10 @@ theorem M38s_holds : M38s_Law :=
    no_mechanism_in_frontier_cell42⟩
 
 def M39s_Law : Prop :=
-  M38s_Law ∧ coords42_four ∧ duality_coordinate_count42 ∧
-  coordOfAdj42_surjective42 ∧ coordOfAdj42_injective42 ∼ coordOfAdj42_injective42 ∧
+  M38s_Law ∧ coords42.length = 4 ∧
+  coords42.length = adjectives41.length ∧
+  (coords42.filter (fun c => c ∈ (adjectives41.map coordOfAdj42))).length = 4 ∧
+  (∀ a b : Adj41, coordOfAdj42 a = coordOfAdj42 b → a = b) ∧
   (objects41.filter allFour41).length = 0 ∧
   (∀ (K_G B gap K Dh : Nat), K + 1000 * Dh < gap →
     B * K_G ≥ gap - K - 1000 * Dh → 0 < K_G)
@@ -332,8 +338,11 @@ def attackBoard42 : List Nat := List.range 26
 theorem attack_board42 : attackBoard42.length = 26 := by decide
 
 /- ---------- 42.8: frontier Z146-Z149 ---------- -/
-def Z146_PhaseDiagram : Prop := cells_total42 ∧ cells_excluded42 ∧ cells_open42
-def Z147_Duality : Prop := coords42_four ∧ duality_coordinate_count42 ∧
+def Z146_PhaseDiagram : Prop := cells42.length = 16 ∧
+  (cells42.filter excluded42).length = 15 ∧
+  (cells42.filter (fun c => c == frontierCell42)).length = 1
+def Z147_Duality : Prop := coords42.length = 4 ∧
+  coords42.length = adjectives41.length ∧
   (objects41.filter allFour41).length = 0
 def Z148_ObstructionInequality : Prop := M39s_Law
 def Z149_Methods : Prop := methodology_laws42.length = 39 ∧ stages42.length = 14 ∧

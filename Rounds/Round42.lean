@@ -93,7 +93,7 @@ theorem round42_cell_uninhabited :
 theorem round42_duality :
     (objects41.filter allFour41).length = 0 ∧
     (mechanisms41.filter (fun m => cellOf42 m == frontierCell42)).length = 0 :=
-  ⟨no_object_has_all_four41, frontier_cell_uninhabited42⟩
+  duality42
 theorem round42_coords_four : coords42.length = 4 := coords42_four
 theorem round42_coord_bijection : ∀ a b : Adj41, coordOfAdj42 a = coordOfAdj42 b → a = b :=
   coordOfAdj42_injective42
@@ -112,9 +112,9 @@ theorem round42_requires_creative (K_G B gap K Dh : Nat)
     (hgap : K + 1000 * Dh < gap)
     (hineq : B * K_G ≥ gap - K - 1000 * Dh) : 0 < K_G :=
   frontier_requires_creative42 K_G B gap K Dh hgap hineq
-theorem round42_adelic_bound (K_G B n_v H gap K Dh : Nat)
+theorem round42_adelic_bound (K_G n_v H : Nat)
     (hFA : FourAdjectives41 K_G q42 n_v H) : K_G ≤ n_v * H :=
-  four_adjectives_bound_by_adelic_weight41 K_G q42 n_v H hFA
+  gap_bounded_by_adelic_weight42 K_G n_v H hFA
 
 /- ---------- 42.5: conditional frontier ---------- -/
 theorem round42_cell_occupied_false : ¬ CellOccupied42 := cell_occupied_is_false42
