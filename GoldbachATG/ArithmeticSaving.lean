@@ -116,7 +116,7 @@ theorem subdivision_invariance45 (a b c : Nat) (h : a + b = c) :
 /-- ABS 3432-3436 + Lemma 5.11's `P(L,U)=P_0`: the two triangular
     factorizations cancel the leading cost, as ABC 226 cancels `log a`. -/
 theorem triangular_cancellation45 (P P0 loga : Nat)
-    (h : P = P0) (_hcancel : loga = loga) :
+    (h : P = P0) :
     P - loga = P0 - loga := by omega
 
 /-- First explicit numerical constant on the frontier's archimedean side:
@@ -167,6 +167,12 @@ def ExplicitFrontier45 (p : FrontierParams45) : Prop :=
   p.B * (p.b + p.q) = 1000 * p.b ∧
   funded45 p < required45 p
 
+/-- Explicit decidability: the criterion is a FINITE INTEGER COMPUTATION. -/
+instance decidableExplicitFrontier45 (p : FrontierParams45) :
+    Decidable (ExplicitFrontier45 p) := by
+  unfold ExplicitFrontier45 funded45 required45
+  infer_instance
+
 /-- Witness T1 (toy values, explicitly labelled as such): zeta*4=4000=eta,
     eps*1000=4000=eta, q=2<=499*3, B=600, 600*5=3000=1000*3,
     funded=600*1*(1*4)=2400 < required=3000-100-429=2471. -/
@@ -200,9 +206,9 @@ theorem explicit_frontier_is_sufficient45 (p : FrontierParams45) (BKG : Nat)
     `B>0` and `required>0`, `K_G>0` (upgrading 35.1's qualitative claim). -/
 theorem kg_quantitative45 (B KG required : Nat)
     (hB : 0 < B) (h : required ≤ B * KG) (hr : 0 < required) : 0 < KG := by
-  by_contra hK
-  have h0 : KG = 0 := by omega
-  omega
+  by_cases hK : KG = 0
+  · omega
+  · omega
 
 /-- Explicit transfer parameter (M20: NOT an axiom). The claim that the
     probe engine's intensive saving transfers to a K_G increment is
@@ -275,7 +281,7 @@ theorem chain45_real
   have c13 : 429 ≤ dh ∧ dh ≤ cost := two_sided_delta_h45 dh cost h12 h13
   have c14 : 8588 / 2 = 4294 := slack_explicit45
   have c15 : P - loga = P0 - loga :=
-    triangular_cancellation45 P P0 loga h14 (by rfl)
+    triangular_cancellation45 P P0 loga h14
   have c16 : 4 * saving = eta * Hi := h15
   have c17 : 4 * saving = eta * Hi := min_over_places_intensive45 saving eta Hi c16
   have c18 : cap = 3 * 1 * Hi := probe_norm_cap45 1 Hi cap h17
