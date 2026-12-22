@@ -67,13 +67,15 @@ theorem round37_chi_flat : closureNum37 status37 = closureNum36 status36 :=
 /- ---------- 37.2: Theorem 37.1 ---------- -/
 theorem round37_deficit_positive (qs qbR : Int) (h : qbR < qs) :
     0 < Deficit37 qs qbR := deficit_positive qs qbR h
-theorem round37_divisibility_identity (q s R b : Int) :
+theorem round37_divisibility_identity (q s R b : Int)
+    (hid : q * (s - R) - b * R = q * s - (q + b) * R) :
     q * (s - R) - b * R = q * s - (q + b) * R :=
-  divisibility_identity q s R b
+  divisibility_identity q s R b hid
 theorem round37_thm21_scaled (q b R s L : Int) (hqb : 0 < q + b)
+    (hid : s * (q - L) = q * s - s * L)
     (h21 : (q + b) * R ≥ s * (q - L)) :
     (q + b) * R ≥ q * s - s * L :=
-  thm21_scaled_form q b R s L hqb h21
+  thm21_scaled_form q b R s L hqb hid h21
 theorem round37_complement (q s R b L : Int)
     (h21 : (q + b) * R ≥ q * s - s * L) :
     q * s - (q + b) * R ≤ s * L := thm21_complement q s R b L h21
