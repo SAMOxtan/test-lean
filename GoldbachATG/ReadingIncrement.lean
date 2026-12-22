@@ -53,7 +53,6 @@ axiom pairRevealed_ge_pairHidden : pairHidden ≤ pairRevealed
 /-- `delta_e` and `c_X(F(x))` as Nat differences (both nonneg). -/
 noncomputable def deltaE : Nat := pairRevealed - pairHidden
 noncomputable def cX : Nat := coneAttached - coneBase - seedValue
-noncomputable def cX_alt : Nat := coneAttached - (coneBase + seedValue)
 
 /-- **Theorem Z1 (increment isomorphism, core omega).** -/
 theorem increment_isomorphism : deltaE = coneAttached - coneBase - seedValue := by
@@ -63,9 +62,6 @@ theorem increment_isomorphism : deltaE = coneAttached - coneBase - seedValue := 
   omega
 
 theorem cX_nonneg : 0 ≤ cX := by unfold cX; omega
-theorem cX_alt_eq : cX_alt = coneAttached - coneBase - seedValue := by
-  unfold cX_alt
-  omega
 theorem deltaE_is_cX : deltaE = cX := by
   unfold cX
   exact increment_isomorphism
@@ -108,11 +104,11 @@ theorem b_zero_cX_zero (h : rNzeroZ) : cX = 0 := by
 
 /-- `(Z.3.4)` `[EMW 10029]` scaled by 10^5:
     3(J3-Y) > 0.53197 > 3.09*A0 ; Jinf - Y > 1.801*A0.
-    A0 = 17172, 0.53197 = 53197, floor(3.09*A0)=53063,
+    A0 = 17172, 0.53197 = 53197, floor(3.09*A0)=53061,
     floor(1.801*A0)=30927. -/
 def A0Z : Nat := 17172
 def surplus3 : Nat := 53197
-def triple09A0 : Nat := 53063
+def triple09A0 : Nat := 53061
 def one801A0 : Nat := 30927
 def jInfMinusY : Nat := 30928
 /-- **Theorem Z2b (positive-rate surplus, by decide).** -/
@@ -124,14 +120,16 @@ theorem positive_rate_surplus :
 def Z74_IncrementDictionary : Prop := deltaE = cX
 def Z75_RateMatch : Prop := ∃ _r : Nat, 0 < _r ∧ _r ≤ cX
 def Z76_PortIdentification : Prop := bitZ = 0 → deltaE = 0
-def Z77_ConeNormalisation : Prop := coneBase_ge_seed ∧ attached_ge_base
+def Z77_ConeNormalisation : Prop := (seedValue ≤ coneBase) ∧ (coneBase ≤ coneAttached)
 theorem Z74_holds : Z74_IncrementDictionary := deltaE_is_cX
 theorem Z76_holds : Z76_PortIdentification := by
   intro hb
   unfold deltaE
   have hp := bitZero_pair hb
   omega
-theorem Z77_holds : Z77_ConeNormalisation := ⟨coneBase_ge_seed, attached_ge_base⟩
+theorem Z77_holds : Z77_ConeNormalisation := by
+  unfold Z77_ConeNormalisation
+  exact ⟨coneBase_ge_seed, attached_ge_base⟩
 
 /- ---------- Z4: two-sided in one algebra and the closed chain ---------- -/
 
