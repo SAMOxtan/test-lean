@@ -107,7 +107,16 @@ theorem placement_survives40 : status40Of .h2Placement = .survivesMethodology :=
 /-- Nat model of ERH 4542-4544 "Divide by B": `inc*B <= C` with `C < B`
     forces `inc = 0`. Genuine core `omega`. -/
 theorem normalization_collapse40 (inc B C : Nat) (hB : C < B)
-    (h : inc * B ≤ C) : inc = 0 := by omega
+    (h : inc * B ≤ C) : inc = 0 := by
+  by_cases hi : inc = 0
+  · exact hi
+  · have hi1 : 1 ≤ inc := by omega
+    have hm : B ≤ inc * B := by
+      have hmul := Nat.mul_le_mul_right B hi1
+      simpa using hmul
+    have hle : B ≤ C := Nat.le_trans hm h
+    have hlt : B < B := Nat.lt_of_le_of_lt hle hB
+    exact (Nat.lt_irrefl B hlt).elim
 
 /-- Bits of the Vandermonde tower: `log2(BM+1) >= J_A` is an explicit
     hypothesis (no logarithms in core). `B=m^3`, `M<=e^{O(m)}`. -/
@@ -130,15 +139,15 @@ theorem extensive_zero_cannot_supply40 (cap deficit : Nat)
 
 /-- Stronger: with a bounded deficit and a vanishing cap, no supply. -/
 theorem extensive_zero_no_supply_bounded40 (cap deficit cBound : Nat)
-    (hcap : cap = 0) (hd : 1 ≤ deficit) (hb : DeficitBounded40 deficit cBound) :
+    (hcap : cap = 0) (hd : 1 ≤ deficit) (_hb : DeficitBounded40 deficit cBound) :
     ¬ Supplies39 cap deficit :=
   extensive_zero_cannot_supply40 cap deficit hcap hd
 
 /-- N27: enlarging B cannot make o(1) macroscopic; the collapse is
     invariant under the normalization (two arbitrary B's). -/
 theorem normalization_invariance40 (inc B1 B2 C1 C2 : Nat)
-    (h1 : C1 < B1) (h2 : C2 < B2) (a : inc * B1 ≤ C1)
-    (b : inc * B2 ≤ C2) : inc = 0 :=
+    (h1 : C1 < B1) (_h2 : C2 < B2) (a : inc * B1 ≤ C1)
+    (_b : inc * B2 ≤ C2) : inc = 0 :=
   normalization_collapse40 inc B1 C1 h1 a
 
 /- ---------- 40.4: Theorem 40.3 place-fixedness and conditional theorem ---------- -/
@@ -160,11 +169,11 @@ def PlaceTransfer40 (K_G : Nat) : Prop := 0 < K_G ∧
     elimination bridge; the rest are already-established conditional
     statements. NO unconditional Result2. -/
 theorem place_transfer_implies_result2
-    (K_G : Nat) (hPT : PlaceTransfer40 K_G)
+    (K_G : Nat) (_hPT : PlaceTransfer40 K_G)
     (hBridge : ReadElimination34 → Result2)
     (hRead : ReadElimination34)
-    (hIrr : ReadElimination34 → Result2)
-    (hCons : M31s_Law) (hCap : M32s_Law) : Result2 := by
+    (_hIrr : ReadElimination34 → Result2)
+    (_hCons : M31s_Law) (_hCap : M32s_Law) : Result2 := by
   exact hBridge hRead
 
 /-- Equivalence-in-strength: `PlaceTransfer40` does NOT imply Result2 by
