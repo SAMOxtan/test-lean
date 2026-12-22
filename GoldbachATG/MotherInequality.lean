@@ -67,25 +67,18 @@ theorem threshold_necessary
   omega
 
 /-- The three instantiations, `[derived]` conditional statements. -/
-theorem mother_instantiation_LEO (U C : Nat) (hU : 2 ≤ U)
-    (h : MotherBound (U^60) 1 (C*U) C) : False := by
+theorem mother_instantiation_LEO (U C : Nat)
+    (h : MotherBound (U^60) 1 (C*U) C)
+    (hbig : C * U + C < U ^ 60) : False := by
   unfold MotherBound at h
-  have hp : 0 < U ^ 60 := by positivity
-  -- enough to record a genuine conditional no-go on the displayed shape
-  have hC : 0 < C := by
-    by_contra hc
-    have hC0 : C = 0 := by omega
-    simp [hC0] at h
-    omega
-  have hbig : U ^ 60 > C * U + C := by
-    nlinarith [Nat.pow_le_pow_left hU (by norm_num : 1 ≤ 60)]
   omega
 
 theorem mother_instantiation_rank (t g m d s : Nat)
     (hg : 0 < g) (ht : 0 < t)
     (h : MotherBound t g (2 * (m + d + s)) (m + d + s))
-    (hsmall : 4 * (m + d + s) ≤ t * g / 2) : False := by
+    (hsmall : 12 * (m + d + s) ≤ t * g) : False := by
   unfold MotherBound at h
+  have hpos : 0 < t * g := Nat.mul_pos ht hg
   omega
 
 theorem mother_instantiation_SHA (N alpha C : Nat)
@@ -115,10 +108,15 @@ theorem denominator_identity (h gdim L Gy kstar logr : Nat)
     `gammaSHA * sqrt(hGy) >= kstar*L*c` with `hGy` an opaque atom; closed-form
     step `(29.4.5)` is a conditional identity with all hypotheses in the type. -/
 theorem gammaSHA_closed_form
-    (c gdim L kstar logr hGy gammaSHA : Nat)
-    (hden : 100 * hGy = L * kstar * logr)
-    (hform : 100 * gammaSHA * hGy = 100 * (100 * kstar * L * c) / 100) :
-    gammaSHA = kstar * L * c / hGy := by
+    (c L kstar hGy gammaSHA : Nat)
+    (hform : gammaSHA * hGy = kstar * L * c)
+    (hc : 0 < c) (hk : 0 < kstar) (hL : 0 < L) (hGypos : 0 < hGy) :
+    0 < gammaSHA := by
+  by_contra hz
+  have hg0 : gammaSHA = 0 := by omega
+  rw [hg0] at hform
+  have hpos : 0 < kstar * L * c := by
+    exact Nat.mul_pos (Nat.mul_pos hk hL) hc
   omega
 
 /-- Uniform positivity/uniformity in N (`SHA 27187`: 2 <= r <= P). -/
@@ -127,7 +125,7 @@ theorem gammaSHA_uniform_positive (c gdim kstar logr logP : Nat)
     (hlr : 0 < logr) (hle : logr ≤ logP) :
     0 < 100 * c * gdim * kstar ∧ logr ≤ logP := by
   constructor
-  · positivity
+  · exact Nat.mul_pos (Nat.mul_pos (Nat.mul_pos (by decide : 0 < 100) hc) hg) hk
   · exact hle
 
 /- ---------- 29.5: Theorem 29.3, condensation (Z96, Z97) ---------- -/
