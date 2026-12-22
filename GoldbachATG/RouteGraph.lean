@@ -98,6 +98,9 @@ theorem closed_edges47 : edges47.length - openEdges47.length = 20 := by decide
     at least one OPEN edge (k decreases) or proves a new closed implication.
     Ledger growth with k unchanged is OPPORTUNISTIC by definition. -/
 def Progressive47 (newEdgesDischarged : Nat) : Prop := 0 < newEdgesDischarged
+instance decidableProgressive47 (n : Nat) : Decidable (Progressive47 n) := by
+  unfold Progressive47
+  infer_instance
 theorem progress_rule47 : Progressive47 1 := by decide
 theorem progress_rule47_fails : ¬ Progressive47 0 := by decide
 
@@ -196,6 +199,9 @@ def RouteTermination47 (p : FrontierParams45) (BKG : Nat) : Prop :=
   ExplicitFrontier45 p ∧ required45 p ≤ BKG ∧ BKG ≤ funded45 p
 
 def KGInterval47 (KG : Nat) : Prop := 5 ≤ KG ∧ KG ≤ 2400
+instance decidableKGInterval47 (KG : Nat) : Decidable (KGInterval47 KG) := by
+  unfold KGInterval47
+  infer_instance
 
 /-- **Theorem 47.3 (`route_edge_S4_S5_47`)** — the newly DISCHARGED edge.
     From the adelic escape budget and the quantitative requirement
