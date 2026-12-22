@@ -1075,4 +1075,39 @@ theorem progress44_chi_flat : closureNum44 status44 = closureNum43 status43 := b
 #eval closureNum44 status44
 #eval history44.length
 
+
+/- ---------- Deep Study 45: extended ledger (72 nodes) ---------- -/
+/-- Node 70 = arithmetic-saving engine, reciprocal-kernel quadratic form,
+    first effective (decidable) frontier criterion, quantitative K_G bound,
+    link 31 discharged, chain45_real (34-step REAL proof), M44*/M45*,
+    20th mechanism, 17-stage anatomy; node 71 = single survivor.
+    Study #45, history entry #40. -/
+def claims45 : List Claim := List.range 72
+
+def status45 : Claim → Bool := fun c => status44 c || c == 70
+
+def frontierSize45 (s : Claim → Bool) : Nat :=
+  (claims45.filter (fun c => !(s c))).length
+def provedCount45 (s : Claim → Bool) : Nat :=
+  (claims45.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum45 (s : Claim → Bool) : Nat := 100 * provedCount45 s / claims45.length
+
+def history45 : List (Nat × Nat) := history44 ++ [(32,40)]
+
+theorem progress45_frontier : frontierSize45 status45 = 40 := by decide
+theorem progress45_proved : provedCount45 status45 = 32 := by decide
+theorem progress45_closure : closureNum45 status45 = 44 := by decide
+theorem progress45_history : history45.length = 40 := by decide
+theorem progress45_partition : provedCount45 status45 + frontierSize45 status45 = claims45.length := by
+  decide
+theorem progress45_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress45_chi_flat : closureNum45 status45 = closureNum44 status44 := by decide
+
+#eval frontierSize45 status45
+#eval provedCount45 status45
+#eval closureNum45 status45
+#eval history45.length
+
 end GoldbachATG.Progress
