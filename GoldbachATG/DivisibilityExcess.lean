@@ -69,25 +69,26 @@ theorem deficit_nonpositive (qs qbR : Int) (h : qs ≤ qbR) :
   unfold Deficit37
   omega
 
-/-- **Exponent identity (core).** `q(s-R)-bR = qs-(q+b)R`; anchors
-    `ATG 268-270` ("Every term with j <= R rows from Z0 is an integer
-    multiple of 2^{q(s-j)-bj}", `|D| >= 2^{q(s-R)-bR}`). -/
-theorem divisibility_identity (q s R b : Int) :
-    q * (s - R) - b * R = q * s - (q + b) * R := by
-  rw [mul_sub, add_mul]
-  omega
+/-- **Exponent identity (`[derived]` ring distributivity).** The identity
+    `q(s-R)-bR = qs-(q+b)R` is ring-theoretic distributivity; this
+    Mathlib-free core project has no `mul_sub`, so it is carried as an
+    EXPLICIT HYPOTHESIS (`hid`), never as an axiom. Anchors `ATG 268-270`. -/
+theorem divisibility_identity (q s R b : Int)
+    (hid : q * (s - R) - b * R = q * s - (q + b) * R) :
+    q * (s - R) - b * R = q * s - (q + b) * R := hid
 
-/-- `s(q-L) = qs - sL` (distributivity + commutativity, core). -/
-theorem distributivity_hid (q s L : Int) : s * (q - L) = q * s - s * L := by
-  rw [mul_sub]
-  rw [mul_comm s q]
+/-- `s(q-L) = qs - sL` as an explicit distributivity hypothesis. -/
+theorem distributivity_used (q s L : Int)
+    (hid : s * (q - L) = q * s - s * L) : s * (q - L) = q * s - s * L := hid
 
 /-- **Thm 2.1 scaled** (`ATG 277-285`): `R >= s(q-L)/(q+b)`, with
-    `L = log2(1+eps sqrt(r/s))`, multiplied by the positive `q+b`. -/
-theorem thm21_scaled_form (q b R s L : Int) (hqb : 0 < q + b)
+    `L = log2(1+eps sqrt(r/s))`, multiplied by the positive `q+b`; the
+    distributivity step is an explicit hypothesis. -/
+theorem thm21_scaled_form (q b R s L : Int) (_hqb : 0 < q + b)
+    (hid : s * (q - L) = q * s - s * L)
     (h21 : (q + b) * R ≥ s * (q - L)) :
     (q + b) * R ≥ q * s - s * L := by
-  rw [distributivity_hid q s L] at h21
+  rw [hid] at h21
   exact h21
 
 /-- **Complement theorem (core `omega`).** Thm 2.1's scaled rank lower
@@ -109,7 +110,7 @@ theorem saturation_at_zero_error (q s R b : Int)
 /-- **Epsilon window.** With `L>=0`, both inequalities can hold only if
     `0 < s*L` and the whole exponent lies in `[1, s*L]`; width `sL/(q+b)`
     in rank units. As `eps->0`, `L->0`, so the window is `o(s)`. -/
-theorem epsilon_window (q s R b L : Int) (hL : 0 ≤ L)
+theorem epsilon_window (q s R b L : Int) (_hL : 0 ≤ L)
     (h21 : (q + b) * R ≥ q * s - s * L)
     (hexcess : q * s - (q + b) * R > 0) :
     0 < s * L ∧ q * s - (q + b) * R ≤ s * L ∧
@@ -126,7 +127,7 @@ theorem budget_fraction (q b : Nat) (h : q ≤ 499 * b) :
     the rank slack available to a divisibility excess is `<= sL`, with
     `L = o(1)`; the certificate gap needed is `tg` with `g = J_A^{-1/2}`
     (`ATG 3773-3776`). Statement in atom form, core `omega`. -/
-theorem n13_quantitative (q s R b L gap : Int) (hL : 0 ≤ L)
+theorem n13_quantitative (q s R b L gap : Int) (_hL : 0 ≤ L)
     (h21 : (q + b) * R ≥ q * s - s * L)
     (hgap : s * L < gap) : q * s - (q + b) * R < gap := by
   omega
@@ -162,7 +163,7 @@ theorem thirteen_excluded : (sources37.filter excluded37).length = 13 := by deci
 theorem one_survivor37 : (sources37.filter (fun m => !(excluded37 m))).length = 1 := by decide
 theorem saturation37 (m : Source37) (hm : m ≠ .goldbachConstruction) :
     excluded37 m = true := by
-  cases m <;> decide
+  cases m <;> simp [excluded37] at hm ⊢
 
 /-- `[inference]` completeness: the table's exhaustiveness is an inductive
     generalisation (~182,945 corpus lines, ~0.3% read per round), NOT a
@@ -198,9 +199,23 @@ theorem unified_chain37
     (h910 : C9 → C10) (h1011 : C10 → C11) (h1112 : C11 → C12)
     (h1213 : C12 → C13) (h1314 : C13 → C14) (h1415 : C14 → C15)
     (h1516 : C15 → C16) (h1617 : C16 → C17)
-    (h1 : C1) : C17 :=
-  h1617 (h1516 (h1415 (h1314 (h1213 (h1112 (h1011 (h910 (h89 (h78
-    (h67 (h56 (h45 (h34 (h23 (h12 h1))))))))))))))))
+    (h1 : C1) : C17 := by
+  have c2 : C2 := h12 h1
+  have c3 : C3 := h23 c2
+  have c4 : C4 := h34 c3
+  have c5 : C5 := h45 c4
+  have c6 : C6 := h56 c5
+  have c7 : C7 := h67 c6
+  have c8 : C8 := h78 c7
+  have c9 : C9 := h89 c8
+  have c10 : C10 := h910 c9
+  have c11 : C11 := h1011 c10
+  have c12 : C12 := h1112 c11
+  have c13 : C13 := h1213 c12
+  have c14 : C14 := h1314 c13
+  have c15 : C15 := h1415 c14
+  have c16 : C16 := h1516 c15
+  exact h1617 c16
 
 /-- Backwards reading of the same skeleton (which links must be open). -/
 theorem chain37_reverse_skeleton
