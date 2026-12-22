@@ -40,8 +40,9 @@ theorem hBad_discharge (hn : ¬ BadHypothesis) : BadHypothesis → ¬ Result2 :=
 
 /-- Contrapositive of `not_result2_gives_bad`, pure core logic. -/
 theorem not_bad_implies_result2 (hn : ¬ BadHypothesis) : Result2 := by
-  by_contra hR
-  exact hn (not_result2_gives_bad hR)
+  by_cases hR : Result2
+  · exact hR
+  · exact False.elim (hn (not_result2_gives_bad hR))
 
 /-- **Theorem 33.1b.** `Z98 -> Result2` needs NO `hBad` at all. -/
 theorem z98_to_result2_needs_no_hbad (hZ : Z98_MeasurementLink) : Result2 :=
@@ -64,9 +65,10 @@ theorem hardcore_equivalence_discharged (hp : GoldbachPacking) :
 /-- Why this is NOT Result2: `GoldbachPacking` remains unproved. The
     conditional headline keeps it in the theorem type. -/
 theorem not_a_proof (hp : GoldbachPacking) : Result2 := by
-  by_contra hR
-  exact (ogp_contradiction pUpper_lt lower_all)
-    (hp (not_result2_gives_bad hR))
+  by_cases hR : Result2
+  · exact hR
+  · exact False.elim ((ogp_contradiction pUpper_lt lower_all)
+      (hp (not_result2_gives_bad hR)))
 
 /- ---------- 33.3: Theorem 33.2, the master identity ---------- -/
 
@@ -90,8 +92,9 @@ theorem master_implies_selectivity (h : OmegaIncrement) : Selectivity33 := by
   constructor
   · exact (h m).mp
   · intro hOm
-    by_contra hd
-    exact hOm ((h m).mp hd)
+    by_cases hd : delta33 m = 0
+    · exact hd
+    · exact False.elim (hOm ((h m).mp hd))
 
 /-- #4 (pairing change = mother increment) follows once the increment is
     TYPED (M17) and the same-difference discipline (M18) is supplied.
