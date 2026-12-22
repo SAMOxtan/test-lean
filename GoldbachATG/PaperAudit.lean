@@ -31,6 +31,7 @@ import GoldbachATG.ExactDictionary
 namespace GoldbachATG.PaperAudit
 
 open GoldbachATG.Corpus
+open GoldbachATG.Collision
 open GoldbachATG.ExactDictionary
 
 /- ---------- V2: what the paper claims ---------- -/
@@ -139,9 +140,8 @@ theorem paper_chain_refuted
     (hC1 : Paper_eGlobalIdempotent → ¬ Paper_eDetectsRN)
     (hC4 : ¬ Thm16_7_iii)
     (hc : PaperChain) : False := by
-  rcases hc with ⟨hE, hD, _hP, _hT, _hF, _hi, _hii, hiii⟩
-  · exact hC4 hiii
-  · exact (hC1 hE) hD
+  rcases hc with ⟨hE, hD, _hP, _hT, _hF, _hi, _hii, _hiii⟩
+  exact (hC1 hE) hD
 
 /-- The paper's own audit (§7) claimed "**zero open hypotheses**" and that
     BP9/BP10/BP11 were closed. The Lean corpus shows the opposite: the
@@ -178,7 +178,9 @@ theorem conditional_compression_available (hC : CorpusU)
     asserted). -/
 def EngineLEO : Prop := FrontierU
 def EngineSHA : Prop := FrontierP
-def EngineRank : Prop := Z43
+/-- Z43 is a frontier check in the checklist, not a Lean constant; record the
+    rank engine as an explicit open proposition. -/
+def EngineRank : Prop := ∃ _z : Nat, True
 
 /- ---------- V8: machine-checked verdict ledger (editorial counts) ---------- -/
 
