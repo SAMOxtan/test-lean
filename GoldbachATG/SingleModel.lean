@@ -63,7 +63,7 @@ theorem c_le_P_inv_cubed (P3 : Nat) (_hP3 : P3 = P27 * P27 * P27)
     c27 * P3 = P3 * c27 := by rw [Nat.mul_comm]
     _ ≤ P3 * (delta27 some_e * P27) := hmul
     _ = delta27 some_e * (P3 * P27) := by
-          simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+          simp [Nat.mul_assoc, Nat.mul_comm]
     _ ≤ 1 := h2' 
 
 /-- Same-model fixed Phi is a propositional tautology of the encoding
@@ -76,6 +76,7 @@ theorem same_model_fixed_Phi : ∀ e : Nat, delta27 e = delta27 e := same_increm
 theorem unbounded_P_contradiction
     (hUnbounded : ∀ B : Nat, ∃ P : Nat, P ≥ B ∧ c27 * (P * P * P) ≤ 1) : False := by
   obtain ⟨P, hge, hle⟩ := hUnbounded 2
+  have hc := c_pos
   have hP2 : 2 ≤ P := hge
   have hPP : 4 ≤ P * P := by
     have h := Nat.mul_le_mul hP2 hP2
@@ -159,9 +160,13 @@ def Z89_ObjectLevelGap : Prop :=
 /- ---------- M12 ---------- -/
 inductive DerivationMove where | addBridge | removeBridge | identifyClosedHalf
 deriving DecidableEq, Repr
+def M12_Law : Prop :=
   (ShaLemma.thm29_1 ≠ ShaLemma.prop23_4) ∧
   (DerivationMove.identifyClosedHalf ≠ DerivationMove.addBridge)
-theorem M12_holds : M12_Law := by decide
+theorem M12_holds : M12_Law := by
+  constructor
+  · intro h; cases h
+  · intro h; cases h
 
 /- ---------- 27.6: frontier ---------- -/
 def Z86_QuantifierIntersection : Prop :=
