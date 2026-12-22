@@ -25,6 +25,7 @@ open GoldbachATG.Progress
 open GoldbachATG.CategoryGap
 open GoldbachATG.MotherInequality
 open GoldbachATG.TwoReductions
+open GoldbachATG.TwoReductions
 
 /- ---------- 30.3: Theorem 30.1, the amplifier (Z99) ---------- -/
 
