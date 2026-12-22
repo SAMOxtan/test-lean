@@ -116,7 +116,7 @@ theorem subdivision_invariance45 (a b c : Nat) (h : a + b = c) :
 /-- ABS 3432-3436 + Lemma 5.11's `P(L,U)=P_0`: the two triangular
     factorizations cancel the leading cost, as ABC 226 cancels `log a`. -/
 theorem triangular_cancellation45 (P P0 loga : Nat)
-    (h : P = P0) (hcancel : loga = loga) :
+    (h : P = P0) (_hcancel : loga = loga) :
     P - loga = P0 - loga := by omega
 
 /-- First explicit numerical constant on the frontier's archimedean side:
@@ -138,7 +138,20 @@ theorem two_sided_delta_h45 (dh cost : Nat)
       2<=B (34.3b), B(b+q)=1000b (35.4.1), Q*(1+t)^c1 = (16.12) (ATG 4109),
       429 = 1000*Delta h lower (ABS 40). -/
 structure FrontierParams45 where
-  n B t gamma K eta zeta eps E q b Q c1 nv : Nat
+  n : Nat
+  B : Nat
+  t : Nat
+  gamma : Nat
+  K : Nat
+  eta : Nat
+  zeta : Nat
+  eps : Nat
+  E : Nat
+  q : Nat
+  b : Nat
+  Q : Nat
+  c1 : Nat
+  nv : Nat
 
 def funded45 (p : FrontierParams45) : Nat :=
   p.B * p.nv * (p.Q * (1 + p.t) ^ p.c1)
