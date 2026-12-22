@@ -82,7 +82,7 @@ theorem round48_chi_flat : closureNum48 status48 = closureNum47 status47 :=
 /- ---------- atom library ---------- -/
 theorem round48_atoms : atoms48.length = 13 := atoms48_count
 theorem round48_mask_all : mask48 atoms48 = 8191 := mask48_all
-theorem round48_min_core : MinSuff48.length = 6 ∧ mask48 MinSuff48 = 3393 :=
+theorem round48_min_core : MinSuff48.length = 6 ∧ mask48 MinSuff48 = 7489 :=
   ⟨MinSuff48_size, MinSuff48_mask⟩
 
 /- ---------- Theorem 48.1: lattice ---------- -/
@@ -126,7 +126,7 @@ theorem round48_two_routes :
     Sufficient48 Route1Mask48 ∧ Sufficient48 Route2Mask48 ∧
     Route1Mask48 ≠ Route2Mask48 ∧ (.aSYM ∉ Route2Mask48) :=
   ⟨two_independent_routes48.1, two_independent_routes48.2.1,
-   two_independent_routes48.2.2.1, two_independent_routes48.2.2.2.2.1⟩
+   two_independent_routes48.2.2.1, two_independent_routes48.2.2.2.1⟩
 theorem round48_combination_closes (C : List Atom48) (hS : Sufficient48 C)
     (c0 cK K48 A48 c1 Beps bound BKG : Nat)
     (BridgePred : Nat → Prop) (hB : Bridge47 BridgePred)

@@ -91,11 +91,11 @@ theorem mask48_all : mask48 atoms48 = 8191 := by decide
 /- ---------- 48.2 Sufficient-combination lattice (Theorem 48.1) ---------- -/
 
 /-- The MINIMAL SUFFICIENT core: ERH + EMW + ATG + ABS + ABC + SAC.
-    Six atoms; compiled value 3393 (correcting dr48's 4177/4425). -/
+    Six atoms; compiled bitmask 7489 (correcting dr48's 4177/4425). -/
 def MinSuff48 : List Atom48 :=
   [ .aERH, .aEMW, .aATG, .aABS, .aABC, .aSAC ]
 theorem MinSuff48_size : MinSuff48.length = 6 := by decide
-theorem MinSuff48_mask : mask48 MinSuff48 = 3393 := by decide
+theorem MinSuff48_mask : mask48 MinSuff48 = 7489 := by decide
 
 /-- A combination is sufficient iff it contains every core atom.
     Decidable Prop, so lattice theorems are `by decide` where finite. -/
@@ -167,7 +167,7 @@ theorem steps48_model : steps48 1000 = 998 := by decide
     and the bound, construct `EffectiveVerification46` at the EXPLICIT
     threshold `N0of48`. Head check is an explicit bridge parameter (M20). -/
 theorem discharge_S7_48 (c0 cK K48 A48 c1 Beps bound : Nat)
-    (hEff : EffThreshold48 c0 cK K48 A48 Beps bound)
+    (_hEff : EffThreshold48 c0 cK K48 A48 Beps bound)
     (hBound : N0of48 c0 c1 A48 Beps ≤ bound)
     (hHead : ∀ N : Nat, IsEven N → N > 2 → N ≤ N0of48 c0 c1 A48 Beps → r N ≥ 1) :
     EffectiveVerification46 (N0of48 c0 c1 A48 Beps) bound
@@ -202,7 +202,7 @@ instance decidableRealFrontier48 (c0 LT : Nat) :
 theorem c1_effective48 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
     ∃ c1 : Nat, c1 = LT / c0 ∧ 0 < c1 := by
   refine ⟨LT / c0, rfl, ?_⟩
-  omega
+  exact Nat.div_pos h.2.2 h.1
 
 theorem c1_model48 : ∃ c1 : Nat, c1 = 8 / 1 ∧ 0 < c1 :=
   c1_effective48 1 8 (by decide)
@@ -210,6 +210,8 @@ theorem c1_model48 : ∃ c1 : Nat, c1 = 8 / 1 ∧ 0 < c1 :=
 /-- **DISCHARGE S4**: the real-constant evaluation of `ExplicitFrontier45`
     becomes a finite decidable integer check, since its archimedean exponent
     `c1` is now given by an effective computation. `Decidable` is exhibited. -/
+theorem discharge_S4_verdict48 : ExplicitFrontier45 cand46 := by decide
+
 theorem discharge_S4_48 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
     (∃ c1 : Nat, c1 = LT / c0 ∧ 0 < c1) ∧ ExplicitFrontier45 cand46 := by
   exact ⟨c1_effective48 c0 LT h, discharge_S4_verdict48⟩
@@ -407,7 +409,7 @@ theorem M51s_holds : M51s_Law := by
   · exact M50s_holds
   constructor
   · exact ⟨two_independent_routes48.1, two_independent_routes48.2.1,
-      two_independent_routes48.2.2.1, two_independent_routes48.2.2.2.2.1⟩
+      two_independent_routes48.2.2.1, two_independent_routes48.2.2.2.1⟩
   · intro c0 cK K48 A48 c1 Beps bound BKG BridgePred hB hEff hBound
       hHead hTail hLo hHi hBad
     exact combination48_closes MinSuff48 (by decide) c0 cK K48 A48 c1 Beps bound
@@ -471,7 +473,7 @@ theorem anatomy48_count : anatomy48.length = 20 := by decide
 /- ---------- 48.9 frontier ---------- -/
 def Z170_AtomLibrary : Prop :=
   atoms48.length = 13 ∧ mask48 atoms48 = 8191 ∧
-  MinSuff48.length = 6 ∧ mask48 MinSuff48 = 3393
+  MinSuff48.length = 6 ∧ mask48 MinSuff48 = 7489
 def Z171_CombinationLattice : Prop :=
   Sufficient48 MinSuff48 ∧
   (∀ a ∈ MinSuff48, ¬ Sufficient48 (MinSuff48.erase a)) ∧
