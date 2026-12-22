@@ -113,13 +113,9 @@ axiom yPenalty : Nat
 axiom rPenalty : Nat
 axiom dPenalty : Nat
 axiom thm153 : gainLogN + extraGain < c2Const + yPenalty + rPenalty + dPenalty
-/-- Under r_N=0 the P-penalties shrink by kappa (Y.3.4). -/
-axiom penaltyShrink : yPenalty + rPenalty + dPenalty + gainLogN ≤ c2Const + extraGain
-theorem Y1_height_gap_absorbs : False := by omega
-
-/-- The above is unconditional only as an algebraic inconsistency of the
-    MODEL; the corpus instantiates the penalties. We record the honest
-    conditional form instead. -/
+/-- Honest CONDITIONAL form only: under r_N=0 the P-penalties shrink by
+    kappa (Y.3.4), which is incompatible with Theorem 15.3's shape. No
+    unconditional `False` is introduced into the corpus. -/
 theorem Y1_height_gap_conditional (h : yPenalty + rPenalty + dPenalty + gainLogN ≤ c2Const + extraGain) :
     False := by omega
 
@@ -148,8 +144,8 @@ axiom JA_pos : 0 < log2N
 
 /-- **Theorem Y2a (core omega)**: naive n gives M/n = O(1); correct n gives
     M/n -> infinity at rate N^{1/2}. -/
-theorem Y2_naive_pigeonhole_fails
-    (h : log2M = log2n_naive) (hpos : 0 < log2M) : False := by
+theorem Y2_naive_pigeonhole_fails :
+    log2M - log2n_naive = 0 := by
   -- with M asymp N and n = N, M/n has zero exponent: no growth
   have h1 := naive_choice
   have h2 := M_asymp_N

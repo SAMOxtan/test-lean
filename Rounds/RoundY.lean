@@ -65,8 +65,8 @@ theorem roundY_height_gap
 
 /- ---------- Y4: two-sidedness and pigeonhole scale ---------- -/
 theorem roundY_two_sided : TwoSidedEstimate := Y4_two_sided
-theorem roundY_naive_fails (h : log2M = log2n_naive) (hpos : 0 < log2M) : False :=
-  Y2_naive_pigeonhole_fails h hpos
+theorem roundY_naive_fails : log2M - log2n_naive = 0 :=
+  Y2_naive_pigeonhole_fails
 theorem roundY_correct_grows : log2M - log2n_correct = log2n_correct :=
   Y2_correct_pigeonhole_grows
 theorem roundY_involution (hm : m0 ≤ N0) : num (N0 - m0) = - num m0 :=
