@@ -27,6 +27,7 @@ roots = [
   "GoldbachATG.EntropyUnits",
   "GoldbachATG.SingleModel",
   "GoldbachATG.CategoryGap",
+  "GoldbachATG.MotherInequality",
   "Rounds.RoundL",
   "Rounds.RoundM",
   "Rounds.RoundN",
@@ -46,4 +47,5 @@ roots = [
   "Rounds.Round26",
   "Rounds.Round27",
   "Rounds.Round28",
+  "Rounds.Round29",
 ]
