@@ -343,7 +343,7 @@ theorem listMax_bound79 (u : Nat) (l : List Nat)
       have ht : forall a, a ∈ t -> a <= u := by
         intro a ha
         exact h a (by simp [ha])
-      exact max_le hb (ih ht)
+      exact Nat.max_le hb (ih ht)
 
 /-- **REAL compiled theorem.** "Size bounds uniform over all
     certificates in one application" is a FINITE conjunction
