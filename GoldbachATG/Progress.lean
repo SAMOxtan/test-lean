@@ -2099,4 +2099,40 @@ theorem progress79_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum79 status79
 #eval history79.length
 
+/- ---------- Deep Study 80: extended ledger (118 nodes) ---------- -/
+/-- Node 116 = THE PROOF-OBLIGATION DAG OF THE VARYING-FAMILY
+    TRANSFER, AND FRONTIER MINIMALITY. The proof of Thm 16.7
+    (ATG:4080-4170) is compiled as a 12-node acyclic dependency
+    graph with 17 forward edges, each anchored to a printed
+    cross-reference; reachIter80 (12-round transitive closure)
+    shows every node reachable from node 0 (ParameterSpace,
+    ATG:4017/4033/4063). A GENUINE real induction theorem
+    flip_resolves_of_only_gap80 proves flipping a single false
+    flag resolves any such list; unresolved_count80 = 1 and the
+    gap is node 0. So himpl is NOT an opaque implication but a
+    12-node proof with exactly ONE frontier node; this LOCATES
+    G1's remaining core (varying-family parameter-space
+    uniformization), coherent with Studies 67-68's quantifier
+    mismatch. HONEST: himpl NOT proved; node 0 NOT discharged;
+    the DAG is a compiled MODEL of dependencies, NOT analytic
+    statements; U67 OPEN; GAP69 OPEN; k=5. -/
+def claims80 : List Claim := List.range 118
+def status80 : Claim -> Bool := fun c => status79 c || c == 116
+def frontierSize80 (s : Claim -> Bool) : Nat := (claims80.filter (fun c => !(s c))).length
+def provedCount80 (s : Claim -> Bool) : Nat := (claims80.filter (fun c => s c)).length
+def closureNum80 (s : Claim -> Bool) : Nat := 100 * provedCount80 s / claims80.length
+def history80 : List (Nat × Nat) := history79 ++ [(67,75)]
+theorem progress80_frontier : frontierSize80 status80 = 51 := by decide
+theorem progress80_proved : provedCount80 status80 = 67 := by decide
+theorem progress80_closure : closureNum80 status80 = 56 := by decide
+theorem progress80_history : history80.length = 75 := by decide
+theorem progress80_partition : provedCount80 status80 + frontierSize80 status80 = claims80.length := by decide
+theorem progress80_closure_flat : closureNum79 status79 = closureNum80 status80 := by decide
+theorem progress80_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress79_dmin
+#eval frontierSize80 status80
+#eval provedCount80 status80
+#eval closureNum80 status80
+#eval history80.length
+
 end GoldbachATG.Progress
