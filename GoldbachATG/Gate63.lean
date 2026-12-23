@@ -395,8 +395,12 @@ def lemma17Hyp63 (x : Inputs63) : Prop :=
     Explicit counterexample witness: `F1_counterexample63`. -/
 def F1_counterexample63 : Inputs63 :=
   { maskIncrement := 0, repairRank := 2, cap := 1 }
-theorem F1_counterexample_is_zero63 : zeroIncrement63 F1_counterexample63 := by decide
-theorem F1_counterexample_breaks_repair63 : ¬ repairOK63 F1_counterexample63 := by decide
+theorem F1_counterexample_is_zero63 : zeroIncrement63 F1_counterexample63 := by
+  unfold zeroIncrement63 F1_counterexample63
+  decide
+theorem F1_counterexample_breaks_repair63 : ¬ repairOK63 F1_counterexample63 := by
+  unfold repairOK63 F1_counterexample63
+  decide
 theorem F1_not_implied63 : ¬ (∀ x : Inputs63, zeroIncrement63 x → repairOK63 x) := by
   intro h
   have hr : repairOK63 F1_counterexample63 := h F1_counterexample63 F1_counterexample_is_zero63
@@ -424,7 +428,7 @@ theorem certificate_of_decoupled63 (d : Decoupled63) (h : certificateReady63 d) 
 theorem repair_is_independent63 : ∀ (m : Bool),
     ({ maskBudget := m, repairBound := true, cIndependent := true,
        fvNontrivial := false, s0Dependent := false } : Decoupled63).repairBound = true := by
-  intro m; decide
+  intro m; rfl
 
 /- ====================================================================
    63.2 META-THEOREM: the carrier MUST be S_0-dependent
@@ -502,7 +506,9 @@ def maskCarrierOK63 (m : MaskCarrier63) : Prop :=
   m.regularFunctionsFixed = true
 theorem mask_carrier_witness63 : maskCarrierOK63
     { eInQuotient := true, arbitraryMasks := true, fixedWithinA := true,
-      fixedAcrossJ := false, regularFunctionsFixed := true } := by decide
+      fixedAcrossJ := false, regularFunctionsFixed := true } := by
+  unfold maskCarrierOK63
+  decide
 theorem C8_not_violated63 (m : MaskCarrier63) (h : maskCarrierOK63 m) :
     m.regularFunctionsFixed = true ∧ m.fixedAcrossJ = false := ⟨h.2.2.2.2, h.2.2.2.1⟩
 
@@ -522,7 +528,9 @@ def labelFitOK63 (f : LabelFit63) : Prop :=
   f.eBits ≤ f.controllerBits ∧ f.polyPrimeBound = true
 theorem label_fit_general63 (f : LabelFit63) (h : labelFitOK63 f) :
     f.eBits ≤ f.controllerBits := h.1
-theorem label_fit_witness63 : labelFitOK63 { eBits := 7, controllerBits := 11, polyPrimeBound := true } := by decide
+theorem label_fit_witness63 : labelFitOK63 { eBits := 7, controllerBits := 11, polyPrimeBound := true } := by
+  unfold labelFitOK63
+  decide
 
 /- ====================================================================
    63.3 F2, F3, F4 RESOLVED
@@ -554,7 +562,9 @@ def F2_OK63 (c : Coeff63) : Prop :=
   c.xiVaries = true ∧ c.fvNontrivial = true
 theorem F2_witness63 : F2_OK63
     { chartFixed := true, monomialBasisFixed := true, cMuVaries := false,
-      uMuVaries := true, xiVaries := true, fvNontrivial := true } := by decide
+      uMuVaries := true, xiVaries := true, fvNontrivial := true } := by
+  unfold F2_OK63
+  decide
 theorem F2_nontrivial63 (c : Coeff63) (h : F2_OK63 c) :
     c.fvNontrivial = true ∧ c.cMuVaries = false := ⟨h.2.2.2.2.2, h.2.2.1⟩
 
@@ -579,7 +589,9 @@ def F3_OK63 (f : PrimeFit63) : Prop :=
 theorem F3_general63 (f : PrimeFit63) (h : F3_OK63 f) :
     f.logChartPrime ≤ f.polyBudget ∧ f.circuitPrimeDivisors ≤ f.divisorBound := h
 theorem F3_witness63 : F3_OK63
-    { logChartPrime := 9, polyBudget := 20, circuitPrimeDivisors := 2, divisorBound := 20 } := by decide
+    { logChartPrime := 9, polyBudget := 20, circuitPrimeDivisors := 2, divisorBound := 20 } := by
+  unfold F3_OK63
+  decide
 
 /-- **T63.6 (F4, C-independent => B-independent, GENERAL).**
     `C` appears only in the interpolation precision `Q J^C` and the
@@ -609,7 +621,9 @@ theorem F4_B_free63 (f1 f2 : BCfit63) (h1 : F4_OK63 f1) (h2 : F4_OK63 f2)
   have hc1 := h1.1; have hc2 := h2.1
   omega
 theorem F4_witness63 : F4_OK63
-    { w := 20, g := 3, t := 100, C := 7, B := 5, certBound := 17 } := by decide
+    { w := 20, g := 3, t := 100, C := 7, B := 5, certBound := 17 } := by
+  unfold F4_OK63
+  decide
 
 /-- **T63.7 (capacity is NOT the obstruction, GENERAL).**
     `(C.11) log|disc K| <= e^{O(J^c)}` (`main:4426-4428`) and
