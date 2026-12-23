@@ -1321,7 +1321,7 @@ theorem audit_sufficiency67 (a : Audit67) (h : auditUniform67 a) :
     allProofSteps67 (stepsOf67 a) := by
   unfold auditUniform67 at h
   unfold allProofSteps67 stepsOf67
-  simp [h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.2]
+  simp [h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2.2.1, h.2.2.2.2.2.2]
 def auditWitness67 : Audit67 :=
   { degBF := 2, monomialCount := 100, interpolationUniform := true,
     coveringUniform := true, sizeCeiling := 1000, cost := 300,
@@ -1351,7 +1351,7 @@ deriving DecidableEq, Repr
 def hornPremise67 (t : TwoHorn67) : Prop :=
   t.s0Unbounded = true ∧ t.fixedChartImpossible = true ∧
   (t.h1UniformThm167 = true ∨ t.h2FixedPrimePrecision = true)
-def two_horn67 (t : TwoHorn67) (h : hornPremise67 t) :
+theorem two_horn67 (t : TwoHorn67) (h : hornPremise67 t) :
     t.h1UniformThm167 = true ∨ t.h2FixedPrimePrecision = true := h.2.2
 theorem two_horn_dichotomy67 : ∀ t : TwoHorn67, hornPremise67 t →
     t.h1UniformThm167 = true ∨ t.h2FixedPrimePrecision = true := two_horn67
@@ -1486,23 +1486,32 @@ theorem M90_holds : M90_Law := by
 
 def Z246_FixedChart : Prop := chartFamilyForced67 ∧
   (∀ p H J : Nat, chartOK67 p H J → 4 * (J + 1) < p)
+def sixMechanismsProp67 : Prop := corpusUniformitySchema67 uniformityWitness67 ∧
+  fixed_data_vs_sequence67 paperVariation67 ∧ M88_Law
+theorem sixMechanismsProp67_holds : sixMechanismsProp67 := six_mechanisms67
+def deliverablesProp67 : Prop := chartFamilyForced67 ∧ M88_Law ∧
+  fixed_data_vs_sequence67 paperVariation67 ∧ auditUniform67 auditWitness67 ∧
+  h2_fixed_prime_precision67 ∧
+  (∀ t : TwoHorn67, hornPremise67 t →
+    t.h1UniformThm167 = true ∨ t.h2FixedPrimePrecision = true)
+theorem deliverablesProp67_holds : deliverablesProp67 := this_round_deliverables67
 def Z247_Uniformity : Prop := M88_Law ∧
-  fixed_data_vs_sequence67 paperVariation67 ∧ six_mechanisms67
+  fixed_data_vs_sequence67 paperVariation67 ∧ sixMechanismsProp67
 def Z248_Audit : Prop := auditProp67 ∧ u67_is_open67 ∧
   (∀ a : Audit67, auditUniform67 a → allProofSteps67 (stepsOf67 a))
 def Z249_Horns : Prop := hornProp67 ∧ gapOpenProp67 ∧
-  this_round_deliverables67 ∧ (openEdges67.length = 5)
+  deliverablesProp67 ∧ (openEdges67.length = 5)
 def Frontier67 : Prop := Z246_FixedChart ∧ Z247_Uniformity ∧ Z248_Audit ∧ Z249_Horns
 theorem Z246_holds : Z246_FixedChart := ⟨chart_family_forced67, fixed_chart_bound67⟩
 theorem Z247_holds : Z247_Uniformity :=
-  ⟨M88_holds67, paper_variation_unlicensed67, six_mechanisms67⟩
+  ⟨M88_holds67, paper_variation_unlicensed67, sixMechanismsProp67_holds⟩
 theorem Z248_holds : Z248_Audit :=
   ⟨⟨auditWitness67, audit_uniform67,
       audit_sufficiency67 auditWitness67 audit_uniform67⟩,
     u67_open_record67, audit_sufficiency67⟩
 theorem Z249_holds : Z249_Horns :=
   ⟨⟨h2_holds67, two_horn_dichotomy67⟩, gap67_open_record67,
-    this_round_deliverables67, k_stays67⟩
+    deliverablesProp67_holds, k_stays67⟩
 theorem frontier67_compiles : Frontier67 :=
   ⟨Z246_holds, Z247_holds, Z248_holds, Z249_holds⟩
 
