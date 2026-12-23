@@ -336,7 +336,7 @@ def sharedOf91 (M : Model91) : Shared91 :=
 /-- **REAL `List.all` reflection** (Gate89's `all_node_spec89`
     pattern, here polymorphic). No imported lemma, no axiom. -/
 theorem all_spec91 {α : Type} (l : List α) (P : α -> Bool) :
-    l.all P = true ↔ ∀ x, x in l → P x = true := by
+    l.all P = true ↔ ∀ x, x ∈ l → P x = true := by
   induction l with
   | nil => simp
   | cons x xs ih =>
@@ -387,7 +387,7 @@ def wf91 (M : Model91) : Bool := sigma91.all (fun ax => ax M)
 def Sigma91 (M : Model91) : Prop := wf91 M = true
 
 theorem sigma_reflection91 (M : Model91) :
-    wf91 M = true ↔ ∀ ax, ax in sigma91 → ax M = true := by
+    wf91 M = true ↔ ∀ ax, ax ∈ sigma91 → ax M = true := by
   unfold wf91
   exact all_spec91 sigma91 (fun ax => ax M)
 
@@ -409,8 +409,8 @@ def model91Twin : Model91 :=
   { mu := weight91, total := 4, D1 := 4, lam := 2, sheet := sheet91,
     half := fun s => decide (3 <= weight91 s) }
 
-theorem wf91_model91 : Sigma91 model91 := by decide
-theorem wf91_model91Twin : Sigma91 model91Twin := by decide
+theorem wf91_model91 : Sigma91 model91 := by unfold Sigma91; decide
+theorem wf91_model91Twin : Sigma91 model91Twin := by unfold Sigma91; decide
 
 theorem ax_add91_model91 : ax_add91 model91 = true := by decide
 theorem ax_half_mono91_model91 : ax_half_mono91 model91 = true := by decide
@@ -500,8 +500,8 @@ theorem distance_three_gates91 : openGates91 = 3 := by decide
 theorem gates_drop_to_one91 : openGates91_conditional = 1 := by decide
 
 theorem license_update91 :
-    (forall ax, ax in sigma91 -> ax model91 = true) /\
-    (forall ax, ax in sigma91 -> ax model91Twin = true) /\
+    (forall ax, ax ∈ sigma91 -> ax model91 = true) /\
+    (forall ax, ax ∈ sigma91 -> ax model91Twin = true) /\
     PadoaPair91 /\ (¬ ImplicitDef91) /\
     (forall F : Candidate91, ¬ ExplicitDef91 F) /\ Frontier90 := by
   exact ⟨(sigma_reflection91 model91).mp wf91_model91,
@@ -535,7 +535,7 @@ theorem reach_record91 : reachProp91 := by unfold reachProp91; decide
 def coreAdvanceProp91 : Prop :=
   subsets91.length = 16 /\ sigma91.length = 10 /\
   (forall {α : Type} (l : List α) (P : α -> Bool),
-    l.all P = true ↔ ∀ x, x in l → P x = true) /\
+    l.all P = true ↔ ∀ x, x ∈ l → P x = true) /\
   (wf91 model91 = true) /\ (wf91 model91Twin = true) /\
   (sharedOf91 model91 = sharedOf91 model91Twin) /\
   (model91.half pi91 ≠ model91Twin.half pi91) /\
@@ -567,7 +567,7 @@ theorem M138_holds : M138_Law := by
 theorem theorem91_1 : subsets91.length = 16 := subsets91_count
 theorem theorem91_2 : sigma91.length = 10 := sigma91_count
 theorem theorem91_3 (M : Model91) :
-    wf91 M = true ↔ ∀ ax, ax in sigma91 → ax M = true := sigma_reflection91 M
+    wf91 M = true ↔ ∀ ax, ax ∈ sigma91 → ax M = true := sigma_reflection91 M
 theorem theorem91_4 : Sigma91 model91 /\ Sigma91 model91Twin :=
   ⟨wf91_model91, wf91_model91Twin⟩
 theorem theorem91_5 : PadoaPair91 := padoa_pair91
@@ -582,7 +582,7 @@ def Z342_MeasureAlgebra : Prop :=
   subsets91.length = 16 /\ weight91 empty91 = 0 /\ weight91 full91 = 4 /\
   weight91 pi91 = 2 /\ sigma91.length = 10 /\
   (forall {α : Type} (l : List α) (P : α -> Bool),
-    l.all P = true ↔ ∀ x, x in l → P x = true) /\
+    l.all P = true ↔ ∀ x, x ∈ l → P x = true) /\
   ax_add91 model91 = true /\ ax_half_mono91 model91 = true /\
   ax_half_mono91 model91Twin = true
 def Z343_PadoaPair : Prop :=
@@ -593,8 +593,8 @@ def Z343_PadoaPair : Prop :=
   LocEventualIff89 /\ edges86.length = 13
 def Z344_Undefinability : Prop :=
   (¬ ImplicitDef91) /\ (forall F : Candidate91, ¬ ExplicitDef91 F) /\
-  (forall ax, ax in sigma91 -> ax model91 = true) /\
-  (forall ax, ax in sigma91 -> ax model91Twin = true) /\
+  (forall ax, ax ∈ sigma91 -> ax model91 = true) /\
+  (forall ax, ax ∈ sigma91 -> ax model91Twin = true) /\
   FiveIndep89 /\ PolyUniform90
 def Z345_Frontier : Prop := M137_Law /\ M138_Law /\
   forward91.length = 19 /\ reverse91.length = 19 /\
