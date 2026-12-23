@@ -369,7 +369,7 @@ theorem powTwo92_mono (a b : Nat) (h : a <= b) :
         omega
       · have ha' : a = b + 1 := by omega
         subst a
-        rfl
+        omega
 
 /-- **REAL additivity of exponents** by induction (used to split
     the slack budget into a degree-prefix and a precision tail). -/
@@ -443,6 +443,7 @@ theorem margin_calibrated92 (d : CoverDatum92) (k : Nat) :
     MarginOk92 (calibrated92 d k) k := by
   apply margin_of_needSlack92
   rw [slack_calibrated92, needSlack_calibrated92]
+  omega
 
 /- ====================================================================
    92.3 Theorem 92.B: the EXPLICIT crossing index
