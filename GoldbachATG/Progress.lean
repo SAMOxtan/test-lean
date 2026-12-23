@@ -1404,4 +1404,35 @@ theorem progress54_chi_flat : closureNum54 status54 = closureNum53 status53 := b
 #eval closureNum54 status54
 #eval history54.length
 
+
+/- ---------- Deep Study 55: extended ledger (92 nodes) ---------- -/
+/-- Node 90 = RE-READING THE PAPERS / CROSS-DOMAIN FOUR-ROLE ARCHITECTURE +
+    REAL foldl induction: `conv_eq_repcount53_proved55` (Study 54 priority 3
+    DISCHARGED for ALL N), `conv_positivity_iff_exists55`,
+    `realHeadOk54_iff_head55` (general, all N0),
+    `effective_real55 : realHeadOk54 50 = true`, four-role/theta-wall MODEL
+    audits, Theorems 55.1-55.6, `chain55_real` (54-step REAL proof),
+    M64*/M65*, 30th mechanism, 27-stage anatomy; node 91 = single survivor.
+    Study #55, history entry #50. Semantic edge STILL [inference]; k=5. -/
+def claims55 : List Claim := List.range 92
+def status55 : Claim → Bool := fun c => status54 c || c == 90
+def frontierSize55 (s : Claim → Bool) : Nat := (claims55.filter (fun c => !(s c))).length
+def provedCount55 (s : Claim → Bool) : Nat := (claims55.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum55 (s : Claim → Bool) : Nat := 100 * provedCount55 s / claims55.length
+def history55 : List (Nat × Nat) := history54 ++ [(42,50)]
+theorem progress55_frontier : frontierSize55 status55 = 50 := by decide
+theorem progress55_proved : provedCount55 status55 = 42 := by decide
+theorem progress55_closure : closureNum55 status55 = 45 := by decide
+theorem progress55_history : history55.length = 50 := by decide
+theorem progress55_partition : provedCount55 status55 + frontierSize55 status55 = claims55.length := by decide
+theorem progress55_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress55_chi_flat : closureNum55 status55 = closureNum54 status54 := by decide
+
+#eval frontierSize55 status55
+#eval provedCount55 status55
+#eval closureNum55 status55
+#eval history55.length
+
 end GoldbachATG.Progress
