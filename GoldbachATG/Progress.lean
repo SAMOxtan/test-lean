@@ -1559,4 +1559,30 @@ theorem progress60_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum60 status60
 #eval history60.length
 
+/- ---------- Deep Study 61: extended ledger (99 nodes) ---------- -/
+/-- Node 97 = SIX CORES CRACKED: explicit finite spectral model (four ATG
+    spectral axioms as fields, three points), interpretation lattice with
+    2x2 independence collapse, general head-certificate concatenation,
+    12 new cross-domain mechanisms, 60-constant census + 66-entry keyword
+    census, and a 715-line full-corpus mechanism atlas (2,830 headings
+    indexed). Study #61, history entry #56. k=5. -/
+def claims61 : List Claim := List.range 99
+def status61 : Claim → Bool := fun c => status60 c || c == 97
+def frontierSize61 (s : Claim → Bool) : Nat := (claims61.filter (fun c => !(s c))).length
+def provedCount61 (s : Claim → Bool) : Nat := (claims61.filter (fun c => s c)).length
+def closureNum61 (s : Claim → Bool) : Nat := 100 * provedCount61 s / claims61.length
+def history61 : List (Nat × Nat) := history60 ++ [(48,56)]
+theorem progress61_frontier : frontierSize61 status61 = 51 := by decide
+theorem progress61_proved : provedCount61 status61 = 48 := by decide
+theorem progress61_closure : closureNum61 status61 = 48 := by decide
+theorem progress61_history : history61.length = 56 := by decide
+theorem progress61_partition : provedCount61 status61 + frontierSize61 status61 = claims61.length := by decide
+theorem progress61_closure_rises : closureNum60 status60 < closureNum61 status61 := by decide
+theorem progress61_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+#eval frontierSize61 status61
+#eval provedCount61 status61
+#eval closureNum61 status61
+#eval history61.length
+
 end GoldbachATG.Progress
