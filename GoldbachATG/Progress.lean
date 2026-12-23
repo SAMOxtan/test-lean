@@ -1697,7 +1697,7 @@ def status66 : Claim -> Bool := fun c => status65 c || c == 102
 def frontierSize66 (s : Claim -> Bool) : Nat := (claims66.filter (fun c => !(s c))).length
 def provedCount66 (s : Claim -> Bool) : Nat := (claims66.filter (fun c => s c)).length
 def closureNum66 (s : Claim -> Bool) : Nat := 100 * provedCount66 s / claims66.length
-def history66 : List (Nat * Nat) := history65 ++ [(53,61)]
+def history66 : List (Nat × Nat) := history65 ++ [(53,61)]
 theorem progress66_frontier : frontierSize66 status66 = 51 := by decide
 theorem progress66_proved : provedCount66 status66 = 53 := by decide
 theorem progress66_closure : closureNum66 status66 = 50 := by decide
