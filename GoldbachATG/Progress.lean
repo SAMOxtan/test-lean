@@ -2059,4 +2059,44 @@ theorem progress78_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum78 status78
 #eval history78.length
 
+/- ---------- Deep Study 79: extended ledger (117 nodes) ---------- -/
+/-- Node 115 = UNIFORM BOUNDS, NOT ONE POLYNOMIAL FAMILY.
+    Self-correction by attempted falsification of Study 77's
+    "ONE polynomial family per place/per J": ATG:3760-3766
+    makes the certificate a PAIR (Phi,z) with UNIFORM SCALAR
+    size bounds, ATG:4037-4038 / 4079 / 4058-4060 allow Phi
+    and the subset to vary with (J,v,sigma,C), ATG:3832's
+    "same polynomial families" is LOCAL to Lemma 16.2's
+    evaluation step. uniform_bound_not_one_family79 proves
+    a uniform bound does NOT imply one family. Corrected
+    requirement: one scalar u=w-g + uniform scalar size
+    bounds. Genuine induction theorems listMax_mem79 /
+    listMax_bound79 / finite_conjunction79 reduce uniformity
+    to ONE inequality on the maximum; logCount79 shadows
+    "poly + O(log t)" (ATG:4160, 3790). uniform_vs_growing79
+    separates uniform-cap (common witness exists) from
+    growing-budget (no_common_C77). expOLogT79 = 0 and
+    loss_budget_closed79 CLOSE the exponent budget: lambda
+    = 5eps+n0+1 independent of B; with effective_recipe78
+    the whole himpl exponent budget is explicit and closed.
+    himpl STILL NOT proved; U67 OPEN; GAP69 OPEN; k=5. -/
+def claims79 : List Claim := List.range 117
+def status79 : Claim -> Bool := fun c => status78 c || c == 115
+def frontierSize79 (s : Claim -> Bool) : Nat := (claims79.filter (fun c => !(s c))).length
+def provedCount79 (s : Claim -> Bool) : Nat := (claims79.filter (fun c => s c)).length
+def closureNum79 (s : Claim -> Bool) : Nat := 100 * provedCount79 s / claims79.length
+def history79 : List (Nat × Nat) := history78 ++ [(66,74)]
+theorem progress79_frontier : frontierSize79 status79 = 51 := by decide
+theorem progress79_proved : provedCount79 status79 = 66 := by decide
+theorem progress79_closure : closureNum79 status79 = 56 := by decide
+theorem progress79_history : history79.length = 74 := by decide
+theorem progress79_partition : provedCount79 status79 + frontierSize79 status79 = claims79.length := by decide
+theorem progress79_closure_flat : closureNum78 status78 = closureNum79 status79 := by decide
+theorem progress79_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress78_dmin
+#eval frontierSize79 status79
+#eval provedCount79 status79
+#eval closureNum79 status79
+#eval history79.length
+
 end GoldbachATG.Progress
