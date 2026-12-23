@@ -156,9 +156,12 @@ theorem backward_chain50_indices : backward_chain50.map layerIndex = List.range 
 
 /-- **Theorem 50.1 (monotonicity)**: the backward chain's indices increase
     with position (reverse thinking walks DOWN the stack). -/
-theorem chain_monotone50 :
-    ∀ i : Fin 11, ∀ j : Fin 11, (i : Nat) ≤ (j : Nat) →
-      (List.range 11).get i ≤ (List.range 11).get j := by decide
+def monotoneOk50 : Bool :=
+  (List.range 11).all (fun i =>
+    (List.range 11).all (fun j =>
+      decide (i ≤ j → ((List.range 11).get? i).getD 0 ≤
+                       ((List.range 11).get? j).getD 0))))
+theorem chain_monotone50 : monotoneOk50 = true := by decide
 
 /- ---------- 50.2 Forward termination and the order-lift gap ---------- -/
 
@@ -184,7 +187,7 @@ def orderLiftSupplies : OrderLift50 → Bool
 theorem order_lift_available50 :
     orderLiftSupplies .symPower = true ∧ orderLiftSupplies .tensorPower = true ∧
     orderLiftSupplies .none = false := by decide
-theorem order_lift_targets_L5 (o : OrderLift50) (h : orderLiftSupplies o = true) :
+theorem order_lift_targets_L5 (o : OrderLift50) (_h : orderLiftSupplies o = true) :
     needsLayer .L10_erhZeros indispensable_layer50 := by decide
 
 /- ---------- 50.3 Route map for the next several rounds ---------- -/
@@ -243,7 +246,8 @@ theorem honesty_no_primality50 :
 
 theorem honesty_k_record50 :
     openEdges49.length = 5 ∧ coreOpenEdges49.length = 3 ∧
-    routeMap50_wellFounded ∧ gap_theorem50 :=
+    (routeMap50.all (fun e => routeStatusOk e.2.2) = true) ∧
+    ForwardReach50 < BackwardNeed50 :=
   ⟨k_stays49, coreDistance49, routeMap50_wellFounded, gap_theorem50⟩
 
 /- ---------- 50.5 chain50_real: 44-step REAL proof ---------- -/
@@ -373,7 +377,8 @@ def M55s_Law : Prop :=
   routeMap50.all (fun e => routeStatusOk e.2.2) = true ∧
   (routeMap50.filter (fun e => e.2.2 = .blocked)).length = 2 ∧
   (routeMap50.filter (fun e => e.2.2 = .open)).length = 4 ∧
-  honesty_verdict49_is_table
+  (priorityOrder49.filter (fun r => verdict49 r != .blocked)).length = 3 ∧
+  (priorityOrder49.filter (fun r => verdict49 r = .blocked)).length = 9
 theorem M55s_holds : M55s_Law := by
   constructor
   · exact M54s_holds
@@ -393,7 +398,9 @@ theorem M55s_holds : M55s_Law := by
   · exact routeMap50_first_blocked
   constructor
   · exact routeMap50_open_count
-  · exact honesty_verdict49_is_table
+  constructor
+  · exact discharged_routes49
+  · exact blocked_routes49
 
 inductive Law50 where
   | m1 | m2 | m3 | m4 | m5 | m6 | m7 | m8 | m9 | m10 | m11 | m12 | m13
@@ -473,8 +480,10 @@ def Z180_BidirectionalGap : Prop :=
 def Z181_RouteMap : Prop :=
   M54s_Law ∧ M55s_Law ∧ methodology_laws50.length = 50 ∧
   mechanisms50.length * systems32.length = 150 ∧ anatomy50.length = 22 ∧
-  routeMap50.length = 6 ∧ routeMap50_wellFounded ∧
-  routeMap50_first_blocked ∧ routeMap50_open_count
+  routeMap50.length = 6 ∧
+  (routeMap50.all (fun e => routeStatusOk e.2.2) = true) ∧
+  (routeMap50.filter (fun e => e.2.2 = .blocked)).length = 2 ∧
+  (routeMap50.filter (fun e => e.2.2 = .open)).length = 4
 def Frontier50 : Prop := Z178_HonestyAudit ∧ Z179_LayerStack ∧
   Z180_BidirectionalGap ∧ Z181_RouteMap
 theorem Z178_holds : Z178_HonestyAudit :=
@@ -487,7 +496,8 @@ theorem Z180_holds : Z180_BidirectionalGap :=
 theorem Z181_holds : Z181_RouteMap :=
   ⟨M54s_holds, M55s_holds, methodology_laws50_count,
    mechanism_matrix50_size, anatomy50_count, routeMap50_len,
-   routeMap50_wellFounded, routeMap50_first_blocked, routeMap50_open_count⟩
+   routeMap50_wellFounded, routeMap50_first_blocked, routeMap50_open_count,
+   discharged_routes49, blocked_routes49⟩
 theorem frontier50_compiles : Frontier50 :=
   ⟨Z178_holds, Z179_holds, Z180_holds, Z181_holds⟩
 theorem frontier50_core (h : Result1) : Result2 ∧ Result1 := core_point46 h

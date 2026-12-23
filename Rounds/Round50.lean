@@ -99,7 +99,8 @@ theorem round50_no_primality :
   honesty_no_primality50
 theorem round50_k_record :
     openEdges49.length = 5 ∧ coreOpenEdges49.length = 3 ∧
-    routeMap50_wellFounded ∧ gap_theorem50 := honesty_k_record50
+    (routeMap50.all (fun e => routeStatusOk e.2.2) = true) ∧
+    ForwardReach50 < BackwardNeed50 := honesty_k_record50
 
 /- ---------- Theorem 50.1: layer stack ---------- -/
 theorem round50_eleven_layers : allLayers50.length = 11 := allLayers50_len
@@ -119,9 +120,7 @@ theorem round50_min_layers : minLayers .L10_erhZeros .L0_result2 = 10 :=
   minLayers_full50
 theorem round50_min_to_L5 : minLayers .L10_erhZeros indispensable_layer50 = 5 :=
   minLayers_to_L5_50
-theorem round50_chain_monotone :
-    ∀ i : Fin 11, ∀ j : Fin 11, (i : Nat) ≤ (j : Nat) →
-      (List.range 11).get i ≤ (List.range 11).get j := chain_monotone50
+theorem round50_chain_monotone : monotoneOk50 = true := chain_monotone50
 
 /- ---------- Theorem 50.2/50.3: order lift + bidirectional gap ---------- -/
 theorem round50_order_lift_available :
