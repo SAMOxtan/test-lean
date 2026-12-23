@@ -456,12 +456,16 @@ theorem count_le_length61 : ∀ (l : List Nat) (a : Nat), count59 a l ≤ l.leng
       by_cases h : a = x
       · subst a
         have ih' := ih x
-        change (if x = x then 1 else 0) + count59 x xs ≤ xs.length + 1
-        simp only [if_pos rfl]
+        have hif : (if x = x then 1 else 0) = 1 := by simp
+        have hlen : (x :: xs).length = xs.length + 1 := rfl
+        rw [show count59 x (x :: xs) = (if x = x then 1 else 0) + count59 x xs from rfl]
+        rw [hif, hlen]
         omega
       · have ih' := ih a
-        change (if a = x then 1 else 0) + count59 a xs ≤ xs.length + 1
-        simp only [if_neg h]
+        have hif : (if a = x then 1 else 0) = 0 := by simp [h]
+        have hlen : (x :: xs).length = xs.length + 1 := rfl
+        rw [show count59 a (x :: xs) = (if a = x then 1 else 0) + count59 a xs from rfl]
+        rw [hif, hlen]
         omega
 theorem count_not_in_range61 : ∀ (a n : Nat), n ≤ a → count59 a (List.range n) = 0 := by
   intro a n
@@ -643,8 +647,10 @@ theorem descriptor_lattice_witness61 :
     ¬ descLe61 ({exponent:=3,size:=4} : Descriptor61) ({exponent:=1,size:=2} : Descriptor61) := by
   constructor
   · exact ⟨by decide, by decide⟩
-  · exact (by decide : ¬ descLe61 ({exponent:=3,size:=4} : Descriptor61)
-        ({exponent:=1,size:=2} : Descriptor61))
+  · intro h
+    have h1 : (3 : Nat) ≤ 1 := by
+      simpa [descLe61] using h.1
+    omega
 
 /- ---------- 61.5 EFFECTIVE CONSTANT CENSUS (60 compiled exact values) ---------- -/
 
