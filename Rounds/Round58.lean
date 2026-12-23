@@ -155,7 +155,7 @@ theorem round58_nonlocal_cert : notPeriodicProp56 := nonlocal_certificate58
 theorem round58_interface_instance :
     (∀ A B : SpecObj56, spectralInterface_rank58.phi (tensor56 A B) =
       spectralInterface_rank58.phi A * spectralInterface_rank58.phi B) ∧
-    spectralInterface_rank58.gap 8 2 3 (by decide) (by decide) (by decide) :=
+    phi_rank57 (circuit58 (8 - 3) 2) < phi_rank57 (circuit58 8 2) :=
   ⟨(by intro A B; simpa [spectralInterface_rank58] using spectralInterface_rank58.hom A B),
    (by simpa [spectralInterface_rank58] using
       spectralInterface_rank58.gap 8 2 3 (by decide) (by decide) (by decide))⟩
