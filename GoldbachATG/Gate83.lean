@@ -281,7 +281,7 @@ theorem bridgeF_r_is_Bridge47_83 : BridgeF83 r P83 = Bridge47 P83 := rfl
     This is the "unique expansion" of S11's Observation, compiled. -/
 theorem canonical_bridge83 : BridgeF83 rCanonical83 P83 := by
   intro N
-  unfold BridgeF83 rCanonical83 P83
+  unfold rCanonical83 P83
   by_cases h : repCount53 N >= 1
   · simp [h]
   · simp [h]
@@ -448,14 +448,11 @@ theorem u67_of_g3assembly83 (h : G3Assembly83) : u67Statement68Prop :=
   h.himpl uniformA1A6_of_pas81
 
 theorem license_update83 :
-    pasLicense81.length = 10 /\ revisedVerdicts80.length = 10 /\
-    constantsDetermined77 = false /\
-    (pasLicense81.filter (fun v => v = Verdict81.abstractLevel)).length = 1 /\
-    (pasLicense81.filter (fun v => v = Verdict81.blocked)).length = 1 /\
-    bridge_padoa83 /\ True := by
-  exact ⟨(license_update81).1, (license_update81).2.1, (license_update81).2.2.1,
-    (license_update81).2.2.2.1, (license_update81).2.2.2.2.1,
-    bridge_padoa83, trivial⟩
+    pasLicense81.length = 10 /\ constantsDetermined77 = false /\
+    (BridgeF83 rCanonical83 P83 /\ ¬ BridgeF83 (fun _ => 0) P83) /\
+    (forall N : Nat, repCount53 N >= 1 <-> E83 N) := by
+  exact ⟨(license_update81).1, (license_update81).2.2.2.2.2,
+    bridge_padoa83, repCount_pos_iff83⟩
 
 def openEdges83 : List RouteGraph.Edge47 := openEdges82
 theorem k_stays83 : openEdges83.length = 5 := by decide
@@ -487,7 +484,7 @@ def coreAdvanceProp83 : Prop :=
   (forall N : Nat, E83 N <-> P83 N) /\
   (forall (f g : Nat -> Nat), (forall N, f N >= 1 <-> g N >= 1) ->
     Result1F83 f <-> Result1F83 g) /\
-  Result1F83 rCanonical83 <-> RealGoldbach54 /\
+  (Result1F83 rCanonical83 <-> RealGoldbach54) /\
   certificateComplete72 pasCertificate81 /\
   methodInputs73.length = 8 /\ stepLedger71.length = 3000
 theorem core_advance83 : coreAdvanceProp83 := by
@@ -525,7 +522,7 @@ theorem theorem83_8 : distanceProp83 /\ stepLedger71.length = 3000 /\
 
 def Z310_Verbatim : Prop :=
   BridgeF83 r P83 = Bridge47 P83 /\
-  (forall hB : Bridge47 (fun N => repCount53 N >= 1),
+  (forall _hB : Bridge47 (fun N => repCount53 N >= 1),
     True) /\ openGates83 = 3 /\
   rCanonical83 4 = 1 /\ rCanonical83 11 = 0
 def Z311_Padoa : Prop :=
@@ -539,7 +536,7 @@ def Z312_Derived : Prop :=
   (forall N : Nat, E83 N <-> P83 N) /\
   (forall (f : Nat -> Nat) (E : Nat -> Prop),
     (forall N, f N >= 1 <-> E N) -> (forall N, E N <-> P83 N) -> BridgeF83 f P83) /\
-  Result1F83 rCanonical83 <-> RealGoldbach54 /\
+  (Result1F83 rCanonical83 <-> RealGoldbach54) /\
   (RealGoldbach54 -> Result2F83 rCanonical83 /\ Result1F83 rCanonical83) /\
   (u67Statement68Prop -> Bridge47 (fun N => repCount53 N >= 1) ->
     RealGoldbach54 -> Result2 /\ Result1) /\ (Result1 -> Result2) /\
@@ -553,9 +550,9 @@ theorem Z310_holds : Z310_Verbatim := by
   refine ⟨bridgeF_r_is_Bridge47_83, ?_, distance_three_gates83, ?_, ?_⟩
   · intro hB
     trivial
-  · unfold rCanonical83 P83
+  · unfold rCanonical83
     simp [repCount53_values]
-  · unfold rCanonical83 P83
+  · unfold rCanonical83
     simp [repCount53_values]
 
 theorem Z311_holds : Z311_Padoa :=
