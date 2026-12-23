@@ -211,8 +211,9 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
         omega
       have hple : p ≤ n := by omega
       have hsall := (allUpTo58_true58 _ n).1 hsd
-      have hpfalse := hsall p hple
-      rcases hpfalse with hlt | hlt | hne
+      have hptrue := hsall p hple
+      simp at hptrue
+      rcases hptrue with hlt | hlt | hne
       · omega
       · omega
       · exact hne hpmod
@@ -229,6 +230,7 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
           omega
         have hnpall := (allUpTo58_true58 _ (n - 1)).1 hnp
         have hpp := hnpall d (by omega)
+        simp at hpp
         rcases hpp with hlt | hne
         · omega
         · exact hne hP.2.2
