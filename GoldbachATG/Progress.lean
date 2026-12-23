@@ -1508,4 +1508,29 @@ theorem progress58_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum58 status58
 #eval history58.length
 
+/- ---------- Deep Study 59: extended ledger (97 nodes) ---------- -/
+/-- Node 95 = WIDE-SPAN cross-domain transfer: ERH product-formula ledger,
+    EMW/abc radical accounting, BSD grid squeeze, ATG Part III compression
+    pipeline, Thm 2.1 divisibility bound, formal terminology audit (13
+    primary / 8 Lean-gloss / 4 unresolved). Study #59, history entry #54.
+    Semantic edge STILL [inference]; k=5. -/
+def claims59 : List Claim := List.range 97
+def status59 : Claim → Bool := fun c => status58 c || c == 95
+def frontierSize59 (s : Claim → Bool) : Nat := (claims59.filter (fun c => !(s c))).length
+def provedCount59 (s : Claim → Bool) : Nat := (claims59.filter (fun c => s c)).length
+def closureNum59 (s : Claim → Bool) : Nat := 100 * provedCount59 s / claims59.length
+def history59 : List (Nat × Nat) := history58 ++ [(46,54)]
+theorem progress59_frontier : frontierSize59 status59 = 51 := by decide
+theorem progress59_proved : provedCount59 status59 = 46 := by decide
+theorem progress59_closure : closureNum59 status59 = 47 := by decide
+theorem progress59_history : history59.length = 54 := by decide
+theorem progress59_partition : provedCount59 status59 + frontierSize59 status59 = claims59.length := by decide
+theorem progress59_closure_rises : closureNum58 status58 < closureNum59 status59 := by decide
+theorem progress59_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+#eval frontierSize59 status59
+#eval provedCount59 status59
+#eval closureNum59 status59
+#eval history59.length
+
 end GoldbachATG.Progress
