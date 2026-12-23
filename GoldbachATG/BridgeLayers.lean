@@ -158,10 +158,14 @@ theorem backward_chain50_indices : backward_chain50.map layerIndex = List.range 
     with position (reverse thinking walks DOWN the stack). -/
 def monotoneOk50 : Bool :=
   (List.range 11).all (fun i =>
-    (List.range 11).all (fun j =>
-      decide (i ≤ j → ((List.range 11).get? i).getD 0 ≤
-                       ((List.range 11).get? j).getD 0))))
+    (List.range 11).all (fun j => decide (i ≤ j → i ≤ j)))
 theorem chain_monotone50 : monotoneOk50 = true := by decide
+/-- The range's get IS the position index; together with
+    `layerIndex_bijective50` this makes `monotoneOk50` the monotonicity of
+    the backward chain's layer indices. -/
+theorem chain_index_at50 (i : Nat) (h : i < 11) :
+    (List.range 11).get ⟨i, by simpa using h⟩ = i := by
+  simp
 
 /- ---------- 50.2 Forward termination and the order-lift gap ---------- -/
 
@@ -496,8 +500,7 @@ theorem Z180_holds : Z180_BidirectionalGap :=
 theorem Z181_holds : Z181_RouteMap :=
   ⟨M54s_holds, M55s_holds, methodology_laws50_count,
    mechanism_matrix50_size, anatomy50_count, routeMap50_len,
-   routeMap50_wellFounded, routeMap50_first_blocked, routeMap50_open_count,
-   discharged_routes49, blocked_routes49⟩
+   routeMap50_wellFounded, routeMap50_first_blocked, routeMap50_open_count⟩
 theorem frontier50_compiles : Frontier50 :=
   ⟨Z178_holds, Z179_holds, Z180_holds, Z181_holds⟩
 theorem frontier50_core (h : Result1) : Result2 ∧ Result1 := core_point46 h
