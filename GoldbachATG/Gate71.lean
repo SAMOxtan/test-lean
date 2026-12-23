@@ -122,6 +122,12 @@ open GoldbachATG.RouteGraph
 open GoldbachATG.AssumptionCombination
 open GoldbachATG.RouteAttempts
 open GoldbachATG.BridgeLayers
+open GoldbachATG.PrimalityBridge
+open GoldbachATG.ArcCapacity
+open GoldbachATG.RealObjects
+open GoldbachATG.CoreAttack
+open GoldbachATG.NewMath
+open GoldbachATG.DeepProof57
 
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
@@ -9161,44 +9167,39 @@ theorem d71_last : stepOk71 3000 := d71_3000
 /- ====================================================================
    71.2 REAL core-Lean construction theorems (the new mathematics)
    ==================================================================== -/
+/-- Self-contained min (avoids Nat.min_eq_left/right matching issues). -/
+def min71 (a b : Nat) : Nat := if a <= b then a else b
+/-- min71 is invariant under a common additive shift. -/
+theorem min_add_right71 (x d c : Nat) :
+    min71 (x + c) (d + c) = min71 x d + c := by
+  unfold min71
+  by_cases h : x <= d
+  · have h' : x + c <= d + c := Nat.add_le_add_right h c
+    simp [h, h']
+  · have h' : not (x + c <= d + c) := by omega
+    simp [h, h']
 /-- Computable tropical (min-plus) Gauss valuation of a finite
-    exponent support: tvalExp71 t (e::es) = min over t*e.
-    Model of SAC Def 2.3 (sac_fulltext.txt:690-698) with
-    coefficient valuations normalized to zero. -/
+    exponent support. Model of SAC Def 2.3 (sac:690-698). -/
 def tvalExp71 (t : Nat) : List Nat -> Nat
   | [] => 0
-  | e :: es => (es.map (fun f => t * f)).foldl Nat.min (t * e)
-
-/-- Nat.min is invariant under a common additive shift. -/
-theorem min_add_right71 (x d c : Nat) :
-    Nat.min (x + c) (d + c) = Nat.min x d + c := by
-  by_cases h : x <= d
-  · rw [Nat.min_eq_left h, Nat.min_eq_left (Nat.add_le_add_right h c)]
-  · have h' : d <= x := by omega
-    rw [Nat.min_eq_right h', Nat.min_eq_right (Nat.add_le_add_right h' c)]
-
-/-- foldl of Nat.min commutes with a common shift: genuine
+  | e :: es => (es.map (fun f => t * f)).foldl min71 (t * e)
+/-- foldl of min71 commutes with a common shift: genuine
     accumulator induction, not a decided instance. -/
 theorem foldl_min_shift71 (xs : List Nat) (d c : Nat) :
-    (xs.map (fun y => y + c)).foldl Nat.min (d + c) =
-      xs.foldl Nat.min d + c := by
+    (xs.map (fun y => y + c)).foldl min71 (d + c) =
+      xs.foldl min71 d + c := by
   induction xs generalizing d with
   | nil => simp
   | cons x xs ih =>
-      change (xs.map (fun y => y + c)).foldl Nat.min (Nat.min (d + c) (x + c)) =
-        (xs.foldl Nat.min (Nat.min d x)) + c
+      change (xs.map (fun y => y + c)).foldl min71 (min71 (d + c) (x + c)) =
+        (xs.foldl min71 (min71 d x)) + c
       rw [min_add_right71 d x c, ih]
-
-/-- Shift (dilation) theorem for the tropical Gauss valuation:
-    shifting exponents by c raises val_t by t*c. -/
+/-- Shift (dilation) theorem for the tropical Gauss valuation. -/
 theorem tvalExp_shift71 (t e c : Nat) (es : List Nat) :
     tvalExp71 t ((e :: es).map (fun z => z + c)) =
       tvalExp71 t (e :: es) + t * c := by
-  change (es.map (fun z => t * (z + c))).foldl Nat.min (t * (e + c)) =
-    (es.map (fun z => t * z)).foldl Nat.min (t * e) + t * c
-  simpa [Nat.mul_add] using
+  simpa [tvalExp71, Nat.mul_add] using
     (foldl_min_shift71 (es.map (fun z => t * z)) (t * e) (t * c))
-
 /-- Scaling the weight t by c scales the value by c (singleton). -/
 theorem tvalExp_dilation71 (c t e : Nat) :
     tvalExp71 (c * t) [e] = c * tvalExp71 t [e] := by
@@ -9249,7 +9250,7 @@ theorem chart_p_gt_4H2_71 (J : Nat) :
   simpa using Nat.lt_succ_self (4 * (2 * J + 3)^2)
 theorem chart_R_unbounded71 (J : Nat) :
     (chartOf71 J).R < (chartOf71 (J + 1)).R := by
-  unfold chartOf71
+  change 2 * (2 * J + 3) < 2 * (2 * (J + 1) + 3)
   omega
 theorem chart_degB_uniform71 (J : Nat) : (chartOf71 J).degB = 2 := by
   unfold chartOf71
@@ -9261,8 +9262,8 @@ theorem chart_size_linear71 (J : Nat) : (chartOf71 J).size = 3 * J + 4 := by
     no fixed radius serves the unbounded family. -/
 theorem fixed_polydisc_impossible71 (R : Nat) :
     exists J, 2 * (chartOf71 J).H > R := by
-  use R + 1
-  unfold chartOf71
+  refine ⟨R + 1, ?_⟩
+  change 2 * (2 * (R + 1) + 3) > R
   omega
 
 /- ====================================================================
@@ -9325,7 +9326,7 @@ theorem u67_open71 : u67Open71 := fun h => h
 theorem u67_still_open71 : u67Statement68Prop -> u67Statement68Prop := u67_open71
 /-- Real-construction package, all compiled. -/
 def constructionPackage71 : Prop :=
-  (Nat.min (2 + 3) (5 + 3) = Nat.min 2 5 + 3) /\
+  (min71 (2 + 3) (5 + 3) = min71 2 5 + 3) /\
   (tvalExp71 3 (tmulExp71 [2] [4]) = tvalExp71 3 [2] + tvalExp71 3 [4]) /\
   (tvalExp_mul_general71 -> tvalExp_mul_general71)
 theorem construction_package71 : constructionPackage71 := by
