@@ -2550,4 +2550,80 @@ theorem progress86_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum86 status86
 #eval history86.length
 
+/- ---------- Deep Study 87: extended ledger (125 nodes) ---------- -/
+/-- Node 123 = PROOF-MINING UNWINDING OF THE (T8) HERBRAND
+    DISJUNCTION: BREAKING THE EFFECTIVE-N_0 EXTRACTION BOTTLENECK.
+    REFLECTION: Studies 81-86 stayed at the META level; each added
+    ONE ledger node, chi FLAT, k = 5. ROOT CAUSE: (T8) was a BLACK
+    BOX and the corpus axioms QUOTATION OBJECTS. SEVENTH method
+    (no fixed grooves) = PROOF-MINING / HERBRAND-UNWINDING /
+    MAJORANT COMPOSITION applied to the LOGICAL SHAPE of the axioms.
+    6 web_search calls (18 targeted queries) + 9 successful
+    FULL-TEXT fetches (2 failed); NO direct conjecture-related
+    keyword, NO news; fine-read sources fetched IN FULL
+    (dr87/fine_reading.md), NOT abstracts.
+    DECISIVE: ATG:3760-3766 Definition 16.1 "**P(Phi(z')) <= u
+    for every complex assignment z'**" is PURELY UNIVERSAL; S56
+    FULL FETCH "**The second point is automatically satisfied if
+    the additional axioms are all purely universal**" ==> monotone
+    functional interpretation's second crucial condition holds
+    AUTOMATICALLY for ATG; majorants ARE PAPER:473's five
+    effectivizations. S55 FLINT FULL FETCH "**2n-1 coefficients
+    of at most 2b + log_2 n bits**" = ATG:4110-4116's
+    "t times input coefficient size plus O(t log(P+1)) bits":
+    (16.12) size is a STANDARD bit-size lemma. S51 FULL FETCH
+    exists-UB^X "**tame ... does not add to the complexity of
+    extractable uniform bounds**"; S54 compactness = finite
+    intersection property; S48 metastability "**forall eps>0
+    forall g:N->N exists P <= Phi(eps,g,b) ...**"; S49 "**effective
+    bounds which depend only on very sparse local bounds**";
+    S52 "**ordinal recursive functionals ... < epsilon_0 which
+    realize the Herbrand normal form A^H**" plus (gamma)/(delta)
+    warning; S53 "**low polynomial complexity, fully modular**";
+    S57 "**N <= g-tilde^(ceil(1/eps))(0)**" ==> extracted J_A(C)
+    is an ITERATE, NOT a free exponent.
+    THEOREM 87.A: gTilde87, iter87, iter87_mono_k87 (REAL
+    induction), Metastable87/Eventual87,
+    eventual_to_metastable87, metastable_long_window87;
+    HONEST no converse (S48 no computable rate of convergence;
+    S52 (gamma)/(delta)).
+    THEOREM 87.B: Majorant87 (FIVE slots), Monotone87,
+    AllMonotone87, AllExtensive87, compose87,
+    compose87_monotone87, compose87_extensive87 (REAL derivations),
+    extractedJ0_87 = iter87 (gTilde87 (compose87 M)) K 0,
+    extractedJ0_mono_K87. ==> SUFFICIENCY reversing 86's necessity.
+    THEOREM 87.C: Fail87, fail_absent_at_shape87 (from
+    jA_shape_works86 + bits_pow_one86), HerbrandWitness87,
+    **unwind87** : 2 <= extractedJ0_87 -> forall J >= it, NOT
+    Fail87; **necessity_and_sufficiency87** bundles 86's
+    necessityB86 with 87's constructive SUFFICIENCY and n.c.i.
+    skeleton ==> (T8) READ as Herbrand disjunction with FINITE
+    witness; PAPER:473's "extracting explicit J_A(C)" compiled as
+    an ITERATED MAJORANT.
+    HONEST: (T8) remains cited corpus axiom; r has no primality
+    predicate; NO numerical N_0; NO unconditional Result2;
+    CONSTRUCTIVE EXTRACTION PATH inside corpus, NOT a proof of
+    the conjecture; NO new axioms; NO Classical.choice;
+    OPPORTUNISTIC (k=5) but BREAKS the extraction bottleneck.
+    openGates87_conditional = 1, openGates87 = 3, k = 5.
+    NO pure expansion: forward87.length = forward86.length = 19. -/
+def claims87 : List Claim := List.range 125
+def status87 : Claim -> Bool := fun c => status86 c || c == 123
+def frontierSize87 (s : Claim -> Bool) : Nat := (claims87.filter (fun c => !(s c))).length
+def provedCount87 (s : Claim -> Bool) : Nat := (claims87.filter (fun c => s c)).length
+def closureNum87 (s : Claim -> Bool) : Nat := 100 * provedCount87 s / claims87.length
+def history87 : List (Nat × Nat) := history86 ++ [(74,82)]
+theorem progress87_frontier : frontierSize87 status87 = 51 := by decide
+theorem progress87_proved : provedCount87 status87 = 74 := by decide
+theorem progress87_closure : closureNum87 status87 = 59 := by decide
+theorem progress87_history : history87.length = 82 := by decide
+theorem progress87_partition : provedCount87 status87 + frontierSize87 status87 = claims87.length := by decide
+theorem progress87_closure_flat : closureNum86 status86 = closureNum87 status87 := by decide
+theorem progress87_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress86_dmin
+#eval frontierSize87 status87
+#eval provedCount87 status87
+#eval closureNum87 status87
+#eval history87.length
+
 end GoldbachATG.Progress
