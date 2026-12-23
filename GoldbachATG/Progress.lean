@@ -1343,4 +1343,34 @@ theorem progress52_chi_flat : closureNum52 status52 = closureNum51 status51 := b
 #eval closureNum52 status52
 #eval history52.length
 
+
+/- ---------- Deep Study 53: extended ledger (88 nodes) ---------- -/
+/-- Node 86 = continued deep derivation: L3/L4/L5 upgraded from SHAPE-MODELS
+    to REAL core-Lean decidable arithmetic objects (`primePred53` bounded
+    trial division, `repCount53` ordered-pair Goldbach count, `convSum53`
+    finite additive convolution + `convTable53_sound` N=0..20), Theorems
+    53.1-53.6, `chain53_real` (50-step REAL proof), M60*/M61*, 28th
+    mechanism, 25-stage anatomy; node 87 = single survivor.
+    Study #53, history entry #48. Objects REAL, bridges still inference. -/
+def claims53 : List Claim := List.range 88
+def status53 : Claim → Bool := fun c => status52 c || c == 86
+def frontierSize53 (s : Claim → Bool) : Nat := (claims53.filter (fun c => !(s c))).length
+def provedCount53 (s : Claim → Bool) : Nat := (claims53.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum53 (s : Claim → Bool) : Nat := 100 * provedCount53 s / claims53.length
+def history53 : List (Nat × Nat) := history52 ++ [(40,48)]
+theorem progress53_frontier : frontierSize53 status53 = 48 := by decide
+theorem progress53_proved : provedCount53 status53 = 40 := by decide
+theorem progress53_closure : closureNum53 status53 = 45 := by decide
+theorem progress53_history : history53.length = 48 := by decide
+theorem progress53_partition : provedCount53 status53 + frontierSize53 status53 = claims53.length := by decide
+theorem progress53_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress53_chi_flat : closureNum53 status53 = closureNum52 status52 := by decide
+
+#eval frontierSize53 status53
+#eval provedCount53 status53
+#eval closureNum53 status53
+#eval history53.length
+
 end GoldbachATG.Progress
