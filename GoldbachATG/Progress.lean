@@ -1484,4 +1484,28 @@ theorem progress57_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum57 status57
 #eval history57.length
 
+/- ---------- Deep Study 58: extended ledger (96 nodes) ---------- -/
+/-- Node 94 = CORE BREAK: four gaps CLOSED by GENERAL forall theorems
+    (sqrt-cutoff sufficiency, all-point comparison, sieve budget, interface
+    literalisation); two non-derivable gaps CONVERTED to explicit contracts.
+    Study #58, history entry #53. Semantic edge STILL [inference]; k=5. -/
+def claims58 : List Claim := List.range 96
+def status58 : Claim → Bool := fun c => status57 c || c == 94
+def frontierSize58 (s : Claim → Bool) : Nat := (claims58.filter (fun c => !(s c))).length
+def provedCount58 (s : Claim → Bool) : Nat := (claims58.filter (fun c => s c)).length
+def closureNum58 (s : Claim → Bool) : Nat := 100 * provedCount58 s / claims58.length
+def history58 : List (Nat × Nat) := history57 ++ [(45,53)]
+theorem progress58_frontier : frontierSize58 status58 = 51 := by decide
+theorem progress58_proved : provedCount58 status58 = 45 := by decide
+theorem progress58_closure : closureNum58 status58 = 46 := by decide
+theorem progress58_history : history58.length = 53 := by decide
+theorem progress58_partition : provedCount58 status58 + frontierSize58 status58 = claims58.length := by decide
+theorem progress58_closure_flat : closureNum57 status57 = closureNum58 status58 := by decide
+theorem progress58_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+#eval frontierSize58 status58
+#eval provedCount58 status58
+#eval closureNum58 status58
+#eval history58.length
+
 end GoldbachATG.Progress
