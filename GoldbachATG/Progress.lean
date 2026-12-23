@@ -2135,4 +2135,54 @@ theorem progress80_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum80 status80
 #eval history80.length
 
+/- ---------- Deep Study 81: extended ledger (119 nodes) ---------- -/
+/-- Node 117 = REFLECTION, FINE READING, AND THE THIRD ROUTE:
+    RESIDUE-CHARACTERISTIC LIFTING. 12 targeted web queries + 6
+    full-text fetches, 9 sources fine-read line by line
+    (dr81/fine_reading.md). DIAGNOSIS: Studies 66-80 produced
+    shadows of ONE theorem and ONE implication; all routes
+    assumed H1 (uniformize fixed data) vs H2 (fix p, grow
+    precision, killed by Study 68). MISSING VERBATIM FACT:
+    in ATG:4080-4170 p occurs EXACTLY ONCE, ATG:4089 "loss of
+    at most log p bits" = ord(varpi)=1, the value-group unit;
+    PAPER:361/368/370 make the chart coefficient p and the
+    residue characteristic p the SAME cross-section element.
+    THIRD ROUTE: one fixed DEFINABLE FAMILY in the Denef-Pas
+    language with cross section (Pas 1989; arXiv:1106.2885
+    Lemma 3.5 c=c(phi), Thm 3.6/3.7/4.1, Def 3.2;
+    Cluckers-Loeser b-minimality Thm 3.4/7.5; Yomdin/
+    Brudnyi-Ganzburg Remez lambda-only; AKE "p big"; EGA
+    IV_3 spreading out / Stacks 095K). The closed exponent
+    budget (Studies 78-79) makes the exclusion ONE formula,
+    so c=c(Phi) ONE constant; p_J -> infinity (PAPER:368)
+    is the PRECONDITION of the transfer theorem.
+    THE TEN-FIELD CERTIFICATE (OPEN SINCE STUDY 72/73) IS
+    COMPLETED: pasCertificate81 all true,
+    certificate_complete_of_pas81, uniformA1A6_of_pas81.
+    HONEST: S6 Motivic Mellin is ABSTRACT-LEVEL, EGA-IV MO
+    231661 still robots-blocked; the analytic statements are
+    NOT formalized in Denef-Pas (S7 encoding warning); no
+    effective c; himpl remains an explicit field; U67 is
+    conditional, openGates81=3 unconditionally and 2 under
+    the expressibility hypothesis; Result1/Result2 OPEN;
+    k=5. -/
+def claims81 : List Claim := List.range 119
+def status81 : Claim -> Bool := fun c => status80 c || c == 117
+def frontierSize81 (s : Claim -> Bool) : Nat := (claims81.filter (fun c => !(s c))).length
+def provedCount81 (s : Claim -> Bool) : Nat := (claims81.filter (fun c => s c)).length
+def closureNum81 (s : Claim -> Bool) : Nat := 100 * provedCount81 s / claims81.length
+def history81 : List (Nat × Nat) := history80 ++ [(68,76)]
+theorem progress81_frontier : frontierSize81 status81 = 51 := by decide
+theorem progress81_proved : provedCount81 status81 = 68 := by decide
+theorem progress81_closure : closureNum81 status81 = 57 := by decide
+theorem progress81_history : history81.length = 76 := by decide
+theorem progress81_partition : provedCount81 status81 + frontierSize81 status81 = claims81.length := by decide
+theorem progress81_closure_rise : closureNum80 status80 < closureNum81 status81 := by decide
+theorem progress81_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress80_dmin
+#eval frontierSize81 status81
+#eval provedCount81 status81
+#eval closureNum81 status81
+#eval history81.length
+
 end GoldbachATG.Progress
