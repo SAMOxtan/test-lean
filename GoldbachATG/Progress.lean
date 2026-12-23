@@ -3407,4 +3407,128 @@ theorem progress93_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum93 status93
 #eval history93.length
 
+/- ---------- Deep Study 94: extended ledger (132 nodes) ---------- -/
+/-- Node 131 = CONTROLLED DESCENT / SATURATION-INDEX
+    CALIBRATION (CDSIC). FOURTEENTH method (no fixed
+    grooves): 81 expressibility; 82 quantifier shape;
+    83 Padoa on FORMULAS; 84 derivation+cross-check;
+    85 constant chain+countermodel; 86 dependency-graph
+    necessity+reading audit; 87 proof-mining/Herbrand-
+    unwinding/majorant composition; 88 oscillation/
+    fluctuation-budget/learnability; 89 Padoa two-model
+    family+tiling dual; 90 finite-eps-net+Dickson
+    linearization+polynomial envelope; 91 finite
+    measure-algebra signature/Padoa pair/undefinability;
+    92 transference-margin inversion+explicit crossing
+    index; 93 order-sensitive demand-driven
+    selection-function synthesis;
+    94 = CONTROLLED DESCENT / SATURATION-INDEX
+    CALIBRATION: derive the EXPLICIT DEGREE BOUND ON
+    GENERATORS of the finite composition chain (Study
+    93's open second branch). NEW objects: descBool94
+    (linearized strictly-descending Bool reflection),
+    descChain94, ctlBool94, ctlBool_reflect94,
+    desc_len_le_head94 (THE DESCENT LEMMA),
+    desc_ctl_len94 (CONTROLLED SATURATION BOUND),
+    descent_saturation_sharp94/no_illegal_bound94
+    (upper = lower optimality), sat94 (explicit
+    saturation-index recursion), rep94/chain94/
+    totalLen94 (decomposition chain attaining sat94),
+    chain94_total94/chain94_all_desc94/chain94_ctl94,
+    monos sat94_mono_g94/t/k, Net94/Cert94/mkCert94/
+    certOkBool94, net_independent94 (T5 flavor),
+    genControl94 (Study 93's explicit depth bound = 294),
+    genDegree94, genCertificate94, demo_sat94 = 945.
+    NOT Step93/composeSel93, NOT the five-chain
+    calculus itself, NOT the crossing index, NOT the
+    finite measure-algebra signature.
+    6 web_search calls (18 targeted queries; NO direct-
+    conjecture-related keyword, NO news) + 20 full-text
+    fetch attempts (18 succeeded, 2 FAILED: MathOverflow
+    339050/revisions robots, Kassel Macaulay.pdf
+    unsupported); fine-read IN FULL with exact
+    statements (dr94/fine_reading.md), NOT abstracts;
+    all-English dr94/result.md; Chinese (1)-(7)
+    summary separate; TWO output products.
+    VERBATIM: S172 (arXiv 1007.2989v1 FULL FETCH)
+    "**We bring a new idea by considering a richer
+    space: disjoint unions of powers of N**";
+    "**we decompose a bad sequence over N^k into
+    (a small number of) disjoint, interleaved,
+    sequences over N^{k-1}**"; "**we show that our
+    upper bounds are optimal**". S173 (arXiv
+    1503.03325v1 FULL FETCH) "**The combinatorics is
+    based on the finite pigeon hole principle and
+    results in a certain descent lemma**";
+    "**we don't make use of the axiom of choice at
+    all**". S178 (arXiv 1609.07509v2 FULL FETCH,
+    Section 5) "**Notation 5.14. g(b,d)=d(1+b)^d**";
+    "**Recursively define B(i) ... B(i+1)=B(i)(1+b)**";
+    "**Thus the final bound on the degree of f-tilde
+    is B(d)=d(1+b)^d=g(b,d)**"; "**regardless of the
+    choices made during pseudodivision**". S179
+    (arXiv 1905.07517v2 FULL FETCH) "**Theorem 30 ...
+    the degree of the reduced Gröbner basis of M is
+    bounded by max{1+deg(Q),l}**". S180
+    (Kohlenbach-Neri-Wei FULL FETCH) "**Theorem 1.1
+    (Uniformity principle)**". S181 (BRICS-RS-03-21
+    FULL FETCH) "**whose subrecursive complexity can
+    be estimated in terms of the proof principles
+    used**". S182 (arXiv 1710.09502v1 FULL FETCH)
+    "**Our main results are barriers to these
+    methods**". S187 (Simpson SGSLogic FULL FETCH)
+    "**for each specific positive integer d, the
+    Hilbert Basis Theorem for K[x_1,...,x_d] is
+    finitistically reducible, because it is provable
+    in RCA_0**" — a computable degree bound for FIXED
+    small dimension is legitimate; a UNIFORM-IN-
+    DIMENSION analytic bound is NOT thereby obtained.
+    S190 (ESSLLI slides FULL FETCH) "**terminate in
+    how many steps exactly?**". S191 (arXiv
+    1909.01667v3 FULL FETCH) "**A control function
+    is a mapping g : N -> N**".
+    THEOREM 94.A: DESCENT LEMMA + CONTROLLED
+    SATURATION BOUND + OPTIMALITY (upper = lower),
+    REAL induction, quantifier-free, NO choice.
+    THEOREM 94.B: EXPLICIT DECOMPOSITION — the
+    saturation index is ATTAINED by a real
+    descending controlled decomposition chain;
+    monotone in g, k, t by REAL inductions.
+    THEOREM 94.C: THE EXPLICIT DEGREE BOUND ON
+    GENERATORS of the finite composition chain,
+    NET-INDEPENDENT (T5 flavor), calibrated by
+    Study 93's explicit depth bound, with an
+    explicit small demo value (945).
+    HONEST: Nat/List/Prop shadows, NOT analytic
+    generators of the ATG polynomial ideal; sat94
+    IS primitive recursive in (g,k,t) but that does
+    NOT effect the five ANALYTIC effectivizations;
+    a barrier is NOT an impossibility theorem
+    (S182); NO numerical N_0; NO unconditional
+    Result2; NO proof of the conjecture; (T8)
+    remains cited corpus axiom; r has no primality
+    predicate; NO new axioms; NO Classical.choice;
+    CI proves consistency only; NO ETA/probability.
+    chi FLAT at 61 (100*81/132=61) — reported as
+    flat, not inflated. NO pure expansion:
+    forward94.length = forward93.length = 19. -/
+def claims94 : List Claim := List.range 132
+def status94 : Claim -> Bool := fun c => status93 c || c == 131
+def frontierSize94 (s : Claim -> Bool) : Nat := (claims94.filter (fun c => !(s c))).length
+def provedCount94 (s : Claim -> Bool) : Nat := (claims94.filter (fun c => s c)).length
+def closureNum94 (s : Claim -> Bool) : Nat := 100 * provedCount94 s / claims94.length
+def history94 : List (Nat × Nat) := history93 ++ [(81,61)]
+theorem progress94_frontier : frontierSize94 status94 = 51 := by decide
+theorem progress94_proved : provedCount94 status94 = 81 := by decide
+theorem progress94_closure : closureNum94 status94 = 61 := by decide
+theorem progress94_history : history94.length = 89 := by decide
+theorem progress94_partition : provedCount94 status94 + frontierSize94 status94 = claims94.length := by decide
+theorem progress94_closure_flat : closureNum93 status93 = closureNum94 status94 := by decide
+theorem progress94_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress93_dmin
+#eval frontierSize94 status94
+#eval provedCount94 status94
+#eval closureNum94 status94
+#eval history94.length
+
 end GoldbachATG.Progress
