@@ -355,7 +355,9 @@ theorem instance85_via_theorem85 : req85 7 2 1 2 1 3 :=
   derived_threshold85 1 2 1 3 7 (by omega)
 
 /-- Independent `by decide` sanity check of the same instance. -/
-theorem instance85_check : req85 7 2 1 2 1 3 := by decide
+theorem instance85_check : req85 7 2 1 2 1 3 := by
+  unfold req85 t85 s85
+  decide
 
 theorem derived_witness_values85 :
     s85 7 2 = 562949953421312 /\ t85 7 1 = 7 /\
@@ -381,7 +383,7 @@ theorem not_uniform_C85 (C K : Nat) (hK : 1 <= K) :
     exact powTwo85_pos85 _
   have hlo : s85 2 C * 2 <= K * (s85 2 C * 2) := by
     simpa using (Nat.mul_le_mul_right (s85 2 C * 2) hK)
-  have chain : s85 2 C * 2 <= s85 2 C := le_trans hlo hh
+  have chain : s85 2 C * 2 <= s85 2 C := Nat.le_trans hlo hh
   omega
 
 theorem derived_C_is_B_plus_one85 :
@@ -548,7 +550,7 @@ def Z318_DerivedConstants : Prop :=
   s85 7 2 = 562949953421312 /\ t85 7 1 = 7
 def Z319_NonUniformity : Prop :=
   (forall C K : Nat, 1 <= K -> ¬ (forall B : Nat, K * t85 2 B <= s85 2 C)) /\
-  (¬ (forall C : Nat, (forall B : Nat, 1 * t85 2 B <= s85 2 C))) /\
+  (¬ (forall C : Nat, 1 <= 1 -> (forall B : Nat, 1 * t85 2 B <= s85 2 C))) /\
   (forall B d M h J : Nat, d * (M + 1) + h <= J ->
     req85 J (B + 1) B d M h) /\
   (¬ Uniform84 ThresholdAssertion84) /\
