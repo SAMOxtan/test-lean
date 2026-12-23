@@ -311,7 +311,7 @@ theorem iter87_mono_k87 (f : Nat -> Nat) (hf : Extensive87 f) :
   | succ l ih =>
       by_cases hk : k <= l
       · have hs := iter87_step_le87 f hf l x
-        exact Nat.le_trans (ih k x hk) hs
+        exact Nat.le_trans (ih k hk) hs
       · have hk' : k = l + 1 := by omega
         subst k
         simp [iter87]
@@ -454,6 +454,7 @@ theorem unwind_monotone87 (M : Majorant87) (g : Nat -> Nat) (K L B e : Nat)
     (hM : AllExtensive87 M) (hKL : K <= L)
     (hJ0 : 2 <= extractedJ0_87 M g K) : HerbrandWitness87 M g L B e := by
   apply unwind87 M g L B e hM
+  have hmono := extractedJ0_mono_K87 M g K L hM hKL
   omega
 
 /-- **BREAKING THE BOTTLENECK**: 86's NECESSITY plus 87's
@@ -491,7 +492,11 @@ theorem idMajorant_monotone87 : AllMonotone87 idMajorant87 := by
 
 theorem extractedJ0_id87 (g : Nat -> Nat) (K : Nat) :
     extractedJ0_87 idMajorant87 g K = iter87 (gTilde87 (fun n => n)) K 0 := by
-  simp [extractedJ0_87, compose87, idMajorant87]
+  unfold extractedJ0_87
+  have hc : compose87 idMajorant87 = (fun n => n) := by
+    funext n
+    simp [compose87, idMajorant87]
+  rw [hc]
 
 /- ====================================================================
    87.4 Gate count, license, laws, ledger, frontier
