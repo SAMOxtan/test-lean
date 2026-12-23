@@ -1207,12 +1207,12 @@ theorem degree_budget_general66 (e : Expansion66)
 /-- **(66.2)** joint size of c_mu^{(J)} <= (16.12) + t size(beta_J)
     + O(t poly(J_A)) + O(Pt) + O(t log(P+1)); absorbed by the
     enlarged (1+t)^{O(1)} exponent. Nat shadow: t <= 4,
-    sizeBeta <= base, polyJ <= base, Pt <= base, cap >= 6 base. -/
+    sizeBeta <= base, polyJ <= base, Pt <= base, cap >= 7 base. -/
 def size_budget66 (base t sizeBeta polyJ Pt cap : Nat) : Prop :=
   base + t * sizeBeta + polyJ + Pt <= cap
 theorem cmu_size_absorbed66 (base t sizeBeta polyJ Pt cap : Nat)
     (hb : sizeBeta <= base) (hp : polyJ <= base) (hP : Pt <= base)
-    (ht : t <= 4) (hc : 6 * base <= cap) :
+    (ht : t <= 4) (hc : 7 * base <= cap) :
     size_budget66 base t sizeBeta polyJ Pt cap := by
   unfold size_budget66
   have h1 : t * sizeBeta <= 4 * base := Nat.mul_le_mul ht hb
@@ -1499,22 +1499,28 @@ def mzProp66 : Prop := ∃ m : MZFit66, modular_obstruction_applicable66 m
 def cbProp66 : Prop := ∃ c : CBFit66, cert_CBfree66 c ∧ i_ii_audit66 c
 def reverseProp66 : Prop := ∃ c : Carrier66, contradictionOffS0_66 c ∧
   bridging_construction66 c
+/-- Explicit named witnesses (avoid inline holes in M86). -/
+theorem expansionPropWitness66 : expansionProp66 :=
+  ⟨expansionWitness66, by unfold degree_budget66 size_budget66; decide⟩
+theorem cbPropWitness66 : cbProp66 :=
+  ⟨cbWitness66, by unfold cert_CBfree66 i_ii_audit66; decide⟩
+theorem reversePropWitness66 : reverseProp66 :=
+  ⟨carrierWitness66, by
+    unfold contradictionOffS0_66 bridging_construction66 beta_not_coset66
+      read_pattern_carrier66
+    decide⟩
+
 def M86_Law : Prop :=
   M85_Law ∧ expansionProp66 ∧ idealProp66 ∧ mzProp66 ∧ cbProp66 ∧
   reverseProp66 ∧ structuralLayerClosed66 ∧ forward66.length = 21 ∧
   reverse66.length = 21 ∧ realReach66_objects = 13 ∧ openEdges66.length = 5
 theorem M86_holds : M86_Law := by
   unfold M86_Law
-  exact ⟨M85_holds,
-    ⟨expansionWitness66, ?exp⟩, ⟨idealWitness66, ideal_witness66⟩,
-    ⟨mzWitness66, mz_witness66⟩, ⟨cbWitness66, ?cb⟩,
-    ⟨carrierWitness66, ?rev⟩, structural_layer_closed66,
+  exact ⟨M85_holds, expansionPropWitness66,
+    ⟨idealWitness66, ideal_witness66⟩,
+    ⟨mzWitness66, mz_witness66⟩, cbPropWitness66,
+    reversePropWitness66, structural_layer_closed66,
     forward66_steps, reverse66_steps, rfl, k_stays66⟩
-  · unfold degree_budget66 size_budget66; decide
-  · unfold cert_CBfree66 i_ii_audit66; decide
-  · unfold contradictionOffS0_66 bridging_construction66 beta_not_coset66
-      read_pattern_carrier66
-    decide
 def M87_Law : Prop := M86_Law ∧ gapOpenProp66 ∧
   (realReach66_semantic = 2 ∧ realReach66_objects = 13 ∧
    realGap66 = 0 ∧ ForwardReach66_model = 6 ∧
@@ -1535,16 +1541,12 @@ def Z244_CBReverse : Prop := cbProp66 ∧ reverseProp66 ∧ structuralLayerClose
 def Z245_Honest : Prop := GAP66 → GAP66
 def Frontier66 : Prop := Z242_Expansion ∧ Z243_IdealMZ ∧ Z244_CBReverse ∧ Z245_Honest
 theorem Z242_holds : Z242_Expansion :=
-  ⟨⟨expansionWitness66, by unfold degree_budget66 size_budget66; decide⟩,
-    cmu_size_absorbed66⟩
+  ⟨expansionPropWitness66, cmu_size_absorbed66⟩
 theorem Z243_holds : Z243_IdealMZ :=
   ⟨⟨idealWitness66, ideal_witness66⟩, ⟨mzWitness66, mz_witness66⟩,
     divisibility_survives66⟩
 theorem Z244_holds : Z244_CBReverse :=
-  ⟨⟨cbWitness66, by unfold cert_CBfree66 i_ii_audit66; decide⟩,
-   ⟨carrierWitness66, by unfold contradictionOffS0_66 bridging_construction66
-      beta_not_coset66 read_pattern_carrier66; decide⟩,
-   structural_layer_closed66⟩
+  ⟨cbPropWitness66, reversePropWitness66, structural_layer_closed66⟩
 theorem Z245_holds : Z245_Honest := gap66_is_open_no_claim
 theorem frontier66_compiles : Frontier66 :=
   ⟨Z242_holds, Z243_holds, Z244_holds, Z245_holds⟩
