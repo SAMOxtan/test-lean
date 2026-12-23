@@ -1763,4 +1763,31 @@ theorem progress68_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum68 status68
 #eval history68.length
 
+/- ---------- Deep Study 69: extended ledger (107 nodes) ---------- -/
+/-- Node 105 = 110-STEP EXPANSION OF THE UNIQUE PROGRAM.
+    15 blocks / 471 verbatim lines from 6 primary texts;
+    110 derivation steps D69.1-D69.110 in 11 modules of 10;
+    110 compiled theorems d69_k; chain69_real 110 have-steps;
+    Theorem 69.1 expansion completeness (MODEL); the single
+    OPEN content is uniformity of A1-A6 across the varying
+    family. k=5 unchanged; three gates unchanged. -/
+def claims69 : List Claim := List.range 107
+def status69 : Claim -> Bool := fun c => status68 c || c == 105
+def frontierSize69 (s : Claim -> Bool) : Nat := (claims69.filter (fun c => !(s c))).length
+def provedCount69 (s : Claim -> Bool) : Nat := (claims69.filter (fun c => s c)).length
+def closureNum69 (s : Claim -> Bool) : Nat := 100 * provedCount69 s / claims69.length
+def history69 : List (Nat × Nat) := history68 ++ [(56,64)]
+theorem progress69_frontier : frontierSize69 status69 = 51 := by decide
+theorem progress69_proved : provedCount69 status69 = 56 := by decide
+theorem progress69_closure : closureNum69 status69 = 52 := by decide
+theorem progress69_history : history69.length = 64 := by decide
+theorem progress69_partition : provedCount69 status69 + frontierSize69 status69 = claims69.length := by decide
+theorem progress69_closure_rise : closureNum68 status68 <= closureNum69 status69 := by decide
+theorem progress69_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress68_dmin
+#eval frontierSize69 status69
+#eval provedCount69 status69
+#eval closureNum69 status69
+#eval history69.length
+
 end GoldbachATG.Progress
