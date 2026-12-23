@@ -493,7 +493,7 @@ theorem controlledBool_reflect93 : forall (c : List Step93) (t g : Nat),
       simp [controlledBool93, controlledProp93]
   | cons s ss ih =>
       intro t g
-      simp [controlledBool93, controlledProp93, Bool.and_eq_true, ih]
+      simp [controlledBool93, controlledProp93, Bool.and_eq_true, ih, and_assoc]
 
 /-- **EXPLICIT SYNTHESIS BOUND**: accumulate two control terms per
     step along the order of choices. -/
