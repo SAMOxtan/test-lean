@@ -187,12 +187,6 @@ def h2CollapseProp68 : Prop :=
     (forall p : Nat, exists B : Nat, forall J : Nat, J >= B ->
       ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J)
 theorem h2_collapse68 : h2CollapseProp68 :=
-    (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ¬ exists H : Nat, polydiscOK68 R H J) /\
-    archObligation68.repairableByPrecision = false /\
-    finiteObligation68.repairableByPrecision = true /\
-    (forall p : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J) :=
   ⟨fixed_polydisc_impossible68, by decide, by decide,
     fixed_prime_placement_impossible68⟩
 /-- From Study 67's two-horn dichotomy, H2 false forces H1. -/
