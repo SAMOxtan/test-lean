@@ -9178,8 +9178,9 @@ theorem min_add_right71 (x d c : Nat) :
     simp [h, h']
   · have hx : d < x := by omega
     have hlt : d + c < x + c := Nat.add_lt_add_right hx c
-    have h' : not (x + c <= d + c) := fun hh => (not_lt_of_ge hh) hlt
-    simp [h, h']
+    by_cases h2 : x + c <= d + c
+    · omega
+    · simp [h, h2]
 /-- Computable tropical (min-plus) Gauss valuation of a finite
     exponent support. Model of SAC Def 2.3 (sac:690-698). -/
 def tvalExp71 (t : Nat) : List Nat -> Nat
@@ -9208,7 +9209,13 @@ theorem tvalExp_shift71 (t e c : Nat) (es : List Nat) :
   rw [hfun]
   have he : t * (e + c) = t * e + t * c := by rw [Nat.mul_add]
   rw [he]
-  simpa using (foldl_min_shift71 (es.map (fun z => t * z)) (t * e) (t * c))
+  have hmap : es.map (fun z => t * z + t * c) =
+      (es.map (fun z => t * z)).map (fun y => y + t * c) := by
+    induction es with
+    | nil => simp
+    | cons z zs ih => simp [ih]
+  rw [hmap]
+  exact foldl_min_shift71 (es.map (fun z => t * z)) (t * e) (t * c)
 /-- Scaling the weight t by c scales the value by c (singleton). -/
 theorem tvalExp_dilation71 (c t e : Nat) :
     tvalExp71 (c * t) [e] = c * tvalExp71 t [e] := by
