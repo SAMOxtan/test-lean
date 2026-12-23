@@ -185,7 +185,10 @@ theorem c1_value49 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
 
 theorem c1_ratio49 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
     0 < LT / c0 ∧ LT / c0 = c1of49 c0 LT := by
-  exact ⟨(c1_value49 c0 LT h).choose_spec.2, rfl⟩
+  constructor
+  · unfold c1of49 at *
+    exact Nat.div_pos h.2.2 h.1
+  · rfl
 
 theorem c1_model49 : c1of49 1 8 = 8 ∧ 0 < 8 / 1 := by decide
 
@@ -211,7 +214,7 @@ instance decidablePrimeIntervalBound49 (n c0 A : Nat) :
 theorem prime_interval_cert49 (n c0 A : Nat) (h : Nprime49 c0 A < n) :
     PrimeIntervalBound49 n c0 A := h
 
-theorem prime_interval_decidable49 (n : Nat) :
+def prime_interval_decidable49 (n : Nat) :
     Decidable (PrimeIntervalBound49 n 1 10) := inferInstance
 
 theorem prime_interval_bound_model49 : PrimeIntervalBound49 1000 1 10 := by decide
