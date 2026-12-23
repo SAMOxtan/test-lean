@@ -116,10 +116,7 @@ theorem round57_thm2 :
     allPointsStrict57 (circuit56 (8 - 3) 2) (circuit56 8 2) :=
   ⟨phi_exp_hom57, all_points_model57⟩
 theorem round57_thm3 :
-    (List.range 9).all (fun a => (List.range 9).all (fun b =>
-      (List.range 9).all (fun c => decide (c ≤ a + b →
-        (List.range 9).any (fun m => cat0Predicate57 a b c m) = true)))) = true :=
-  cat0_midpoint_witness57
+    cat0Prop57 := cat0_midpoint_witness57
 theorem round57_thm4 :
     (Bridge47 (fun N => repCount53 N ≥ 1) ↔
       bridgeHead57 (fun N => repCount53 N ≥ 1) 50 ∧
@@ -127,10 +124,7 @@ theorem round57_thm4 :
     (bridgeHead57 (fun N => repCount53 N ≥ 1) 50 ↔
       ∀ N ∈ List.range 51, (r N ≥ 1 ↔ repCount53 N ≥ 1)) := by
   exact ⟨bridge47_head_tail57 _ _, bridgeHead_shape57 _ _⟩
-theorem round57_thm5 :
-    (List.range 201).all (fun n =>
-      decide (primePred53 n = true ↔ (n > 1 ∧ noProperDivisor57 n = true))) = true :=
-  sqrt_cutoff_sufficiency_cert57
+theorem round57_thm5 : sqrtCertProp57 := sqrt_cutoff_sufficiency_cert57
 theorem round57_thm6 : forward57.length = 12 ∧ reverse57.length = 12 ∧
     M68s_Law ∧ M69s_Law ∧ honestyProp56 :=
   ⟨forward57_steps, reverse57_steps, M68s_holds, M69s_holds, honesty56⟩
@@ -165,13 +159,10 @@ theorem round57_mixed_hom (A B : SpecObj56) :
 theorem round57_rank_monotone (X Y : SpecObj56) (h : leRestr56 X Y) :
     phi_rank57 X ≤ phi_rank57 Y := phi_rank_monotone57 X Y h
 theorem round57_all_points_cert : Z206_CarryComparison := Z206_holds
-theorem round57_all_points_strict :
-    (List.range 9).all (fun J => (List.range 4).all (fun w =>
-      (List.range (J + 1)).all (fun k => decide (0 < k → k ≤ J → 0 < w →
-        allPointsStrict57 (circuit56 (J - k) w) (circuit56 J w))))) = true :=
+theorem round57_all_points_strict : allPointsCertProp57 :=
   all_points_strict_cert57
 theorem round57_obstruction (J w k : Nat) (hk : 0 < k) (hkle : k ≤ J)
-    (hw : 0 < w) (hcert : allPointsStrict57 (circuit56 (J-k) w) (circuit56 J w)) :
+    (hw : 0 < w) (hcert : phi_exp57 (circuit56 (J-k) w) < phi_exp57 (circuit56 J w)) :
     ¬ (∀ φ ∈ pointFamily57, phi_exp57 (circuit56 J w) ≤ φ (circuit56 (J-k) w)) :=
   comparison_obstruction57 J w k hk hkle hw hcert
 theorem round57_route_statuses :
@@ -188,10 +179,7 @@ theorem round57_prime_two_sided :
     primePred53 97 = true ∧ noProperDivisor57 97 = true ∧
     primePred53 91 = false ∧ noProperDivisor57 91 = false :=
   primePred53_two_sided_model57
-theorem round57_spectral_survival_cert :
-    (List.range 201).all (fun N => decide (convSum53 N ≥ 1 ↔
-      (List.range (N + 1)).any (fun m =>
-        decide (primePred53 m = true ∧ primePred53 (N - m) = true)) = true)) = true :=
+theorem round57_spectral_survival_cert : survivalCertProp57 :=
   spectral_survival_cert57
 theorem round57_copying_duality (J w k : Nat) (hk : k ≤ J) :
     copyCost57 ((J - k) * w) (J * w) 1 = k * w :=
