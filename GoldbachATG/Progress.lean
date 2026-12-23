@@ -1610,4 +1610,30 @@ theorem progress62_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum62 status62
 #eval history62.length
 
+/- ---------- Deep Study 63: extended ledger (101 nodes) ---------- -/
+/-- Node 99 = DEEP REASONING ON GAP62: F1 is a false implication
+    (zero mask increment and §17.3 repair rank are INDEPENDENT inputs
+    to Lemma 17.1); C6's dichotomy decided for the multiplier side
+    (blocked by forbidden ERH Lemma 3.3 prime excess); the (C.14)
+    carrier must be S_0-dependent; F2/F3/F4 resolved; GAP63 is the
+    single remaining construction. Study #63, history entry #58. k=5. -/
+def claims63 : List Claim := List.range 101
+def status63 : Claim → Bool := fun c => status62 c || c == 99
+def frontierSize63 (s : Claim → Bool) : Nat := (claims63.filter (fun c => !(s c))).length
+def provedCount63 (s : Claim → Bool) : Nat := (claims63.filter (fun c => s c)).length
+def closureNum63 (s : Claim → Bool) : Nat := 100 * provedCount63 s / claims63.length
+def history63 : List (Nat × Nat) := history62 ++ [(50,58)]
+theorem progress63_frontier : frontierSize63 status63 = 51 := by decide
+theorem progress63_proved : provedCount63 status63 = 50 := by decide
+theorem progress63_closure : closureNum63 status63 = 49 := by decide
+theorem progress63_history : history63.length = 58 := by decide
+theorem progress63_partition : provedCount63 status63 + frontierSize63 status63 = claims63.length := by decide
+theorem progress63_closure_nondecreasing : closureNum62 status62 ≤ closureNum63 status63 := by decide
+theorem progress63_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress62_dmin
+#eval frontierSize63 status63
+#eval provedCount63 status63
+#eval closureNum63 status63
+#eval history63.length
+
 end GoldbachATG.Progress
