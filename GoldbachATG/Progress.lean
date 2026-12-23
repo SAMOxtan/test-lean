@@ -1966,4 +1966,34 @@ theorem progress75_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum75 status75
 #eval history75.length
 
+/- ---------- Deep Study 76: extended ledger (114 nodes) ---------- -/
+/-- Node 112 = OPENING THE HIMPL BLACK BOX. Verbatim
+    ATG:4062-4079 decomposes himpl into (i)(ii)(iii);
+    the forall-C-exists-J0(C) quantifier pattern with
+    C-uniform Fv, g and certificate bounds is compiled;
+    no_common_subset76 proves a common C-independent
+    object is NOT implied (so Study 75's commonUltrafilter
+    is NOT REQUIRED); the effective exponent is LINEAR in
+    B (C >= cB+d+e+1); Cor 16.8/16.9 give a cut/line
+    route change. himpl itself STILL NOT proved;
+    U67 OPEN; GAP69 OPEN; k=5. -/
+def claims76 : List Claim := List.range 114
+def status76 : Claim -> Bool := fun c => status75 c || c == 112
+def frontierSize76 (s : Claim -> Bool) : Nat := (claims76.filter (fun c => !(s c))).length
+def provedCount76 (s : Claim -> Bool) : Nat := (claims76.filter (fun c => s c)).length
+def closureNum76 (s : Claim -> Bool) : Nat := 100 * provedCount76 s / claims76.length
+def history76 : List (Nat × Nat) := history75 ++ [(63,71)]
+theorem progress76_frontier : frontierSize76 status76 = 51 := by decide
+theorem progress76_proved : provedCount76 status76 = 63 := by decide
+theorem progress76_closure : closureNum76 status76 = 55 := by decide
+theorem progress76_history : history76.length = 71 := by decide
+theorem progress76_partition : provedCount76 status76 + frontierSize76 status76 = claims76.length := by decide
+theorem progress76_closure_rise : closureNum75 status75 < closureNum76 status76 := by decide
+theorem progress76_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress75_dmin
+#eval frontierSize76 status76
+#eval provedCount76 status76
+#eval closureNum76 status76
+#eval history76.length
+
 end GoldbachATG.Progress
