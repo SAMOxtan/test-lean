@@ -78,8 +78,8 @@ theorem round49_partition : provedCount49 status49 + frontierSize49 status49 = c
   progress49_partition
 theorem round49_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
     dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
-theorem round49_chi_flat : closureNum49 status49 = closureNum48 status48 :=
-  progress49_chi_flat
+theorem round49_chi_rise : closureNum49 status49 = closureNum48 status48 + 1 :=
+  progress49_chi_rise
 
 /- ---------- ordered route checklist ---------- -/
 theorem round49_twelve_routes : priorityOrder49.length = 12 := priorityOrder49_count

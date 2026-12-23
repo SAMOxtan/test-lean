@@ -1244,7 +1244,9 @@ theorem progress49_partition : provedCount49 status49 + frontierSize49 status49 
   decide
 theorem progress49_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
     dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
-theorem progress49_chi_flat : closureNum49 status49 = closureNum48 status48 := by decide
+/-- Honest: chi RISES 44 -> 45 (100*36/80=45). This is ledger re-encoding,
+    NOT proof progress; the round's real metric is the core distance 5 -> 3. -/
+theorem progress49_chi_rise : closureNum49 status49 = closureNum48 status48 + 1 := by decide
 
 #eval frontierSize49 status49
 #eval provedCount49 status49
