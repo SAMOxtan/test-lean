@@ -1996,4 +1996,34 @@ theorem progress76_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum76 status76
 #eval history76.length
 
+/- ---------- Deep Study 77: extended ledger (115 nodes) ---------- -/
+/-- Node 113 = THE TWO C CONSTANTS, THE 2JC AMBIGUITY AND THE
+    COMPILED CONTRADICTION INEQUALITY CHAIN. Lemma 16.2's proof
+    is compiled into two_error_contradiction77 (REAL omega) and
+    an effective B0 = c+c'+1 independent of C; ATG:3806 C1
+    (fixed independent of B) is separated from ATG:4074 C2
+    (chosen per B), no_common_C77 proving they cannot collapse;
+    the flattened "2JC" superscript is tested by internal
+    consistency, refuting the polynomial branch; Def 16.1 makes
+    C-uniformity DEFINITIONAL. himpl STILL NOT proved; U67 OPEN;
+    GAP69 OPEN; k=5. -/
+def claims77 : List Claim := List.range 115
+def status77 : Claim -> Bool := fun c => status76 c || c == 113
+def frontierSize77 (s : Claim -> Bool) : Nat := (claims77.filter (fun c => !(s c))).length
+def provedCount77 (s : Claim -> Bool) : Nat := (claims77.filter (fun c => s c)).length
+def closureNum77 (s : Claim -> Bool) : Nat := 100 * provedCount77 s / claims77.length
+def history77 : List (Nat × Nat) := history76 ++ [(64,72)]
+theorem progress77_frontier : frontierSize77 status77 = 51 := by decide
+theorem progress77_proved : provedCount77 status77 = 64 := by decide
+theorem progress77_closure : closureNum77 status77 = 55 := by decide
+theorem progress77_history : history77.length = 72 := by decide
+theorem progress77_partition : provedCount77 status77 + frontierSize77 status77 = claims77.length := by decide
+theorem progress77_closure_flat : closureNum76 status76 = closureNum77 status77 := by decide
+theorem progress77_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress76_dmin
+#eval frontierSize77 status77
+#eval provedCount77 status77
+#eval closureNum77 status77
+#eval history77.length
+
 end GoldbachATG.Progress
