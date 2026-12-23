@@ -278,7 +278,7 @@ structure Step93 where
   cost : Nat
   deriving DecidableEq, Repr
 
-def Chain93 := List Step93
+abbrev Chain93 := List Step93
 
 /-- A selection function shadow (S151 "**iterated products of
     selection functions**"). -/
@@ -355,6 +355,48 @@ theorem orderOk_reflect93 (c : Chain93) :
     simpa using (h s hs d hd)
 
 /-- **REAL monotonicity of one selection step.** -/
+
+/-- **POSITION-AWARE LAWFUL ORDER.** `idx` is the step's POSITION in
+    the order of choices, so reversing the chain really breaks the
+    order. `posOk93` is a second REAL Bool reflection (recursive,
+    no imported lemma). -/
+def posOk93 : List Step93 -> Nat -> Bool
+  | [], _ => true
+  | s :: ss, i => decide (s.idx = i) && posOk93 ss (i + 1)
+
+def posChainOk93 : List Step93 -> Nat -> Prop
+  | [], _ => True
+  | s :: ss, i => s.idx = i ∧ posChainOk93 ss (i + 1)
+
+theorem posOk_reflect93 : forall (c : List Step93) (i : Nat),
+    posOk93 c i = true ↔ posChainOk93 c i := by
+  intro c
+  induction c with
+  | nil =>
+      intro i
+      simp [posOk93, posChainOk93]
+  | cons s ss ih =>
+      intro i
+      simp only [posOk93, posChainOk93, Bool.and_eq_true]
+      constructor
+      · rintro ⟨h1, h2⟩
+        exact ⟨by simpa using h1, (ih (i + 1)).mp h2⟩
+      · rintro ⟨h1, h2⟩
+        exact ⟨by simpa using h1, (ih (i + 1)).mpr h2⟩
+
+def lawfulBool93 (c : Chain93) : Bool := orderOkBool93 c && posOk93 c 0
+def lawful93 (c : Chain93) : Prop := chainOk93 c ∧ posChainOk93 c 0
+
+theorem lawful_reflect93 (c : Chain93) :
+    lawfulBool93 c = true ↔ lawful93 c := by
+  unfold lawfulBool93 lawful93
+  simp only [Bool.and_eq_true]
+  constructor
+  · rintro ⟨h1, h2⟩
+    exact ⟨(orderOk_reflect93 c).mp h1, (posOk_reflect93 c 0).mp h2⟩
+  · rintro ⟨h1, h2⟩
+    exact ⟨(orderOk_reflect93 c).mpr h1, (posOk_reflect93 c 0).mpr h2⟩
+
 theorem stepSel_mono93 (s : Step93) (a b : Nat) (h : a <= b) :
     stepSel93 s a <= stepSel93 s b := by
   unfold stepSel93
@@ -405,7 +447,7 @@ theorem compose_self_majorizes93 (c : List Step93) (n : Nat) :
 /-- An UNDEMANDED (identity) step: S150 "**even if we do not
     require knowledge of all of them**". -/
 def Redundant93 (s : Step93) : Prop := s.gain = 0 ∧ s.cost = 0
-def identityStep93 (s : Step93) : Bool := decide (Redundant93 s)
+def identityStep93 (s : Step93) : Bool := decide (s.gain = 0 ∧ s.cost = 0)
 
 /-- **DEMAND-DRIVEN REORDERING INVARIANCE (general form):**
     undemanded steps are erasable from the composition. -/
@@ -528,14 +570,15 @@ def atg16Chain93 : List Step93 :=
 def reverse93 (c : List Step93) : List Step93 := c.reverse
 
 theorem five_order_ok93 : orderOkBool93 fiveChain93 = true := by decide
-theorem five_lawful93 : chainOk93 fiveChain93 :=
-  (orderOk_reflect93 fiveChain93).mp five_order_ok93
+theorem five_lawful_bool93 : lawfulBool93 fiveChain93 = true := by decide
+theorem five_lawful93 : lawful93 fiveChain93 :=
+  (lawful_reflect93 fiveChain93).mp five_lawful_bool93
 
 /-- **ORDER IRREVERSIBILITY (sharpness).** Reversing the order of
     choices breaks the lawful dependency condition AND changes the
     composed bound: "**All these choices precede the limit in n**". -/
 theorem reverse_breaks_order93 :
-    orderOkBool93 (reverse93 fiveChain93) = false := by decide
+    lawfulBool93 (reverse93 fiveChain93) = false := by decide
 
 theorem reverse_changes_synthesis93 :
     composeSel93 (reverse93 fiveChain93) 0 ≠ composeSel93 fiveChain93 0 := by
@@ -554,13 +597,13 @@ theorem N0Shadow93_computable93 : N0Shadow93 = 14 := by decide
     irreversibility, and an EXPLICIT N_0-shadow in ONE theorem.
     HONEST: shadows, NOT analytic constants. -/
 theorem five_synthesis93 :
-    orderOkBool93 fiveChain93 = true /\
+    lawfulBool93 fiveChain93 = true /\
     composeSel93 fiveChain93 0 <= chainBound93 fiveChain93 0 7 0 /\
     (forall n, n <= composeSel93 fiveChain93 n) /\
     composeSel93 (reverse93 fiveChain93) 0 ≠ composeSel93 fiveChain93 0 /\
     N0Shadow93 = composeSel93 fiveChain93 JA93 := by
-  exact ⟨five_order_ok93,
-    depth_bound93 fiveChain93 7 0 (by decide),
+  exact ⟨five_lawful_bool93,
+    depth_bound93 fiveChain93 7 0 (by simp [controlled93, B93]),
     compose_ge93 fiveChain93,
     reverse_changes_synthesis93, rfl⟩
 
@@ -584,16 +627,16 @@ def testChains93 : List (List Step93 × Nat) :=
     (appendixAChain93, 2), (atg16Chain93, 3) ]
 
 def allChainSpec93 (l : List (List Step93 × Nat)) : Bool :=
-  l.all (fun p => orderOkBool93 p.1)
+  l.all (fun p => lawfulBool93 p.1)
 
 theorem testChains93_ok : allChainSpec93 testChains93 = true := by decide
 
 theorem testChains93_lawful : forall p, p ∈ testChains93 →
-    chainOk93 p.1 := by
+    lawful93 p.1 := by
   intro p hp
-  apply (orderOk_reflect93 p.1).mp
+  apply (lawful_reflect93 p.1).mp
   have h := (all93_spec testChains93
-    (fun p => orderOkBool93 p.1)).mp testChains93_ok p hp
+    (fun p => lawfulBool93 p.1)).mp testChains93_ok p hp
   simpa using h
 
 /-- **NO UNIFORM BOUND WITHOUT LAWFUL ORDER** (sharpness):
@@ -695,8 +738,8 @@ theorem theorem93_1 : forall (c : List Step93) (n : Nat),
 theorem theorem93_2 : forall (c : List Step93) (t g n : Nat),
     controlled93 c t g -> composeSel93 c n <= chainBound93 c t g n :=
   compose_bound93
-theorem theorem93_3 : orderOkBool93 fiveChain93 = true /\
-    chainOk93 fiveChain93 := ⟨five_order_ok93, five_lawful93⟩
+theorem theorem93_3 : lawfulBool93 fiveChain93 = true /\
+    lawful93 fiveChain93 := ⟨five_lawful_bool93, five_lawful93⟩
 theorem theorem93_4 : composeSel93 (reverse93 fiveChain93) 0 ≠
     composeSel93 fiveChain93 0 := reverse_changes_synthesis93
 theorem theorem93_5 : JA93 = 8 /\ N0Shadow93 = 14 :=
@@ -719,7 +762,7 @@ def Z350_Synthesis : Prop :=
   (forall (c : List Step93) (n : Nat), n <= composeSel93 c n) /\
   (forall (c : List Step93) (n : Nat),
     composeSel93 c n <= composeSel93 c (composeSel93 c n)) /\
-  (orderOkBool93 fiveChain93 = true)
+  (lawfulBool93 fiveChain93 = true)
 def Z351_DemandDepth : Prop :=
   (forall (s : Step93) (c : List Step93), Redundant93 s ->
     composeSel93 (s :: c) = composeSel93 c) /\
@@ -744,7 +787,7 @@ def Frontier93 : Prop := Z350_Synthesis /\ Z351_DemandDepth /\
   Z352_CorpusChains /\ Z353_Frontier
 theorem Z350_holds : Z350_Synthesis :=
   ⟨all93_spec, orderOk_reflect93, compose_mono93, compose_ge93,
-    compose_self_majorizes93, five_order_ok93⟩
+    compose_self_majorizes93, five_lawful_bool93⟩
 theorem Z351_holds : Z351_DemandDepth :=
   ⟨compose_cons_identity93, depth_bound93, testChains93_ok,
     testChains93_lawful, no_uniform_illegal93⟩

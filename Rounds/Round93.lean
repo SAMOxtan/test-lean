@@ -281,11 +281,11 @@ theorem round93_no_expansion : forward93.length = forward92.length := no_expansi
 theorem round93_thm1 : forall (c : List Step93) (n : Nat), n <= composeSel93 c n := theorem93_1
 theorem round93_thm2 : forall (c : List Step93) (t g n : Nat),
     controlled93 c t g -> composeSel93 c n <= chainBound93 c t g n := theorem93_2
-theorem round93_thm3 : orderOkBool93 fiveChain93 = true /\ chainOk93 fiveChain93 := theorem93_3
+theorem round93_thm3 : lawfulBool93 fiveChain93 = true /\ lawful93 fiveChain93 := theorem93_3
 theorem round93_thm4 : composeSel93 (reverse93 fiveChain93) 0 ≠ composeSel93 fiveChain93 0 :=
   theorem93_4
 theorem round93_thm5 : JA93 = 8 /\ N0Shadow93 = 14 := theorem93_5
-theorem round93_thm6 : forall p, p ∈ testChains93 → chainOk93 p.1 := theorem93_6
+theorem round93_thm6 : forall p, p ∈ testChains93 → lawful93 p.1 := theorem93_6
 theorem round93_thm7 : ¬ (forall (c : List Step93) (n : Nat),
     composeSel93 c n <= chainBound93 c 0 0 n) := theorem93_7
 theorem round93_thm8 : M141_Law /\ M142_Law /\ distanceProp93 /\
