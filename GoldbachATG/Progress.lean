@@ -16,6 +16,8 @@
 import GoldbachATG.Basic
 namespace GoldbachATG.Progress
 
+set_option maxRecDepth 100000
+
 /-- A load-bearing node of the Q ledger (12 nodes, see Deep Study Q §Q1.5). -/
 abbrev Claim := Nat
 
