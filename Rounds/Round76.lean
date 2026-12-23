@@ -176,7 +176,7 @@ theorem round76_reading : forward76.length = 11 /\ reverse76.length = 11 :=
   ⟨forward76_steps, reverse76_steps⟩
 /- Theorems 76.1-76.8 -/
 theorem round76_thm1 : (forall C, exists J, subset76 C J) /\
-    (not (exists J, forall C, subset76 C J)) := theorem76_1
+    (¬ (exists J, forall C, subset76 C J)) := theorem76_1
 theorem round76_thm2 (c d e B : Nat) :
     exponentBudget76 c d e B (c * B + d + e + 1) = true := theorem76_2 c d e B
 theorem round76_thm3 (Q J c d e B : Nat) (hQ : Q > 0) (hJ : 2 <= J) :
