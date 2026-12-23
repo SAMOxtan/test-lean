@@ -2185,4 +2185,57 @@ theorem progress81_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum81 status81
 #eval history81.length
 
+/- ---------- Deep Study 82: extended ledger (120 nodes) ---------- -/
+/-- Node 118 = THE ENCODING OBLIGATION IS TWO-HALF, AND EFFECTIVE c IS
+    DOMINANCE, NOT CONSTANCY. PROOF-INTERNAL round: NO web search,
+    local PRIMARY texts only, verbatim quantifier-shape analysis
+    (dr82/fine_reading.md V1-V7). NON-ASSUMPTION: the notice block
+    rewrite in Study 81 SHIFTED the paper's body line numbers;
+    current tags chart PAPER:344, prime choice PAPER:350-351,
+    polydisc PAPER:356, radius-free PAPER:358. NOT a single
+    Denef-Pas sentence: ATG:4065 exclusion is over the NUMBER
+    FIELD K with archimedean (i), finite-p (ii), complex (iii)
+    parts; Lemma 3.5 is for non-Archimedean LOCAL fields, so it
+    cannot apply to the whole exclusion. Alternation (ATG:4074)
+    is NOT the obstruction since Lemma 3.5 admits arbitrary
+    sentences. THEOREM 82.A: (L) local half = the ONLY half with
+    p (ATG:4089 sole dependence, ATG:4097 includes p=2,
+    (16.11)/(16.12)) IS a single L_Denef-Pas sentence with cross
+    section; (A) Archimedean half needs NO threshold (normalized
+    measure ATG:4033, lambda>=1/2 ATG:4152, Remez radius-free,
+    PAPER:358); (B) global glue needs NO threshold (closed
+    exponent budget Studies 78-79). THEOREM 82.B: effective c
+    from (16.12): bad primes divide g_i in Z[x] of height
+    poly(J), so c_J <= 2^{poly(J_A)}; PAPER:350 Bertrand/PNT
+    slot [X,2X] with ARBITRARY X lets X_J := max{...,c_J}+1,
+    so p_J >= c_J while log p_J = O(poly(J_A)) UNCHANGED.
+    ==> c need NOT be constant; it must be DOMINATED by p_J.
+    Refines Study 81's "c=c(Phi) ONE constant". THEOREM 82.C:
+    assembly with uniformA1A6_of_pas81 gives u67 via the explicit
+    himpl field, G1 discharged, 2 gates remain CONDITIONALLY.
+    HONEST: two-half decomposition is a compiled STRUCTURAL MODEL
+    of sort structure, NOT a formalization of analytic statements;
+    truth of (L) in T_{H,ac,0} is the ORIGINAL himpl obligation;
+    no numerical c computed; himpl explicit field, NO proof
+    smuggled; openGates82=3 unconditionally; Result1/Result2
+    OPEN; k=5. -/
+def claims82 : List Claim := List.range 120
+def status82 : Claim -> Bool := fun c => status81 c || c == 118
+def frontierSize82 (s : Claim -> Bool) : Nat := (claims82.filter (fun c => !(s c))).length
+def provedCount82 (s : Claim -> Bool) : Nat := (claims82.filter (fun c => s c)).length
+def closureNum82 (s : Claim -> Bool) : Nat := 100 * provedCount82 s / claims82.length
+def history82 : List (Nat × Nat) := history81 ++ [(69,77)]
+theorem progress82_frontier : frontierSize82 status82 = 51 := by decide
+theorem progress82_proved : provedCount82 status82 = 69 := by decide
+theorem progress82_closure : closureNum82 status82 = 57 := by decide
+theorem progress82_history : history82.length = 77 := by decide
+theorem progress82_partition : provedCount82 status82 + frontierSize82 status82 = claims82.length := by decide
+theorem progress82_closure_flat : closureNum81 status81 = closureNum82 status82 := by decide
+theorem progress82_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress81_dmin
+#eval frontierSize82 status82
+#eval provedCount82 status82
+#eval closureNum82 status82
+#eval history82.length
+
 end GoldbachATG.Progress
