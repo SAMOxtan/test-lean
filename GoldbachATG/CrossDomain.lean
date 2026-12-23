@@ -242,7 +242,10 @@ theorem effective_real55_head : realGoldbachHead54 50 :=
 /-- **Theorem 55.4** — the real Goldbach target restated as a genuine
     existential statement; combined with the head/tail iff this makes the
     finite-head obligation exact. -/
-theorem realGoldbach54_iff_exists55 : realGoldbachIffExistsProp55 := by
+theorem realGoldbach54_iff_exists55 :
+    RealGoldbach54 ↔
+      (∀ N, IsEven N → N > 2 →
+        ∃ m, m ≤ N ∧ primePred53 m = true ∧ primePred53 (N - m) = true) := by
   constructor
   · intro h N hEven hN
     have hc : convSum53 N ≥ 1 := by
@@ -310,9 +313,16 @@ def families55 : List FamilyUse55 :=
     Study 29 "one mother inequality invoked everywhere" claim is an
     over-generalization; the universal object is the two-bound CONTRADICTION,
     not a single inequality. -/
-theorem cross_domain_audit55 : crossDomainAuditProp55 := by
-  unfold crossDomainAuditProp55
-  decide
+theorem cross_domain_audit55 :
+    families55.length = 6 ∧
+    (families55.all (fun f => f.geomRuler = true)) = true ∧
+    (families55.all (fun f => f.adelicComparison = true)) = true ∧
+    (families55.all (fun f => f.placementRestriction = true)) = true ∧
+    (families55.all (fun f => f.domainCertificate = true)) = true ∧
+    (families55.filter (fun f => f.twoErrorStability = true)).length = 3 ∧
+    useERH55.twoErrorStability = false ∧
+    useBSD55.twoErrorStability = false ∧
+    useABC55.twoErrorStability = true := by decide
 
 /- ---------- 55.3 theta-wall model (MODEL, not an analytic theorem) ---------- -/
 
@@ -335,9 +345,14 @@ def thetaWall55 : ThetaWall55 :=
 /-- **Theorem 55.5b** — compiled MODEL: ERH Cor A.1's `h >= c sqrt x (...)`
     is exactly the GRH/BV level theta=1/2; GEH needs theta>1/2. Not a
     theorem about analytic number theory, a recorded model of the re-read. -/
-theorem theta_wall_model55 : thetaWallModelProp55 := by
-  unfold thetaWallModelProp55
-  decide
+theorem theta_wall_model55 :
+    thetaWall55.bvNum * thetaWall55.grhDen =
+      thetaWall55.grhNum * thetaWall55.bvDen ∧
+    thetaWall55.bvNum * thetaWall55.gehDen <
+      thetaWall55.gehNum * thetaWall55.bvDen ∧
+    thetaWall55.erhCorA1Sqrt = true ∧
+    thetaWall55.gehRequiresBeyondBV = true ∧
+    (2 * thetaWall55.bvNum = thetaWall55.bvDen) := by decide
 
 /- ---------- 55.4 k, reach, honesty ---------- -/
 
@@ -349,11 +364,17 @@ def realReach55_objects : Nat := 4
 def realGap55 : Nat := 3
 def ForwardReach55_model : Nat := 6
 
-theorem reach_record55 : reachRecordProp55 := by
-  unfold reachRecordProp55
-  decide
+theorem reach_record55 :
+    realReach55_semantic = 2 ∧ realReach55_objects = 4 ∧
+    realGap55 = 3 ∧ ForwardReach55_model = 6 ∧
+    realReach55_semantic < BackwardNeed52 ∧
+    ForwardReach52 ≥ BackwardNeed52 := by decide
 
-theorem honesty55 : honestyProp55 :=
+theorem honesty55 :
+    l4Status51 = .unverified ∧ l5Status51 = .inference ∧
+    capacityTransfer52.status = .inference ∧
+    openEdges55.length = 5 ∧
+    (∀ b : BridgeLayer, isFirstOrder b = true → isSecondOrder b = false) :=
   ⟨by decide, by decide, by decide, k_stays55, fun b h => order_wall b h⟩
 
 /-- Prop-valued aliases (theorem identifiers cannot serve as `And`
