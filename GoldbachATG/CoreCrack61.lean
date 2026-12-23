@@ -202,9 +202,9 @@ theorem spectral_family_sound61 : ∀ φ ∈ spectralFamily61,
 
 /-- **T61.3** the three explicit points are genuinely distinct functionals. -/
 theorem spectral_points_distinct61 :
-    rankSP61.val {sites:=[0,1],rank:=3,size:=7} = 3 ∧
-    sizeSP61.val {sites:=[0,1],rank:=3,size:=7} = 7 ∧
-    zeroSP61.val {sites:=[0,1],rank:=3,size:=7} = 0 := by decide
+    rankSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 3 ∧
+    sizeSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 7 ∧
+    zeroSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 0 := by decide
 
 /- ---------- 61.2 INTERPRETATION LATTICE AND THE 2x2 INDEPENDENCE COLLAPSE ---------- -/
 
@@ -326,9 +326,22 @@ theorem leI_trans61 (f g h : interp61) (h1 : leI61 f g) (h2 : leI61 g h) :
     load-bearing direction in the whole interpretation lattice. -/
 theorem lattice_sound_dominance61 (f g : interp61) (h : leI61 f g)
     (hf : edgeI61 f) : soundI61 g := sound_upward61 f g h hf.1
+def Result1I61 (f : interp61) : Prop := ∀ N : Nat, IsEven N → N > 2 → f N ≥ 1
+def Result2I61 (f : interp61) : Prop :=
+  ∃ N₀ : Nat, ∀ N : Nat, IsEven N → N > N₀ → f N ≥ 1
 theorem lattice_results61 (f g : interp61) (h : leI61 f g) (hf : edgeI61 f)
-    (hReal : RealGoldbach54) : Result2 ∧ Result1 := by
-  exact sound_edge_gives_results60 (lattice_sound_dominance61 f g h hf) hReal
+    (hReal : RealGoldbach54) : Result2I61 g ∧ Result1I61 g := by
+  have h1 : Result1I61 g := by
+    intro N hEven hN
+    have hc := hReal N hEven hN
+    have hfN := hf.1 N hc
+    have hg := h N
+    omega
+  have h2 : Result2I61 g := by
+    refine ⟨2, ?_⟩
+    intro N hEven hgt
+    exact h1 N hEven (by omega)
+  exact ⟨h2, h1⟩
 
 /- ---------- 61.3 HEAD-CERTIFICATE CONCATENATION (GENERAL iteration) ---------- -/
 
@@ -440,8 +453,14 @@ theorem count_le_length61 : ∀ (l : List Nat) (a : Nat), count59 a l ≤ l.leng
   | nil => intro a; simp [count59]
   | cons x xs ih =>
       intro a
-      have ih' := ih a
-      by_cases h : a = x <;> simp [count59, h] <;> omega
+      by_cases h : a = x
+      · subst a
+        have ih' := ih x
+        simp only [count59, if_pos rfl, List.length_cons]
+        omega
+      · have ih' := ih a
+        simp only [count59, if_neg h, List.length_cons, zero_add]
+        omega
 theorem count_not_in_range61 : ∀ (a n : Nat), n ≤ a → count59 a (List.range n) = 0 := by
   intro a n
   induction n with
@@ -453,29 +472,31 @@ theorem count_not_in_range61 : ∀ (a n : Nat), n ≤ a → count59 a (List.rang
       have ih' := ih (by omega)
       have hne : a ≠ n := by omega
       simp [count59, hne, ih']
-theorem count_range61 : ∀ (a n : Nat), a < n → count59 a (List.range n) = 1 := by
-  intro a n
-  induction n generalizing a with
-  | zero => intro a h; omega
+theorem count_range61 (a n : Nat) (h : a < n) : count59 a (List.range n) = 1 := by
+  induction n with
+  | zero => omega
   | succ n ih =>
-      intro a h
       rw [show List.range (n + 1) = List.range n ++ [n] from List.range_succ]
       rw [count_append61]
       by_cases han : a = n
       · subst a
         have hz : count59 n (List.range n) = 0 := count_not_in_range61 n n (by omega)
         simp [count59, hz]
-      · have ih' : count59 a (List.range n) = 1 := ih a (by omega)
+      · have ih' : count59 a (List.range n) = 1 := ih (by omega)
         simp [count59, han, ih']
 theorem kronRow_eq_count61 : ∀ (l : List Nat) (a : Nat),
     sum59 (l.map (fun b => kronecker61 a b)) = count59 a l := by
   intro l
   induction l with
-  | nil => intro a; simp [sum59, count59, kronecker61]
+  | nil => intro a; simp [sum59, count59]
   | cons x xs ih =>
       intro a
-      have ih' := ih a
-      by_cases h : a = x <;> simp [sum59, count59, kronecker61, h, ih']
+      by_cases h : a = x
+      · subst a
+        have ih' := ih x
+        simp [sum59, count59, kronecker61, ih']
+      · have ih' := ih a
+        simp [sum59, count59, kronecker61, h, ih']
 theorem kronRow_eq_one61 (a n : Nat) (h : a < n) : kronRow61 a n = 1 := by
   unfold kronRow61
   rw [kronRow_eq_count61, count_range61 a n h]
@@ -495,7 +516,12 @@ theorem charge_append61 (p1 p2 : List Place59) :
   induction p1 with
   | nil => simp [charge61, weight59]
   | cons x xs ih =>
-      simp [charge61, weight59, ih, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm]
+      calc
+        charge61 ((x :: xs) ++ p2) = x.nu * x.p + charge61 (xs ++ p2) := by
+          simp [charge61, weight59]
+        _ = x.nu * x.p + (charge61 xs + charge61 p2) := by rw [ih]
+        _ = (x.nu * x.p + charge61 xs) + charge61 p2 := by omega
+        _ = charge61 (x :: xs) + charge61 p2 := by simp [charge61, weight59]
 theorem charge_nonneg61 (pl : List Place59) : 0 ≤ charge61 pl := by omega
 theorem H61_additive61 (p1 p2 : List Place59) :
     weight59 (p1 ++ p2) = weight59 p1 + weight59 p2 := charge_append61 p1 p2
@@ -595,12 +621,23 @@ deriving DecidableEq, Repr
 def descLe61 (d e : Descriptor61) : Prop := d.exponent ≤ e.exponent ∧ d.size ≤ e.size
 theorem descLe_refl61 (d : Descriptor61) : descLe61 d d := ⟨by omega, by omega⟩
 theorem descLe_trans61 (d e f : Descriptor61) (h1 : descLe61 d e) (h2 : descLe61 e f) :
-    descLe61 d f := ⟨by omega, by omega⟩
+    descLe61 d f := by
+  rcases h1 with ⟨h1e, h1s⟩
+  rcases h2 with ⟨h2e, h2s⟩
+  exact ⟨by omega, by omega⟩
 theorem descLe_antisym61 (d e : Descriptor61) (h1 : descLe61 d e) (h2 : descLe61 e d) :
-    d.exponent = e.exponent ∧ d.size = e.size := ⟨by omega, by omega⟩
+    d.exponent = e.exponent ∧ d.size = e.size := by
+  rcases h1 with ⟨h1e, h1s⟩
+  rcases h2 with ⟨h2e, h2s⟩
+  exact ⟨by omega, by omega⟩
 theorem descriptor_lattice_witness61 :
-    descLe61 {exponent:=1,size:=2} {exponent:=3,size:=4} ∧
-    ¬ descLe61 {exponent:=3,size:=4} {exponent:=1,size:=2} := by decide
+    descLe61 ({exponent:=1,size:=2} : Descriptor61) ({exponent:=3,size:=4} : Descriptor61) ∧
+    ¬ descLe61 ({exponent:=3,size:=4} : Descriptor61) ({exponent:=1,size:=2} : Descriptor61) := by
+  constructor
+  · exact ⟨by omega, by omega⟩
+  · intro h
+    rcases h with ⟨a, b⟩
+    omega
 
 /- ---------- 61.5 EFFECTIVE CONSTANT CENSUS (60 compiled exact values) ---------- -/
 
@@ -691,8 +728,7 @@ def keywordCensus61 : List Keyword61 :=
     {word:="character orthogonality", anchor:="bsd_fulltext.txt:7448"}
     {word:="adelic comparison", anchor:="sac_fulltext.txt:100"}
     {word:="primes of order three", anchor:="newp41_Beals-conjecture-and-primes-of-order-three-December-14-2026.txt:1"}
-    {word:="supersingular primes", anchor:="dr61/atlas.md:365"} ].map
-    (fun p : String × String => {word := p.1, anchor := p.2})
+    {word:="supersingular primes", anchor:="dr61/atlas.md:365"} ]
 theorem keywordCensus61_count : keywordCensus61.length = 66 := by decide
 theorem keywordCensus61_grounded :
     (keywordCensus61.all (fun k => decide (k.anchor.length > 0))) = true := by decide
@@ -887,7 +923,9 @@ theorem anatomy61_count : anatomy61.length = 34 := by decide
 /- ---------- 61.9 frontier ---------- -/
 def Z222_FiniteSpectrum : Prop :=
   finiteSpectralProp61 ∧ prop31Prop61 ∧
-  spectral_points_distinct61 ∧
+  (rankSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 3 ∧
+   sizeSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 7 ∧
+   zeroSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 0) ∧
   (∀ φ : SP61, ∀ A k, φ.val (restrict61 A k) ≤ φ.val A) ∧
   (∀ φ : SP61, ∀ A B, φ.val (tensorMul61 A B) = φ.val A * φ.val B)
 def Z223_InterpretationLattice : Prop :=
@@ -900,10 +938,10 @@ def Z224_HeadAndMechanisms : Prop :=
   (∀ a n : Nat, a < n → kronRow61 a n = 1) ∧
   (∀ l1 l2 : List Nat, sum59 (l1 ++ l2) = sum59 l1 + sum59 l2) ∧
   (∀ p1 p2 : List Place59, charge61 (p1 ++ p2) = charge61 p1 + charge61 p2) ∧
-  leo_triangle_ratio61 ∧ nine_fourths61
+  (2 * triangle61 = 3 * segment61) ∧ (4 * 2 < 9 ∧ 9 ≤ 4 * 3)
 def Z225_Methods : Prop := M76s_Law ∧ M77s_Law ∧ reachRecordProp61 ∧
   honestyProp56 ∧ constantsProp61 ∧ censusProp61 ∧
-  methodology_laws61.length = 61 ∧ mechanisms61_count ∧ anatomy61_count ∧
+  methodology_laws61.length = 61 ∧ mechanisms61.length = 38 ∧ anatomy61.length = 34 ∧
   kStaysProp61 ∧ routeStatusProp61
 def Frontier61 : Prop := Z222_FiniteSpectrum ∧ Z223_InterpretationLattice ∧
   Z224_HeadAndMechanisms ∧ Z225_Methods

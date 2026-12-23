@@ -154,7 +154,8 @@ theorem round61_edge_min (f g : interp61) (hf : edgeI61 f) (hg : edgeI61 g) :
 theorem round61_edge_max (f g : interp61) (hf : edgeI61 f) (hg : edgeI61 g) :
     edgeI61 (maxI61 f g) := edge_max61 f g hf hg
 theorem round61_lattice_results (f g : interp61) (h : leI61 f g) (hf : edgeI61 f)
-    (hReal : RealGoldbach54) : Result2 ∧ Result1 := lattice_results61 f g h hf hReal
+    (hReal : RealGoldbach54) : Result2I61 g ∧ Result1I61 g :=
+  lattice_results61 f g h hf hReal
 
 /- ---------- head chains ---------- -/
 theorem round61_head_concat (N0 len : Nat) (h0 : realGoldbachHead54 N0)
@@ -197,7 +198,8 @@ theorem round61_vanishing_mono (l : List Nat) (c1 c2 : Nat) (h : c1 ≤ c2) :
 theorem round61_tate (S : TateSchema61) : ¬ S.obstruction := tate_four_step61 S
 theorem round61_pigeonhole (n m : Nat) (h : n ≤ m + 1) :
     commCost61 n m ≤ 2 * m + 1 := comm_pigeonhole61 n m h
-theorem round61_leo : leo_triangle_ratio61 ∧ leo_triangle_strict61 ∧ nine_fourths61 :=
+theorem round61_leo : (2 * triangle61 = 3 * segment61) ∧ segment61 < triangle61 ∧
+    (4 * 2 < 9 ∧ 9 ≤ 4 * 3) :=
   ⟨leo_triangle_ratio61, leo_triangle_strict61, nine_fourths61⟩
 theorem round61_bitonic (n m : Nat) (h : n ≤ m) :
     bitonicCost61 n ≤ bitonicCost61 m := bitonic_mono61 n m h
@@ -205,9 +207,14 @@ theorem round61_descriptor (d e f : Descriptor61) (h1 : descLe61 d e)
     (h2 : descLe61 e f) : descLe61 d f := descLe_trans61 d e f h1 h2
 
 /- ---------- census / methods ---------- -/
-theorem round61_constants : constants61_count ∧ constants61_sum ∧
-    effective_constants61 := ⟨constants61_count, constants61_sum, effective_constants61⟩
-theorem round61_census : keywordCensus61_count ∧ keywordCensus61_grounded :=
+theorem round61_constants :
+    constants61.length = 60 ∧ sum59 constants61 = 158207 ∧
+    (powN59 2 10 = 1024 ∧ powN59 2 16 = 65536 ∧
+     headBudget60 65536 = 18447869999386460161 ∧
+     2 * triangle61 = 3 * segment61 ∧ 4 * 2 < 9) :=
+  ⟨constants61_count, constants61_sum, effective_constants61⟩
+theorem round61_census : keywordCensus61.length = 66 ∧
+    (keywordCensus61.all (fun k => decide (k.anchor.length > 0))) = true :=
   ⟨keywordCensus61_count, keywordCensus61_grounded⟩
 theorem round61_reach : reachRecordProp61 := reach_record61
 theorem round61_M76s : M76s_Law := M76s_holds
