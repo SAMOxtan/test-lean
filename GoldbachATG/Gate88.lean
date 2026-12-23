@@ -309,15 +309,16 @@ theorem all_nat_spec88 (l : List Nat) (P : Nat -> Bool) :
         · exact ih.mpr (by intro e hm; exact h e (by simp [hm]))
 
 /-- If every element of l makes p false, the filter keeps everything. -/
-theorem filter_all_false88 : ∀ (l : List Nat) (p : Nat -> Bool),
-    (∀ x, x ∈ l → p x = false) → l.filter (fun x => p x == false) = l
-  | [], p, h => rfl
-  | a :: t, p, h => by
+theorem filter_all_false88 (l : List Nat) (p : Nat -> Bool)
+    (h : ∀ x, x ∈ l → p x = false) : l.filter (fun x => p x == false) = l := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
       have ha : p a = false := h a (by simp)
       have ht : ∀ x, x ∈ t → p x = false := by
         intro x hx
         exact h x (by simp [hx])
-      simp [ha, filter_all_false88 t p ht]
+      simp [ha, ih ht]
 
 /-- **PIGEONHOLE 88.A**: among `e+1` blocks at most `e` are bad, so
     at least one is good. REAL derivation, no choice, no axioms. -/
@@ -340,7 +341,6 @@ theorem pigeonhole88 (l : List Nat) (p : Nat -> Bool) (e : Nat)
 theorem extensive_shift88 (g : Nat -> Nat) : Extensive87 (shiftCounter88 g) := by
   intro n
   simp [shiftCounter88, gTilde87]
-  omega
 
 /-- **Monotonicity of the shifted counterfunction's g-tilde needed in
     88.C; follows since `g` enters only via a `+1` shift, and the
@@ -444,7 +444,8 @@ theorem iter87_dominates88 (f h : Nat -> Nat) (hdom : forall n, f n <= h n)
   intro K
   induction K with
   | zero => intro x; simp [iter87]
-  | succ K ih => intro x
+  | succ K ih => by
+      intro x
       rw [iter87_succ87, iter87_succ87]
       exact Nat.le_trans (hdom (iter87 f K x))
         (hh (iter87 f K x) (iter87 h K x) (ih x))
@@ -483,7 +484,6 @@ theorem iter87_ge_k88 (f : Nat -> Nat) (hstep : forall n, n + 1 <= f n) :
 theorem shift_step88 (g : Nat -> Nat) : forall n, n + 1 <= shiftCounter88 g n := by
   intro n
   simp [shiftCounter88, gTilde87]
-  omega
 
 theorem shift_iter_ge_k88 (g : Nat -> Nat) (K : Nat) :
     K <= iter87 (shiftCounter88 g) K 0 :=
@@ -520,16 +520,16 @@ def succMajorant88 : Majorant87 :=
     errExponent := fun n => n }
 
 theorem succMajorant_extensive88 : AllExtensive87 succMajorant88 := by
-  unfold AllExtensive87 Extensive87 succMajorant88
+  unfold AllExtensive87 Extensive87
   constructor
-  · intro n; omega
+  · intro n; change n <= n + 1; omega
   constructor
-  · intro n; omega
+  · intro n; change n <= n; omega
   constructor
-  · intro n; omega
+  · intro n; change n <= n; omega
   constructor
-  · intro n; omega
-  · intro n; omega
+  · intro n; change n <= n; omega
+  · intro n; change n <= n; omega
 
 theorem succMajorant_compose88 (n : Nat) : compose87 succMajorant88 n = n + 1 := by
   simp [compose87, succMajorant88]
