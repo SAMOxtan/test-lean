@@ -1904,4 +1904,34 @@ theorem progress73_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum73 status73
 #eval history73.length
 
+/- ---------- Deep Study 74: extended ledger (112 nodes) ---------- -/
+/-- Node 110 = CONTINUING THE PROOF. Coefficient-bearing
+    min-plus Gauss multiplicativity wval_mul74 PROVED
+    unconditionally; cancelSafe74 / pairs74 /
+    gauss_add_under_mul74 give the SAC:696-698 Nat shadow
+    with an explicit computable cancellation predicate;
+    chartModel74 / chart_single_model74 / chart_degB_
+    uniform_bound74 give the single-model shadow;
+    UniformityChain74 / uniformity_chain74 compress the
+    seven-step himpl route into ONE compiled conditional.
+    himpl and U67 still OPEN; GAP69 still OPEN; k=5. -/
+def claims74 : List Claim := List.range 112
+def status74 : Claim -> Bool := fun c => status73 c || c == 110
+def frontierSize74 (s : Claim -> Bool) : Nat := (claims74.filter (fun c => !(s c))).length
+def provedCount74 (s : Claim -> Bool) : Nat := (claims74.filter (fun c => s c)).length
+def closureNum74 (s : Claim -> Bool) : Nat := 100 * provedCount74 s / claims74.length
+def history74 : List (Nat × Nat) := history73 ++ [(61,69)]
+theorem progress74_frontier : frontierSize74 status74 = 51 := by decide
+theorem progress74_proved : provedCount74 status74 = 61 := by decide
+theorem progress74_closure : closureNum74 status74 = 54 := by decide
+theorem progress74_history : history74.length = 69 := by decide
+theorem progress74_partition : provedCount74 status74 + frontierSize74 status74 = claims74.length := by decide
+theorem progress74_closure_flat : closureNum73 status73 = closureNum74 status74 := by decide
+theorem progress74_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress73_dmin
+#eval frontierSize74 status74
+#eval provedCount74 status74
+#eval closureNum74 status74
+#eval history74.length
+
 end GoldbachATG.Progress
