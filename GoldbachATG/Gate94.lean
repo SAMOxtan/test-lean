@@ -385,6 +385,7 @@ theorem desc_len_le_head94 : ∀ (l : List Nat), descBool94 l = true ->
             simpa using h'
           have htail : (y :: ys).length <= y + 1 := by
             simpa [head094] using ih hp.2
+          have hlen : (y :: ys).length = ys.length + 1 := by simp
           simp only [List.length, head094]
           omega
 
@@ -400,6 +401,7 @@ theorem desc_ctl_len94 (l : List Nat) (B : Nat)
         have h1 := (ctlBool_reflect94 (x :: xs) B).mp hc
         exact h1 x (by simp)
       have h' := desc_len_le_head94 (x :: xs) hd
+      have hlen : (x :: xs).length = xs.length + 1 := by simp
       simp [head094] at h'
       omega
 
@@ -700,8 +702,11 @@ theorem descent_saturation94 :
       (descChain94 (B + 1)).length = B + 1) /\
     (forall B : Nat, ¬ (forall l : List Nat, descBool94 l = true ->
       ctlBool94 l B = true -> l.length <= B)) := by
-  exact ⟨desc_len_le_head94, desc_ctl_len94,
-    descent_saturation_sharp94, no_illegal_bound94⟩
+  refine ⟨desc_len_le_head94, desc_ctl_len94, ?_, no_illegal_bound94⟩
+  intro B
+  exact ⟨(descent_saturation_sharp94 B).2.1,
+    (descent_saturation_sharp94 B).1,
+    (descent_saturation_sharp94 B).2.2⟩
 
 /-- **THEOREM 94.B (statement form)** -/
 theorem decomposition94 (g k t : Nat) :
