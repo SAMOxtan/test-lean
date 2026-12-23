@@ -1217,4 +1217,38 @@ theorem progress48_chi_flat : closureNum48 status48 = closureNum47 status47 := b
 #eval closureNum48 status48
 #eval history48.length
 
+
+/- ---------- Deep Study 49: extended ledger (80 nodes) ---------- -/
+/-- Node 78 = 12 routes attempted in priority order, 3 DISCHARGED / 9 BLOCKED,
+    core distance 5->3, e12 half-advanced, chain49_real (42-step REAL proof),
+    M52*/M53*, 24th mechanism, 21-stage anatomy; node 79 = single survivor.
+    Study #49, history entry #44. -/
+def claims49 : List Claim := List.range 80
+
+def status49 : Claim → Bool := fun c => status48 c || c == 78
+
+def frontierSize49 (s : Claim → Bool) : Nat :=
+  (claims49.filter (fun c => !(s c))).length
+def provedCount49 (s : Claim → Bool) : Nat :=
+  (claims49.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum49 (s : Claim → Bool) : Nat := 100 * provedCount49 s / claims49.length
+
+def history49 : List (Nat × Nat) := history48 ++ [(36,44)]
+
+theorem progress49_frontier : frontierSize49 status49 = 44 := by decide
+theorem progress49_proved : provedCount49 status49 = 36 := by decide
+theorem progress49_closure : closureNum49 status49 = 45 := by decide
+theorem progress49_history : history49.length = 44 := by decide
+theorem progress49_partition : provedCount49 status49 + frontierSize49 status49 = claims49.length := by
+  decide
+theorem progress49_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress49_chi_flat : closureNum49 status49 = closureNum48 status48 := by decide
+
+#eval frontierSize49 status49
+#eval provedCount49 status49
+#eval closureNum49 status49
+#eval history49.length
+
 end GoldbachATG.Progress
