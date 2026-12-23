@@ -1737,4 +1737,30 @@ theorem progress67_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum67 status67
 #eval history67.length
 
+/- ---------- Deep Study 68: extended ledger (106 nodes) ---------- -/
+/-- Node 104 = ATTACKING GAP67: collapse of the second horn. R68.1
+    d-independent fixed-polydisc impossibility; R68.2 place-type
+    obstruction => H2 impossible, GAP67=P1+P2 contracts to GAP68=P1
+    (U67); F67.1 PASS (Gauss valuations), F67.2 NO, F67.3 PASS,
+    F67.4 no third horn; R68.4 exact U67 statement U1-U8 + A1-A6;
+    R68.5 reverse three-gate distance. k=5 unchanged. -/
+def claims68 : List Claim := List.range 106
+def status68 : Claim -> Bool := fun c => status67 c || c == 104
+def frontierSize68 (s : Claim -> Bool) : Nat := (claims68.filter (fun c => !(s c))).length
+def provedCount68 (s : Claim -> Bool) : Nat := (claims68.filter (fun c => s c)).length
+def closureNum68 (s : Claim -> Bool) : Nat := 100 * provedCount68 s / claims68.length
+def history68 : List (Nat × Nat) := history67 ++ [(55,63)]
+theorem progress68_frontier : frontierSize68 status68 = 51 := by decide
+theorem progress68_proved : provedCount68 status68 = 55 := by decide
+theorem progress68_closure : closureNum68 status68 = 51 := by decide
+theorem progress68_history : history68.length = 63 := by decide
+theorem progress68_partition : provedCount68 status68 + frontierSize68 status68 = claims68.length := by decide
+theorem progress68_closure_flat : closureNum67 status67 = closureNum68 status68 := by decide
+theorem progress68_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress67_dmin
+#eval frontierSize68 status68
+#eval provedCount68 status68
+#eval closureNum68 status68
+#eval history68.length
+
 end GoldbachATG.Progress
