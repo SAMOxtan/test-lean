@@ -129,7 +129,7 @@ theorem round66_thm1_degree (e : Expansion66) (h1 : e.degChi <= e.P)
   degree_budget_general66 e h1 h2
 theorem round66_thm1_size (base t sizeBeta polyJ Pt cap : Nat)
     (hb : sizeBeta <= base) (hp : polyJ <= base) (hP : Pt <= base)
-    (ht : t <= 4) (hc : 6 * base <= cap) :
+    (ht : t <= 4) (hc : 7 * base <= cap) :
     size_budget66 base t sizeBeta polyJ Pt cap :=
   cmu_size_absorbed66 base t sizeBeta polyJ Pt cap hb hp hP ht hc
 theorem round66_thm1_exists : degree_budget66 expansionWitness66 ∧

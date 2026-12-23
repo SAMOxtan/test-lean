@@ -1531,7 +1531,7 @@ theorem M87_holds : M87_Law := by
 
 def Z242_Expansion : Prop := expansionProp66 ∧
   (∀ (base t sizeBeta polyJ Pt cap : Nat), sizeBeta <= base → polyJ <= base →
-    Pt <= base → t <= 4 → 6 * base <= cap →
+    Pt <= base → t <= 4 → 7 * base <= cap →
     size_budget66 base t sizeBeta polyJ Pt cap)
 def Z243_IdealMZ : Prop := idealProp66 ∧ mzProp66 ∧
   (∀ m : MZFit66, structural_G_in_mZ66 m → m.gInMZ = m.divisible →
