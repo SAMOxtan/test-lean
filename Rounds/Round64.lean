@@ -120,8 +120,8 @@ theorem round64_reading : forward64.length = 19 ∧ reverse64.length = 19 :=
 theorem round64_thm1_inj :
     ∀ f g : Nat, (fun x : Nat => x) f = (fun x : Nat => x) g → f = g := by intro f g h; exact h
 theorem round64_thm1_const (p : PolyTensor64)
-    (hinj : ∀ f g : PolyTensor64, f.evalTheta64 = g.evalTheta64 → f.coeffs = g.coeffs)
-    (hEq : thetaEqX64 p) : p.evalTheta64 = p.xValue := hEq
+    (hinj : ∀ f g : PolyTensor64, evalTheta64 f = evalTheta64 g → f.coeffs = g.coeffs)
+    (hEq : thetaEqX64 p) : evalTheta64 p = p.xValue := hEq
 theorem round64_thm2_correction (fv1 fv2 c1 c2 : Nat)
     (h1 : cmuDeterminedByFv64 fv1 c1) (h2 : cmuDeterminedByFv64 fv2 c2)
     (hf : fv1 ≠ fv2) : c1 ≠ c2 := cmu_varies_with_fv64 fv1 fv2 c1 c2 h1 h2 hf

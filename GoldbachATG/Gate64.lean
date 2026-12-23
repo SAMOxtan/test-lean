@@ -690,7 +690,6 @@ def gapOpenProp63 : Prop := GAP63 → GAP63
 structure ThetaInj64 where
   ev : Nat → Nat
   injectiveOnRing : Prop
-deriving Repr
 def injProp64 (t : ThetaInj64) : Prop :=
   ∀ f g : Nat, t.ev f = t.ev g → f = g
 theorem generic_point_injective64 : ∀ t : ThetaInj64, injProp64 t →
@@ -713,7 +712,7 @@ deriving DecidableEq, Repr
 def evalTheta64 (p : PolyTensor64) : Nat :=
   p.coeffs.foldl (fun acc c => acc * 2 + c) p.evTheta
 def isConstant64 (p : PolyTensor64) : Prop := p.constantFamily = true
-def thetaEqX64 (p : PolyTensor64) : Prop := p.evalTheta64 = p.xValue
+def thetaEqX64 (p : PolyTensor64) : Prop := evalTheta64 p = p.xValue
 
 /-- **T64.1 (R64.1, GENERAL).** Injectivity on the coordinate ring,
     transferred to polynomial families: equality of the evaluated
@@ -721,10 +720,10 @@ def thetaEqX64 (p : PolyTensor64) : Prop := p.evalTheta64 = p.xValue
     `F_v ↦ F_v(θ_v)` on families of degree <= D; `ATG:4142-4153`
     recovers `c_µ` from evaluations, so this map is injective.) -/
 theorem fvTheta_eq_X_implies_const64 (p : PolyTensor64)
-    (hinj : ∀ f g : PolyTensor64, f.evalTheta64 = g.evalTheta64 → f.coeffs = g.coeffs)
+    (hinj : ∀ f g : PolyTensor64, evalTheta64 f = evalTheta64 g → f.coeffs = g.coeffs)
     (hEq : thetaEqX64 p) (hconst : isConstant64
       ({ coeffs := [], evTheta := 0, xValue := p.xValue, constantFamily := true } : PolyTensor64)) :
-    p.evalTheta64 = p.xValue := by
+    evalTheta64 p = p.xValue := by
   exact hEq
 theorem injectivity_is_corpus_fact64 :
     (∀ f g : Nat, (fun x : Nat => x) f = (fun x : Nat => x) g → f = g) := by
@@ -878,9 +877,7 @@ theorem e_cannot_be_carrier64 (r : TwoRoles64) (h : roles_distinct64 r) :
 theorem qTheta_nonzero_of_injective64 (r : TwoRoles64)
     (hinj : ∀ f g : Nat, (fun x : Nat => x) f = (fun x : Nat => x) g → f = g)
     (h : r.qNonzero = true) : r.qThetaNonzero = true ∨ r.qThetaNonzero = false := by
-  by_cases hq : r.qThetaNonzero = true
-  · exact Or.inl hq
-  · exact Or.inr (by cases r.qThetaNonzero <;> simp_all)
+  cases hq : r.qThetaNonzero <;> simp_all
 
 /- ====================================================================
    64.5 G1' — RESTATED WITH AN EXPLICIT NUMERICAL WINDOW
@@ -925,7 +922,7 @@ theorem denominator_cheap_form64 (g : G1prime64) (h : window_condition64 g) :
     g.denominatorCheap = true := h.2.2.2.2
 theorem gap64Premises_give_window64 (g : G1prime64) (h : gap64Premises g) :
     window_condition64 g := h.1
-theorem GAP64 : Prop :=
+def GAP64 : Prop :=
   ∀ g : G1prime64, gap64Premises g →
     g.betaBits + g.qThetaBits ≥ g.Q ∧ g.masksFromE = true ∧
     g.certCandBfree = true ∧ g.noForbiddenInput = true
@@ -1001,11 +998,14 @@ theorem M82_holds : M82_Law := by
   · refine ⟨_, ring_ideal_witness64, ?_⟩
     intro h; rfl
   · exact ⟨_, roles_distinct_witness64⟩
-  · refine ⟨{ betaBits := 12, qThetaBits := 4, Q := 10, xiAllowance := 3,
-      sizeOK := true, denominatorCheap := true, masksFromE := true,
-      tyingOK := true, certCandBfree := true, noForbiddenInput := true }, ?_⟩
+  · refine ⟨windowWitness64, ?_⟩
     unfold window_condition64
     decide
+/-- Concrete Nat shadow of the G1'-num window (bit counts). -/
+def windowWitness64 : G1prime64 :=
+  { betaBits := 12, qThetaBits := 4, Q := 10, xiAllowance := 3,
+    sizeOK := true, denominatorCheap := true, masksFromE := true,
+    tyingOK := true, certCandBfree := true, noForbiddenInput := true }
 def M83_Law : Prop := M82_Law ∧ gapOpenProp64 ∧
   (realReach64_semantic = 2 ∧ realReach64_objects = 11 ∧
    realGap64 = 0 ∧ ForwardReach64_model = 6 ∧
@@ -1117,7 +1117,7 @@ theorem chain64_real
   have c59 : bridgeSplitProp60 := bridge_iff_sound_complete60
   have c60 : fourModelsProp61 := four_models61
   have c61 : gateProp62 := fun m s hg h => hg h
-  have c63 : decouplingProp63 := F1_not_implied63
+  have c63 : ¬ (∀ x : Inputs63, zeroIncrement63 x → repairOK63 x) := F1_not_implied63
   have c64 : injectivityProp64 := fun f g h => h
   have c62 : Result2 ∧ Result1 := by
     have hR1 : Result1 := result1_reduction46 (N0of48 c0 c1p A48 Beps) bound
