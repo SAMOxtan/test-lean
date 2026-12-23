@@ -2,7 +2,7 @@
   Gate75.lean — Deep Study 75 (Study #75), library #69.
 
   CLOSE-READING THE PAPERS, NOT THEIR TITLES (Study #75).
-  SOURCE-AUDIT ROUND. 12 full-text fetches of the actual
+  SOURCE-AUDIT ROUND. 15 full-text fetches (18 calls) of the actual
   papers/notes/docs surfaced in Study 73; exact hypotheses,
   conclusions, constants, proof skeletons and limitations
   extracted per source into dr75/result.md. NO derived
@@ -10,7 +10,7 @@
   section; local anchor table dr74/close_reading.md kept;
   NO conjecture-related keyword used. 2 full texts
   persisted and their sections extracted with a tool.
-  HONEST FETCH LEDGER: 12 close-read in full; MathOverflow
+  HONEST FETCH LEDGER: 15 close-read in full; MathOverflow
   231661 BLOCKED by robots.txt; Cambridge Height Functions
   PDF FETCH-FAILED; alphaxiv 2611.34664 ABSTRACT-LEVEL only.
   CORRECTION: Study 73 licensed ten certificate fields from
