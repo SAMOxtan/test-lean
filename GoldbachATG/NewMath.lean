@@ -272,6 +272,10 @@ theorem carry_chain_telescoping56 (q : Nat) (l : List CarryStep56)
       rw [show ss.foldl (fun acc x => acc + x.cp) s.cp =
             s.cp + ss.foldl (fun acc x => acc + x.cp) 0 from
           foldl_indicator_add55_gen (fun x => x.cp) s.cp ss]
+      have hmul : q * (s.cp + List.foldl (fun acc x => acc + x.cp) 0 ss) =
+          q * s.cp + q * List.foldl (fun acc x => acc + x.cp) 0 ss :=
+        Nat.mul_add q s.cp _
+      rw [hmul]
       omega
 
 /-- Generic accumulator lemma, needed by the telescoping proof. Proved here
