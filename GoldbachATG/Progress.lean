@@ -1661,4 +1661,29 @@ theorem progress64_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum64 status64
 #eval history64.length
 
+/- ---------- Deep Study 65: extended ledger (103 nodes) ---------- -/
+/-- Node 101 = ATTACKING G1'-num: p-adic integrality of q(t)(theta_v)
+    => nonempty window; SECOND CORRECTION (coset is u_mu's);
+    ultrametric no factor t; product-formula budget sufficient;
+    GAP65 = perturbed (16.11) coefficient system. Study #65,
+    history entry #60. k=5. -/
+def claims65 : List Claim := List.range 103
+def status65 : Claim → Bool := fun c => status64 c || c == 101
+def frontierSize65 (s : Claim → Bool) : Nat := (claims65.filter (fun c => !(s c))).length
+def provedCount65 (s : Claim → Bool) : Nat := (claims65.filter (fun c => s c)).length
+def closureNum65 (s : Claim → Bool) : Nat := 100 * provedCount65 s / claims65.length
+def history65 : List (Nat × Nat) := history64 ++ [(52,60)]
+theorem progress65_frontier : frontierSize65 status65 = 51 := by decide
+theorem progress65_proved : provedCount65 status65 = 52 := by decide
+theorem progress65_closure : closureNum65 status65 = 50 := by decide
+theorem progress65_history : history65.length = 60 := by decide
+theorem progress65_partition : provedCount65 status65 + frontierSize65 status65 = claims65.length := by decide
+theorem progress65_closure_flat : closureNum64 status64 ≤ closureNum65 status65 := by decide
+theorem progress65_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress64_dmin
+#eval frontierSize65 status65
+#eval provedCount65 status65
+#eval closureNum65 status65
+#eval history65.length
+
 end GoldbachATG.Progress
