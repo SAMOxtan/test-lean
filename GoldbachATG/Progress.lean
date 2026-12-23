@@ -1435,4 +1435,28 @@ theorem progress55_chi_flat : closureNum55 status55 = closureNum54 status54 := b
 #eval closureNum55 status55
 #eval history55.length
 
+/- ---------- Deep Study 56: extended ledger (94 nodes) ---------- -/
+/-- Node 92 = NEW MATH: spectral semiring survival, additive carry
+    conservation, finite non-automaticity certificate, 56-step chain.
+    Study #56, history entry #51. Semantic edge STILL [inference]; k=5. -/
+def claims56 : List Claim := List.range 94
+def status56 : Claim → Bool := fun c => status55 c || c == 92
+def frontierSize56 (s : Claim → Bool) : Nat := (claims56.filter (fun c => !(s c))).length
+def provedCount56 (s : Claim → Bool) : Nat := (claims56.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum56 (s : Claim → Bool) : Nat := 100 * provedCount56 s / claims56.length
+def history56 : List (Nat × Nat) := history55 ++ [(43,51)]
+theorem progress56_frontier : frontierSize56 status56 = 51 := by decide
+theorem progress56_proved : provedCount56 status56 = 43 := by decide
+theorem progress56_closure : closureNum56 status56 = 45 := by decide
+theorem progress56_history : history56.length = 51 := by decide
+theorem progress56_partition : provedCount56 status56 + frontierSize56 status56 = claims56.length := by decide
+theorem progress56_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress56_chi_flat : closureNum56 status56 = closureNum55 status55 := by decide
+#eval frontierSize56 status56
+#eval provedCount56 status56
+#eval closureNum56 status56
+#eval history56.length
+
 end GoldbachATG.Progress
