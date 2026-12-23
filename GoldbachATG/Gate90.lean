@@ -294,7 +294,7 @@ theorem netBound_spec90 (c : Nat -> Nat) (k i : Nat) (hi : i <= k) :
   | zero =>
       have h0 : i = 0 := by omega
       subst i
-      omega
+      simpa [netBound90] using (Nat.le_refl (c 0))
   | succ k ih =>
       by_cases hik : i <= k
       · exact Nat.le_trans (ih i hik) (Nat.le_max_left _ _)
@@ -313,7 +313,7 @@ theorem netBound_of_control90 (c : Nat -> Nat) (B k : Nat)
   | zero => simpa [netBound90] using hctl 0
   | succ k ih =>
       simp only [netBound90]
-      exact Nat.max_le ih (hctl (k + 1))
+      exact (Nat.max_le).2 ⟨ih, hctl (k + 1)⟩
 
 /-- Finite-net structure (S110 "對每個實際出現的編碼,選一條實際函數
     g in F 作代表"): every parameter is dominated by an ACTUAL
@@ -641,7 +641,7 @@ def Z339_Length : Prop :=
   (forall i : Node86, i ∈ five89 -> PadoaPair89 i) /\
   LocEventualIff89 /\ edges86.length = 13
 def Z340_Poly : Prop :=
-  (forall d c n, polyEnv90 0 c n = c) /\
+  (forall (d : Nat) c n, polyEnv90 0 c n = c) /\
   (forall d c n, polyEnv90 (d + 1) c n = polyEnv90 d c n * (n + 1)) /\
   (forall d c n m, n <= m -> polyEnv90 d c n <= polyEnv90 d c m) /\
   (forall d c1 c2 n, c1 <= c2 -> polyEnv90 d c1 n <= polyEnv90 d c2 n) /\
