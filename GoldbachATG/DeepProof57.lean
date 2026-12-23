@@ -218,12 +218,6 @@ theorem dsum_soft_bound57 (A B : SpecObj56) (w : Nat) :
     is an example (`atg:356`); the modular spectrum contains every bipartite
     flattening rank (`atg:623-625`). We use the MULTIPLICATIVE convention of
     `phi = 2^{H/δ(S)}` (`atg:666`), so `phi(X⊗Y) = phi(X)phi(Y)`. -/
-def phi_rank57 (A : SpecObj56) : Nat := A.rank
-def phi_exp57 (A : SpecObj56) : Nat := pow2_57 A.pi
-def phi_mixed57 (A : SpecObj56) : Nat := A.rank * pow2_57 A.pi
-
-theorem phi_rank_hom57 (A B : SpecObj56) :
-    phi_rank57 (tensor56 A B) = phi_rank57 A * phi_rank57 B := rfl
 def pow2_57 : Nat → Nat
   | 0 => 1
   | n + 1 => 2 * pow2_57 n
@@ -233,6 +227,12 @@ theorem pow2_add57 (a b : Nat) : pow2_57 (a + b) = pow2_57 a * pow2_57 b := by
   | succ a ih =>
       rw [Nat.succ_add]
       simp [pow2_57, ih, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+def phi_rank57 (A : SpecObj56) : Nat := A.rank
+def phi_exp57 (A : SpecObj56) : Nat := pow2_57 A.pi
+def phi_mixed57 (A : SpecObj56) : Nat := A.rank * pow2_57 A.pi
+
+theorem phi_rank_hom57 (A B : SpecObj56) :
+    phi_rank57 (tensor56 A B) = phi_rank57 A * phi_rank57 B := rfl
 theorem phi_exp_hom57 (A B : SpecObj56) :
     phi_exp57 (tensor56 A B) = phi_exp57 A * phi_exp57 B := by
   simp [phi_exp57, tensor56, pow2_add57]
