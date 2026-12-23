@@ -88,7 +88,6 @@ def singularSeriesPos52 (N : Nat) : Bool := decide (N > 2)
 structure SingularSeries52 where
   posShape : Nat → Bool
   status : ArcStatus52
-deriving Repr
 def singularSeries52 : SingularSeries52 :=
   { posShape := singularSeriesPos52, status := .model }
 

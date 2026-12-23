@@ -92,7 +92,6 @@ def primePredModel51 (n : Nat) : Bool := decide (n > 1)
 structure PrimePred51 where
   bound : Nat
   pred : Nat → Bool
-deriving Repr
 
 def primePred51 : PrimePred51 := { bound := 100, pred := primePredModel51 }
 
