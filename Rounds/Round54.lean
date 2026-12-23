@@ -106,7 +106,7 @@ theorem round54_thm2 : RealGoldbach54 ↔
     (∀ N0 : Nat, 2 ≤ N0 → realGoldbachHead54 N0 ∧ realGoldbachTail54 N0) :=
   theorem54_2
 theorem round54_thm3 : realHeadOk54 20 = true ∧ realHeadOk54 10 = true ∧
-    realHeadOk54 4 = true ∧ convTable53_sound := theorem54_3
+    realHeadOk54 4 = true ∧ convTable53SoundProp54 := theorem54_3
 theorem round54_thm4 : twoArc54.majorEstablished = true ∧
     twoArc54.minorOpen = true ∧ twoArc54.gehRequired = true ∧
     twoArc54.singularSeriesPositive = true ∧ convTable53.length = 21 :=
