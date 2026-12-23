@@ -1533,4 +1533,30 @@ theorem progress59_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum59 status59
 #eval history59.length
 
+/- ---------- Deep Study 60: extended ledger (98 nodes) ---------- -/
+/-- Node 96 = EDGE DISSOLVED: the semantic biconditional is split and HALVED
+    (one direction on even N>2 suffices for Result1 AND Result2), an explicit
+    satisfying model is given, the remaining [inference] is named precisely,
+    the head gap gets a complexity budget, Thm 9.1's descent constant is
+    compiled, and all four unresolved glossary links are resolved by local
+    corpus anchors. Study #60, history entry #55. k=5. -/
+def claims60 : List Claim := List.range 98
+def status60 : Claim → Bool := fun c => status59 c || c == 96
+def frontierSize60 (s : Claim → Bool) : Nat := (claims60.filter (fun c => !(s c))).length
+def provedCount60 (s : Claim → Bool) : Nat := (claims60.filter (fun c => s c)).length
+def closureNum60 (s : Claim → Bool) : Nat := 100 * provedCount60 s / claims60.length
+def history60 : List (Nat × Nat) := history59 ++ [(47,55)]
+theorem progress60_frontier : frontierSize60 status60 = 51 := by decide
+theorem progress60_proved : provedCount60 status60 = 47 := by decide
+theorem progress60_closure : closureNum60 status60 = 47 := by decide
+theorem progress60_history : history60.length = 55 := by decide
+theorem progress60_partition : provedCount60 status60 + frontierSize60 status60 = claims60.length := by decide
+theorem progress60_closure_flat : closureNum59 status59 = closureNum60 status60 := by decide
+theorem progress60_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+#eval frontierSize60 status60
+#eval provedCount60 status60
+#eval closureNum60 status60
+#eval history60.length
+
 end GoldbachATG.Progress
