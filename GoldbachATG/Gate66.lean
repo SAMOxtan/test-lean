@@ -30,6 +30,7 @@
   M86/M87, Z242-Z245, 104-node ledger. r STILL an axiom;
   Result1/Result2 OPEN; k=5 unchanged. Local-corpus-only,
   NO web search. NO unconditional Result2; NO new axioms.
+-/
 import GoldbachATG.Basic
 import GoldbachATG.Gate65
 import GoldbachATG.Gate64
