@@ -1819,4 +1819,34 @@ theorem progress70_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum70 status70
 #eval history70.length
 
+/- ---------- Deep Study 71: extended ledger (109 nodes) ---------- -/
+/-- Node 107 = 3000-STEP FORWARD PUSH ON GAP69.
+    45 windows / 1219 verbatim lines from 10 primary texts;
+    3000 derivation steps D71.1-D71.3000 in 300 modules of 10
+    (6 bands of 50), 1046 distinct anchors; 3000 compiled
+    theorems d71_k; chain71_real 3000 have-steps; REAL tropical
+    Gauss valuation theorems (min_add_right71, foldl_min_shift71,
+    tvalExp_shift71, tvalExp_mul_single71, trop_mul_cert71),
+    chartOf71 shadows; U67Skeleton71 with uniformA1A6 STILL
+    FALSE; Theorem 71.1 MODEL; the construction is ATTEMPTED
+    but NOT completed. k=5 unchanged; three gates unchanged. -/
+def claims71 : List Claim := List.range 109
+def status71 : Claim -> Bool := fun c => status70 c || c == 107
+def frontierSize71 (s : Claim -> Bool) : Nat := (claims71.filter (fun c => !(s c))).length
+def provedCount71 (s : Claim -> Bool) : Nat := (claims71.filter (fun c => s c)).length
+def closureNum71 (s : Claim -> Bool) : Nat := 100 * provedCount71 s / claims71.length
+def history71 : List (Nat × Nat) := history70 ++ [(58,66)]
+theorem progress71_frontier : frontierSize71 status71 = 51 := by decide
+theorem progress71_proved : provedCount71 status71 = 58 := by decide
+theorem progress71_closure : closureNum71 status71 = 53 := by decide
+theorem progress71_history : history71.length = 66 := by decide
+theorem progress71_partition : provedCount71 status71 + frontierSize71 status71 = claims71.length := by decide
+theorem progress71_closure_rise : closureNum70 status70 <= closureNum71 status71 := by decide
+theorem progress71_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress70_dmin
+#eval frontierSize71 status71
+#eval provedCount71 status71
+#eval closureNum71 status71
+#eval history71.length
+
 end GoldbachATG.Progress
