@@ -109,7 +109,7 @@ theorem round52_thm5 : ForwardReach52 = 6 ∧ BackwardNeed52 = 5 ∧
 theorem round52_thm6 : l3Status51 = .compiledModel ∧ l4Status51 = .unverified ∧
     l5Status51 = .inference ∧ openEdges49.length = 5 ∧
     coreOpenEdges49.length = 3 ∧
-    (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := theorem52_6
+    (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := by decide
 
 /- ---------- L6/L7 compiled objects ---------- -/
 theorem round52_major_minor_model : majorMinor52.majorSupplier = 1 ∧
