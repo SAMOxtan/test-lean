@@ -2315,4 +2315,86 @@ theorem progress83_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum83 status83
 #eval history83.length
 
+/- ---------- Deep Study 84: extended ledger (122 nodes) ---------- -/
+/-- Node 120 = (R.1) IS DISCHARGED BY BOOLEAN REFLECTION; EFFECTIVE
+    N_0 IS A UNIFORMITY OBSTRUCTION, NOT A COMPUTATION. Method =
+    proof-internal DERIVATION with targeted methodology
+    cross-check: 6 targeted web queries (2 calls) + 4 full-text
+    fetch attempts (3 succeeded, 1 safety-blocked, 1 robots-
+    blocked), NO direct conjecture keyword, NO news, fine-read
+    sources fetched IN FULL (dr84/fine_reading.md).
+    CORRECTION of Theorem 44.2 (AbcTemplate:32-36): the two halves
+    of G3 are NOT logically type-identical. (R.1) = bounded
+    DECIDABLE Pi_1 computation; effective N0 = forall(fixed data)
+    exists J0 -> exists J0 forall(fixed data) UNIFORMITY statement
+    about constants the corpus declines to make explicit
+    (ATG:3685-3688 "constants and exponents allowed to depend on
+    the fixed data", "assertions apply along any unbounded
+    sequence"; PAPER:473 "all sufficiently large J depending on
+    C", "effective analytic/geometric number theory, not parameter
+    tuning"; PAPER:474 "a finite determinate computation in
+    principle"). RouteGraph:88-94 / DivisibilityExcess:224-229
+    ALREADY listed them as distinct edges/links.
+    THEOREM 84.A (S22 Gregoire-Tassi HAL FULL FETCH "reflect
+    predicate simply states that its first argument, in Prop,
+    holds if and only its second argument, in bool, is equal to
+    true"; S23 mathlib Boolean quantifiers FULL FETCH
+    "list.all_iff_forall", "definitions are in core Lean"; S25
+    ssrbool.v): head_reflection84 : realHeadOk54 N0 = true <->
+    realGoldbachHead54 N0 for EVERY N0, via the corpus's OWN
+    all_iff_forall55 (CrossDomain:192), even_iff_mod55 (:211),
+    List.mem_range, omega, Bool-guard by_cases. NO Mathlib.
+    THEOREM 84.B: realGoldbachHead54 20/10/4/3 are THEOREMS
+    (CoreAttack:139-151's "cannot be closed by a bare by decide"
+    was right about the TACTIC, not about the Prop); head_E83_84
+    via repCount_pos_iff83 = finite decidable EXISTENTIAL over
+    primePred53; head_canonical84.
+    THEOREM 84.C: HeadF84 f N0; effectiveVerification_head_is_
+    HeadF84_84 (hv.2.2.2); head_padoa84 two interpretations
+    differing ONLY in r => corpus's OWN (R.1) conjunct with
+    the axiom r is INDEPENDENT (Study 83 Padoa/Beth one level
+    down), becomes a finite computation ONLY under the denotation
+    convention. Derived size: evenCaseCount84 20 = 9 vs
+    finiteSteps46 20 = 18, so steps counts LOOP ITERATIONS not
+    checked cases; evenCaseCount84_pos_iff84 via
+    List.length_filter_pos_iff.
+    THEOREM 84.D (S24 Uniform Convergence Primer FULL FETCH
+    "The quantifier placement *is* the concept ... the converse
+    fails", "N(eps,x) blowing up ... with no finite N(eps) to
+    cap it"; S28 quantifier order counterexample on Z; S29;
+    S26 Siegel ROBOTS-BLOCKED search passage "non-effective";
+    S27 Math SE): Pointwise84 / Uniform84; uniform_implies_
+    pointwise84; pointwise_threshold84; not_uniform_threshold84
+    (d=J0+1, J=J0, omega); pointwise_not_uniform84 = GENUINE
+    core-Lean counterexample, NOT a shadow. Tail
+    realGoldbachTail54 is UNBOUNDED forall and result1_reduction46
+    needs it explicitly => no finite verification supplies it.
+    G3Shape84: computationalHalf DISCHARGED for concrete N0,
+    uniformityHalf OPEN. openGates84_conditional=1 (the
+    conjecture), openGates84=3, k=5. HONEST: no numerical N0;
+    no uniform bound on poly constants; no proof Theorem 3.1
+    has effective form; G3 NOT proved; Result1/Result2 OPEN;
+    conjecture NOT refuted; NO new axioms; NO proof smuggled;
+    uniformity counterexample is a LOGICAL MODEL of quantifier
+    shape not a theorem about the corpus's constants;
+    OPPORTUNISTIC but DISCHARGES (R.1) and RECLASSIFIES G3. -/
+def claims84 : List Claim := List.range 122
+def status84 : Claim -> Bool := fun c => status83 c || c == 120
+def frontierSize84 (s : Claim -> Bool) : Nat := (claims84.filter (fun c => !(s c))).length
+def provedCount84 (s : Claim -> Bool) : Nat := (claims84.filter (fun c => s c)).length
+def closureNum84 (s : Claim -> Bool) : Nat := 100 * provedCount84 s / claims84.length
+def history84 : List (Nat × Nat) := history83 ++ [(71,79)]
+theorem progress84_frontier : frontierSize84 status84 = 51 := by decide
+theorem progress84_proved : provedCount84 status84 = 71 := by decide
+theorem progress84_closure : closureNum84 status84 = 58 := by decide
+theorem progress84_history : history84.length = 79 := by decide
+theorem progress84_partition : provedCount84 status84 + frontierSize84 status84 = claims84.length := by decide
+theorem progress84_closure_rise : closureNum83 status83 < closureNum84 status84 := by decide
+theorem progress84_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress83_dmin
+#eval frontierSize84 status84
+#eval provedCount84 status84
+#eval closureNum84 status84
+#eval history84.length
+
 end GoldbachATG.Progress
