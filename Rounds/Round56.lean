@@ -123,8 +123,8 @@ theorem round56_thm7 : forward56.length = 11 ∧ reverse56.length = 11 ∧
 theorem round56_no_zero_divisor (A B : SpecObj56)
     (h : 0 < (tensor56 A B).pi) : 0 < A.pi ∨ 0 < B.pi := no_zero_divisor56 A B h
 theorem round56_power_induction (J w n : Nat) :
-    (Nat.rec (SpecObj56.mk 0 1) (fun _ acc => tensor56 (circuit56 J w) acc) n).pi
-      = n * (J * w) := circuit_power_induction56 J w n
+    (tensorPow56 (circuit56 J w) n).pi = n * (J * w) :=
+  circuit_power_induction56 J w n
 theorem round56_deletion_cannot_survive (J w : Nat) (hw : 0 < w) :
     (circuit56 (J - J) w).pi < (circuit56 J w).pi ∨ J = 0 :=
   deletion_cannot_survive56 J w hw

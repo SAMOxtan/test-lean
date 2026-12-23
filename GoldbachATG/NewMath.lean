@@ -58,14 +58,49 @@
 import GoldbachATG.Basic
 import GoldbachATG.Corpus
 import GoldbachATG.Progress
+import GoldbachATG.HardCore
+import GoldbachATG.ChannelLocalization
+import GoldbachATG.TwoReductions
+import GoldbachATG.OmegaIncrement
+import GoldbachATG.ValuationLadder
+import GoldbachATG.AdelicCharge
+import GoldbachATG.AbcTemplate
+import GoldbachATG.FourAdjectives
+import GoldbachATG.PhaseDuality
+import GoldbachATG.ArithmeticSaving
+import GoldbachATG.ClosingConditional
+import GoldbachATG.RouteGraph
+import GoldbachATG.AssumptionCombination
+import GoldbachATG.RouteAttempts
+import GoldbachATG.BridgeLayers
+import GoldbachATG.PrimalityBridge
+import GoldbachATG.ArcCapacity
 import GoldbachATG.RealObjects
 import GoldbachATG.CoreAttack
 import GoldbachATG.CrossDomain
 namespace GoldbachATG.NewMath
 
+open GoldbachATG.CrossDomain
+
+open GoldbachATG.HardCore
+open GoldbachATG.ChannelLocalization
+open GoldbachATG.TwoReductions
+open GoldbachATG.OmegaIncrement
+open GoldbachATG.ValuationLadder
+open GoldbachATG.AdelicCharge
+open GoldbachATG.AbcTemplate
+open GoldbachATG.FourAdjectives
+open GoldbachATG.PhaseDuality
+open GoldbachATG.ArithmeticSaving
+open GoldbachATG.ClosingConditional
+open GoldbachATG.RouteGraph
+open GoldbachATG.AssumptionCombination
+open GoldbachATG.RouteAttempts
+open GoldbachATG.BridgeLayers
+open GoldbachATG.PrimalityBridge
+open GoldbachATG.ArcCapacity
 open GoldbachATG.RealObjects
 open GoldbachATG.CoreAttack
-open GoldbachATG.CrossDomain
 open GoldbachATG.Progress
 
 /- ---------- 56.1 the ordered semiring shadow of the asymptotic spectrum ---------- -/
@@ -117,14 +152,23 @@ theorem circuit_rank56 (J w : Nat) : (circuit56 J w).rank = 2 ^ J := rfl
 theorem circuit_tensor56 (J K w : Nat) :
     (tensor56 (circuit56 J w) (circuit56 K w)).pi = (J + K) * w := by
   simp [tensor56, circuit56, Nat.add_mul]
-theorem circuit_power_induction56 (J w n : Nat) :
-    (Nat.rec (SpecObj56.mk 0 1) (fun _ acc => tensor56 (circuit56 J w) acc) n).pi
-      = n * (J * w) := by
+/-- Tensor power of a placed tensor (explicit recursion, not Nat.rec on a
+    computed motive). -/
+def tensorPow56 (A : SpecObj56) : Nat → SpecObj56
+  | 0 => { pi := 0, rank := 1 }
+  | n + 1 => tensor56 A (tensorPow56 A n)
+
+theorem tensorPow_pi56 (A : SpecObj56) (n : Nat) :
+    (tensorPow56 A n).pi = n * A.pi := by
   induction n with
-  | zero => simp
+  | zero => simp [tensorPow56]
   | succ n ih =>
-      simp [Nat.rec, tensor56, circuit56, ih, Nat.succ_mul, Nat.mul_assoc, Nat.mul_comm,
-            Nat.mul_left_comm]
+      simp [tensorPow56, tensor56, ih, Nat.succ_mul, Nat.mul_comm, Nat.mul_left_comm,
+            Nat.mul_assoc]
+
+theorem circuit_power_induction56 (J w n : Nat) :
+    (tensorPow56 (circuit56 J w) n).pi = n * (J * w) :=
+  tensorPow_pi56 (circuit56 J w) n
 
 /- ---------- 56.2 wire deletion and spectral comparison (Prop 3.1 shadow) ---------- -/
 
@@ -132,8 +176,8 @@ theorem circuit_power_induction56 (J w n : Nat) :
     value (the deficit is extensive in the number of deleted wires). -/
 theorem wire_deletion_deficit56 (J w k : Nat) (hk : k <= J) :
     (circuit56 (J - k) w).pi + k * w = (circuit56 J w).pi := by
-  simp [circuit56]
-  omega
+  simp only [circuit56]
+  rw [← Nat.add_mul, Nat.sub_add_cancel hk]
 
 theorem deletion_cannot_survive56 (J w : Nat) (hw : 0 < w) :
     (circuit56 (J - J) w).pi < (circuit56 J w).pi \/ J = 0 := by
@@ -141,7 +185,7 @@ theorem deletion_cannot_survive56 (J w : Nat) (hw : 0 < w) :
   · exact Or.inr hJ
   · left
     simp [circuit56]
-    exact Nat.mul_pos hJ hw
+    exact Nat.mul_pos (Nat.pos_of_ne_zero hJ) hw
 
 /-- **Theorem 56.3** — finite shadow of ATG Prop 3.1 (spectral comparison).
     If the full circuit's n-th power has spectral value strictly above the
@@ -204,7 +248,7 @@ theorem foldl_indicator_add55_gen (f : CarryStep56 → Nat) (a : Nat) (l : List 
 
 theorem carry_chain_telescoping56 (q : Nat) (l : List CarryStep56)
     (hok : chainOK56 q l) :
-    (l.foldl (fun acc s => acc + s.a + s.b) 0) +
+    (l.foldl (fun acc s => acc + (s.a + s.b)) 0) +
         (l.foldl (fun acc s => acc + s.c) 0)
       = (l.foldl (fun acc s => acc + s.d) 0) +
         q * (l.foldl (fun acc s => acc + s.cp) 0) := by
@@ -296,9 +340,13 @@ theorem realGoldbach_as_spectral_survival56 :
     rcases (spectral_survival_iff56 N).mp hc with ⟨m, hm, hp⟩
     exact ⟨m, hm, hp⟩
   · intro h N hEven hN
-    rw [conv_eq_repcount53_proved55 N]
+    unfold repCount53
+    rw [filter_length_pos_iff55]
     rcases h N hEven hN with ⟨m, hm, hp⟩
-    exact (spectral_survival_iff56 N).mpr ⟨m, hm, hp⟩
+    have hw := (wireAssignment_pi56 N m).mp hp
+    refine ⟨m, ?_, ?_⟩
+    · exact List.mem_range.mpr (by omega)
+    · simp [hw.1, hw.2]
 
 /- ---------- 56.6 forward/reverse new-method derivation records ---------- -/
 
@@ -339,7 +387,7 @@ theorem new_route_statuses56 :
 
 /- ---------- 56.7 k, reach, honesty ---------- -/
 
-def openEdges56 : List Edge47 := openEdges55
+def openEdges56 : List RouteGraph.Edge47 := openEdges55
 theorem k_stays56 : openEdges56.length = 5 := by decide
 theorem k_unchanged56 : openEdges56.length = openEdges49.length := by decide
 def realReach56_semantic : Nat := 2
@@ -353,8 +401,8 @@ theorem reach_record56 :
     realReach56_semantic < BackwardNeed52 := by decide
 
 theorem honesty56 :
-    l4Status51 = .unverified ∧ l5Status51 = .inference ∧
-    capacityTransfer52.status = .inference ∧ openEdges56.length = 5 ∧
+    l4Status51 = LayerStatus51.unverified ∧ l5Status51 = LayerStatus51.inference ∧
+    capacityTransfer52.status = ArcStatus52.inference ∧ openEdges56.length = 5 ∧
     (priorityOrder49.filter (fun r => verdict49 r != .blocked)).length = 3 ∧
     (priorityOrder49.filter (fun r => verdict49 r = .blocked)).length = 9 := by decide
 
@@ -375,6 +423,7 @@ def M66s_Law : Prop :=
   openEdges56.length = 5 ∧
   realReach56_objects = 5
 theorem M66s_holds : M66s_Law := by
+  unfold M66s_Law
   constructor
   · exact M65s_holds
   constructor
@@ -392,7 +441,7 @@ def M67s_Law : Prop :=
   (forall J w k : Nat, k <= J →
     (circuit56 (J - k) w).pi + k * w = (circuit56 J w).pi) ∧
   (forall q l, chainOK56 q l →
-    (l.foldl (fun acc s => acc + s.a + s.b) 0) +
+    (l.foldl (fun acc s => acc + (s.a + s.b)) 0) +
         (l.foldl (fun acc s => acc + s.c) 0)
       = (l.foldl (fun acc s => acc + s.d) 0) +
         q * (l.foldl (fun acc s => acc + s.cp) 0)) ∧
@@ -400,6 +449,7 @@ def M67s_Law : Prop :=
   forward56.length = 11 ∧ reverse56.length = 11 ∧
   honesty56
 theorem M67s_holds : M67s_Law := by
+  unfold M67s_Law
   constructor
   · exact M66s_holds
   constructor
