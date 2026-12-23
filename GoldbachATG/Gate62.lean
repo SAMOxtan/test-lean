@@ -371,12 +371,12 @@ def forward62 : List Route62 :=
     {step:=9, label:="(C.14) T!=X, F_v(θ_v)!=X, nonzero tiny errors", anchor:="main:4449"},
     {step:=10, label:="(C.12)(C.13) precision, (16.11)(16.12) coefficients", anchor:= "atg:4104-4116"},
     {step:=11, label:="(C.9) covering / Lemma 16.3 multiplier", anchor:= "main:4418-4422"},
-    {step:=12, label: "Thm 8.3 correlation lower bound (AC.3 gamma)", anchor:= "atg:1536-1543"},
-    {step:=13, label: "Cor 1.2 lower bound per copy", anchor:= "atg:121-130"},
-    {step:=14, label: "(16.2) sum rule / (16.1) product of shared labels", anchor:= "atg:3703-3720"},
-    {step:=15, label: "Thm 16.7 (i)(ii)(iii) hold for T_J", anchor:= "atg:4062-4079"},
-    {step:=16, label: "Thm 16.7 non-existence => contradiction", anchor:= "atg:4080-4170"},
-    {step:=17, label: "S_0 bounded => Result 2 (U1/U2 convention)", anchor:= "paper Theorem A"} ]
+    {step:=12, label:= "Thm 8.3 correlation lower bound (AC.3 gamma)", anchor:= "atg:1536-1543"},
+    {step:=13, label:= "Cor 1.2 lower bound per copy", anchor:= "atg:121-130"},
+    {step:=14, label:= "(16.2) sum rule / (16.1) product of shared labels", anchor:= "atg:3703-3720"},
+    {step:=15, label:= "Thm 16.7 (i)(ii)(iii) hold for T_J", anchor:= "atg:4062-4079"},
+    {step:=16, label:= "Thm 16.7 non-existence => contradiction", anchor:= "atg:4080-4170"},
+    {step:=17, label:= "S_0 bounded => Result 2 (U1/U2 convention)", anchor:= "paper Theorem A"} ]
 def reverse62 : List Route62 := forward62.reverse
 theorem forward62_steps : forward62.length = 17 := by decide
 theorem reverse62_steps : reverse62.length = 17 := by decide
