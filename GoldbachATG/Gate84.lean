@@ -324,7 +324,7 @@ theorem head_reflection84 (N0 : Nat) :
     · have hEven : IsEven N := (even_iff_mod55 N).2 hg.1
       have hr : repCount53 N >= 1 := h N hEven hg.2 hNle
       simp [P84, hg, hr]
-    · simp [P84, hg]
+    · simp only [P84, hg, if_false, Bool.true_eq]
 
 theorem reflection_is_iff84 : True := trivial
 
