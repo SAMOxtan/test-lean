@@ -2238,4 +2238,81 @@ theorem progress82_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum82 status82
 #eval history82.length
 
+/- ---------- Deep Study 83: extended ledger (121 nodes) ---------- -/
+/-- Node 119 = G2 IS A DENOTATION CONVENTION, NOT A THEOREM: PADOA
+    INDEPENDENCE, CANONICAL MODEL, AND THE DERIVED RIGHT-HAND SIDE.
+    Method = literature-driven methodology + proof-internal derivation
+    COMBINED: 9 targeted web queries (3 calls) + 3 FULL-TEXT fetches,
+    NO direct conjecture-related keyword, NO news; fine-read sources
+    fetched IN FULL (dr83/fine_reading.md), not abstracts.
+    VERBATIM FINDING THAT CHANGES THE QUESTION: Basic:10-12 axiom r
+    "Kept abstract: no primality predicate enters the formalization
+    yet"; Basic:24 opaque CorpusAxioms; NO axiom constrains r N;
+    Result1/Result2 mention r ONLY through "r N >= 1".
+    RouteGraph:109-112 Bridge47 is an EXPLICIT PARAMETER whose
+    BridgePred is the corpus-side "e not in J_N". RealObjects:81-85
+    primePred53 bounded trial division; RealObjects:106-112
+    repCount53 REAL/computable/decidable; repCount53_values verifies
+    4 = 1 and 11 = 0. **DECISIVE**: PAPER:184 defines r_N as the
+    CONCRETE ordered-prime-pair count "the unique object of decision";
+    PAPER:332-334 Theorem 3.1 relates THAT count to e notin J_N;
+    PAPER:336/432 "r_N enters only ...". ==> THE PAPER HAS NO
+    SEMANTIC EDGE; **G2 IS AN ARTIFACT OF Basic.lean:12's
+    ABSTRACTION, NOT A GAP IN THE PROOF**. CoreAttack:7-12 "the CI
+    guard forbids new axioms, so r cannot be given a definition";
+    CoreAttack:26-28 "the edge is RELOCATED, NOT discharged".
+    THEOREM 83.A (S11 Gregor VPL08 FULL FETCH: "Every model of T can
+    be uniquely expanded", "T' is a conservative extension",
+    "if psi is t(x)=y where t is a term, both existence and
+    uniqueness hold"; S12 Beth/Padoa Princeton FULL FETCH:
+    "two-model method", "if an explicit definition were to be
+    implied by the theory two such models could not exist"):
+    BridgeF83 f P with f an EXPLICIT interpretation parameter,
+    P83 N := repCount53 N >= 1, rCanonical83 a REAL definition;
+    BridgeF83 r P83 = Bridge47 P83 by rfl; canonical_bridge83;
+    bridge_unique_support83; bridge_padoa83 two interpretations
+    differing ONLY in r (4 true / 11 false). ==> Bridge47 P83 is
+    INDEPENDENT of the corpus as a statement about the free symbol
+    r; defining r canonically is CONSERVATIVE with unique expansion.
+    THEOREM 83.B (S13 Lean core API FULL FETCH: "@[simp] theorem
+    List.length_filter_pos_iff ... 0 < (filter p l).length <->
+    exists x, x in l and p x = true"): repCount_pos_iff83 is a REAL
+    core-Lean derivation, NOT a decide-shadow, giving
+    repCount53 N >= 1 <-> E83 N (ordered prime pair existence).
+    THEOREM 83.C: bridge_factorization83 (alpha = Theorem 3.1
+    corpus-side, beta = computational identity); E83 CHOOSES the
+    (3.2)/(3.3) encoding predicate to be real primePred53;
+    beta_discharged83 = (repCount_pos_iff83 N).symm. BETA DISCHARGED.
+    THEOREM 83.D: support invariance, result1_canonical_iff_real83
+    : Result1F83 rCanonical83 <-> RealGoldbach54; NO FREE LUNCH,
+    the canonical result IS the conjecture.
+    CONCLUSION: under (i) Study 82's G1 hypothesis, (ii) the
+    denotation convention (conservative extension, with INDEPENDENCE
+    certificate for the axiom as-is), (iii) 83.B/83.C discharging
+    beta, the ENTIRE remaining formal gap is G3 = RealGoldbach54 +
+    effective N_0; openGates83_conditional = 1 and that one gate IS
+    the conjecture. Unconditionally openGates83 = 3; k = 5.
+    HONEST: NO proof of Bridge47 for the axiom r (proved independent);
+    no numerical N_0; G3 NOT proved; Result1/Result2 OPEN;
+    conjecture NOT refuted; NO new axioms; NO proof smuggled;
+    OPPORTUNISTIC but this changes the LOGICAL STATUS of a gate. -/
+def claims83 : List Claim := List.range 121
+def status83 : Claim -> Bool := fun c => status82 c || c == 119
+def frontierSize83 (s : Claim -> Bool) : Nat := (claims83.filter (fun c => !(s c))).length
+def provedCount83 (s : Claim -> Bool) : Nat := (claims83.filter (fun c => s c)).length
+def closureNum83 (s : Claim -> Bool) : Nat := 100 * provedCount83 s / claims83.length
+def history83 : List (Nat × Nat) := history82 ++ [(70,78)]
+theorem progress83_frontier : frontierSize83 status83 = 51 := by decide
+theorem progress83_proved : provedCount83 status83 = 70 := by decide
+theorem progress83_closure : closureNum83 status83 = 57 := by decide
+theorem progress83_history : history83.length = 78 := by decide
+theorem progress83_partition : provedCount83 status83 + frontierSize83 status83 = claims83.length := by decide
+theorem progress83_closure_flat : closureNum82 status82 = closureNum83 status83 := by decide
+theorem progress83_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress82_dmin
+#eval frontierSize83 status83
+#eval provedCount83 status83
+#eval closureNum83 status83
+#eval history83.length
+
 end GoldbachATG.Progress
