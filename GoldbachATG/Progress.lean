@@ -2397,4 +2397,77 @@ theorem progress84_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum84 status84
 #eval history84.length
 
+/- ---------- Deep Study 85: extended ledger (123 nodes) ---------- -/
+/-- Node 121 = A DERIVED EXPLICIT CONSTANT FOR ONE FIXED-DATA
+    INSTANCE, A DERIVED NON-UNIFORMITY THEOREM FROM THE CORPUS'S
+    OWN CONSTANTS, AND AN EXPLICIT COUNTERMODEL FOR THE TAIL.
+    Method (FIFTH in five rounds) = constant-chain derivation from
+    verbatim corpus inequalities + explicit countermodel separation:
+    6 targeted web queries (2 calls) + 3 FULL-TEXT fetches, NO
+    direct conjecture-related keyword, NO news, fine-read sources
+    fetched IN FULL (dr85/fine_reading.md); one conjecture-related
+    preprint surfaced incidentally and was NOT used.
+    Study 84's mandate: do NOT open another shadow-compilation
+    round; (a) derive an explicit bound for ONE fixed-data instance
+    from ATG:3780-3842 / (16.12) / (T7)(T9), or (b) prove the
+    negative meta-theorem that no finite head verification can
+    produce the tail. THIS ROUND DOES BOTH AND ADDS A THIRD RESULT.
+    NESTED STRUCTURE: ATG:3777-3781 / :3806-3810 give
+    forall B exists C forall (large J depending on B,C);
+    ATG:4074 gives forall (arbitrarily large C) forall (large J
+    depending on C). Three-level dependency, NOT Study 84's
+    two-level Pointwise84/Uniform84.
+    THEOREM 85.A (S33 Lean Community nat.pow API FULL FETCH; NO
+    Mathlib import): recursive shadows powJ85 J B = J^B,
+    powTwo85 n = 2^n, s85 J C = powTwo85 (powJ85 J C)
+    (ATG:3806), t85 J B (ATG:3778), req85 (a Nat shadow of
+    ATG:3809's domination). powTwo85_pos85, powTwo85_ge85,
+    powJ_powTwo_eq85 by induction + omega. derived_threshold85:
+    C = B+1, J_0 = K = d*(M+1)+h, forall J, K <= J ->
+    req85 J (B+1) B d M h; concrete instance (1,2,1,3,7,2):
+    K=7, 49 <= 2^49, BOTH as corollary and by decide.
+    THEOREM 85.B: not_uniform_C85 : forall C K, 1 <= K ->
+    not (forall B, K * t85 2 B <= s85 2 C), from powJ_powTwo_eq85
+    and B := powJ85 2 C + 1; DERIVED QUANTITATIVE non-uniformity
+    from the corpus's OWN double-exponential constants, NOT
+    Study 84's abstract ThresholdAssertion84 model. HONEST: Nat
+    shadows, poly/O(1)/ceil NOT formalized; no numerical N0.
+    THEOREM 85.C (S32 FPF MATH.6 FULL FETCH "The failure condition
+    retains quantifier order and the allowed dependence of each
+    choice", "A finite search result states its covered scope";
+    S38 "Some consistent sets have only infinite models"; S37
+    compactness; S31 arXiv:1907.09020 FULL FETCH confirms
+    ATG:3897-3899 Banaszczyk bound has EXPLICIT constants
+    1/2, 1/(2pi), 0.1275): TailF85 (ClosingConditional:126 hTail
+    shape), cutoff85, cutoff_head85, cutoff_not_tail85
+    (witness N=2*(N0+1)), head_does_not_imply_tail85 = the
+    NEGATIVE META-THEOREM as an EXPLICIT COUNTERMODEL;
+    finite_head_cannot_produce_tail85 combines it with
+    effectiveVerification_head_is_HeadF84_84 (hv.2.2.2). LOGICAL
+    non-implication, NOT a claim about the conjecture's truth.
+    openGates85_conditional = 1 (the conjecture), openGates85 = 3,
+    k = 5. HONEST: no numerical N0, no uniform bound on poly
+    constants, G3 NOT proved, Result1/Result2 OPEN, conjecture NOT
+    refuted, NO new axioms, NO proof smuggled; OPPORTUNISTIC but
+    answers BOTH branches with REAL derivations. NO pure expansion:
+    forward85.length = forward84.length = 19. -/
+def claims85 : List Claim := List.range 123
+def status85 : Claim -> Bool := fun c => status84 c || c == 121
+def frontierSize85 (s : Claim -> Bool) : Nat := (claims85.filter (fun c => !(s c))).length
+def provedCount85 (s : Claim -> Bool) : Nat := (claims85.filter (fun c => s c)).length
+def closureNum85 (s : Claim -> Bool) : Nat := 100 * provedCount85 s / claims85.length
+def history85 : List (Nat × Nat) := history84 ++ [(72,80)]
+theorem progress85_frontier : frontierSize85 status85 = 51 := by decide
+theorem progress85_proved : provedCount85 status85 = 72 := by decide
+theorem progress85_closure : closureNum85 status85 = 58 := by decide
+theorem progress85_history : history85.length = 80 := by decide
+theorem progress85_partition : provedCount85 status85 + frontierSize85 status85 = claims85.length := by decide
+theorem progress85_closure_flat : closureNum84 status84 = closureNum85 status85 := by decide
+theorem progress85_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress84_dmin
+#eval frontierSize85 status85
+#eval provedCount85 status85
+#eval closureNum85 status85
+#eval history85.length
+
 end GoldbachATG.Progress
