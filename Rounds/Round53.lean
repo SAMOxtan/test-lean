@@ -99,7 +99,7 @@ theorem round53_k_unchanged : openEdges53.length = openEdges49.length := k_uncha
 theorem round53_thm1 : primePred53 7 = true ∧ primePred53 1 = false ∧
     primePred53 4 = false ∧ primePred53 2 = true ∧ primePred53 97 = true ∧
     (∀ n : Nat, primePred53 n = true → n > 1) := theorem53_1
-theorem round53_thm2 : (∀ N, ∃! v, repCount53 N = v) ∧
+theorem round53_thm2 : (∀ N, ExistsUnique (fun v => repCount53 N = v)) ∧
     repCount53 10 = 3 ∧ repCount53 4 = 1 ∧ repCount53 11 = 0 ∧
     (List.range 21).all (fun N => decide (repCount53 N ≤ N + 1)) = true := theorem53_2
 theorem round53_thm3 : convTable53.length = 21 ∧

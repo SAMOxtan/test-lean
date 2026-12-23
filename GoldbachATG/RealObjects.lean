@@ -119,7 +119,7 @@ theorem repCount53_symmetry53 (N : Nat) :
   simp [repCount53, Bool.and_comm]
 
 /-- Computability: each N has a UNIQUE computed value. -/
-theorem repCount53_computable : ∀ N, ∃! v, repCount53 N = v := by
+theorem repCount53_computable : ∀ N, ExistsUnique (fun v => repCount53 N = v) := by
   intro N
   exact ⟨repCount53 N, rfl, by intro y h; exact h.symm⟩
 
@@ -216,7 +216,7 @@ theorem theorem53_1 :
 
 /-- **Theorem 53.2** rep-count computability + ONLY verified values. -/
 theorem theorem53_2 :
-    (∀ N, ∃! v, repCount53 N = v) ∧
+    (∀ N, ExistsUnique (fun v => repCount53 N = v)) ∧
     repCount53 10 = 3 ∧ repCount53 4 = 1 ∧ repCount53 11 = 0 ∧
     (List.range 21).all (fun N => decide (repCount53 N ≤ N + 1)) = true :=
   ⟨repCount53_computable, by decide, by decide, by decide, repCount53_bounded20⟩
@@ -494,7 +494,9 @@ def Z193_Methods : Prop :=
   convTable53.length = 21
 def Frontier53 : Prop := Z190_RealObjects ∧ Z191_HonestBridges ∧
   Z192_Reach ∧ Z193_Methods
-theorem Z190_holds : Z190_RealObjects := by decide
+theorem Z190_holds : Z190_RealObjects := by
+  unfold Z190_RealObjects
+  decide
 theorem Z191_holds : Z191_HonestBridges :=
   ⟨by decide, by decide, by decide, k_stays53, coreDistance49,
    fun b h => order_wall b h⟩
