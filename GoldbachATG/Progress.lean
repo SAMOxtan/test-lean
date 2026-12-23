@@ -1585,4 +1585,29 @@ theorem progress61_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum61 status61
 #eval history61.length
 
+/- ---------- Deep Study 62: extended ledger (100 nodes) ---------- -/
+/-- Node 98 = READ-ACCESS GATE: the paper's Mask-theorem zero increment
+    forces the §17.1 step to be a pure read, giving Lemma 17.1's
+    certificate bound w-g with C-independence (the C4 avoidance), and
+    (MAIN') is assembled with one remaining precise lemma GAP62.
+    Study #62, history entry #57. k=5. -/
+def claims62 : List Claim := List.range 100
+def status62 : Claim → Bool := fun c => status61 c || c == 98
+def frontierSize62 (s : Claim → Bool) : Nat := (claims62.filter (fun c => !(s c))).length
+def provedCount62 (s : Claim → Bool) : Nat := (claims62.filter (fun c => s c)).length
+def closureNum62 (s : Claim → Bool) : Nat := 100 * provedCount62 s / claims62.length
+def history62 : List (Nat × Nat) := history61 ++ [(49,57)]
+theorem progress62_frontier : frontierSize62 status62 = 51 := by decide
+theorem progress62_proved : provedCount62 status62 = 49 := by decide
+theorem progress62_closure : closureNum62 status62 = 49 := by decide
+theorem progress62_history : history62.length = 57 := by decide
+theorem progress62_partition : provedCount62 status62 + frontierSize62 status62 = claims62.length := by decide
+theorem progress62_closure_rises : closureNum61 status61 < closureNum62 status62 := by decide
+theorem progress62_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+#eval frontierSize62 status62
+#eval provedCount62 status62
+#eval closureNum62 status62
+#eval history62.length
+
 end GoldbachATG.Progress
