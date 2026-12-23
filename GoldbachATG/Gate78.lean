@@ -313,14 +313,18 @@ deriving DecidableEq, Repr
 def constant_dictionary78 : ConstantDictionary78 :=
   { c17 := 0, c166 := 0, lambdaLoss := 1, kOfB := 1 }
 
-/-- **REAL compiled theorem.** Identifying a small (0,1) constant
-    with an exponent >= 1 is a TYPE error, not a choice of value. -/
-theorem no_identification78 :
+/-- The PROPOSITION (not the proof term), so it can be used as a
+    conjunct in a larger Prop-valued definition. -/
+def NoIdentificationProp78 : Prop :=
     constant_dictionary78.c17 < 1 /\ constant_dictionary78.c166 < 1 /\
     1 <= constant_dictionary78.lambdaLoss /\
     1 <= constant_dictionary78.kOfB /\
     constant_dictionary78.c17 < constant_dictionary78.lambdaLoss /\
-    constant_dictionary78.c166 < constant_dictionary78.kOfB := by decide
+    constant_dictionary78.c166 < constant_dictionary78.kOfB
+
+/-- **REAL compiled theorem.** Identifying a small (0,1) constant
+    with an exponent >= 1 is a TYPE error, not a choice of value. -/
+theorem no_identification78 : NoIdentificationProp78 := by decide
 
 /- ====================================================================
    78.5 Two flattened superscripts, two different verdicts
@@ -340,10 +344,12 @@ def reading78 : Flattening78 -> Reading78
   | Flattening78.twoJC => Reading78.superpolynomialInJ
   | Flattening78.QJC => Reading78.linearQtimesJpowC
 
-theorem flattening_not_uniform78 :
+def FlatteningNotUniformProp78 : Prop :=
     reading78 Flattening78.twoJC = Reading78.superpolynomialInJ /\
     reading78 Flattening78.QJC = Reading78.linearQtimesJpowC /\
-    reading78 Flattening78.twoJC != reading78 Flattening78.QJC := by decide
+    reading78 Flattening78.twoJC != reading78 Flattening78.QJC
+
+theorem flattening_not_uniform78 : FlatteningNotUniformProp78 := by decide
 
 /- ====================================================================
    78.6 License update (revises Study 77 rather than copying it)
@@ -456,7 +462,7 @@ def Z292_Chain : Prop :=
   distanceProp78 /\
   (u67Statement68Prop -> Bridge47 (fun N => repCount53 N >= 1) ->
     RealGoldbach54 -> Result2 /\ Result1) /\ (Result1 -> Result2) /\
-  no_identification78 /\ flattening_not_uniform78
+  NoIdentificationProp78 /\ FlatteningNotUniformProp78
 def Z293_Frontier : Prop := M111_Law /\ M112_Law /\
   forward78.length = 13 /\ reverse78.length = 13 /\ reachProp78 /\
   honestyProp56 /\ revisedVerdicts78.length = 10
