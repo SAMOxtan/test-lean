@@ -163,8 +163,8 @@ theorem tensorPow_pi56 (A : SpecObj56) (n : Nat) :
   induction n with
   | zero => simp [tensorPow56]
   | succ n ih =>
-      simp [tensorPow56, tensor56, ih, Nat.succ_mul, Nat.mul_comm, Nat.mul_left_comm,
-            Nat.mul_assoc]
+      simp [tensorPow56, tensor56, ih, Nat.succ_mul]
+      omega
 
 theorem circuit_power_induction56 (J w n : Nat) :
     (tensorPow56 (circuit56 J w) n).pi = n * (J * w) :=
@@ -260,8 +260,8 @@ theorem carry_chain_telescoping56 (q : Nat) (l : List CarryStep56)
         intro t ht; exact hok t (by simp [ht])
       have ih' := ih hssok
       simp only [List.foldl]
-      rw [show ss.foldl (fun acc x => acc + x.a + x.b) (s.a + s.b) =
-            (s.a + s.b) + ss.foldl (fun acc x => acc + x.a + x.b) 0 from
+      rw [show ss.foldl (fun acc x => acc + (x.a + x.b)) (s.a + s.b) =
+            (s.a + s.b) + ss.foldl (fun acc x => acc + (x.a + x.b)) 0 from
           foldl_indicator_add55_gen (fun x => x.a + x.b) (s.a + s.b) ss]
       rw [show ss.foldl (fun acc x => acc + x.c) s.c =
             s.c + ss.foldl (fun acc x => acc + x.c) 0 from
@@ -406,6 +406,43 @@ theorem honesty56 :
     (priorityOrder49.filter (fun r => verdict49 r != .blocked)).length = 3 ∧
     (priorityOrder49.filter (fun r => verdict49 r = .blocked)).length = 9 := by decide
 
+/- Prop-valued aliases: theorem APPLICATIONS cannot serve as `And`
+   operands inside a `def ... : Prop` in this Lean version (see Study 54/55
+   corrective commits). All aliases are `def`s placed AFTER the objects they
+   mention, so no autoImplicit Sort parameters are created. -/
+def specAssocProp56 : Prop :=
+  tensor56 (tensor56 {pi:=1,rank:=2} {pi:=2,rank:=3}) {pi:=3,rank:=4} =
+    tensor56 {pi:=1,rank:=2} (tensor56 {pi:=2,rank:=3} {pi:=3,rank:=4})
+def deletionProp56 : Prop :=
+  (circuit56 (10 - 3) 1).pi + 3 * 1 = (circuit56 10 1).pi
+def spectralBlockProp56 : Prop :=
+  ¬ (1 : Nat) * (10 * 1) ≤ 1 * ((10 - 1) * 1) + 0
+def carryTelProp56 : Prop :=
+  (List.foldl (fun acc s => acc + (s.a + s.b)) 0 [CarryStep56.mk 3 4 0 1 3]) +
+      (List.foldl (fun acc s => acc + s.c) 0 [CarryStep56.mk 3 4 0 1 3])
+    = (List.foldl (fun acc s => acc + s.d) 0 [CarryStep56.mk 3 4 0 1 3]) +
+      2 * (List.foldl (fun acc s => acc + s.cp) 0 [CarryStep56.mk 3 4 0 1 3])
+def notPeriodicProp56 : Prop :=
+  (List.range 26).all (fun d => decide (d >= 1 → periodicOn56 primePred53 d 50 = false)) = true
+def survivalIffProp56 : Prop :=
+  convSum53 10 ≥ 1 ↔ ∃ m, m ≤ 10 ∧ (wireAssignment56 10 m).pi ≥ 1
+def realSurvivalProp56 : Prop :=
+  RealGoldbach54 ↔ (∀ N, IsEven N → N > 2 →
+    ∃ m, m ≤ N ∧ (wireAssignment56 N m).pi ≥ 1)
+def wirePiProp56 : Prop :=
+  (wireAssignment56 10 3).pi ≥ 1 ↔
+    primePred53 3 = true ∧ primePred53 (10 - 3) = true
+def honestyProp56 : Prop :=
+  l4Status51 = LayerStatus51.unverified ∧ l5Status51 = LayerStatus51.inference ∧
+  capacityTransfer52.status = ArcStatus52.inference ∧ openEdges56.length = 5 ∧
+  (priorityOrder49.filter (fun r => verdict49 r != .blocked)).length = 3 ∧
+  (priorityOrder49.filter (fun r => verdict49 r = .blocked)).length = 9
+def reachRecordProp56 : Prop :=
+  realReach56_semantic = 2 ∧ realReach56_objects = 5 ∧
+  realGap56 = 3 ∧ ForwardReach56_model = 6 ∧
+  realReach56_semantic < BackwardNeed52
+def headOkIffProp56 : Prop := realHeadOk54 50 = true ↔ realGoldbachHead54 50
+
 /- ---------- 56.8 M66*/M67*, 56 laws, 31 mechanisms, 28 stages ---------- -/
 
 /-- **M66\*** existence-as-survival: Goldbach's `exists m` should be
@@ -447,7 +484,7 @@ def M67s_Law : Prop :=
         q * (l.foldl (fun acc s => acc + s.cp) 0)) ∧
   (List.range 26).all (fun d => decide (d >= 1 → periodicOn56 primePred53 d 50 = false)) = true ∧
   forward56.length = 11 ∧ reverse56.length = 11 ∧
-  honesty56
+  honestyProp56
 theorem M67s_holds : M67s_Law := by
   unfold M67s_Law
   constructor
@@ -535,15 +572,15 @@ theorem anatomy56_count : anatomy56.length = 28 := by decide
 
 /- ---------- 56.10 chain56_real: 56 anchored REAL have-steps ---------- -/
 theorem chain56_real
-    (c0 cK K48 A48 c1 LT Beps bound BKG : Nat)
+    (c0 cK K48 A48 c1p LT Beps bound BKG : Nat)
     (q J w k n C : Nat) (f : CarryStep56 → Nat) (a : Nat)
     (BridgePred : Nat → Prop) (hB : Bridge47 BridgePred)
     (hEff : EffThreshold48 c0 cK K48 A48 Beps bound)
-    (hBound : N0of48 c0 c1 A48 Beps ≤ bound)
+    (hBound : N0of48 c0 c1p A48 Beps ≤ bound)
     (hBridgeHead : ∀ N : Nat, IsEven N → N > 2 →
-       N ≤ N0of48 c0 c1 A48 Beps → BridgePred N)
+       N ≤ N0of48 c0 c1p A48 Beps → BridgePred N)
     (hReal : RealFrontier48 c0 LT)
-    (hTail : ∀ N : Nat, IsEven N → N > N0of48 c0 c1 A48 Beps → r N ≥ 1)
+    (hTail : ∀ N : Nat, IsEven N → N > N0of48 c0 c1p A48 Beps → r N ≥ 1)
     (hBKGlo : required45 cand46 ≤ BKG) (hBKGhi : BKG ≤ funded45 cand46)
     (hBad : ¬ Result2 → BadHypothesis) : Result2 ∧ Result1 := by
   have c1 : priorityOrder49.length = 12 := priorityOrder49_count
@@ -570,8 +607,8 @@ theorem chain56_real
   have c14 : openEdges48.length = 5 := distance48
   have c15 : openEdges48.length < openEdges47.length := k_drop48
   have c16 : Progressive47 2 := progressive48
-  have c17 : 0 < N0of48 c0 c1 A48 Beps := N0of48_positive c0 c1 A48 Beps
-  have c18 : steps48 (N0of48 c0 c1 A48 Beps) = N0of48 c0 c1 A48 Beps - 2 :=
+  have c17 : 0 < N0of48 c0 c1p A48 Beps := N0of48_positive c0 c1p A48 Beps
+  have c18 : steps48 (N0of48 c0 c1p A48 Beps) = N0of48 c0 c1p A48 Beps - 2 :=
     steps48_formula _
   have c19 : EffThreshold48 1 1 200 20 3 8 := effThreshold48_model
   have c20 : N0of48 1 1 20 3 = 65536 := N0of48_model
@@ -591,9 +628,9 @@ theorem chain56_real
   have c32 : ¬ HalfAdvanced49 .e01 := not_half_advanced_e01_49
   have c33 : openEdges49.length = 5 := k_stays49
   have c34 : coreOpenEdges49.length = 3 := coreDistance49
-  have c35 : EffectiveVerification46 (N0of48 c0 c1 A48 Beps) bound
-      (steps48 (N0of48 c0 c1 A48 Beps)) :=
-    discharge_S7_bridge49 c0 cK K48 A48 c1 Beps bound BridgePred hB hEff hBound
+  have c35 : EffectiveVerification46 (N0of48 c0 c1p A48 Beps) bound
+      (steps48 (N0of48 c0 c1p A48 Beps)) :=
+    discharge_S7_bridge49 c0 cK K48 A48 c1p Beps bound BridgePred hB hEff hBound
       hBridgeHead
   have c36 : longBridge52.length = 11 ∧
       (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := by decide
@@ -603,7 +640,7 @@ theorem chain56_real
       repCount53 e.1 = e.2)) = true := convTable53_sound
   have c39 : conv_eq_repcount53 := conv_eq_repcount53_proved55
   have c40 : realHeadOk54 50 = true := effective_real55
-  have c41 : realHeadOk54_iff_head55 50 := realHeadOk54_iff_head55 50
+  have c41 : headOkIffProp56 := realHeadOk54_iff_head55 50
   have c42 : M64s_Law ∧ M65s_Law := ⟨M64s_holds, M65s_holds⟩
   have c43 : families55.length = 6 ∧
       (families55.filter (fun x => x.twoErrorStability = true)).length = 3 := by decide
@@ -613,26 +650,32 @@ theorem chain56_real
       (1 : Nat) * ((10 - 1) * 1) + 0 < 1 * (10 * 1) := by decide
   have c46 : (tensor56 (circuit56 J w) (circuit56 J w)).pi =
       2 * (J * w) := by simp [tensor56, circuit56, Nat.two_mul]
-  have c47 : wire_deletion_deficit56 10 1 3 (by decide) :=
-    wire_deletion_deficit56 10 1 3 (by decide)
-  have c48 : spectral_comparison_model56 := spectral_comparison_model56
-  have c49 : foldl_indicator_add55_gen f a [CarryStep56.mk 3 4 0 1 3] :=
+  have c47 : deletionProp56 := by
+    unfold deletionProp56
+    exact wire_deletion_deficit56 10 1 3 (by decide)
+  have c48 : (1 : Nat) * ((10 - 1) * 1) + 0 < 1 * (10 * 1) :=
+    spectral_comparison_model56
+  have c49 :
+      (List.foldl (fun acc x => acc + f x) a [CarryStep56.mk 3 4 0 1 3]) =
+        a + (List.foldl (fun acc x => acc + f x) 0 [CarryStep56.mk 3 4 0 1 3]) :=
     foldl_indicator_add55_gen f a [CarryStep56.mk 3 4 0 1 3]
-  have c50 : carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
-      (by intro s hs; simp at hs; subst s; simp [chainOK56]) :=
-    carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
-      (by intro s hs; simp at hs; subst s; simp [chainOK56])
-  have c51 : primePred53_not_periodic56 := primePred53_not_periodic56
-  have c52 : spectral_survival_iff56 10 ∧ realGoldbach_as_spectral_survival56 :=
+  have c50 : carryTelProp56 := by
+    unfold carryTelProp56
+    exact carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
+      (by intro s hs; simp at hs; subst s; simp)
+  have c51 : notPeriodicProp56 := by
+    unfold notPeriodicProp56
+    exact primePred53_not_periodic56
+  have c52 : survivalIffProp56 ∧ realSurvivalProp56 :=
     ⟨spectral_survival_iff56 10, realGoldbach_as_spectral_survival56⟩
   have c53 : forward56.length = 11 ∧ reverse56.length = 11 :=
     ⟨forward56_steps, reverse56_steps⟩
   have c54 : M66s_Law ∧ M67s_Law := ⟨M66s_holds, M67s_holds⟩
   have c55 : openEdges56.length = 5 ∧ realReach56_objects = 5 ∧
-      honesty56 := ⟨k_stays56, rfl, honesty56⟩
+      honestyProp56 := ⟨k_stays56, rfl, honesty56⟩
   have c56 : Result2 ∧ Result1 := by
-    have hR1 : Result1 := result1_reduction46 (N0of48 c0 c1 A48 Beps) bound
-      (steps48 (N0of48 c0 c1 A48 Beps)) hTail c35
+    have hR1 : Result1 := result1_reduction46 (N0of48 c0 c1p A48 Beps) bound
+      (steps48 (N0of48 c0 c1p A48 Beps)) hTail c35
     have hR2 : Result2 := result1_implies_result2_46 hR1
     have hContra : BadHypothesis → False := fun _ =>
       cand46_contradiction46 BKG (by decide) hBKGlo hBKGhi
@@ -643,46 +686,48 @@ theorem chain56_real
 /- ---------- 56.9 frontier ---------- -/
 def Z202_SpectralSemiring : Prop :=
   (forall A B : SpecObj56, (tensor56 A B).pi = A.pi + B.pi) ∧
-  tensor56_assoc56 ({pi:=1,rank:=2}) ({pi:=2,rank:=3}) ({pi:=3,rank:=4}) ∧
-  wire_deletion_deficit56 10 1 3 (by decide) ∧
-  spectral_comparison_blocks_degeneration56 10 1 1 1 0 (by decide) (by decide) (by decide) ∧
+  specAssocProp56 ∧ deletionProp56 ∧ spectralBlockProp56 ∧
   forward56.length = 11 ∧ reverse56.length = 11
 def Z203_CarryConservation : Prop :=
-  chainOK56 2 [CarryStep56.mk 3 4 0 1 3] →
-    3 + 4 + 0 = 1 + 2 * 3 ∧
-  carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
-    (by intro s hs; simp at hs; subst s; simp [chainOK56]) ∧
-  (List.range 26).all (fun d => decide (d >= 1 → periodicOn56 primePred53 d 50 = false)) = true
+  (chainOK56 2 [CarryStep56.mk 3 4 0 1 3] → 3 + 4 + 0 = 1 + 2 * 3) ∧
+  carryTelProp56 ∧ notPeriodicProp56
 def Z204_SpectralSurvival : Prop :=
-  spectral_survival_iff56 10 ∧ realGoldbach_as_spectral_survival56 ∧
-  wireAssignment_pi56 10 3 ∧ openEdges56.length = 5 ∧
-  realReach56_objects = 5 ∧ realGap56 = 3
-def Z205_Methods : Prop := M66s_Law ∧ M67s_Law ∧ honesty56 ∧
-  reach_record56 ∧ methodology_laws56.length = 56 ∧
+  survivalIffProp56 ∧ realSurvivalProp56 ∧ wirePiProp56 ∧
+  openEdges56.length = 5 ∧ realReach56_objects = 5 ∧ realGap56 = 3
+def Z205_Methods : Prop := M66s_Law ∧ M67s_Law ∧ honestyProp56 ∧
+  reachRecordProp56 ∧ methodology_laws56.length = 56 ∧
   mechanisms56.length = 31 ∧ anatomy56.length = 28
 def Frontier56 : Prop := Z202_SpectralSemiring ∧ Z203_CarryConservation ∧
   Z204_SpectralSurvival ∧ Z205_Methods
 theorem Z202_holds : Z202_SpectralSemiring := by
   unfold Z202_SpectralSemiring
-  refine ⟨pi_tensor56, ?_, wire_deletion_deficit56 10 1 3 (by decide), ?_,
-          forward56_steps, reverse56_steps⟩
+  refine ⟨pi_tensor56, ?_, ?_, ?_, forward56_steps, reverse56_steps⟩
   · exact tensor56_assoc56 _ _ _
-  · exact spectral_comparison_blocks_degeneration56 10 1 1 1 0 (by decide) (by decide) (by decide)
+  · unfold deletionProp56
+    exact wire_deletion_deficit56 10 1 3 (by decide)
+  · unfold spectralBlockProp56
+    exact spectral_comparison_blocks_degeneration56 10 1 1 1 0 (by decide) (by decide) (by decide)
 theorem Z203_holds : Z203_CarryConservation := by
   unfold Z203_CarryConservation
   constructor
-  · intro h; exact h (CarryStep56.mk 3 4 0 1 3) (by simp)
+  · intro h
+    exact h (CarryStep56.mk 3 4 0 1 3) (by simp)
   constructor
-  · exact carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
-      (by intro s hs; simp at hs; subst s; simp [chainOK56])
-  · exact primePred53_not_periodic56
+  · unfold carryTelProp56
+    exact carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
+      (by intro s hs; simp at hs; subst s; simp)
+  · unfold notPeriodicProp56
+    exact primePred53_not_periodic56
 theorem Z204_holds : Z204_SpectralSurvival := by
   unfold Z204_SpectralSurvival
-  exact ⟨spectral_survival_iff56 10, realGoldbach_as_spectral_survival56,
-         wireAssignment_pi56 10 3, k_stays56, rfl, rfl⟩
-theorem Z205_holds : Z205_Methods :=
-  ⟨M66s_holds, M67s_holds, honesty56, reach_record56,
-   methodology_laws56_count, mechanisms56_count, anatomy56_count⟩
+  refine ⟨?_, ?_, ?_, k_stays56, rfl, rfl⟩
+  · exact spectral_survival_iff56 10
+  · exact realGoldbach_as_spectral_survival56
+  · exact wireAssignment_pi56 10 3
+theorem Z205_holds : Z205_Methods := by
+  unfold Z205_Methods
+  exact ⟨M66s_holds, M67s_holds, honesty56, reach_record56,
+         methodology_laws56_count, mechanisms56_count, anatomy56_count⟩
 theorem frontier56_compiles : Frontier56 :=
   ⟨Z202_holds, Z203_holds, Z204_holds, Z205_holds⟩
 theorem frontier56_core (h : Result1) : Result2 ∧ Result1 := core_point46 h
