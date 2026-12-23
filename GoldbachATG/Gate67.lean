@@ -6,7 +6,7 @@
   exact current file:line tags (dr67/close_reading.md); all-English
   report dr67/result.md; NO derived documents opened for reasoning.
   R67.1 POSITIVE fixed-chart impossibility: d=a^2-4p vanishes at
-  +/-2 sqrt p; Pi radius 2H with d!=0 forces 2H<2 sqrt p hence
+  plus or minus 2 sqrt p; Pi radius 2H with d!=0 forces 2H<2 sqrt p hence
   p>H^2; (4.4) p>4H^2 and H~e^{(ln2)J_A} => log p=Theta(J_A)->inf.
   No single p serves an unbounded S_0; F,theta,Pi,X must vary.
   R67.2 breadth: six corpus uniformity mechanisms (SAC Thm 1.3
@@ -1422,7 +1422,7 @@ def forward67 : List Route67 :=
   [ {step:=1,  label:="ACTUAL READ: 21 blocks 235 verbatim lines, 6 primary texts", anchor:="dr67/close_reading.md"},
     {step:=2,  label:="ATG 16.4 fixed parameter space / keep chart F fixed", anchor:="atg:4017-4021,4058-4063"},
     {step:=3,  label:="PAPER (4.4) p>4H^2, H~e^{(ln2)J_A}; (4.5) Pi radius 2H", anchor:="paper:343-355"},
-    {step:=4,  label:="d=a^2-4p vanishes at +/-2 sqrt p => 2H<2 sqrt p", anchor:="paper:325,353"},
+    {step:=4,  label:="d=a^2-4p vanishes at plus or minus 2 sqrt p => 2H<2 sqrt p", anchor:="paper:325,353"},
     {step:=5,  label:="R67.1 log p=Theta(J_A)->inf; FIXED-CHART IMPOSSIBILITY", anchor:="T67.1; fixed_prime_impossible67"},
     {step:=6,  label:="SAC Thm 1.3: one law, every prime/K/scale/T", anchor:="sac:98-125"},
     {step:=7,  label:="SAC 2.1 common sequence of fields then dilation", anchor:="sac:440-448"},
