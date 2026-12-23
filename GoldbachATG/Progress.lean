@@ -3098,4 +3098,183 @@ theorem progress91_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum91 status91
 #eval history91.length
 
+/- ---------- Deep Study 92: extended ledger (130 nodes) ---------- -/
+/-- Node 129 = DISCRETE TRANSFERENCE-MARGIN INVERSION /
+    EXPLICIT CROSSING-INDEX CALIBRATION OF THE (T9)
+    COVERING THRESHOLD. TWELFTH method (no fixed grooves):
+    81 expressibility; 82 quantifier shape; 83 Padoa on
+    FORMULAS; 84 derivation+cross-check; 85 constant chain;
+    86 dependency-graph necessity+reading audit;
+    87 proof-mining/Herbrand-unwinding/majorant composition;
+    88 oscillation/fluctuation budget/learnability;
+    89 Padoa two-model family on wf86 + tiling/location dual;
+    90 finite-eps-net witness control + Dickson linearization /
+    controlled descent length theorem + degree-indexed
+    polynomial envelope; 91 finite measure-algebra signature
+    separation / REAL Padoa pair / explicit-definability
+    obstruction;
+    92 = DISCRETE TRANSFERENCE-MARGIN INVERSION AND EXPLICIT
+    CROSSING-INDEX CALIBRATION: a (C.9) crossing-budget datum
+    CoverDatum92, an explicit crossing index effectivize92
+    (a computable J_A(C)-shadow), a required-slack function
+    needSlack92, a calibrated datum calibrated92, a dyadic
+    lower bound lambdaLB92, a transference margin predicate
+    MarginOk92, and sharpness countermodels (NEW objects,
+    NOT the graph, NOT the tiling, NOT a formula Padoa pair,
+    NOT the finite net, NOT the polynomial envelope, NOT
+    the finite measure-algebra signature). 3 web_search
+    calls (9 targeted queries) + 16 full-text fetch attempts
+    (12 succeeded, 4 FAILED: ScienceDirect
+    B9780444503558500465, S0168007205000625,
+    S0168007204001065, Wikipedia Geometry of numbers);
+    NO direct conjecture-related keyword, NO news;
+    fine-read sources fetched IN FULL (dr92/fine_reading.md),
+    NOT abstracts. All-English dr92/result.md; Chinese
+    (1)-(7) summary separate; TWO output products.
+    Study 91's next-round mandate: NO finite measure-
+    algebra signature / 10-axiom theory / REAL Padoa pair /
+    implicit-explicit undefinability obstruction /
+    finite-eps-net / polynomial-envelope repeat; with a
+    genuinely new method effectivize the (T9) threshold OR
+    derive an effective degree bound OR settle (T5)
+    compactness uniformity. THE FIRST BRANCH IS TAKEN.
+    VERBATIM: ATG:3864-3871 "**Lemma 16.3 (Covering) ...
+    There exists an element of K belonging to all the
+    balls if sum_v d_v r_v >= log(r|disc K|^{1/r})**";
+    ATG:3888-3900 "**Substitute the norm of b. The right
+    hand side becomes sqrt(r) 2^{sum_v d_v r_v}/|disc
+    K|^{1/r}, at least r^{3/2} by hypothesis. We only need
+    lambda_1(L*) >= r**"; "**Banaszczyk's transference
+    theorem [3, (2.2), p. 632], applied to L*, bounds the
+    covering radius of L by r/(2 lambda_1(L*)). Hence the
+    covering radius is at most one**"; ATG:3969 "**This
+    exceeds the covering threshold for large J.**";
+    ATG:4090 "**The allowed contribution from Sigma
+    dominates 5tH+q and the covering threshold since
+    Q/H is superpolynomial**"; CHECKLIST:2327 "**(C.9)
+    (Q/3)rho >= 5tH+q+4tHr+log(r|disc K|^{1/r})+
+    O(log p)**"; PAPER:473 "**then extracting explicit
+    J_A(C), gives N0 ... not parameter tuning**";
+    S67/S72 "**give no explicit quantitative information
+    at all**"; PAPER:418 "**(5.9) mu(Pi)=1 >= 1/2**".
+    S129 (Lattices.io FULL FETCH) "**The best-known
+    version, due to Wojciech Banaszczyk (1993), says
+    that for every lattice of rank n the covering radius
+    of L times the length of the shortest dual vector
+    lies between 1/2 and n/2**"; "**1/2 <= mu(L)
+    lambda_1(L*) <= n/2**"; "**Short dual vectors force
+    a lattice to cover space well; a lattice with deep
+    holes must have a short dual vector**"; "**The upper
+    bounds are tight up to a constant factor**".
+    S130 (MathWorld FULL FETCH) "**Proof mining is the
+    logical analysis of mathematical proofs in order to
+    extract explicit quantitative information**";
+    "**Proof interpretations can extract computable
+    bounds, rates of convergence, rates of metastability,
+    or algorithms from proofs that appear to establish
+    only existence or convergence**"; "**This explicit
+    finite bound is a simple instance of a rate of
+    metastability extracted from a qualitative
+    convergence statement**". S131 (Lingenic FULL FETCH)
+    "**forall over a bounded set exists ==> effective
+    bound**"; "**Bound depends on parameters only
+    through majorants**"; "**the resulting numerical
+    bounds are typically far from optimal, sharpening
+    them being separate mathematical work**".
+    S132 (arXiv 2607.15958v1 HTML FULL FETCH) "**we
+    establish uniform bound extraction theorems for our
+    generalized framework for forall-exists-sentences**";
+    "**we provide novel explicit bounds for a structural
+    theorem for stable subsets of groups**".
+    S133 (Stanford compact.pdf FULL FETCH) "**The first
+    of these will be called the "finite intersection
+    property (FIP)" for closed sets, and turns out to
+    be a (useful!) linguistic reformulation of the open
+    cover criterion**"; "**Theorem 1.3. Let X be a
+    topological space. Then X is compact if and only if
+    X satisfies FIP for closed sets**". S134 (UCLA
+    ideal2.pdf FULL FETCH) "**there is no uniform bound
+    on the degrees of g_j's ... which depends only on N
+    and d**"; "**will necessarily also have to depend on
+    the coefficients of the polynomials f_j**"; "**it
+    was suspected by some that this was one of the rare
+    cases where a natural decision problem allows an
+    algorithmic solution, but not a primitive recursive
+    one**". S135 (Imperial FLT docs FULL FETCH) "**Bounds
+    of Minkowski type for the discriminant of a number
+    field**"; "**rootDiscrBound n = Real.pi / 4 * (n^2 /
+    n.factorial^(2/n))**". S136 (Kohlenbach Gazette.pdf
+    FULL FETCH) "**there is a simple (primitive
+    recursive) bound Phi*(g,k) on (2)**"; "**Phi*(g,k)
+    := g~^{(2^k)}(0) with g~(n) := n+g(n)**";
+    "**can be viewed as a Herbrand disjunction of
+    variable (in k) length**"; "**one can take M :=
+    g~^{(2^k)}(0)**". S137 (genmeta.pdf FULL FETCH)
+    "**it is possible to extract from the proofs
+    effective bounds which depend only on very sparse
+    local bounds on certain parameters**"; "**This
+    means that the bounds are uniform for all
+    parameters meeting these weak local boundedness
+    conditions**". S138 (Gerhardy thesis FULL FETCH)
+    "**the development of general, proof-theoretic
+    methods for the extraction of effective realizers
+    and bounds from formal (possibly ineffective)
+    proofs**". S139 (BMLabs FULL FETCH) "**Let (X,d)
+    be a metric space. Then X is compact if and only
+    if every collection of closed subsets of X having
+    empty total intersection has a finite subcollection
+    having empty intersection**". S140 (arXiv abstract
+    FULL FETCH) "**we provide novel explicit bounds
+    for a structural theorem for stable subsets of
+    groups**".
+    THEOREM 92.A: powTwo92, powTwo92_pos, powTwo92_ge,
+    powTwo92_mono, powTwo92_add, needSlack92,
+    lambdaLB92, req92, MarginOk92,
+    margin_of_needSlack92, calibrated92,
+    slack_calibrated92, covering_calibrated92,
+    margin_calibrated92 ==> TRANSFERENCE-MARGIN
+    INVERSION: explicit slack r+k+1 forces the dyadic
+    transference margin. THEOREM 92.B: c9Budget92,
+    contrib92, Cross92, cross_of_index92,
+    effectivize92, effectivization92, c9Budget_mono92,
+    cross_mono_extra92, effectivize_mono_k92, all92_spec,
+    testData92_ok, testData92_margins ==> an EXPLICIT
+    crossing index for the (T9)/(C.9) covering threshold.
+    THEOREM 92.C: zero_slack_no_margin92,
+    no_cross_below_index92 ==> SHARPNESS: zero slack
+    cannot force positive precision, and below the
+    explicit index the crossing fails. HONEST: (T8)
+    remains cited corpus axiom; r has no primality
+    predicate; NO numerical N_0; NO unconditional
+    Result2; NO proof of the conjecture; the five
+    ANALYTIC effectivizations are NOT effected here;
+    (T9) is effectivized AT THE SHADOW LEVEL only;
+    effectivize92 is a computable J_A(C)-shadow, NOT
+    the analytic N_0; explicit but NOT optimal
+    (S131/S134); Nat/Prop/List shadows are NOT analytic
+    constants; NO new axioms; NO Classical.choice; CI
+    proves consistency only; NO ETA/probability.
+    OPPORTUNISTIC (k=5) but chi FLAT at 60
+    (100*79/130=60), reported as flat, not inflated.
+    NO pure expansion: forward92.length =
+    forward91.length = 19. -/
+def claims92 : List Claim := List.range 130
+def status92 : Claim -> Bool := fun c => status91 c || c == 129
+def frontierSize92 (s : Claim -> Bool) : Nat := (claims92.filter (fun c => !(s c))).length
+def provedCount92 (s : Claim -> Bool) : Nat := (claims92.filter (fun c => s c)).length
+def closureNum92 (s : Claim -> Bool) : Nat := 100 * provedCount92 s / claims92.length
+def history92 : List (Nat × Nat) := history91 ++ [(79,87)]
+theorem progress92_frontier : frontierSize92 status92 = 51 := by decide
+theorem progress92_proved : provedCount92 status92 = 79 := by decide
+theorem progress92_closure : closureNum92 status92 = 60 := by decide
+theorem progress92_history : history92.length = 87 := by decide
+theorem progress92_partition : provedCount92 status92 + frontierSize92 status92 = claims92.length := by decide
+theorem progress92_closure_flat : closureNum91 status91 = closureNum92 status92 := by decide
+theorem progress92_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress91_dmin
+#eval frontierSize92 status92
+#eval provedCount92 status92
+#eval closureNum92 status92
+#eval history92.length
+
 end GoldbachATG.Progress

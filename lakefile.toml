@@ -88,6 +88,7 @@ roots = [
   "GoldbachATG.Gate89",
   "GoldbachATG.Gate90",
   "GoldbachATG.Gate91",
+  "GoldbachATG.Gate92",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -172,4 +173,5 @@ roots = [
   "Rounds.Round89",
   "Rounds.Round90",
   "Rounds.Round91",
+  "Rounds.Round92",
 ]
