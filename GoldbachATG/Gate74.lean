@@ -163,7 +163,7 @@ def wmul74 : List (Nat × Nat) -> List (Nat × Nat) -> List (Nat × Nat)
 
 theorem min71_le_left74 (a b : Nat) : min71 a b <= a := by
   unfold min71
-  by_cases h : a <= b <;> simp [h]
+  by_cases h : a <= b <;> simp [h] <;> omega
 theorem min71_le_right74 (a b : Nat) : min71 a b <= b := by
   unfold min71
   by_cases h : a <= b <;> simp [h] <;> omega
@@ -459,7 +459,7 @@ theorem Z275_holds : Z275_Route :=
   ⟨chart_degB_uniform_bound74, chart_single_model74 7⟩
 theorem Z276_holds : Z276_Chain :=
   ⟨⟨distance_three_gates74, k_stays74⟩, himpl_route_shadow74,
-    geometric_family_route74, reverse_chain74⟩
+    certificate_three_gates72, reverse_chain74⟩
 theorem Z277_holds : Z277_Frontier :=
   ⟨M103_holds, M104_holds, forward74_steps, reverse74_steps, reach_record74, honesty56⟩
 theorem frontier74_compiles : Frontier74 :=
