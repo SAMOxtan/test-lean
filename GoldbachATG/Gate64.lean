@@ -813,7 +813,7 @@ theorem ring_ideal_witness64 : ring_ideal_split64
   decide
 theorem fixed_ring_not_a_channel64 (r : RingIdeal64) (h : ring_ideal_split64 r) :
     r.regularFunctionsFixed = true ∧ r.thetaFixed = true ∧ r.xFixed = true :=
-  ⟨h.2.2.2.1, h.2.2.1, h.2.1⟩
+  ⟨h.2.2.2.2.1, h.2.2.1, h.2.2.2.1⟩
 
 /-- `MAIN:4411-4416` (C.5)-(C.8) legitimate J-dependent channels;
     Study 63's T63.3 excludes the multiplier side (`MAIN:4432-4433`:
@@ -991,6 +991,11 @@ def M82_Law : Prop :=
   M81_Law ∧ injectivityProp64 ∧ correctionProp64 ∧ idealSplitProp64 ∧
   twoRolesProp64 ∧ windowProp64 ∧ forward64.length = 19 ∧ reverse64.length = 19 ∧
   realReach64_objects = 11 ∧ openEdges64.length = 5
+/-- Concrete Nat shadow of the G1'-num window (bit counts). -/
+def windowWitness64 : G1prime64 :=
+  { betaBits := 12, qThetaBits := 4, Q := 10, xiAllowance := 3,
+    sizeOK := true, denominatorCheap := true, masksFromE := true,
+    tyingOK := true, certCandBfree := true, noForbiddenInput := true }
 theorem M82_holds : M82_Law := by
   unfold M82_Law injectivityProp64 correctionProp64 idealSplitProp64 twoRolesProp64 windowProp64
   refine ⟨M81_holds, (fun f g h => h), cmu_varies_with_fv64, ?_, ?_, ?_,
@@ -1001,11 +1006,6 @@ theorem M82_holds : M82_Law := by
   · refine ⟨windowWitness64, ?_⟩
     unfold window_condition64
     decide
-/-- Concrete Nat shadow of the G1'-num window (bit counts). -/
-def windowWitness64 : G1prime64 :=
-  { betaBits := 12, qThetaBits := 4, Q := 10, xiAllowance := 3,
-    sizeOK := true, denominatorCheap := true, masksFromE := true,
-    tyingOK := true, certCandBfree := true, noForbiddenInput := true }
 def M83_Law : Prop := M82_Law ∧ gapOpenProp64 ∧
   (realReach64_semantic = 2 ∧ realReach64_objects = 11 ∧
    realGap64 = 0 ∧ ForwardReach64_model = 6 ∧
