@@ -1790,4 +1790,33 @@ theorem progress69_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum69 status69
 #eval history69.length
 
+/- ---------- Deep Study 70: extended ledger (108 nodes) ---------- -/
+/-- Node 106 = 500-STEP FORWARD PUSH ON GAP69.
+    41 windows / 1139 verbatim lines from 10 primary texts;
+    500 derivation steps D70.1-D70.500 in 50 modules of 10,
+    400 distinct anchors; 500 compiled theorems d70_k;
+    chain70_real 500 have-steps; U67Skeleton70 with
+    uniformA1A6 STILL FALSE; Theorem 70.1 decomposition MODEL;
+    single remaining obligation = construct common sequence
+    of fields + Gauss extensions + varying-family size audit.
+    k=5 unchanged; three gates unchanged. -/
+def claims70 : List Claim := List.range 108
+def status70 : Claim -> Bool := fun c => status69 c || c == 106
+def frontierSize70 (s : Claim -> Bool) : Nat := (claims70.filter (fun c => !(s c))).length
+def provedCount70 (s : Claim -> Bool) : Nat := (claims70.filter (fun c => s c)).length
+def closureNum70 (s : Claim -> Bool) : Nat := 100 * provedCount70 s / claims70.length
+def history70 : List (Nat × Nat) := history69 ++ [(57,65)]
+theorem progress70_frontier : frontierSize70 status70 = 51 := by decide
+theorem progress70_proved : provedCount70 status70 = 57 := by decide
+theorem progress70_closure : closureNum70 status70 = 52 := by decide
+theorem progress70_history : history70.length = 65 := by decide
+theorem progress70_partition : provedCount70 status70 + frontierSize70 status70 = claims70.length := by decide
+theorem progress70_closure_flat : closureNum69 status69 = closureNum70 status70 := by decide
+theorem progress70_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress69_dmin
+#eval frontierSize70 status70
+#eval provedCount70 status70
+#eval closureNum70 status70
+#eval history70.length
+
 end GoldbachATG.Progress
