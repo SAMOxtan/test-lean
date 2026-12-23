@@ -308,35 +308,28 @@ theorem all_nat_spec88 (l : List Nat) (P : Nat -> Bool) :
         · exact h x (by simp)
         · exact ih.mpr (by intro e hm; exact h e (by simp [hm]))
 
-/-- If every element of l makes p false, the filter keeps everything. -/
-theorem filter_all_false88 (l : List Nat) (p : Nat -> Bool)
-    (h : ∀ x, x ∈ l → p x = false) : l.filter (fun x => p x == false) = l := by
-  induction l with
-  | nil => simp
-  | cons a t ih =>
-      have ha : p a = false := h a (by simp)
-      have ht : ∀ x, x ∈ t → p x = false := by
-        intro x hx
-        exact h x (by simp [hx])
-      simp [ha, ih ht]
-
 /-- **PIGEONHOLE 88.A**: among `e+1` blocks at most `e` are bad, so
-    at least one is good. REAL derivation, no choice, no axioms. -/
+    at least one is good. REAL derivation by induction on the list,
+    generalizing `e`; no choice, no axioms, no filter-equality lemma. -/
 theorem pigeonhole88 (l : List Nat) (p : Nat -> Bool) (e : Nat)
     (hlen : l.length = e + 1)
     (hbad : (l.filter (fun x => p x == false)).length <= e) :
     exists x, x ∈ l ∧ p x = true := by
-  by_cases hex : ∃ x, x ∈ l ∧ p x = true
-  · exact hex
-  · exfalso
-    have hfalse : ∀ x, x ∈ l → p x = false := by
-      intro x hx
-      cases hpx : p x with
-      | false => rfl
-      | true => exact (hex ⟨x, hx, hpx⟩).elim
-    have heq := filter_all_false88 l p hfalse
-    rw [heq] at hbad
-    omega
+  induction l generalizing e with
+  | nil =>
+      simp at hlen
+  | cons a t ih =>
+      cases hpa : p a with
+      | true => exact ⟨a, by simp, hpa⟩
+      | false =>
+          have hbadt : (t.filter (fun x => p x == false)).length <= e - 1 := by
+            simp [hpa] at hbad
+            omega
+          have hlent : t.length = e := by
+            simp at hlen
+            omega
+          obtain ⟨x, hx, hpx⟩ := ih (e - 1) (by omega) hbadt
+          exact ⟨x, by simp [hx], hpx⟩
 
 theorem extensive_shift88 (g : Nat -> Nat) : Extensive87 (shiftCounter88 g) := by
   intro n
@@ -444,7 +437,7 @@ theorem iter87_dominates88 (f h : Nat -> Nat) (hdom : forall n, f n <= h n)
   intro K
   induction K with
   | zero => intro x; simp [iter87]
-  | succ K ih => by
+  | succ K ih =>
       intro x
       rw [iter87_succ87, iter87_succ87]
       exact Nat.le_trans (hdom (iter87 f K x))
