@@ -222,7 +222,7 @@ theorem atg_pattern_holds76 : forall C, exists J, subset76 C J := by
     NOT imply a single C-independent choice. Proof instantiates C=0 and
     C=1; omega closes. Hence Study 75's "commonUltrafilter" demand is
     STRICTLY STRONGER than the hypothesis of Thm 16.7. -/
-theorem no_common_subset76 : not (exists J, forall C, subset76 C J) := by
+theorem no_common_subset76 : ¬ (exists J, forall C, subset76 C J) := by
   rintro ⟨j, hj⟩
   have h0 : j = 0 := by simpa [subset76] using hj 0
   have h1 : j = 1 := by simpa [subset76] using hj 1
@@ -230,7 +230,7 @@ theorem no_common_subset76 : not (exists J, forall C, subset76 C J) := by
 
 theorem common_ultrafilter_not_required76 :
     (forall C, exists J, subset76 C J) /\
-    (not (exists J, forall C, subset76 C J)) /\
+    (¬ (exists J, forall C, subset76 C J)) /\
     atg167Pattern76.subsetMayDependOnC = true :=
   ⟨atg_pattern_holds76, no_common_subset76, by decide⟩
 
@@ -259,7 +259,8 @@ theorem effective_C76 (c d e B : Nat) :
 theorem C_linear_in_B76 (c d e B C : Nat)
     (h : exponentBudget76 c d e B C = true) :
     c * B + d + e + 1 <= C := by
-  simpa [exponentBudget76, logExponent76] using h
+  unfold exponentBudget76 logExponent76 at h
+  exact of_decide_eq_true h
 
 /-- Bool shadow of dominance Q J^C >> Q J^{cB+d+e}. -/
 def dominanceShadow76 (Q J C c d e B : Nat) : Bool :=
@@ -269,7 +270,6 @@ theorem dominance_shadow76 (Q J c d e B : Nat) (hQ : Q > 0) (hJ : 2 <= J) :
     dominanceShadow76 Q J (c * B + d + e + 1) c d e B = true := by
   unfold dominanceShadow76 logExponent76
   simp [hQ, hJ]
-  omega
 
 theorem dominance_concrete76 : dominanceShadow76 7 2 13 3 4 2 2 = true := by decide
 
@@ -305,7 +305,7 @@ theorem himpl_from_decomposition76 (d : HimplDecomposition76) :
 /-- CONDITIONAL: under the full decomposition himpl does deliver U67.
     The implication is still the explicit parameter d.himpl. -/
 theorem u67_of_decomposition76 (d : HimplDecomposition76) (a : UniformA1A6_72)
-    (h : d.cUniform = true /\ d.effectiveExponent = true /\ d.noSequence = true) :
+    (_h : d.cUniform = true /\ d.effectiveExponent = true /\ d.noSequence = true) :
     u67Statement68Prop := d.himpl a
 
 /-- ATG:4171-4175: same exclusion "without the flat theorem", using
@@ -318,7 +318,7 @@ theorem cor168_cut_route_holds76 : cor168_cut_route76 = true := by decide
     width normalization, or the modular bound; 1 <= Delta(S) <= 3. -/
 def cor169_line_route76 : Bool := true
 theorem cor169_line_route_holds76 :
-    cor169_line_route76 = true /\ (1 <= 3 : Nat) /\ (1 <= (3 : Nat)) := by decide
+    cor169_line_route76 = true /\ (1 : Nat) <= 3 /\ (3 : Nat) <= 3 := by decide
 
 /-- Honest: the EGA-IV MathOverflow spreading-out page remains
     robots-blocked, so that particular licence is STILL unverified. -/
@@ -381,7 +381,7 @@ theorem reach_record76 : reachProp76 := by unfold reachProp76; decide
 
 def coreAdvanceProp76 : Prop :=
   (forall C, exists J, subset76 C J) /\
-  (not (exists J, forall C, subset76 C J)) /\
+  (¬ (exists J, forall C, subset76 C J)) /\
   CUniformPolynomials76 true true true = true /\
   revisedVerdicts76.length = 10 /\
   methodInputs73.length = 8 /\
@@ -406,7 +406,7 @@ theorem M108_holds : M108_Law := by
   exact ⟨M107_holds, reach_record76, honesty56, u67_open71⟩
 
 theorem theorem76_1 : (forall C, exists J, subset76 C J) /\
-    (not (exists J, forall C, subset76 C J)) :=
+    (¬ (exists J, forall C, subset76 C J)) :=
   ⟨atg_pattern_holds76, no_common_subset76⟩
 theorem theorem76_2 (c d e B : Nat) :
     exponentBudget76 c d e B (c * B + d + e + 1) = true := effective_C76 c d e B
@@ -426,7 +426,7 @@ def Z282_Pattern : Prop :=
   atg167Pattern76.subsetMayDependOnC = true /\
   atg167Pattern76.polynomialsIndependentOfC = true
 def Z283_Separation : Prop :=
-  (forall C, exists J, subset76 C J) /\ (not (exists J, forall C, subset76 C J))
+  (forall C, exists J, subset76 C J) /\ (¬ (exists J, forall C, subset76 C J))
 def Z284_Chain : Prop := distanceProp76 /\
   (GeometricFamily73 -> (UniformA1A6_72 -> u67Statement68Prop) -> u67Statement68Prop) /\
   (u67Statement68Prop -> Bridge47 (fun N => repCount53 N >= 1) ->
@@ -436,7 +436,7 @@ def Z285_Frontier : Prop := M107_Law /\ M108_Law /\
   forward76.length = 11 /\ reverse76.length = 11 /\ reachProp76 /\ honestyProp56 /\
   revisedVerdicts76.length = 10
 def Frontier76 : Prop := Z282_Pattern /\ Z283_Separation /\ Z284_Chain /\ Z285_Frontier
-theorem Z282_holds : Z282_Pattern := by decide
+theorem Z282_holds : Z282_Pattern := by unfold Z282_Pattern; decide
 theorem Z283_holds : Z283_Separation := ⟨atg_pattern_holds76, no_common_subset76⟩
 theorem Z284_holds : Z284_Chain :=
   ⟨⟨distance_three_gates76, k_stays76⟩, himpl_route_shadow74,
