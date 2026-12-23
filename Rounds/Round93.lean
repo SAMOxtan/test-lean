@@ -94,7 +94,7 @@
   orderOk_reflect93, compose_mono93, compose_ge93,
   compose_self_majorizes93 ==> ORDER-SENSITIVE SYNTHESIS
   + LAWFUL-ORDER REFLECTION. THEOREM 93.B:
-  compose_cons_identity93, controlled93, chainBound93,
+  compose_cons_identity93, controlledProp93, chainBound93,
   compose_bound93, depth_bound93 ==> DEMAND INVARIANCE
   + EXPLICIT DEPTH BOUND (REAL induction + omega, NO
   axioms). THEOREM 93.C: fiveChain93,
@@ -280,7 +280,7 @@ theorem round93_no_expansion : forward93.length = forward92.length := no_expansi
 /- Theorems 93.1-93.8 -/
 theorem round93_thm1 : forall (c : List Step93) (n : Nat), n <= composeSel93 c n := theorem93_1
 theorem round93_thm2 : forall (c : List Step93) (t g n : Nat),
-    controlled93 c t g -> composeSel93 c n <= chainBound93 c t g n := theorem93_2
+    controlledProp93 c t g -> composeSel93 c n <= chainBound93 c t g n := theorem93_2
 theorem round93_thm3 : lawfulBool93 fiveChain93 = true /\ lawful93 fiveChain93 := theorem93_3
 theorem round93_thm4 : composeSel93 (reverse93 fiveChain93) 0 ≠ composeSel93 fiveChain93 0 :=
   theorem93_4

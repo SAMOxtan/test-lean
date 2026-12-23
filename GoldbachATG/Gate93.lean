@@ -116,7 +116,7 @@
    iterated product of selection functions, lawful order is
    reflected by a REAL List.all, and the result majorizes itself.
   THEOREM 93.B: Redundant93, compose_cons_identity93,
-   demand_invariant93, B93, controlled93, chainBound93,
+   demand_invariant93, B93, controlledProp93, chainBound93,
    compose_bound93, depth_bound93 ==>
    DEMAND-DRIVEN REORDERING INVARIANCE + EXPLICIT DEPTH BOUND:
    identity (undemanded) steps are erasable, and every
@@ -354,8 +354,6 @@ theorem orderOk_reflect93 (c : Chain93) :
     intro d hd
     simpa using (h s hs d hd)
 
-/-- **REAL monotonicity of one selection step.** -/
-
 /-- **POSITION-AWARE LAWFUL ORDER.** `idx` is the step's POSITION in
     the order of choices, so reversing the chain really breaks the
     order. `posOk93` is a second REAL Bool reflection (recursive,
@@ -397,6 +395,7 @@ theorem lawful_reflect93 (c : Chain93) :
   · rintro ⟨h1, h2⟩
     exact ⟨(orderOk_reflect93 c).mpr h1, (posOk_reflect93 c 0).mpr h2⟩
 
+/-- **REAL monotonicity of one selection step.** -/
 theorem stepSel_mono93 (s : Step93) (a b : Nat) (h : a <= b) :
     stepSel93 s a <= stepSel93 s b := by
   unfold stepSel93
@@ -469,10 +468,32 @@ def B93 (g t : Nat) : Nat := g * (t + 1)
 
 /-- A chain is g,t-controlled if every local bound/cost at
     position t is <= B93 g t, with t advancing by one. -/
-def controlled93 : List Step93 -> Nat -> Nat -> Prop
+def controlledBool93 : List Step93 -> Nat -> Nat -> Bool
+  | [], _, _ => true
+  | s :: ss, t, g =>
+      decide (s.gain <= B93 g t) && decide (s.cost <= B93 g t) &&
+        controlledBool93 ss (t + 1) g
+
+/-- The Prop-form control chain used by `compose_bound93`; its
+    inductive shape matches `controlledBool93` exactly. -/
+def controlledProp93 : List Step93 -> Nat -> Nat -> Prop
   | [], _, _ => True
   | s :: ss, t, g =>
-      s.gain <= B93 g t ∧ s.cost <= B93 g t ∧ controlled93 ss (t + 1) g
+      s.gain <= B93 g t ∧ s.cost <= B93 g t ∧
+        controlledProp93 ss (t + 1) g
+
+/-- **REAL Bool/Prop reflection of the control datum** (recursive
+    induction, `simp` with the induction hypothesis, NO axioms). -/
+theorem controlledBool_reflect93 : forall (c : List Step93) (t g : Nat),
+    controlledBool93 c t g = true ↔ controlledProp93 c t g := by
+  intro c
+  induction c with
+  | nil =>
+      intro t g
+      simp [controlledBool93, controlledProp93]
+  | cons s ss ih =>
+      intro t g
+      simp [controlledBool93, controlledProp93, Bool.and_eq_true, ih]
 
 /-- **EXPLICIT SYNTHESIS BOUND**: accumulate two control terms per
     step along the order of choices. -/
@@ -484,7 +505,7 @@ def chainBound93 : List Step93 -> Nat -> Nat -> Nat -> Nat
     lawful-in-spirit chain has an EXPLICIT composed bound, proved
     by REAL induction + monotonicity, NO axioms. -/
 theorem compose_bound93 : forall (c : List Step93) (t g n : Nat),
-    controlled93 c t g -> composeSel93 c n <= chainBound93 c t g n := by
+    controlledProp93 c t g -> composeSel93 c n <= chainBound93 c t g n := by
   intro c
   induction c with
   | nil =>
@@ -512,7 +533,7 @@ theorem compose_bound93 : forall (c : List Step93) (t g n : Nat),
 /-- **DEPTH BOUND**: the composition growth is controlled by the
     explicit chain bound at zero control (S152/S153/S159). -/
 theorem depth_bound93 (c : List Step93) (g n : Nat)
-    (h : controlled93 c 0 g) :
+    (h : controlledProp93 c 0 g) :
     composeSel93 c n <= chainBound93 c 0 g n :=
   compose_bound93 c 0 g n h
 
@@ -603,7 +624,8 @@ theorem five_synthesis93 :
     composeSel93 (reverse93 fiveChain93) 0 ≠ composeSel93 fiveChain93 0 /\
     N0Shadow93 = composeSel93 fiveChain93 JA93 := by
   exact ⟨five_lawful_bool93,
-    depth_bound93 fiveChain93 7 0 (by simp [controlled93, B93]),
+    depth_bound93 fiveChain93 7 0
+      ((controlledBool_reflect93 fiveChain93 0 7).mp (by decide)),
     compose_ge93 fiveChain93,
     reverse_changes_synthesis93, rfl⟩
 
@@ -660,7 +682,7 @@ theorem distance_three_gates93 : openGates93 = 3 := by decide
 theorem gates_drop_to_one93 : openGates93_conditional = 1 := by decide
 
 theorem license_update93 :
-    (forall (c : List Step93) (t g n : Nat), controlled93 c t g ->
+    (forall (c : List Step93) (t g n : Nat), controlledProp93 c t g ->
       composeSel93 c n <= chainBound93 c t g n) /\
     (forall (c : List Step93) (n : Nat), n <= composeSel93 c n) /\
     (forall (s : Step93) (c : List Step93), Redundant93 s ->
@@ -705,7 +727,7 @@ def coreAdvanceProp93 : Prop :=
     composeSel93 c n <= composeSel93 c (composeSel93 c n)) /\
   (forall (s : Step93) (c : List Step93), Redundant93 s ->
     composeSel93 (s :: c) = composeSel93 c) /\
-  (forall (c : List Step93) (t g n : Nat), controlled93 c t g ->
+  (forall (c : List Step93) (t g n : Nat), controlledProp93 c t g ->
     composeSel93 c n <= chainBound93 c t g n) /\
   (orderOkBool93 fiveChain93 = true) /\
   (composeSel93 (reverse93 fiveChain93) 0 ≠ composeSel93 fiveChain93 0) /\
@@ -736,7 +758,7 @@ theorem M142_holds : M142_Law := by
 theorem theorem93_1 : forall (c : List Step93) (n : Nat),
     n <= composeSel93 c n := compose_ge93
 theorem theorem93_2 : forall (c : List Step93) (t g n : Nat),
-    controlled93 c t g -> composeSel93 c n <= chainBound93 c t g n :=
+    controlledProp93 c t g -> composeSel93 c n <= chainBound93 c t g n :=
   compose_bound93
 theorem theorem93_3 : lawfulBool93 fiveChain93 = true /\
     lawful93 fiveChain93 := ⟨five_lawful_bool93, five_lawful93⟩
@@ -744,7 +766,7 @@ theorem theorem93_4 : composeSel93 (reverse93 fiveChain93) 0 ≠
     composeSel93 fiveChain93 0 := reverse_changes_synthesis93
 theorem theorem93_5 : JA93 = 8 /\ N0Shadow93 = 14 :=
   ⟨JA93_computable93, N0Shadow93_computable93⟩
-theorem theorem93_6 : forall p, p ∈ testChains93 → chainOk93 p.1 :=
+theorem theorem93_6 : forall p, p ∈ testChains93 → lawful93 p.1 :=
   testChains93_lawful
 theorem theorem93_7 : ¬ (forall (c : List Step93) (n : Nat),
     composeSel93 c n <= chainBound93 c 0 0 n) := no_uniform_illegal93
@@ -766,10 +788,10 @@ def Z350_Synthesis : Prop :=
 def Z351_DemandDepth : Prop :=
   (forall (s : Step93) (c : List Step93), Redundant93 s ->
     composeSel93 (s :: c) = composeSel93 c) /\
-  (forall (c : List Step93) (g n : Nat), controlled93 c 0 g ->
+  (forall (c : List Step93) (g n : Nat), controlledProp93 c 0 g ->
     composeSel93 c n <= chainBound93 c 0 g n) /\
   (allChainSpec93 testChains93 = true) /\
-  (forall p, p ∈ testChains93 → chainOk93 p.1) /\
+  (forall p, p ∈ testChains93 → lawful93 p.1) /\
   (¬ (forall (c : List Step93) (n : Nat),
     composeSel93 c n <= chainBound93 c 0 0 n))
 def Z352_CorpusChains : Prop :=
@@ -827,7 +849,7 @@ theorem chain93_real : distanceProp93 := by
   have c19 : stepOk71 19 := d71_19  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, compose_cons_identity93
   have c20 : stepOk71 20 := d71_20  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, demandFilter93
   have c21 : stepOk71 21 := d71_21  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, B93
-  have c22 : stepOk71 22 := d71_22  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, controlled93
+  have c22 : stepOk71 22 := d71_22  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, controlledProp93
   have c23 : stepOk71 23 := d71_23  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, chainBound93
   have c24 : stepOk71 24 := d71_24  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, compose_bound93
   have c25 : stepOk71 25 := d71_25  -- anchored: dr93/fine_reading.md A1-A2 / S148-S171, depth_bound93
