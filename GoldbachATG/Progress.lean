@@ -1636,4 +1636,29 @@ theorem progress63_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum63 status63
 #eval history63.length
 
+/- ---------- Deep Study 64: extended ledger (102 nodes) ---------- -/
+/-- Node 100 = ACTUAL VERBATIM READING round (14 blocks, 234
+    sentence units): R64.1 injectivity transfer to F_v; R64.2
+    CORRECTION of Study 63's F2 (F2'); R64.3 ideal/ring split;
+    R64.4 two-role decomposition of G1; G1'-num window; CE64;
+    GAP64 open. Study #64, history entry #59. k=5. -/
+def claims64 : List Claim := List.range 102
+def status64 : Claim → Bool := fun c => status63 c || c == 100
+def frontierSize64 (s : Claim → Bool) : Nat := (claims64.filter (fun c => !(s c))).length
+def provedCount64 (s : Claim → Bool) : Nat := (claims64.filter (fun c => s c)).length
+def closureNum64 (s : Claim → Bool) : Nat := 100 * provedCount64 s / claims64.length
+def history64 : List (Nat × Nat) := history63 ++ [(51,59)]
+theorem progress64_frontier : frontierSize64 status64 = 51 := by decide
+theorem progress64_proved : provedCount64 status64 = 51 := by decide
+theorem progress64_closure : closureNum64 status64 = 50 := by decide
+theorem progress64_history : history64.length = 59 := by decide
+theorem progress64_partition : provedCount64 status64 + frontierSize64 status64 = claims64.length := by decide
+theorem progress64_closure_rises : closureNum63 status63 < closureNum64 status64 := by decide
+theorem progress64_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress63_dmin
+#eval frontierSize64 status64
+#eval provedCount64 status64
+#eval closureNum64 status64
+#eval history64.length
+
 end GoldbachATG.Progress
