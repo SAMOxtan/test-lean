@@ -344,7 +344,7 @@ theorem all_spec91 {α : Type} (l : List α) (P : α -> Bool) :
       · intro h e hm
         have hp : P x = true ∧ xs.all P = true := by
           simpa only [List.all, Bool.and_eq_true] using h
-        rcases (by simpa using hm : e = x ∨ e in xs) with rfl | hx
+        rcases (by simpa using hm : e = x ∨ e ∈ xs) with rfl | hx
         · exact hp.1
         · exact (ih.mp hp.2) e hx
       · intro h
@@ -589,7 +589,7 @@ def Z343_PadoaPair : Prop :=
   Sigma91 model91 /\ Sigma91 model91Twin /\ PadoaPair91 /\
   (sharedOf91 model91 = sharedOf91 model91Twin) /\
   (model91.half pi91 ≠ model91Twin.half pi91) /\
-  (forall i : Node86, i in five89 -> PadoaPair89 i) /\
+  (forall i : Node86, i ∈ five89 -> PadoaPair89 i) /\
   LocEventualIff89 /\ edges86.length = 13
 def Z344_Undefinability : Prop :=
   (¬ ImplicitDef91) /\ (forall F : Candidate91, ¬ ExplicitDef91 F) /\
