@@ -146,26 +146,26 @@ theorem longBridge52_endpoints :
 
 /- ---------- 52.4 Completion audit of R50-R55 ---------- -/
 
-inductive RoundVerdict52 where | pass | partial | fail
+inductive RoundVerdict52 where | rPass | rPartial | rFail
 deriving DecidableEq, Repr
 
 /-- R50 PASS (full-stack survey compiled); R51-R55 PARTIAL (compiled MODEL,
     NOT the real semantics). The 5-round plan is COMPLETED IN 2 ROUNDS at the
     model level. -/
 def planCompletion52 : List (Nat × RoundVerdict52) :=
-  [ (50, .pass), (51, .partial), (52, .partial),
-    (53, .partial), (54, .partial), (55, .partial) ]
+  [ (50, .rPass), (51, .rPartial), (52, .rPartial),
+    (53, .rPartial), (54, .rPartial), (55, .rPartial) ]
 
 theorem planCompletion52_len : planCompletion52.length = 6 := by decide
 theorem planCompletion52_pass_count :
-    (planCompletion52.filter (fun e => e.2 = .pass)).length = 1 := by decide
+    (planCompletion52.filter (fun e => e.2 = .rPass)).length = 1 := by decide
 theorem planCompletion52_partial_count :
-    (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 := by decide
+    (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := by decide
 theorem planCompletion52_fail_count :
-    (planCompletion52.filter (fun e => e.2 = .fail)).length = 0 := by decide
-theorem planCompletion52_R50 : (planCompletion52.head?.map (fun e => e.2)) = some .pass := by decide
+    (planCompletion52.filter (fun e => e.2 = .rFail)).length = 0 := by decide
+theorem planCompletion52_R50 : (planCompletion52.head?.map (fun e => e.2)) = some .rPass := by decide
 theorem planCompletion52_wellFormed :
-    planCompletion52.all (fun e => e.2 != .fail) = true := by decide
+    planCompletion52.all (fun e => e.2 != .rFail) = true := by decide
 
 /- ---------- 52.5 Forward reach: MODEL gap closed, REAL gap unchanged ---------- -/
 
@@ -229,7 +229,7 @@ theorem theorem52_6 :
     (priorityOrder49.filter (fun r => verdict49 r != .blocked)).length = 3 ∧
     (priorityOrder49.filter (fun r => verdict49 r = .blocked)).length = 9 ∧
     openEdges49.length = 5 ∧ coreOpenEdges49.length = 3 ∧
-    (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 := by decide
+    (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := by decide
 
 /- ---------- 52.7 Honesty records ---------- -/
 
@@ -333,8 +333,8 @@ theorem chain52_real
   have c45 : crossesL5 .o2 = true ∧ crossesL5 .o1 = false := by decide
   have c46 : l3Status51 = .compiledModel ∧ l4Status51 = .unverified ∧
       l5Status51 = .inference := by decide
-  have c47 : longBridge52_len ∧
-      (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 := by decide
+  have c47 : longBridge52.length = 11 ∧
+      (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := by decide
   have c48 : ForwardReach52 ≥ BackwardNeed52 ∧
       realReach52 = 2 ∧ realGap52 = 3 ∧ l3Status51 = .compiledModel := by decide
   exact c42
@@ -372,9 +372,9 @@ theorem M58s_holds : M58s_Law := by
 def M59s_Law : Prop :=
   M58s_Law ∧
   planCompletion52.length = 6 ∧
-  (planCompletion52.filter (fun e => e.2 = .pass)).length = 1 ∧
-  (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 ∧
-  (planCompletion52.filter (fun e => e.2 = .fail)).length = 0 ∧
+  (planCompletion52.filter (fun e => e.2 = .rPass)).length = 1 ∧
+  (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 ∧
+  (planCompletion52.filter (fun e => e.2 = .rFail)).length = 0 ∧
   ForwardReach52 ≥ BackwardNeed52 ∧
   realReach52 = 2 ∧ realGap52 = 3 ∧
   ForwardReach50 < BackwardNeed50 ∧
@@ -398,7 +398,7 @@ theorem M59s_holds : M59s_Law := by
   · rfl
   constructor
   · exact gap_theorem50
-  · fun b h => order_wall b h
+  · exact (fun b h => order_wall b h)
 
 inductive Law52 where
   | m1 | m2 | m3 | m4 | m5 | m6 | m7 | m8 | m9 | m10 | m11 | m12 | m13
@@ -464,9 +464,9 @@ theorem anatomy52_count : anatomy52.length = 24 := by decide
 /- ---------- 52.10 frontier ---------- -/
 def Z186_AcceleratedClosure : Prop :=
   planCompletion52.length = 6 ∧
-  (planCompletion52.filter (fun e => e.2 = .pass)).length = 1 ∧
-  (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 ∧
-  (planCompletion52.filter (fun e => e.2 = .fail)).length = 0 ∧
+  (planCompletion52.filter (fun e => e.2 = .rPass)).length = 1 ∧
+  (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 ∧
+  (planCompletion52.filter (fun e => e.2 = .rFail)).length = 0 ∧
   longBridge52.length = 11
 def Z187_ArcCapacity : Prop :=
   majorMinor52.status = .model ∧ singularSeries52.status = .model ∧

@@ -109,7 +109,7 @@ theorem round52_thm5 : ForwardReach52 = 6 ∧ BackwardNeed52 = 5 ∧
 theorem round52_thm6 : l3Status51 = .compiledModel ∧ l4Status51 = .unverified ∧
     l5Status51 = .inference ∧ openEdges49.length = 5 ∧
     coreOpenEdges49.length = 3 ∧
-    (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 := theorem52_6
+    (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 := theorem52_6
 
 /- ---------- L6/L7 compiled objects ---------- -/
 theorem round52_major_minor_model : majorMinor52.majorSupplier = 1 ∧
@@ -132,13 +132,13 @@ theorem round52_bridge_crosses_L5 : .L5_addConv ∈ longBridge52 := longBridge52
 theorem round52_bridge_endpoints : longBridge52.head? = some .L10_erhZeros ∧
     .L0_result2 ∈ longBridge52 := longBridge52_endpoints
 theorem round52_plan_len : planCompletion52.length = 6 := planCompletion52_len
-theorem round52_plan_pass : (planCompletion52.filter (fun e => e.2 = .pass)).length = 1 :=
+theorem round52_plan_pass : (planCompletion52.filter (fun e => e.2 = .rPass)).length = 1 :=
   planCompletion52_pass_count
-theorem round52_plan_partial : (planCompletion52.filter (fun e => e.2 = .partial)).length = 5 :=
+theorem round52_plan_partial : (planCompletion52.filter (fun e => e.2 = .rPartial)).length = 5 :=
   planCompletion52_partial_count
-theorem round52_plan_fail : (planCompletion52.filter (fun e => e.2 = .fail)).length = 0 :=
+theorem round52_plan_fail : (planCompletion52.filter (fun e => e.2 = .rFail)).length = 0 :=
   planCompletion52_fail_count
-theorem round52_plan_wf : planCompletion52.all (fun e => e.2 != .fail) = true :=
+theorem round52_plan_wf : planCompletion52.all (fun e => e.2 != .rFail) = true :=
   planCompletion52_wellFormed
 theorem round52_gap_closed : ForwardReach52 ≥ BackwardNeed52 := gap_closed52
 theorem round52_real_gap_unchanged : realReach52 = 2 ∧ realGap52 = 3 ∧

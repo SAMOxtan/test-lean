@@ -108,7 +108,8 @@ theorem round51_primality_sound (n : Nat) (h : primePredModel51 n = true) : n > 
   primePred_sound_shape51 n h
 theorem round51_rep_count_shape : repCountIdentity51 := rep_count_shape51
 theorem round51_conv_shape : convIdentity51 := conv_identity_shape51
-theorem round51_order_lift : order_lift_crosses_L5_51 := order_lift_crosses_L5_51
+theorem round51_order_lift : crossesL5 .o2 = true ∧ crossesL5 .o1 = false ∧
+    orderRank51 (.om 3) = 5 := order_lift_crosses_L5_51
 theorem round51_lift_available : orderLiftSupplies51 .symPower = true ∧
     orderLiftSupplies51 .tensorPower = true ∧ orderLiftSupplies51 .none = false :=
   order_lift_available51
