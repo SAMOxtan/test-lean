@@ -1875,4 +1875,33 @@ theorem progress72_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum72 status72
 #eval history72.length
 
+/- ---------- Deep Study 73: extended ledger (111 nodes) ---------- -/
+/-- Node 109 = THE UNIFORMITY CORE ATTACKED SIDEWAYS.
+    8 targeted paper/notes-only queries (NO conjecture-related
+    keywords): spreading out, Remez, Banaszczyk, Gauss
+    valuation, ACVF QE / ultrapower, compactness / Los,
+    Strassen duality, adelic height / product formula.
+    GeometricFamily73 (6 fields) collapses all 10
+    UniformityCertificate72 fields to ONE geometric
+    hypothesis; himpl gets a 7-step proof route.
+    U67 still OPEN; GAP69 still OPEN; k=5. -/
+def claims73 : List Claim := List.range 111
+def status73 : Claim -> Bool := fun c => status72 c || c == 109
+def frontierSize73 (s : Claim -> Bool) : Nat := (claims73.filter (fun c => !(s c))).length
+def provedCount73 (s : Claim -> Bool) : Nat := (claims73.filter (fun c => s c)).length
+def closureNum73 (s : Claim -> Bool) : Nat := 100 * provedCount73 s / claims73.length
+def history73 : List (Nat × Nat) := history72 ++ [(60,68)]
+theorem progress73_frontier : frontierSize73 status73 = 51 := by decide
+theorem progress73_proved : provedCount73 status73 = 60 := by decide
+theorem progress73_closure : closureNum73 status73 = 54 := by decide
+theorem progress73_history : history73.length = 68 := by decide
+theorem progress73_partition : provedCount73 status73 + frontierSize73 status73 = claims73.length := by decide
+theorem progress73_closure_rise : closureNum72 status72 <= closureNum73 status73 := by decide
+theorem progress73_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress72_dmin
+#eval frontierSize73 status73
+#eval provedCount73 status73
+#eval closureNum73 status73
+#eval history73.length
+
 end GoldbachATG.Progress
