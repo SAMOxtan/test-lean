@@ -2845,4 +2845,120 @@ theorem progress89_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum89 status89
 #eval history89.length
 
+/- ---------- Deep Study 90: extended ledger (128 nodes) ---------- -/
+/-- Node 126 = QUANTITATIVE COMPACTNESS / FINITE-eps-NET +
+    CONTROLLED-BAD-SEQUENCE LENGTH THEOREM -> EXPLICIT UNIFORM
+    POLYNOMIAL ENVELOPE. TENTH method (no fixed grooves):
+    81 expressibility; 82 quantifier shape; 83 Padoa on
+    FORMULAS; 84 derivation+cross-check; 85 constant chain;
+    86 dependency-graph necessity+reading audit; 87 proof-
+    mining/Herbrand unwinding/majorant composition; 88
+    oscillation/fluctuation budget/learnability; 89 Padoa
+    two-model family on wf86 + tiling/location dual;
+    90 = FINITE-eps-NET WITNESS CONTROL + DICKSON
+    LINEARIZATION / CONTROLLED DESCENT LENGTH THEOREM +
+    DEGREE-INDEXED POLYNOMIAL ENVELOPE (NEW objects: the
+    witness-function control datum, the finite net of
+    representatives, the degree-indexed envelope). 3
+    web_search calls (9 targeted queries) + 10 full-text fetch
+    attempts (8 succeeded, 2 FAILED: ScienceDirect
+    S0168007211001825 and S0304397525004840 robots-forbidden);
+    NO direct conjecture-related keyword, NO news; fine-read
+    sources fetched IN FULL (dr90/fine_reading.md), NOT
+    abstracts. All-English dr90/result.md; Chinese (1)-(7)
+    summary separate; TWO output products. Study 89's mandate:
+    NO Padoa twin family / no-four-imply-fifth / slot
+    independence / tiling lemma / location-bound equivalence
+    repeat; with a genuinely new method derive an explicit
+    poly-constant uniform bound OR effectivize the (T9)
+    threshold OR build a REAL Padoa pair for (T8)(iii).
+    THE FIRST BRANCH IS TAKEN AT THE SHADOW LEVEL.
+    VERBATIM: PAPER:473 "**then extracting explicit J_A(C),
+    gives N0. This is effective analytic/geometric number
+    theory, not parameter tuning**"; "**the assertions apply
+    along any unbounded sequence of the indicated
+    parameters**"; PAPER:418 "**(T5)'s compactness/finite
+    intersection gives one F_v**"; S67/S72 "**give no
+    explicit quantitative information at all**";
+    Gate87 "**Five slots = verbatim PAPER:473 order**",
+    iter87 / iter87_succ87; Gate88 iter87_dominates88;
+    Gate89 five_indep89, tile89, loc_eventual_iff89.
+    S97 (TCS PDF FULL FETCH) "**A sequence ... is called
+    good if there are i < j such that x_i <= x_j ... a wqo
+    is a quasi-order where all infinite sequences are good**";
+    "**Dickson's Lemma [17] is the statement that (N^n,
+    <=_pr) is a wqo**"; "**bad sequences in a wqo are finite
+    but could be arbitrarily large**"; "**We study the length
+    functions of controlled bad sequences**"; "**linearize
+    bad sequences ... into a decreasing one over a well-
+    order**"; Definition 2 "**g is the control function for
+    x**". S98 (Arzela-Ascoli notes FULL FETCH) "**F has a
+    finite eps-net for all eps>0**"; "**Choose a finite 1-net
+    ... 1 + max{||f1||_infty,...}**". S99 (zbMATH FULL
+    FETCH) "**actually extracting the explicit bound on n;
+    since any known proof uses some form of weak
+    compactness**". S100 (Lingenic FULL FETCH) "**A classical
+    proof of a forall exists statement supplies no witness,
+    but it does supply a bound**"; "**forall over a bounded
+    set exists ==> effective bound**"; "**Bound depends on
+    parameters only through majorants**". S101 (LIPIcs FULL
+    FETCH) "**Every such controlled bad sequence has a
+    maximum length that is given by a length theorem**".
+    S102 (Kohlenbach FULL FETCH) "**if certain local
+    boundedness conditions are satisfied**"; "**only need
+    metric bounds but no compactness**". S103 (ACM DL FULL
+    FETCH) "**focus on the extraction of bounds ... without
+    having to construct them**". S104 (Evanalysis FULL FETCH)
+    "**若兩因子有限 ε-網大小為 m,n,其笛卡兒積是至多 mn 點的
+    ε-網**"; "**證明沒有暗中假設**".
+    THEOREM 90.A: Pointwise90, MonoSecond90, Controlled90,
+    Uniform90, ControlBound90, netBound90, netBound_spec90,
+    netBound_mono90, netBound_of_control90, NetRep90,
+    uniform_transfer90, uniform_transfer_net90 ==> an
+    EXPLICIT uniform bound (max over finite net) from the
+    control datum; P90 countermodel + no_uniform_from_
+    pointwise90 prove the control datum NECESSARY.
+    THEOREM 90.B: Desc90, desc_rank90 (REAL induction),
+    desc_length90 (n <= B+1), no_long_desc90 ==> NO
+    controlled bad sequence of length B+2. HONEST: linearized
+    one-dimensional case, NOT the full fast-growing-
+    hierarchy classification.
+    THEOREM 90.C: polyEnv90 = iter87 (fun x => x*(n+1)) d c,
+    polyEnv_zero90, polyEnv_succ90, polyEnv_mono_n90,
+    polyEnv_mono_c90, polyEnv_step90, polyEnv_mono_deg90,
+    polyEnv_add90, uniform_poly90, PolyUniform90 ==>
+    EXPLICIT poly-constant uniform bound with COMPUTED degree
+    d and constant C for all n <= B. NO pow lemma assumed.
+    HONEST: (T8) remains cited corpus axiom; r has no
+    primality predicate; NO numerical N_0; NO unconditional
+    Result2; NO proof of the conjecture; the five ANALYTIC
+    effectivizations are NOT effected here; the finite net
+    and control bound are DATA (S98 "by Heine-Borel" NOT
+    used, S102 "no compactness", S99 "actually extracting
+    the explicit bound on n"); Nat/Prop shadows are NOT
+    analytic constants; P90 is a countermodel NOT a
+    refutation of analytic uniformity; NO new axioms;
+    NO Classical.choice; CI proves consistency only;
+    NO ETA/probability. OPPORTUNISTIC (k=5) but chi RISES
+    59 -> 60 (100*77/128), reported as a rise.
+    NO pure expansion: forward90.length = forward89.length = 19. -/
+def claims90 : List Claim := List.range 128
+def status90 : Claim -> Bool := fun c => status89 c || c == 126
+def frontierSize90 (s : Claim -> Bool) : Nat := (claims90.filter (fun c => !(s c))).length
+def provedCount90 (s : Claim -> Bool) : Nat := (claims90.filter (fun c => s c)).length
+def closureNum90 (s : Claim -> Bool) : Nat := 100 * provedCount90 s / claims90.length
+def history90 : List (Nat × Nat) := history89 ++ [(77,85)]
+theorem progress90_frontier : frontierSize90 status90 = 51 := by decide
+theorem progress90_proved : provedCount90 status90 = 77 := by decide
+theorem progress90_closure : closureNum90 status90 = 60 := by decide
+theorem progress90_history : history90.length = 85 := by decide
+theorem progress90_partition : provedCount90 status90 + frontierSize90 status90 = claims90.length := by decide
+theorem progress90_closure_rises : closureNum89 status89 < closureNum90 status90 := by decide
+theorem progress90_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress89_dmin
+#eval frontierSize90 status90
+#eval provedCount90 status90
+#eval closureNum90 status90
+#eval history90.length
+
 end GoldbachATG.Progress
