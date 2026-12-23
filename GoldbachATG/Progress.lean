@@ -1849,4 +1849,30 @@ theorem progress71_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum71 status71
 #eval history71.length
 
+/- ---------- Deep Study 72: extended ledger (110 nodes) ---------- -/
+/-- Node 108 = FACING THE CORE: proves the one open theorem
+    tvalExp_mul_general71 (general tropical multiplicativity)
+    via six real min-plus lemmas formalizing SAC:696-698,
+    and compresses G1 into UniformityCertificate72 (10 fields)
+    plus one explicit implication himpl. NOT a step-count
+    expansion. U67 still OPEN; GAP69 still OPEN; k=5. -/
+def claims72 : List Claim := List.range 110
+def status72 : Claim -> Bool := fun c => status71 c || c == 108
+def frontierSize72 (s : Claim -> Bool) : Nat := (claims72.filter (fun c => !(s c))).length
+def provedCount72 (s : Claim -> Bool) : Nat := (claims72.filter (fun c => s c)).length
+def closureNum72 (s : Claim -> Bool) : Nat := 100 * provedCount72 s / claims72.length
+def history72 : List (Nat × Nat) := history71 ++ [(59,67)]
+theorem progress72_frontier : frontierSize72 status72 = 51 := by decide
+theorem progress72_proved : provedCount72 status72 = 59 := by decide
+theorem progress72_closure : closureNum72 status72 = 53 := by decide
+theorem progress72_history : history72.length = 67 := by decide
+theorem progress72_partition : provedCount72 status72 + frontierSize72 status72 = claims72.length := by decide
+theorem progress72_closure_flat : closureNum71 status71 = closureNum72 status72 := by decide
+theorem progress72_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress71_dmin
+#eval frontierSize72 status72
+#eval provedCount72 status72
+#eval closureNum72 status72
+#eval history72.length
+
 end GoldbachATG.Progress
