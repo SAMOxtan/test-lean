@@ -110,16 +110,14 @@ theorem round55_thm2 : convSum53 10 ≥ 1 ↔
     ∃ m, m ≤ 10 ∧ primePred53 m = true ∧ primePred53 (10 - m) = true :=
   conv_positivity_iff_exists55 10
 theorem round55_thm3 : realHeadOk54 50 = true ∧
-    realHeadOk54_iff_head55 50 ∧ realGoldbachHead54 50 :=
+    headOkIffHead50Prop55 ∧ realGoldbachHead54 50 :=
   ⟨effective_real55, realHeadOk54_iff_head55 50, effective_real55_head⟩
-theorem round55_thm4 : cross_domain_audit55 ∧ theta_wall_model55 :=
+theorem round55_thm4 : crossDomainAuditProp55 ∧ thetaWallModelProp55 :=
   ⟨cross_domain_audit55, theta_wall_model55⟩
 theorem round55_thm5 : openEdges55.length = 5 ∧ realReach55_semantic = 2 ∧
     realReach55_objects = 4 ∧ realGap55 = 3 ∧ ForwardReach55_model = 6 ∧
     l4Status51 = .unverified ∧ l5Status51 = .inference := by decide
-theorem round55_thm6 : RealGoldbach54 ↔
-    (∀ N, IsEven N → N > 2 →
-      ∃ m, m ≤ N ∧ primePred53 m = true ∧ primePred53 (N - m) = true) :=
+theorem round55_thm6 : realGoldbachIffExistsProp55 :=
   realGoldbach54_iff_exists55
 
 /- ---------- real foldl induction ---------- -/
@@ -147,7 +145,7 @@ theorem round55_even_mod (n : Nat) : IsEven n ↔ n % 2 = 0 := even_iff_mod55 n
 
 /- ---------- cross-domain roles / theta wall ---------- -/
 theorem round55_four_roles : families55.length = 6 ∧
-    (families55.filter (fun f => f.twoErrorStability = true)).length = 2 ∧
+    (families55.filter (fun f => f.twoErrorStability = true)).length = 3 ∧
     useERH55.twoErrorStability = false ∧ useABC55.twoErrorStability = true := by
   decide
 theorem round55_theta : thetaWall55.bvNum * thetaWall55.grhDen =

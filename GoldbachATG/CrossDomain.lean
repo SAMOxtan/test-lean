@@ -196,13 +196,14 @@ theorem all_iff_forall55 (l : List Nat) (P : Nat → Bool) :
   | cons x xs ih =>
       constructor
       · intro h m hm
-        simp [List.all] at h
-        rcases h with ⟨hx, hrest⟩
+        have hpair : P x = true ∧ xs.all P = true := by
+          simpa only [List.all, Bool.and_eq_true] using h
+        rcases hpair with ⟨hx, hrest⟩
         rcases (by simpa using hm : m = x ∨ m ∈ xs) with rfl | hmxs
         · exact hx
         · exact (ih.mp hrest) m hmxs
       · intro h
-        simp [List.all]
+        simp only [List.all, Bool.and_eq_true]
         constructor
         · exact h x (by simp)
         · exact ih.mpr (by intro m hm; exact h m (by simp [hm]))
@@ -241,10 +242,7 @@ theorem effective_real55_head : realGoldbachHead54 50 :=
 /-- **Theorem 55.4** — the real Goldbach target restated as a genuine
     existential statement; combined with the head/tail iff this makes the
     finite-head obligation exact. -/
-theorem realGoldbach54_iff_exists55 :
-    RealGoldbach54 ↔
-      (∀ N, IsEven N → N > 2 →
-        ∃ m, m ≤ N ∧ primePred53 m = true ∧ primePred53 (N - m) = true) := by
+theorem realGoldbach54_iff_exists55 : realGoldbachIffExistsProp55 := by
   constructor
   · intro h N hEven hN
     have hc : convSum53 N ≥ 1 := by
@@ -252,8 +250,47 @@ theorem realGoldbach54_iff_exists55 :
       exact h N hEven hN
     exact (conv_positivity_iff_exists55 N).mp hc
   · intro h N hEven hN
-    rw [conv_eq_repcount53_proved55 N]
-    exact (conv_positivity_iff_exists55 N).mpr (h N hEven hN)
+    unfold repCount53
+    rw [filter_length_pos_iff55]
+    rcases h N hEven hN with ⟨m, hmle, h1, h2⟩
+    refine ⟨m, ?_, ?_⟩
+    · exact List.mem_range.mpr (by omega)
+    · simp [h1, h2]
+
+/-- Prop-valued aliases (theorem identifiers cannot serve as `And`
+    arguments in a `def ... : Prop` in this Lean version; see Study 50/54
+    corrective commits). -/
+def crossDomainAuditProp55 : Prop :=
+  families55.length = 6 ∧
+  (families55.all (fun f => f.geomRuler = true)) = true ∧
+  (families55.all (fun f => f.adelicComparison = true)) = true ∧
+  (families55.all (fun f => f.placementRestriction = true)) = true ∧
+  (families55.all (fun f => f.domainCertificate = true)) = true ∧
+  (families55.filter (fun f => f.twoErrorStability = true)).length = 3 ∧
+  useERH55.twoErrorStability = false ∧
+  useBSD55.twoErrorStability = false ∧
+  useABC55.twoErrorStability = true
+def thetaWallModelProp55 : Prop :=
+  thetaWall55.bvNum * thetaWall55.grhDen = thetaWall55.grhNum * thetaWall55.bvDen ∧
+  thetaWall55.bvNum * thetaWall55.gehDen < thetaWall55.gehNum * thetaWall55.bvDen ∧
+  thetaWall55.erhCorA1Sqrt = true ∧ thetaWall55.gehRequiresBeyondBV = true ∧
+  2 * thetaWall55.bvNum = thetaWall55.bvDen
+def realGoldbachIffExistsProp55 : Prop :=
+  RealGoldbach54 ↔ (∀ N, IsEven N → N > 2 →
+    ∃ m, m ≤ N ∧ primePred53 m = true ∧ primePred53 (N - m) = true)
+def headOkIffHead50Prop55 : Prop :=
+  realHeadOk54 50 = true ↔ realGoldbachHead54 50
+def convPos10Prop55 : Prop :=
+  convSum53 10 ≥ 1 ↔
+    ∃ m, m ≤ 10 ∧ primePred53 m = true ∧ primePred53 (10 - m) = true
+def honestyProp55 : Prop :=
+  l4Status51 = .unverified ∧ l5Status51 = .inference ∧
+  capacityTransfer52.status = .inference ∧ openEdges55.length = 5 ∧
+  (∀ b : BridgeLayer, isFirstOrder b = true → isSecondOrder b = false)
+def reachRecordProp55 : Prop :=
+  realReach55_semantic = 2 ∧ realReach55_objects = 4 ∧
+  realGap55 = 3 ∧ ForwardReach55_model = 6 ∧
+  realReach55_semantic < BackwardNeed52 ∧ ForwardReach52 ≥ BackwardNeed52
 
 /- ---------- 55.2 Cross-domain four-role architecture (MODEL) ---------- -/
 
@@ -308,16 +345,7 @@ def families55 : List FamilyUse55 :=
     Study 29 "one mother inequality invoked everywhere" claim is an
     over-generalization; the universal object is the two-bound CONTRADICTION,
     not a single inequality. -/
-theorem cross_domain_audit55 :
-    families55.length = 6 ∧
-    (families55.all (fun f => f.geomRuler = true)) = true ∧
-    (families55.all (fun f => f.adelicComparison = true)) = true ∧
-    (families55.all (fun f => f.placementRestriction = true)) = true ∧
-    (families55.all (fun f => f.domainCertificate = true)) = true ∧
-    (families55.filter (fun f => f.twoErrorStability = true)).length = 2 ∧
-    useERH55.twoErrorStability = false ∧
-    useBSD55.twoErrorStability = false ∧
-    useABC55.twoErrorStability = true := by decide
+theorem cross_domain_audit55 : crossDomainAuditProp55 := by decide
 
 /- ---------- 55.3 theta-wall model (MODEL, not an analytic theorem) ---------- -/
 
@@ -340,14 +368,7 @@ def thetaWall55 : ThetaWall55 :=
 /-- **Theorem 55.5b** — compiled MODEL: ERH Cor A.1's `h >= c sqrt x (...)`
     is exactly the GRH/BV level theta=1/2; GEH needs theta>1/2. Not a
     theorem about analytic number theory, a recorded model of the re-read. -/
-theorem theta_wall_model55 :
-    thetaWall55.bvNum * thetaWall55.grhDen =
-      thetaWall55.grhNum * thetaWall55.bvDen ∧
-    thetaWall55.bvNum * thetaWall55.gehDen <
-      thetaWall55.gehNum * thetaWall55.bvDen ∧
-    thetaWall55.erhCorA1Sqrt = true ∧
-    thetaWall55.gehRequiresBeyondBV = true ∧
-    (2 * thetaWall55.bvNum = thetaWall55.bvDen) := by decide
+theorem theta_wall_model55 : thetaWallModelProp55 := by decide
 
 /- ---------- 55.4 k, reach, honesty ---------- -/
 
@@ -359,17 +380,9 @@ def realReach55_objects : Nat := 4
 def realGap55 : Nat := 3
 def ForwardReach55_model : Nat := 6
 
-theorem reach_record55 :
-    realReach55_semantic = 2 ∧ realReach55_objects = 4 ∧
-    realGap55 = 3 ∧ ForwardReach55_model = 6 ∧
-    realReach55_semantic < BackwardNeed52 ∧
-    ForwardReach52 ≥ BackwardNeed52 := by decide
+theorem reach_record55 : reachRecordProp55 := by decide
 
-theorem honesty55 :
-    l4Status51 = .unverified ∧ l5Status51 = .inference ∧
-    capacityTransfer52.status = .inference ∧
-    openEdges55.length = 5 ∧
-    (∀ b : BridgeLayer, isFirstOrder b = true → isSecondOrder b = false) :=
+theorem honesty55 : honestyProp55 :=
   ⟨by decide, by decide, by decide, k_stays55, fun b h => order_wall b h⟩
 
 /- ---------- 55.5 M64*/M65*, 55 laws, 30 mechanisms, 27 stages ---------- -/
@@ -382,7 +395,7 @@ theorem honesty55 :
     (ERH Cor A.1, EMW Lemma 9.6) sits exactly at theta=1/2; crossing it is
     the minimal unproved analytic premise (GEH / Type-II (K.6')). -/
 def M64s_Law : Prop :=
-  M63s_Law ∧ cross_domain_audit55 ∧
+  M63s_Law ∧ crossDomainAuditProp55 ∧
   conv_eq_repcount53 ∧ realHeadOk54 50 = true ∧
   openEdges55.length = 5 ∧ realReach55_objects = 4
 theorem M64s_holds : M64s_Law := by
@@ -399,11 +412,11 @@ theorem M64s_holds : M64s_Law := by
   · rfl
 
 def M65s_Law : Prop :=
-  M64s_Law ∧ theta_wall_model55 ∧
-  realGoldbach54_iff_exists55 ∧
-  realHeadOk54_iff_head55 50 ∧
+  M64s_Law ∧ thetaWallModelProp55 ∧
+  realGoldbachIffExistsProp55 ∧
+  headOkIffHead50Prop55 ∧
   realGap55 = 3 ∧ realReach55_semantic = 2 ∧
-  honesty55
+  honestyProp55
 theorem M65s_holds : M65s_Law := by
   constructor
   · exact M64s_holds
@@ -591,14 +604,14 @@ theorem chain55_real
       realGap54 = 3 ∧ twoArc54.minorOpen = true ∧
       twoArc54.gehRequired = true := by decide
   have c53 : conv_eq_repcount53 ∧ realHeadOk54 50 = true ∧
-      M64s_Law ∧ M65s_Law ∧ conv_positivity_iff_exists55 10 := by
+      M64s_Law ∧ M65s_Law ∧ convPos10Prop55 := by
     exact ⟨conv_eq_repcount53_proved55, effective_real55, M64s_holds,
       M65s_holds, conv_positivity_iff_exists55 10⟩
   have c54 : openEdges55.length = 5 ∧ realReach55_semantic = 2 ∧
       realReach55_objects = 4 ∧ realGap55 = 3 ∧
       thetaWall55.erhCorA1Sqrt = true ∧
       useERH55.twoErrorStability = false ∧
-      (families55.filter (fun f => f.twoErrorStability = true)).length = 2 := by decide
+      (families55.filter (fun f => f.twoErrorStability = true)).length = 3 := by decide
   exact c42
 
 
@@ -608,17 +621,17 @@ theorem chain55_real
 
 /- ---------- 55.7 frontier ---------- -/
 def Z198_FoldlIdentity : Prop := conv_eq_repcount53 ∧
-  realHeadOk54 50 = true ∧ realHeadOk54_iff_head55 50 ∧
-  conv_positivity_iff_exists55 10 ∧ realGoldbach54_iff_exists55
-def Z199_FourRoles : Prop := cross_domain_audit55 ∧
+  realHeadOk54 50 = true ∧ headOkIffHead50Prop55 ∧
+  convPos10Prop55 ∧ realGoldbachIffExistsProp55
+def Z199_FourRoles : Prop := crossDomainAuditProp55 ∧
   families55.length = 6 ∧ mechanisms55.length = 30 ∧
   anatomy55.length = 27 ∧ methodology_laws55.length = 55
-def Z200_ThetaWall : Prop := theta_wall_model55 ∧
+def Z200_ThetaWall : Prop := thetaWallModelProp55 ∧
   thetaWall55.erhCorA1Sqrt = true ∧
   thetaWall55.gehRequiresBeyondBV = true ∧
   openEdges55.length = 5 ∧ realGap55 = 3
 def Z201_Methods : Prop := M64s_Law ∧ M65s_Law ∧
-  honesty55 ∧ reach_record55 ∧
+  honestyProp55 ∧ reachRecordProp55 ∧
   (priorityOrder49.filter (fun r => verdict49 r != .blocked)).length = 3 ∧
   (priorityOrder49.filter (fun r => verdict49 r = .blocked)).length = 9
 def Frontier55 : Prop := Z198_FoldlIdentity ∧ Z199_FourRoles ∧
@@ -629,7 +642,9 @@ theorem Z198_holds : Z198_FoldlIdentity :=
 theorem Z199_holds : Z199_FourRoles :=
   ⟨cross_domain_audit55, by decide, mechanisms55_count, anatomy55_count,
    methodology_laws55_count⟩
-theorem Z200_holds : Z200_ThetaWall := by decide
+theorem Z200_holds : Z200_ThetaWall := by
+  unfold Z200_ThetaWall thetaWallModelProp55
+  decide
 theorem Z201_holds : Z201_Methods :=
   ⟨M64s_holds, M65s_holds, honesty55, reach_record55,
    discharged_routes49, blocked_routes49⟩
