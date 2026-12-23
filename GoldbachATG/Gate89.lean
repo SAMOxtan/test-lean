@@ -346,6 +346,7 @@ theorem padoa_pair89 (i : Node86) (hi : i ∈ five89) : PadoaPair89 i := by
   · intro n hni
     exact padoa_agrees_off89 i n hni
   · rw [padoa_omits89 i hi, padoaTwin_at89]
+    decide
 
 /- ====================================================================
    89.3 Theorem 89.A: NO FOUR IMPLY THE FIFTH
@@ -538,24 +539,25 @@ theorem loc_to_eventual89 (G : Nat -> Bool) (g : Nat -> Nat) (B : Nat)
     (hloc : LocBound89 G g B) : Eventual87 G := by
   refine ⟨iter87 (shiftCounter88 g) B 0, ?_⟩
   intro m hm
-  let F := shiftCounter88 g
-  have hd : m = iter87 F B 0 + (m - iter87 F B 0) := by omega
+  have hd : m = iter87 (shiftCounter88 g) B 0 +
+      (m - iter87 (shiftCounter88 g) B 0) := by omega
   obtain ⟨n, hnB, hnle, hnlt⟩ :=
-    tile89 g B (m - iter87 F B 0) m hm hd
+    tile89 g B (m - iter87 (shiftCounter88 g) B 0) m hm hd
   have hgood := hloc n hnB
-  have hall : (List.range (g (iter87 F n 0) + 1)).all
-      (fun i => G (iter87 F n 0 + i)) = true := by
-    simpa [goodBlock88, F] using hgood
-  have hspec := (all_nat_spec88 (List.range (g (iter87 F n 0) + 1))
-      (fun i => G (iter87 F n 0 + i))).1 hall
-  let i := m - iter87 F n 0
+  have hall : (List.range (g (iter87 (shiftCounter88 g) n 0) + 1)).all
+      (fun i => G (iter87 (shiftCounter88 g) n 0 + i)) = true := by
+    simpa [goodBlock88] using hgood
+  have hspec := (all_nat_spec88
+      (List.range (g (iter87 (shiftCounter88 g) n 0) + 1))
+      (fun i => G (iter87 (shiftCounter88 g) n 0 + i))).1 hall
+  let i := m - iter87 (shiftCounter88 g) n 0
   have hstep := blockStep89 g n
-  have hi : i ∈ List.range (g (iter87 F n 0) + 1) := by
+  have hi : i ∈ List.range (g (iter87 (shiftCounter88 g) n 0) + 1) := by
     apply List.mem_range.mpr
     dsimp [i]
     omega
   have hGi := hspec i hi
-  have heq : iter87 F n 0 + i = m := by dsimp [i]; omega
+  have heq : iter87 (shiftCounter88 g) n 0 + i = m := by dsimp [i]; omega
   rw [heq] at hGi
   exact hGi
 
@@ -719,7 +721,7 @@ def Z334_Padoa : Prop :=
   (forall i : Node86, padoaTwin89 i i = true) /\
   (forall i j : Node86, j ∈ five89 -> j ≠ i -> padoa89 i j = true) /\
   (forall i n : Node86, n ≠ i -> padoa89 i n = padoaTwin89 i n) /\
-  five89_count
+  five89.length = 5
 def Z335_Independence : Prop :=
   FiveIndep89 /\ SlotsIndep89 /\
   (forall i : Node86, i ∈ five89 -> ¬ FourImplyFifth89 i) /\
