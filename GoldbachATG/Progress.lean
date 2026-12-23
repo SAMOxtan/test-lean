@@ -2628,4 +2628,95 @@ theorem progress87_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum87 status87
 #eval history87.length
 
+/- ---------- Deep Study 88: extended ledger (126 nodes) ---------- -/
+/-- Node 124 = OSCILLATION / FLUCTUATION-BUDGET / LEARNABILITY
+    DERIVATION: EXTRACTING k(eps) AND SUPPLYING STUDY 87'S
+    UNEXPLAINED HYPOTHESIS. EIGHTH method (no fixed grooves):
+    81 expressibility; 82 quantifier shape; 83 Padoa;
+    84 derivation+cross-check; 85 constant chain+countermodel;
+    86 dependency-graph necessity+reading audit; 87 proof-mining
+    / Herbrand unwinding / majorant composition; 88 = oscillation
+    / fluctuation-budget / learnability on the SEQUENCE of
+    (iii)-failures. 3 web_search calls (9 targeted queries) + 8
+    full-text fetch attempts (7 succeeded, 1 failed: AMS BTRAN
+    PDF); NO direct conjecture-related keyword, NO news; fine-read
+    sources fetched IN FULL (dr88/fine_reading.md), NOT abstracts.
+    Study 87's mandate: NO unwinding repeat, NO majorant-
+    composition repeat; derive k(eps) from ATG:3953-3960's
+    binomial entropy bound and PAPER:418's error exponent, OR
+    prove the five effectivizations logically independent. THIS
+    ROUND TAKES THE FIRST BRANCH AND ALSO SUPPLIES 87's
+    unexplained `2 <= extractedJ0_87` hypothesis.
+    VERBATIM: ATG:3922-3929 "**Put `k = floor(g^2 t)`**",
+    "**each omitted term ... contains more than `g^2 t` small
+    factors**"; ATG:3953-3960 "**The number of signed products
+    is at most `2^{2k}(sum_{j=0}^k (t j))^2`. Its logarithm is
+    `O(tg^2 log(1/g)) = o(tg)` by the binomial entropy bound**";
+    ATG:4107-4116 (16.12) bit-size lemma; PAPER:418 error
+    `2^{-Q J_A^C + Q*poly*(1+t)^{O(1)}} -> J_A^{-omega(1)}`;
+    :420 "**All with zero error, independent of r_N**".
+    S64 (AMS BTRAN FULL passage; PDF fetch FAILED) "**the
+    equivalence between a bound on the eps-fluctuations and the
+    exponent of a learnable rate of metastability**",
+    "**we just define `a_n := g-tilde^(n)(0)` and `b_n :=
+    g-tilde^(n+1)(0)`**"; S65 (Pischke FULL FETCH) Definition 2
+    learnability "**maximum number of mind-changes**", "**e is a
+    learnability bound for A <=> J_{infty, not A} <= e**";
+    S66 "**`M(F,eps) = F^{k(eps)}(0)`**"; S67 (Avigad-Iovino
+    FULL FETCH) "**Think of F as trying to disprove ... by
+    finding intervals where the sequence fluctuates**";
+    S68 (Powell FULL FETCH) "**equivalence ... established via
+    purely logical reasoning**"; S69 (Harvard FULL FETCH)
+    "**Theorem 1: When alpha <= 1/2, sum_{i<=alpha n}
+    binom(n,i) <= 2^{H(alpha)n}**"; S70 (Wisconsin FULL FETCH)
+    "**LEM 5.1 (Doob's Upcrossing Lemma) ... `(beta-alpha)
+    E U_N[alpha,beta] <= E[(X_N-alpha)^-]`**"; S71 (Nanjing FULL
+    FETCH) Hamming ball; S72 (FULL FETCH) "**UMP holds for L if
+    and only if L is a compact logic**".
+    THEOREM 88.A: goodBlock88/fluctCount88/UniformFluct88,
+    filter_all_false88, pigeonhole88, all_nat_spec88,
+    extensive_shift88, fluct_to_rate88, fluct_to_metastable88
+    ==> uniform fluctuation bound yields Metastable87 with the
+    EXPLICIT learnable rate `Phi(g)=iter87 (gTilde87 (g+1)) e 0`.
+    THEOREM 88.B: le_mul_of_ge_one88, upcrossing_budget88
+    (S70 energy shadow), kEps88 := budget, kEps88_sound ==>
+    the EXTRACTION of k(eps), grounded in S69 with
+    `alpha = k/t = g^2` (ATG:3922, alpha<=1/2 since g=o(1)) and
+    ATG:3959's `o(tg)` finite budget.
+    THEOREM 88.C: iter87_dominates88 (REAL induction),
+    rate_unification88, iter87_ge_k88, shift_iter_ge_k88,
+    fluctuation_supplies_unwind88,
+    fluctuation_budget_closes_unwind88, succMajorant88,
+    closed_instance88 ==> the learnability rate and 87's
+    extractedJ0_87 are the SAME iterated object AND the
+    fluctuation datum SUPPLIES 87's unexplained hypothesis.
+    HONEST: (T8) remains cited corpus axiom; r has no primality
+    predicate; NO numerical N_0; NO unconditional Result2;
+    NO proof of the conjecture; converse
+    Metastable87 -> Eventual87 NOT constructively asserted
+    (S48/S52/S68); Nat shadows NOT analytic constants; NO new
+    axioms; NO Classical.choice; CI proves consistency only;
+    NO ETA/probability. OPPORTUNISTIC (k=5) but extracts k(eps)
+    AND closes 87's open hypothesis with an EIGHTH new method.
+    openGates88_conditional = 1, openGates88 = 3, k = 5.
+    NO pure expansion: forward88.length = forward87.length = 19. -/
+def claims88 : List Claim := List.range 126
+def status88 : Claim -> Bool := fun c => status87 c || c == 124
+def frontierSize88 (s : Claim -> Bool) : Nat := (claims88.filter (fun c => !(s c))).length
+def provedCount88 (s : Claim -> Bool) : Nat := (claims88.filter (fun c => s c)).length
+def closureNum88 (s : Claim -> Bool) : Nat := 100 * provedCount88 s / claims88.length
+def history88 : List (Nat × Nat) := history87 ++ [(75,83)]
+theorem progress88_frontier : frontierSize88 status88 = 51 := by decide
+theorem progress88_proved : provedCount88 status88 = 75 := by decide
+theorem progress88_closure : closureNum88 status88 = 59 := by decide
+theorem progress88_history : history88.length = 83 := by decide
+theorem progress88_partition : provedCount88 status88 + frontierSize88 status88 = claims88.length := by decide
+theorem progress88_closure_flat : closureNum87 status87 = closureNum88 status88 := by decide
+theorem progress88_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress87_dmin
+#eval frontierSize88 status88
+#eval provedCount88 status88
+#eval closureNum88 status88
+#eval history88.length
+
 end GoldbachATG.Progress
