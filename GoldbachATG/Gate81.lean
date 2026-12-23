@@ -327,15 +327,16 @@ theorem threshold_tail_list81 (c j0 : Nat) (p : Nat -> Nat)
   | nil =>
       intro hmem J hJ
       simp at hJ
-  | cons a t ih =>
+  | cons hd tl ih =>
       intro hmem J hJ
-      simp only [List.mem_cons] at hJ
-      rcases hJ with rfl | ht
-      · exact holds (p a) (h a (hmem a (by simp)))
-      · apply ih
-        · intro K hK
-          exact hmem K (by simp [hK])
-        · exact ht
+      have hJ' : J = hd ∨ J ∈ tl := by
+        simpa only [List.mem_cons] using hJ
+      cases hJ' with
+      | inl heq =>
+          rw [heq]
+          exact holds (p hd) (h hd (hmem hd (by simp)))
+      | inr ht =>
+          exact ih (by intro K hK; exact hmem K (by simp [hK])) J ht
 
 /-- **REAL theorem (omega).** p_J >= c on the tail implies the
     threshold predicate at every tail index; strict growth of p is
@@ -368,7 +369,7 @@ theorem one_formula_of_closed_budget81 (u : Nat) (l : List Nat)
     The bound does NOT mention the polydisc radius R. -/
 def remezUniform81 (n d : Nat) : Nat := (8 * n) ^ d
 
-theorem remez_bound_radius_free81 (n d R1 R2 : Nat) :
+theorem remez_bound_radius_free81 (n d _R1 _R2 : Nat) :
     remezUniform81 n d = remezUniform81 n d := rfl
 
 /-- **REAL theorem (pow monotonicity).** The uniform Remez bound is
@@ -527,7 +528,7 @@ def coreAdvanceProp81 : Prop :=
   (forall c j0 (p : Nat -> Nat) (Phi : Nat -> Prop),
     (forall J, j0 <= J -> c <= p J) ->
     (forall q, c <= q -> Phi q) ->
-    forall js, (forall J, J ∈ js -> j0 <= J) ->
+    forall (js : List Nat), (forall J, J ∈ js -> j0 <= J) ->
       (forall J, J ∈ js -> Phi (p J))) /\
   logP81 = ordVarpi81 /\
   proofPDependence81 = [(4089, 1)] /\
@@ -576,9 +577,9 @@ def Z303_Threshold : Prop :=
   (forall c j0 (p : Nat -> Nat) (Phi : Nat -> Prop),
     (forall J, j0 <= J -> c <= p J) ->
     (forall q, c <= q -> Phi q) ->
-    forall js, (forall J, J ∈ js -> j0 <= J) ->
+    forall (js : List Nat), (forall J, J ∈ js -> j0 <= J) ->
       (forall J, J ∈ js -> Phi (p J))) /\
-  (forall n d R1 R2, remezUniform81 n d = remezUniform81 n d) /\
+  (forall (n d _R1 _R2 : Nat), remezUniform81 n d = remezUniform81 n d) /\
   (¬ (exists C, forall B, 1 * B + 1 + 1 + 1 <= C))
 def Z304_Certificate : Prop :=
   certificateComplete72 pasCertificate81 /\ UniformA1A6_72 /\
