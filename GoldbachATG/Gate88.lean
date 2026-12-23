@@ -322,13 +322,21 @@ theorem pigeonhole88 (l : List Nat) (p : Nat -> Bool) (e : Nat)
       cases hpa : p a with
       | true => exact ⟨a, by simp, hpa⟩
       | false =>
+          /- `simp` normalizes `p x == false` to `!p x`; state the
+             intermediate bound in that normal form, then translate
+             back with `simpa`, so the predicate is never rewritten
+             inside a hypothesis we still need. -/
+          have hbad' : (t.filter (fun x => !p x)).length + 1 <= e := by
+            simpa [hpa] using hbad
+          have he1 : 1 <= e := by omega
+          have hbadt' : (t.filter (fun x => !p x)).length <= e - 1 := by omega
           have hbadt : (t.filter (fun x => p x == false)).length <= e - 1 := by
-            simp [hpa] at hbad
-            omega
+            simpa using hbadt'
           have hlent : t.length = e := by
             simp at hlen
             omega
-          obtain ⟨x, hx, hpx⟩ := ih (e - 1) (by omega) hbadt
+          have hlene : t.length = (e - 1) + 1 := by omega
+          obtain ⟨x, hx, hpx⟩ := ih (e - 1) hlene hbadt
           exact ⟨x, by simp [hx], hpx⟩
 
 theorem extensive_shift88 (g : Nat -> Nat) : Extensive87 (shiftCounter88 g) := by
