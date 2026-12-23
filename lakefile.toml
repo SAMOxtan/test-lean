@@ -53,6 +53,7 @@ roots = [
   "GoldbachATG.CoreAttack",
   "GoldbachATG.CrossDomain",
   "GoldbachATG.NewMath",
+  "GoldbachATG.DeepProof57",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -102,4 +103,5 @@ roots = [
   "Rounds.Round54",
   "Rounds.Round55",
   "Rounds.Round56",
+  "Rounds.Round57",
 ]

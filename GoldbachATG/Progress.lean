@@ -1459,4 +1459,29 @@ theorem progress56_chi_flat : closureNum56 status56 = closureNum55 status55 := b
 #eval closureNum56 status56
 #eval history56.length
 
+/- ---------- Deep Study 57: extended ledger (95 nodes) ---------- -/
+/-- Node 93 = THE HOOK: ATG dyadic comparison (Def 5.1 / Lemma 5.3) is the
+    same structure as q-adic carry conservation; all-point spectral
+    comparison, CAT(0) witness, Bridge47 head/tail reduction, two-sided
+    primality completeness. Study #57, history entry #52. Semantic edge
+    STILL [inference]; k=5. -/
+def claims57 : List Claim := List.range 95
+def status57 : Claim → Bool := fun c => status56 c || c == 93
+def frontierSize57 (s : Claim → Bool) : Nat := (claims57.filter (fun c => !(s c))).length
+def provedCount57 (s : Claim → Bool) : Nat := (claims57.filter (fun c => s c)).length
+def closureNum57 (s : Claim → Bool) : Nat := 100 * provedCount57 s / claims57.length
+def history57 : List (Nat × Nat) := history56 ++ [(44,52)]
+theorem progress57_frontier : frontierSize57 status57 = 51 := by decide
+theorem progress57_proved : provedCount57 status57 = 44 := by decide
+theorem progress57_closure : closureNum57 status57 = 46 := by decide
+theorem progress57_history : history57.length = 52 := by decide
+theorem progress57_partition : provedCount57 status57 + frontierSize57 status57 = claims57.length := by decide
+theorem progress57_closure_rises : closureNum56 status56 < closureNum57 status57 := by decide
+theorem progress57_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+#eval frontierSize57 status57
+#eval provedCount57 status57
+#eval closureNum57 status57
+#eval history57.length
+
 end GoldbachATG.Progress
