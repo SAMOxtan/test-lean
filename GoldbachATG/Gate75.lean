@@ -1,7 +1,6 @@
 /-
   Gate75.lean — Deep Study 75 (Study #75), library #69.
 
-  CONTINUING THE PROOF (Study #74). NOT a step-count
   CLOSE-READING THE PAPERS, NOT THEIR TITLES (Study #75).
   SOURCE-AUDIT ROUND. 12 full-text fetches of the actual
   papers/notes/docs surfaced in Study 73; exact hypotheses,
@@ -63,11 +62,103 @@
   NO unconditional Result2; NO new axioms.
 -/
 
+import GoldbachATG.Basic
+import GoldbachATG.Gate74
+import GoldbachATG.Gate73
+import GoldbachATG.Gate72
+import GoldbachATG.Gate71
+import GoldbachATG.Gate70
+import GoldbachATG.Gate69
+import GoldbachATG.Gate68
+import GoldbachATG.Gate67
+import GoldbachATG.Gate66
+import GoldbachATG.Gate65
+import GoldbachATG.Gate64
+import GoldbachATG.Gate63
+import GoldbachATG.CoreCrack61
+import GoldbachATG.Gate62
+import GoldbachATG.Corpus
+import GoldbachATG.Progress
+import GoldbachATG.HardCore
+import GoldbachATG.ChannelLocalization
+import GoldbachATG.TwoReductions
+import GoldbachATG.OmegaIncrement
+import GoldbachATG.ValuationLadder
+import GoldbachATG.AdelicCharge
+import GoldbachATG.AbcTemplate
+import GoldbachATG.FourAdjectives
+import GoldbachATG.PhaseDuality
+import GoldbachATG.ArithmeticSaving
+import GoldbachATG.ClosingConditional
+import GoldbachATG.RouteGraph
+import GoldbachATG.AssumptionCombination
+import GoldbachATG.RouteAttempts
+import GoldbachATG.BridgeLayers
+import GoldbachATG.PrimalityBridge
+import GoldbachATG.ArcCapacity
+import GoldbachATG.RealObjects
+import GoldbachATG.CoreAttack
+import GoldbachATG.CrossDomain
+import GoldbachATG.NewMath
+import GoldbachATG.DeepProof57
+import GoldbachATG.CoreBreak58
+import GoldbachATG.WideSpan59
+import GoldbachATG.EdgeDissolve60
+namespace GoldbachATG.Gate75
+
+set_option maxRecDepth 100000
+
+open GoldbachATG.CrossDomain
+open GoldbachATG.CoreBreak58
+open GoldbachATG.WideSpan59
+open GoldbachATG.EdgeDissolve60
+open GoldbachATG.Gate62
+open GoldbachATG.Gate74
+open GoldbachATG.Gate73
+open GoldbachATG.Gate72
+open GoldbachATG.Gate71
+open GoldbachATG.Gate63
+open GoldbachATG.Gate64
+open GoldbachATG.Gate65
+open GoldbachATG.Gate70
+open GoldbachATG.Gate69
+open GoldbachATG.Gate68
+open GoldbachATG.Gate67
+open GoldbachATG.Gate66
+open GoldbachATG.CoreCrack61
+
+open GoldbachATG.HardCore
+open GoldbachATG.ChannelLocalization
+open GoldbachATG.TwoReductions
+open GoldbachATG.OmegaIncrement
+open GoldbachATG.ValuationLadder
+open GoldbachATG.AdelicCharge
+open GoldbachATG.AbcTemplate
+open GoldbachATG.FourAdjectives
+open GoldbachATG.PhaseDuality
+open GoldbachATG.ArithmeticSaving
+open GoldbachATG.ClosingConditional
+open GoldbachATG.RouteGraph
+open GoldbachATG.AssumptionCombination
+open GoldbachATG.RouteAttempts
+open GoldbachATG.BridgeLayers
+open GoldbachATG.PrimalityBridge
+open GoldbachATG.ArcCapacity
+open GoldbachATG.RealObjects
+open GoldbachATG.CoreAttack
+open GoldbachATG.NewMath
+open GoldbachATG.DeepProof57
+
 set_option maxHeartbeats 0
 set_option maxRecDepth 100000
 
 
 
+
+
+
+
+/- ====================================================================
 /- ====================================================================
    75.1 Source audit: 14 sources, close-read verdicts
    ==================================================================== -/
