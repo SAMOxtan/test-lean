@@ -456,10 +456,12 @@ theorem count_le_length61 : ∀ (l : List Nat) (a : Nat), count59 a l ≤ l.leng
       by_cases h : a = x
       · subst a
         have ih' := ih x
-        simp only [count59, if_pos rfl, List.length_cons]
+        change (if x = x then 1 else 0) + count59 x xs ≤ xs.length + 1
+        simp only [if_pos rfl]
         omega
       · have ih' := ih a
-        simp only [count59, if_neg h, List.length_cons, zero_add]
+        change (if a = x then 1 else 0) + count59 a xs ≤ xs.length + 1
+        simp only [if_neg h]
         omega
 theorem count_not_in_range61 : ∀ (a n : Nat), n ≤ a → count59 a (List.range n) = 0 := by
   intro a n
@@ -494,9 +496,15 @@ theorem kronRow_eq_count61 : ∀ (l : List Nat) (a : Nat),
       by_cases h : a = x
       · subst a
         have ih' := ih x
-        simp [sum59, count59, kronecker61, ih']
+        change kronecker61 x x + sum59 (xs.map (fun b => kronecker61 x b)) =
+          (if x = x then 1 else 0) + count59 x xs
+        rw [ih']
+        simp [kronecker61]
       · have ih' := ih a
-        simp [sum59, count59, kronecker61, h, ih']
+        change kronecker61 a x + sum59 (xs.map (fun b => kronecker61 a b)) =
+          (if a = x then 1 else 0) + count59 a xs
+        rw [ih']
+        simp [kronecker61, h]
 theorem kronRow_eq_one61 (a n : Nat) (h : a < n) : kronRow61 a n = 1 := by
   unfold kronRow61
   rw [kronRow_eq_count61, count_range61 a n h]
@@ -634,10 +642,9 @@ theorem descriptor_lattice_witness61 :
     descLe61 ({exponent:=1,size:=2} : Descriptor61) ({exponent:=3,size:=4} : Descriptor61) ∧
     ¬ descLe61 ({exponent:=3,size:=4} : Descriptor61) ({exponent:=1,size:=2} : Descriptor61) := by
   constructor
-  · exact ⟨by omega, by omega⟩
-  · intro h
-    rcases h with ⟨a, b⟩
-    omega
+  · exact ⟨by decide, by decide⟩
+  · exact (by decide : ¬ descLe61 ({exponent:=3,size:=4} : Descriptor61)
+        ({exponent:=1,size:=2} : Descriptor61))
 
 /- ---------- 61.5 EFFECTIVE CONSTANT CENSUS (60 compiled exact values) ---------- -/
 
@@ -663,71 +670,71 @@ structure Keyword61 where
   anchor : String
 deriving DecidableEq, Repr
 def keywordCensus61 : List Keyword61 :=
-  [ {word:="two-error", anchor:="atg_fulltext.txt:562-566"}
-    {word:="cube exclusion", anchor:="atg_fulltext.txt:737"}
-    {word:="trivalent", anchor:="atg_fulltext.txt:1655"}
-    {word:="permutation gate", anchor:="atg_fulltext.txt:1689"}
-    {word:="word record", anchor:="atg_fulltext.txt:1688"}
-    {word:="Gaussian cut", anchor:="newp41_The-p-adic-Schanuel-conjecture-December-11-2026.txt:356"}
-    {word:="copy increment", anchor:="ATG如何用于ERH.md:42"}
-    {word:="exterior algebra", anchor:="ATG如何用于ERH.md:42"}
-    {word:="pressure", anchor:="ATG如何用于BSD秩猜想.md:74"}
-    {word:="shear", anchor:="ATG如何用于ERH.md:42"}
-    {word:="sublinear diversity", anchor:="ATG如何用于ERH.md:42"}
-    {word:="Bini", anchor:="ATG如何用于ERH.md:42"}
-    {word:="tensor power trick", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:101"}
-    {word:="communication complexity", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:108"}
-    {word:="pigeonhole", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:110"}
-    {word:="Brauer", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:97"}
-    {word:="rank of a differential", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:99"}
-    {word:="period estimates", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:117"}
-    {word:="mean truncated order of vanishing", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:117"}
-    {word:="Hodge filtration", anchor:="newp41_The-p-adic-Schanuel-conjecture-December-11-2026.txt:354"}
-    {word:="Fargues-Fontaine", anchor:="sac_fulltext.txt:8148"}
-    {word:="adelic", anchor:="sac_fulltext.txt:100"}
-    {word:="product formula", anchor:="erh_fulltext.txt:90"}
-    {word:="simple prime", anchor:="emw_fulltext.txt:32"}
-    {word:="Wieferich", anchor:="emw_fulltext.txt:86"}
-    {word:="radical", anchor:="emw_fulltext.txt:134"}
-    {word:="Stepanov", anchor:="emw_fulltext.txt:3983"}
-    {word:="square-root cutoff", anchor:="dr58/result.md:2"}
-    {word:="multiplicity m", anchor:="erh_fulltext.txt:302"}
-    {word:="Frobenius", anchor:="erh_fulltext.txt:297"}
-    {word:="orthogonality", anchor:="bsd_fulltext.txt:7448"}
-    {word:="eigenprojector", anchor:="bsd_fulltext.txt:7448"}
-    {word:="regulator", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:18"}
-    {word:="p-adic logarithm", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:5"}
-    {word:="four exponentials", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:171"}
-    {word:="spectral point", anchor:="atg_fulltext.txt:354"}
-    {word:="modular flat", anchor:="ATG如何用于BSD秩猜想.md:48"}
-    {word:="Euclidean flat", anchor:="ATG如何用于BSD秩猜想.md:48"}
-    {word:="CAT(0)", anchor:="atg_fulltext.txt:418"}
-    {word:="Shannon entropy", anchor:="atg_fulltext.txt:1277"}
-    {word:="flattening rank", anchor:="atg_fulltext.txt:230"}
-    {word:="divisibility", anchor:="atg_fulltext.txt:257"}
-    {word:="denominator", anchor:="sac_fulltext.txt:90"}
-    {word:="signed", anchor:="atg_fulltext.txt:1706"}
-    {word:="descriptor", anchor:="atg_fulltext.txt:1712"}
-    {word:="SIMD", anchor:="atg_fulltext.txt:1727"}
-    {word:="lane", anchor:="atg_fulltext.txt:1728"}
-    {word:="bitonic", anchor:="atg_fulltext.txt:3345"}
-    {word:="controller", anchor:="atg_fulltext.txt:1757"}
-    {word:="six-point substitution", anchor:="atg_fulltext.txt:2079"}
-    {word:="arc capacity", anchor:="atg_fulltext.txt:2068"}
-    {word:="sieve", anchor:="ATG与强哥德巴赫猜想_搭桥深度分析.md:47"}
-    {word:="short interval", anchor:="ATG如何用于ERH.md:89"}
-    {word:="bitonic sorting network", anchor:="atg_fulltext.txt:3345"}
-    {word:="SIMD replication", anchor:="atg_fulltext.txt:1727"}
-    {word:="geometric tensor functional", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:63"}
-    {word:="two-error bound", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:441"}
-    {word:="segment length", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:75"}
-    {word:="half the perimeter", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:76"}
-    {word:="9/4", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:78"}
-    {word:="powerful", anchor:="emw_fulltext.txt:35"}
-    {word:="Q_2", anchor:="emw_fulltext.txt:148"}
-    {word:="character orthogonality", anchor:="bsd_fulltext.txt:7448"}
-    {word:="adelic comparison", anchor:="sac_fulltext.txt:100"}
-    {word:="primes of order three", anchor:="newp41_Beals-conjecture-and-primes-of-order-three-December-14-2026.txt:1"}
+  [ {word:="two-error", anchor:="atg_fulltext.txt:562-566"},
+    {word:="cube exclusion", anchor:="atg_fulltext.txt:737"},
+    {word:="trivalent", anchor:="atg_fulltext.txt:1655"},
+    {word:="permutation gate", anchor:="atg_fulltext.txt:1689"},
+    {word:="word record", anchor:="atg_fulltext.txt:1688"},
+    {word:="Gaussian cut", anchor:="newp41_The-p-adic-Schanuel-conjecture-December-11-2026.txt:356"},
+    {word:="copy increment", anchor:="ATG如何用于ERH.md:42"},
+    {word:="exterior algebra", anchor:="ATG如何用于ERH.md:42"},
+    {word:="pressure", anchor:="ATG如何用于BSD秩猜想.md:74"},
+    {word:="shear", anchor:="ATG如何用于ERH.md:42"},
+    {word:="sublinear diversity", anchor:="ATG如何用于ERH.md:42"},
+    {word:="Bini", anchor:="ATG如何用于ERH.md:42"},
+    {word:="tensor power trick", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:101"},
+    {word:="communication complexity", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:108"},
+    {word:="pigeonhole", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:110"},
+    {word:="Brauer", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:97"},
+    {word:="rank of a differential", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:99"},
+    {word:="period estimates", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:117"},
+    {word:="mean truncated order of vanishing", anchor:="newp/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026.txt:117"},
+    {word:="Hodge filtration", anchor:="newp41_The-p-adic-Schanuel-conjecture-December-11-2026.txt:354"},
+    {word:="Fargues-Fontaine", anchor:="sac_fulltext.txt:8148"},
+    {word:="adelic", anchor:="sac_fulltext.txt:100"},
+    {word:="product formula", anchor:="erh_fulltext.txt:90"},
+    {word:="simple prime", anchor:="emw_fulltext.txt:32"},
+    {word:="Wieferich", anchor:="emw_fulltext.txt:86"},
+    {word:="radical", anchor:="emw_fulltext.txt:134"},
+    {word:="Stepanov", anchor:="emw_fulltext.txt:3983"},
+    {word:="square-root cutoff", anchor:="dr58/result.md:2"},
+    {word:="multiplicity m", anchor:="erh_fulltext.txt:302"},
+    {word:="Frobenius", anchor:="erh_fulltext.txt:297"},
+    {word:="orthogonality", anchor:="bsd_fulltext.txt:7448"},
+    {word:="eigenprojector", anchor:="bsd_fulltext.txt:7448"},
+    {word:="regulator", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:18"},
+    {word:="p-adic logarithm", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:5"},
+    {word:="four exponentials", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:171"},
+    {word:="spectral point", anchor:="atg_fulltext.txt:354"},
+    {word:="modular flat", anchor:="ATG如何用于BSD秩猜想.md:48"},
+    {word:="Euclidean flat", anchor:="ATG如何用于BSD秩猜想.md:48"},
+    {word:="CAT(0)", anchor:="atg_fulltext.txt:418"},
+    {word:="Shannon entropy", anchor:="atg_fulltext.txt:1277"},
+    {word:="flattening rank", anchor:="atg_fulltext.txt:230"},
+    {word:="divisibility", anchor:="atg_fulltext.txt:257"},
+    {word:="denominator", anchor:="sac_fulltext.txt:90"},
+    {word:="signed", anchor:="atg_fulltext.txt:1706"},
+    {word:="descriptor", anchor:="atg_fulltext.txt:1712"},
+    {word:="SIMD", anchor:="atg_fulltext.txt:1727"},
+    {word:="lane", anchor:="atg_fulltext.txt:1728"},
+    {word:="bitonic", anchor:="atg_fulltext.txt:3345"},
+    {word:="controller", anchor:="atg_fulltext.txt:1757"},
+    {word:="six-point substitution", anchor:="atg_fulltext.txt:2079"},
+    {word:="arc capacity", anchor:="atg_fulltext.txt:2068"},
+    {word:="sieve", anchor:="ATG与强哥德巴赫猜想_搭桥深度分析.md:47"},
+    {word:="short interval", anchor:="ATG如何用于ERH.md:89"},
+    {word:="bitonic sorting network", anchor:="atg_fulltext.txt:3345"},
+    {word:="SIMD replication", anchor:="atg_fulltext.txt:1727"},
+    {word:="geometric tensor functional", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:63"},
+    {word:="two-error bound", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:441"},
+    {word:="segment length", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:75"},
+    {word:="half the perimeter", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:76"},
+    {word:="9/4", anchor:="newp/The-conjectures-of-Leopoldt-and-Gross-Kuzmin-December-11-2026.txt:78"},
+    {word:="powerful", anchor:="emw_fulltext.txt:35"},
+    {word:="Q_2", anchor:="emw_fulltext.txt:148"},
+    {word:="character orthogonality", anchor:="bsd_fulltext.txt:7448"},
+    {word:="adelic comparison", anchor:="sac_fulltext.txt:100"},
+    {word:="primes of order three", anchor:="newp41_Beals-conjecture-and-primes-of-order-three-December-14-2026.txt:1"},
     {word:="supersingular primes", anchor:="dr61/atlas.md:365"} ]
 theorem keywordCensus61_count : keywordCensus61.length = 66 := by decide
 theorem keywordCensus61_grounded :
