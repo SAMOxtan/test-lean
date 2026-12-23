@@ -2719,4 +2719,130 @@ theorem progress88_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum88 status88
 #eval history88.length
 
+/- ---------- Deep Study 89: extended ledger (127 nodes) ---------- -/
+/-- Node 125 = PADOA TWO-MODEL / FINITE-MODEL INDEPENDENCE
+    DERIVATION + TILING-LOCATION DUAL: THE FIVE EFFECTIVIZATIONS
+    ARE LOGICALLY INDEPENDENT (NO FOUR IMPLY THE FIFTH), AND THE
+    CONVERSE Metastable87 -> Eventual87 IS DERIVED UNDER A LOCATION
+    BOUND. NINTH method (no fixed grooves): 81 expressibility;
+    82 quantifier shape; 83 Padoa on FORMULAS; 84 derivation
+    +cross-check; 85 constant chain+countermodel; 86 dependency
+    graph necessity+reading audit; 87 proof-mining/Herbrand
+    unwinding/majorant composition; 88 oscillation/fluctuation
+    budget/learnability; 89 = PADOA TWO-MODEL COUNTERMODEL FAMILY
+    ON THE FINITE DEPENDENCY GRAPH wf86 (a DIFFERENT object from
+    83's formula Padoa) PLUS the TILING / LOCATION-BOUND DUAL on
+    the block-index sequence. 3 web_search calls (9 targeted
+    queries) + 10 full-text fetch attempts (8 succeeded, 2 FAILED:
+    Hodges history06.pdf not retrievable; ScienceDirect
+    S0168007213001139 robots-forbidden); NO direct conjecture-
+    related keyword, NO news; fine-read sources fetched IN FULL
+    (dr89/fine_reading.md), NOT abstracts. All-English
+    dr89/result.md; Chinese (1)-(7) summary separate; TWO output
+    products. Study 88's mandate: NO fluctuation/learnability
+    derivation repeat, NO rate-unification repeat; prove the five
+    effectivizations LOGICALLY INDEPENDENT over wf86/Node86 via
+    a Padoa-style family of explicit assignments and a REAL
+    List.all reflection, OR derive Metastable87 -> Eventual87
+    under S65's learnability bound by supplying a LOCATION bound
+    on bad indices. BOTH BRANCHES ARE CLOSED HERE.
+    VERBATIM: Gate86 "**Verbatim transcription of PAPER:473's
+    dependency ORDER: five effectivizations -> J_A(C) -> N_0,
+    plus uniformC and finiteHead as EXTRA grants**", 13 edges,
+    edgeOk86/wf86; Gate87 "**Five slots = verbatim PAPER:473
+    order: (T9) covering, Banaszczyk, (T7) separations, (16.12)
+    sizes, error exponent**"; Gate88 shiftCounter88, goodBlock88,
+    all_nat_spec88, shift_iter_ge_k88; PAPER:473 "**then
+    extracting explicit J_A(C), gives N0. This is effective
+    analytic/geometric number theory, not parameter tuning**".
+    S79 (Princeton FULL FETCH) "**To prove the independence of a
+    concept from the other concepts occurring in a theory Padoa
+    proposed a new method: find a true interpretation ... that
+    remains a true interpretation when solely the meaning of
+    that concept is changed**"; "**his so-called 'two-model
+    method'**"; "**Sufficiency is clear ... two such models could
+    not exist**"; "**Beth showed that if no explicit definition
+    ... two models of the theory exist that differ only in the
+    interpretation of the term in question**". S80 (RAND FULL
+    FETCH) "**Padoa's method is basically one of finding two
+    interpretations of the axioms of the theory such that 'a'
+    ... has two different interpretations, while the remaining
+    primitives, in set B, have the same interpretation**";
+    "**in order to use the method nontrivially, one must have a
+    nontrivial theory**". S81 (Zoboko FULL FETCH) "**it is
+    sufficient to provide two models m and m' of Sigma in each
+    of which the terms of T have the same meaning, but in which
+    t has different meanings**"; "**According to Padoa, if for
+    each term t ... then t is then an independent term of the
+    system**". S82 (BIRS Avigad FULL FETCH) "**Three ways to say
+    'there are finitely many 1's': 1. For some n, there are no
+    1's beyond position n. 2. For some k, there are at most
+    k-many 1's ... These make very different existence claims**";
+    "**These call for three types of information: 1. A bound on
+    the rate of convergence. 2. A bound on the number of
+    fluctuations. 3. A bound on the rate of metastability**";
+    "**What other data can be computed? What other uniformities
+    can be obtained?**" S83 (Specker FULL FETCH) "**The sequence
+    marks the limit of proof mining**"; "**What can be extracted
+    is a rate of metastability ... only in the metastable
+    form**". S84 (Pischke FULL FETCH) "**Definition 1
+    (Fluctuations for formulas) ... J_{N,A} ... < N**"; "**e is
+    a learnability bound for A <=> J_{infty, not A} <= e**".
+    S85 (zbMATH FULL FETCH) "**if a certain gap condition is
+    satisfied, then B and L yield a bound on the number of
+    possible fluctuations**". S86 (MSE FULL FETCH) "**I0 and I1,
+    as well as I1 and I2, are consecutive closed intervals ...
+    which is very simple to prove by induction**"; Dedekind
+    "**there exists (one and only one) function h:N->X such
+    that h(0)=x and forall m (h(m+1)=f(h(m)))**".
+    THEOREM 89.A: five89, all_node_spec89 (REAL List.all
+    reflection), padoa89/padoaTwin89 (EXPLICIT twin family),
+    wf86_padoa89, wf86_padoaTwin89 (HONEST restriction to five89;
+    FAILS for i=n0), padoa_omits89, padoa_keeps89,
+    padoa_agrees_off89, PadoaPair89, padoa_pair89,
+    FourImplyFifth89, padoa_kills_four_implies89 (Padoa
+    SUFFICIENCY), not_four_imply_fifth89, FiveIndep89,
+    five_indep89 ==> NO FOUR IMPLY THE FIFTH over wf86.
+    wf86_jAofC_all_five89 = JOINT NECESSITY (independence NOT
+    refutation), necessityB86 still gives n0 -> polyEff.
+    THEOREM 89.A': field89, majorantExcept89, FourSlots89,
+    IndepMajorant89, not_four_slots89, slots_indep89 ==> the
+    SAME independence at the Majorant87 FUNCTION-SLOT level.
+    THEOREM 89.B: blockStep89, tile89 (REAL induction tiling
+    lemma), LocBound89, loc_to_eventual89, eventual_to_loc89,
+    metastable_and_loc_to_eventual89, LocEventualIff89,
+    loc_eventual_iff89 ==> the converse Metastable87 ->
+    Eventual87 DERIVED CONSTRUCTIVELY under the LOCATION bound
+    on bad BLOCK indices (S82 claim 1 NOT claim 2; S84 < N;
+    S85 gap condition). NO Classical.choice.
+    HONEST: (T8) remains cited corpus axiom; r has no primality
+    predicate; NO numerical N_0; NO unconditional Result2;
+    NO proof of the conjecture; the five ANALYTIC
+    effectivizations are NOT effected here; independence is
+    NOT refutation; a Metastable87 rate ALONE is not asserted
+    to give Eventual87; NO new axioms; NO Classical.choice;
+    CI proves consistency only; NO ETA/probability.
+    OPPORTUNISTIC (k=5) but BOTH branches of 88's mandate are
+    closed with a NINTH new method on a NEW object.
+    openGates89_conditional = 1, openGates89 = 3, k = 5.
+    NO pure expansion: forward89.length = forward88.length = 19. -/
+def claims89 : List Claim := List.range 127
+def status89 : Claim -> Bool := fun c => status88 c || c == 125
+def frontierSize89 (s : Claim -> Bool) : Nat := (claims89.filter (fun c => !(s c))).length
+def provedCount89 (s : Claim -> Bool) : Nat := (claims89.filter (fun c => s c)).length
+def closureNum89 (s : Claim -> Bool) : Nat := 100 * provedCount89 s / claims89.length
+def history89 : List (Nat × Nat) := history88 ++ [(76,84)]
+theorem progress89_frontier : frontierSize89 status89 = 51 := by decide
+theorem progress89_proved : provedCount89 status89 = 76 := by decide
+theorem progress89_closure : closureNum89 status89 = 59 := by decide
+theorem progress89_history : history89.length = 84 := by decide
+theorem progress89_partition : provedCount89 status89 + frontierSize89 status89 = claims89.length := by decide
+theorem progress89_closure_flat : closureNum88 status88 = closureNum89 status89 := by decide
+theorem progress89_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress88_dmin
+#eval frontierSize89 status89
+#eval provedCount89 status89
+#eval closureNum89 status89
+#eval history89.length
+
 end GoldbachATG.Progress
