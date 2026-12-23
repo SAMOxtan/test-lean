@@ -183,16 +183,19 @@ theorem definitional_extension_gives_edge60 (h : DefinitionalExtension60) :
     SoundEdge60 ∧ CompleteEdge60 := by
   constructor
   · intro N hc
-    simpa [h] using hc
+    rw [h]
+    exact hc
   · intro N hr
-    simpa [h] using hr
+    rw [h] at hr
+    exact hr
 theorem definitional_extension_gives_results60 (h : DefinitionalExtension60)
     (hReal : RealGoldbach54) : Result2 ∧ Result1 :=
   sound_edge_gives_results60 (definitional_extension_gives_edge60 h).1 hReal
 theorem definitional_extension_is_inference60 :
     DefinitionalExtension60 → SemanticInterface58 := by
   intro h
-  exact ⟨fun N => by simpa [h]⟩
+  refine ⟨fun N => ?_⟩
+  rw [h]
 
 /- ---------- 60.2 AN EXPLICIT SATISFYING MODEL OF THE r-INTERFACE ---------- -/
 
@@ -270,15 +273,21 @@ theorem headCost_le60 : ∀ (l : List Nat) (B : Nat),
       intro B h
       have hx : x ≤ B := h x (by simp)
       have hxs : ∀ N ∈ xs, N ≤ B := fun N hN => h N (by simp [hN])
-      have ih' := ih B hxs
+      have ih' : headCost60 xs ≤ xs.length * ((B + 1) * (B + 1) * (B + 1)) := ih B hxs
       have hx1 : x + 1 ≤ B + 1 := by omega
       have hm1 := Nat.mul_le_mul hx1 hx1
       have hc : (x + 1) * (x + 1) * (x + 1) ≤ (B + 1) * (B + 1) * (B + 1) :=
         Nat.mul_le_mul hm1 hx1
-      simp [headCost60, sum59] at ih' ⊢
-      rw [Nat.add_mul]
-      simp at *
-      omega
+      calc
+        headCost60 (x :: xs) = (x + 1) * (x + 1) * (x + 1) + headCost60 xs := by
+          simp [headCost60, sum59]
+        _ ≤ (B + 1) * (B + 1) * (B + 1) +
+              xs.length * ((B + 1) * (B + 1) * (B + 1)) := Nat.add_le_add hc ih'
+        _ = (xs.length + 1) * ((B + 1) * (B + 1) * (B + 1)) := by
+          rw [Nat.add_mul]
+          simp only [Nat.one_mul]
+          rw [Nat.add_comm]
+        _ = (x :: xs).length * ((B + 1) * (B + 1) * (B + 1)) := by rfl
 
 theorem headCost_range60 (N0 : Nat) :
     headCost60 (List.range (N0 + 1)) ≤
@@ -485,9 +494,6 @@ def reachRecordProp60 : Prop :=
   realGap60 = 0 ∧ ForwardReach60_model = 6 ∧
   realReach60_semantic < BackwardNeed52
 def kStaysProp60 : Prop := openEdges60.length = 5
-def laws60Prop : Prop := methodology_laws60.length = 60
-def mech60Prop : Prop := mechanisms60.length = 35
-def anatomy60Prop : Prop := anatomy60.length = 32
 
 def M74s_Law : Prop :=
   M73s_Law ∧ bridgeSplitProp60 ∧ soundResultsProp60 ∧
@@ -583,6 +589,10 @@ def anatomy60 : List Anatomy60 :=
     .crossDomainRoles, .spectralSemiring, .comparisonGeometry, .interfaceContract,
     .primePlaceLedger, .minimalEdge ]
 theorem anatomy60_count : anatomy60.length = 32 := by decide
+
+def laws60Prop : Prop := methodology_laws60.length = 60
+def mech60Prop : Prop := mechanisms60.length = 35
+def anatomy60Prop : Prop := anatomy60.length = 32
 
 /- ---------- 60.8 frontier ---------- -/
 def Z218_EdgeDissolved : Prop :=
