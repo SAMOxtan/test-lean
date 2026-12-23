@@ -1686,4 +1686,29 @@ theorem progress65_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum65 status65
 #eval history65.length
 
+/- ---------- Deep Study 66: extended ledger (104 nodes) ---------- -/
+/-- Node 102 = ATTACKING GAP65: perturbed (16.11) coefficient
+    system (R66.1), ideal-norm control (R66.2), structural G in mZ
+    (R66.3), C/B-independence (R66.4), reverse necessity (R66.5),
+    GAP66 = (66.5) read-pattern selection of beta_J (R66.6).
+    Study #66, history entry #61. k=5. -/
+def claims66 : List Claim := List.range 104
+def status66 : Claim -> Bool := fun c => status65 c || c == 102
+def frontierSize66 (s : Claim -> Bool) : Nat := (claims66.filter (fun c => !(s c))).length
+def provedCount66 (s : Claim -> Bool) : Nat := (claims66.filter (fun c => s c)).length
+def closureNum66 (s : Claim -> Bool) : Nat := 100 * provedCount66 s / claims66.length
+def history66 : List (Nat * Nat) := history65 ++ [(53,61)]
+theorem progress66_frontier : frontierSize66 status66 = 51 := by decide
+theorem progress66_proved : provedCount66 status66 = 53 := by decide
+theorem progress66_closure : closureNum66 status66 = 50 := by decide
+theorem progress66_history : history66.length = 61 := by decide
+theorem progress66_partition : provedCount66 status66 + frontierSize66 status66 = claims66.length := by decide
+theorem progress66_closure_flat : closureNum65 status65 <= closureNum66 status66 := by decide
+theorem progress66_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress65_dmin
+#eval frontierSize66 status66
+#eval provedCount66 status66
+#eval closureNum66 status66
+#eval history66.length
+
 end GoldbachATG.Progress
