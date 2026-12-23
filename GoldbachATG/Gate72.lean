@@ -236,7 +236,7 @@ theorem tvalExp_map_add72 (t e : Nat) (Q : List Nat) (hQ : Q ≠ []) :
   cases Q with
   | nil => contradiction
   | cons f fs =>
-      simp only [tvalExp71, List.map_map]
+      simp only [tvalExp71, List.map_cons, List.map_map, Function.comp_apply]
       change (fs.map (fun z => t * (e + z))).foldl min71 (t * (e + f)) =
         t * e + (fs.map (fun z => t * z)).foldl min71 (t * f)
       rw [map_mul_add72 t e fs]
