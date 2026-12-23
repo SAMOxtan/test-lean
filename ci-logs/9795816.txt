@@ -1,0 +1,749 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: 9795816
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/197] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+info: GoldbachATG/Progress.lean:279:0: 17
+info: GoldbachATG/Progress.lean:280:0: 9
+info: GoldbachATG/Progress.lean:281:0: 34
+info: GoldbachATG/Progress.lean:282:0: 17
+info: GoldbachATG/Progress.lean:312:0: 18
+info: GoldbachATG/Progress.lean:313:0: 10
+info: GoldbachATG/Progress.lean:314:0: 35
+info: GoldbachATG/Progress.lean:315:0: 18
+info: GoldbachATG/Progress.lean:346:0: 19
+info: GoldbachATG/Progress.lean:347:0: 11
+info: GoldbachATG/Progress.lean:348:0: 36
+info: GoldbachATG/Progress.lean:349:0: 19
+info: GoldbachATG/Progress.lean:380:0: 20
+info: GoldbachATG/Progress.lean:381:0: 12
+info: GoldbachATG/Progress.lean:382:0: 37
+info: GoldbachATG/Progress.lean:383:0: 20
+info: GoldbachATG/Progress.lean:414:0: 21
+info: GoldbachATG/Progress.lean:415:0: 13
+info: GoldbachATG/Progress.lean:416:0: 38
+info: GoldbachATG/Progress.lean:417:0: 21
+info: GoldbachATG/Progress.lean:449:0: 22
+info: GoldbachATG/Progress.lean:450:0: 14
+info: GoldbachATG/Progress.lean:451:0: 38
+info: GoldbachATG/Progress.lean:452:0: 22
+info: GoldbachATG/Progress.lean:484:0: 23
+info: GoldbachATG/Progress.lean:485:0: 15
+info: GoldbachATG/Progress.lean:486:0: 39
+info: GoldbachATG/Progress.lean:487:0: 23
+info: GoldbachATG/Progress.lean:519:0: 24
+info: GoldbachATG/Progress.lean:520:0: 16
+info: GoldbachATG/Progress.lean:521:0: 40
+info: GoldbachATG/Progress.lean:522:0: 24
+info: GoldbachATG/Progress.lean:554:0: 25
+info: GoldbachATG/Progress.lean:555:0: 17
+info: GoldbachATG/Progress.lean:556:0: 40
+info: GoldbachATG/Progress.lean:557:0: 25
+info: GoldbachATG/Progress.lean:589:0: 26
+info: GoldbachATG/Progress.lean:590:0: 18
+info: GoldbachATG/Progress.lean:591:0: 40
+info: GoldbachATG/Progress.lean:592:0: 26
+info: GoldbachATG/Progress.lean:624:0: 27
+info: GoldbachATG/Progress.lean:625:0: 19
+info: GoldbachATG/Progress.lean:626:0: 41
+info: GoldbachATG/Progress.lean:627:0: 27
+info: GoldbachATG/Progress.lean:660:0: 28
+info: GoldbachATG/Progress.lean:661:0: 20
+info: GoldbachATG/Progress.lean:662:0: 41
+info: GoldbachATG/Progress.lean:663:0: 28
+info: GoldbachATG/Progress.lean:697:0: 29
+info: GoldbachATG/Progress.lean:698:0: 21
+info: GoldbachATG/Progress.lean:699:0: 42
+info: GoldbachATG/Progress.lean:700:0: 29
+info: GoldbachATG/Progress.lean:734:0: 30
+info: GoldbachATG/Progress.lean:735:0: 22
+info: GoldbachATG/Progress.lean:736:0: 42
+info: GoldbachATG/Progress.lean:737:0: 30
+info: GoldbachATG/Progress.lean:771:0: 31
+info: GoldbachATG/Progress.lean:772:0: 23
+info: GoldbachATG/Progress.lean:773:0: 42
+info: GoldbachATG/Progress.lean:774:0: 31
+info: GoldbachATG/Progress.lean:809:0: 32
+info: GoldbachATG/Progress.lean:810:0: 24
+info: GoldbachATG/Progress.lean:811:0: 42
+info: GoldbachATG/Progress.lean:812:0: 32
+info: GoldbachATG/Progress.lean:848:0: 33
+info: GoldbachATG/Progress.lean:849:0: 25
+info: GoldbachATG/Progress.lean:850:0: 43
+info: GoldbachATG/Progress.lean:851:0: 33
+info: GoldbachATG/Progress.lean:887:0: 34
+info: GoldbachATG/Progress.lean:888:0: 26
+info: GoldbachATG/Progress.lean:889:0: 43
+info: GoldbachATG/Progress.lean:890:0: 34
+info: GoldbachATG/Progress.lean:926:0: 35
+info: GoldbachATG/Progress.lean:927:0: 27
+info: GoldbachATG/Progress.lean:928:0: 43
+info: GoldbachATG/Progress.lean:929:0: 35
+info: GoldbachATG/Progress.lean:965:0: 36
+info: GoldbachATG/Progress.lean:966:0: 28
+info: GoldbachATG/Progress.lean:967:0: 43
+info: GoldbachATG/Progress.lean:968:0: 36
+info: GoldbachATG/Progress.lean:1004:0: 37
+info: GoldbachATG/Progress.lean:1005:0: 29
+info: GoldbachATG/Progress.lean:1006:0: 43
+info: GoldbachATG/Progress.lean:1007:0: 37
+info: GoldbachATG/Progress.lean:1039:0: 38
+info: GoldbachATG/Progress.lean:1040:0: 30
+info: GoldbachATG/Progress.lean:1041:0: 44
+info: GoldbachATG/Progress.lean:1042:0: 38
+info: GoldbachATG/Progress.lean:1073:0: 39
+info: GoldbachATG/Progress.lean:1074:0: 31
+info: GoldbachATG/Progress.lean:1075:0: 44
+info: GoldbachATG/Progress.lean:1076:0: 39
+info: GoldbachATG/Progress.lean:1108:0: 40
+info: GoldbachATG/Progress.lean:1109:0: 32
+info: GoldbachATG/Progress.lean:1110:0: 44
+info: GoldbachATG/Progress.lean:1111:0: 40
+info: GoldbachATG/Progress.lean:1144:0: 41
+info: GoldbachATG/Progress.lean:1145:0: 33
+info: GoldbachATG/Progress.lean:1146:0: 44
+info: GoldbachATG/Progress.lean:1147:0: 41
+info: GoldbachATG/Progress.lean:1179:0: 42
+info: GoldbachATG/Progress.lean:1180:0: 34
+info: GoldbachATG/Progress.lean:1181:0: 44
+info: GoldbachATG/Progress.lean:1182:0: 42
+info: GoldbachATG/Progress.lean:1215:0: 43
+info: GoldbachATG/Progress.lean:1216:0: 35
+info: GoldbachATG/Progress.lean:1217:0: 44
+info: GoldbachATG/Progress.lean:1218:0: 43
+info: GoldbachATG/Progress.lean:1251:0: 44
+info: GoldbachATG/Progress.lean:1252:0: 36
+info: GoldbachATG/Progress.lean:1253:0: 45
+info: GoldbachATG/Progress.lean:1254:0: 44
+info: GoldbachATG/Progress.lean:1287:0: 45
+info: GoldbachATG/Progress.lean:1288:0: 37
+info: GoldbachATG/Progress.lean:1289:0: 45
+info: GoldbachATG/Progress.lean:1290:0: 45
+info: GoldbachATG/Progress.lean:1337:0: 46
+info: GoldbachATG/Progress.lean:1338:0: 38
+info: GoldbachATG/Progress.lean:1339:0: 45
+info: GoldbachATG/Progress.lean:1340:0: 46
+info: GoldbachATG/Progress.lean:1341:0: 47
+info: GoldbachATG/Progress.lean:1342:0: 39
+info: GoldbachATG/Progress.lean:1343:0: 45
+info: GoldbachATG/Progress.lean:1344:0: 47
+info: GoldbachATG/Progress.lean:1371:0: 48
+info: GoldbachATG/Progress.lean:1372:0: 40
+info: GoldbachATG/Progress.lean:1373:0: 45
+info: GoldbachATG/Progress.lean:1374:0: 48
+info: GoldbachATG/Progress.lean:1402:0: 49
+info: GoldbachATG/Progress.lean:1403:0: 41
+info: GoldbachATG/Progress.lean:1404:0: 45
+info: GoldbachATG/Progress.lean:1405:0: 49
+info: GoldbachATG/Progress.lean:1433:0: 50
+info: GoldbachATG/Progress.lean:1434:0: 42
+info: GoldbachATG/Progress.lean:1435:0: 45
+info: GoldbachATG/Progress.lean:1436:0: 50
+info: GoldbachATG/Progress.lean:1457:0: 51
+info: GoldbachATG/Progress.lean:1458:0: 43
+info: GoldbachATG/Progress.lean:1459:0: 45
+info: GoldbachATG/Progress.lean:1460:0: 51
+⚠ [47/197] Replayed GoldbachATG.MotherInequality
+warning: GoldbachATG/MotherInequality.lean:113:48: Variable name `hGypos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGypos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [55/197] Replayed GoldbachATG.OmegaIncrement
+warning: GoldbachATG/OmegaIncrement.lean:106:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/OmegaIncrement.lean:155:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/OmegaIncrement.lean:203:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [59/197] Replayed GoldbachATG.BetaBudget
+warning: GoldbachATG/BetaBudget.lean:66:38: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/BetaBudget.lean:171:51: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [65/197] Replayed GoldbachATG.ValuationLadder
+warning: GoldbachATG/ValuationLadder.lean:122:5: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:165:5: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:165:37: Variable name `hlog` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlog
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:171:5: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:172:32: Variable name `hnu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [71/197] Replayed GoldbachATG.FourAdjectives
+warning: GoldbachATG/FourAdjectives.lean:168:5: Variable name `hP0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/FourAdjectives.lean:231:5: Variable name `hFA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hFA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [79/197] Replayed GoldbachATG.ArithmeticSaving
+warning: GoldbachATG/ArithmeticSaving.lean:208:5: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:225:29: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:225:31: Variable name `eta` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _eta
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:264:5: Variable name `h16` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h16
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:311:5: Variable name `hBad` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBad
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [81/197] Replayed GoldbachATG.ClosingConditional
+warning: GoldbachATG/ClosingConditional.lean:152:36: Variable name `bound` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bound
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:152:42: Variable name `steps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _steps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:284:6: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:285:9: Variable name `bound` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bound
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:285:15: Variable name `steps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _steps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:288:29: Variable name `hTail` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hTail
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:289:6: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:381:6: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:382:9: Variable name `bound` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bound
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:382:15: Variable name `steps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _steps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [85/197] Replayed GoldbachATG.AssumptionCombination
+warning: GoldbachATG/AssumptionCombination.lean:286:27: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [135/197] Replayed Rounds.Round27
+warning: Rounds/Round27.lean:79:9: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [193/197] Building GoldbachATG.NewMath (1.6s)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/NewMath.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/NewMath.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/NewMath.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/NewMath.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/NewMath.setup.json --json
+error: GoldbachATG/NewMath.lean:121:5: failed to elaborate eliminator, expected type is not available
+error: GoldbachATG/NewMath.lean:124:9: unsolved goals
+case zero
+J w : Nat
+⊢ sorry () = 0
+error: GoldbachATG/NewMath.lean:125:14: unsolved goals
+case succ
+J w n : Nat
+ih : sorry = n * (J * w)
+⊢ J * w = 0
+warning: GoldbachATG/NewMath.lean:126:12: This simp argument is unused:
+  Nat.rec
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [tensor56, circuit56, ih, Nat.succ_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/NewMath.lean:126:21: This simp argument is unused:
+  tensor56
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.rec, circuit56, ih, Nat.succ_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/NewMath.lean:126:31: This simp argument is unused:
+  circuit56
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.rec, tensor56, ih, Nat.succ_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/NewMath.lean:126:60: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [Nat.rec, tensor56, circuit56, ih, Nat.succ_mul, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: GoldbachATG/NewMath.lean:136:2: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  e ≥ 0
+  d ≥ 0
+  c ≥ 0
+  c - d - e ≥ 1
+  b ≥ 0
+  a ≥ 0
+  a - b ≥ 0
+where
+ a := ↑J
+ b := ↑k
+ c := ↑J * ↑w
+ d := ↑(J - k) * ↑w
+ e := ↑k * ↑w
+error: GoldbachATG/NewMath.lean:144:22: Application type mismatch: The argument
+  hJ
+has type
+  ¬J = 0
+but is expected to have type
+  0 < J
+in the application
+  Nat.mul_pos hJ
+warning: GoldbachATG/NewMath.lean:152:23: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/NewMath.lean:152:36: Variable name `hkle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/NewMath.lean:221:10: Type mismatch
+  foldl_indicator_add55_gen (fun x => x.a + x.b) (s.a + s.b) ss
+has type
+  List.foldl (fun acc x => acc + (x.a + x.b)) (s.a + s.b) ss =
+    s.a + s.b + List.foldl (fun acc x => acc + (x.a + x.b)) 0 ss
+but is expected to have type
+  List.foldl (fun acc x => acc + x.a + x.b) (s.a + s.b) ss = s.a + s.b + List.foldl (fun acc x => acc + x.a + x.b) 0 ss
+warning: GoldbachATG/NewMath.lean:269:72: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/NewMath.lean:269:76: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: GoldbachATG/NewMath.lean:299:8: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  convSum53 N
+in the target expression
+  repCount53 N ≥ 1
+
+case mpr
+h : ∀ (N : Nat), IsEven N → N > 2 → ∃ m, m ≤ N ∧ (wireAssignment56 N m).pi ≥ 1
+N : Nat
+hEven : IsEven N
+hN : N > 2
+⊢ repCount53 N ≥ 1
+error: GoldbachATG/NewMath.lean:342:33: Type mismatch
+  openEdges55
+has type
+  List RouteGraph.Edge47
+but is expected to have type
+  List Edge47
+error: GoldbachATG/NewMath.lean:343:20: don't know how to synthesize implicit argument `α`
+  @List.length ?m.2 openEdges56
+context:
+⊢ Type ?u.4
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+error: GoldbachATG/NewMath.lean:343:32: don't know how to synthesize placeholder
+context:
+⊢ Type ?u.4
+
+Note: All parameter types and holes (e.g., `_`) in the header of a theorem are resolved before the proof is processed; information from the proof cannot be used to infer what these values should be
+error: GoldbachATG/NewMath.lean:343:49: Expected type must not contain metavariables
+  openEdges56.length = 5
+error: GoldbachATG/NewMath.lean:344:45: Unknown identifier `openEdges49.length`
+error: GoldbachATG/NewMath.lean:353:48: Expected type must not contain free variables
+  realReach56_semantic = 2 ∧
+    realReach56_objects = 5 ∧ realGap56 = 3 ∧ ForwardReach56_model = 6 ∧ realReach56_semantic < BackwardNeed52
+
+Hint: Use the `+revert` option to automatically clean up and revert free variables
+error: GoldbachATG/NewMath.lean:357:4: Unknown identifier `capacityTransfer52.status`
+error: GoldbachATG/NewMath.lean:356:17: Invalid dotted identifier notation: The expected type of `.unverified` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `ArcCapacity.ArcStatus52.unverified`
+  [apply] `PrimalityBridge.LayerStatus51.unverified`
+error: GoldbachATG/NewMath.lean:356:44: Invalid dotted identifier notation: The expected type of `.inference` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `ArcCapacity.ArcStatus52.inference`
+  [apply] `PrimalityBridge.LayerStatus51.inference`
+error: GoldbachATG/NewMath.lean:357:32: Invalid dotted identifier notation: The expected type of `.inference` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `ArcCapacity.ArcStatus52.inference`
+  [apply] `PrimalityBridge.LayerStatus51.inference`
+error: GoldbachATG/NewMath.lean:358:5: Unknown identifier `priorityOrder49.filter`
+error: GoldbachATG/NewMath.lean:359:5: Unknown identifier `priorityOrder49.filter`
+error: GoldbachATG/NewMath.lean:375:2: don't know how to synthesize implicit argument `α`
+  @List.length ?m.19 openEdges56
+context:
+⊢ Type ?u.22
+error: GoldbachATG/NewMath.lean:375:14: don't know how to synthesize placeholder
+context:
+⊢ Type ?u.22
+error: GoldbachATG/NewMath.lean:378:2: Tactic `constructor` failed: target is not an inductive datatype
+
+⊢ M66s_Law
+error: GoldbachATG/NewMath.lean:401:2: Unknown identifier `honesty56`
+error: GoldbachATG/NewMath.lean:415:10: Unknown identifier `honesty56`
+error: GoldbachATG/NewMath.lean:465:56: Unknown identifier `systems32.length`
+error: GoldbachATG/NewMath.lean:490:36: Function expected at
+  Bridge47
+but this term has type
+  ?m.1
+
+Note: Expected a function because this term is being applied to the argument
+  BridgePred
+
+Hint: The identifier `Bridge47` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:491:12: Function expected at
+  EffThreshold48
+but this term has type
+  ?m.2
+
+Note: Expected a function because this term is being applied to the argument
+  c0
+
+Hint: The identifier `EffThreshold48` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:492:14: Function expected at
+  N0of48
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  c0
+
+Hint: The identifier `N0of48` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:494:11: Function expected at
+  N0of48
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  c0
+
+Hint: The identifier `N0of48` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:495:13: Function expected at
+  RealFrontier48
+but this term has type
+  ?m.4
+
+Note: Expected a function because this term is being applied to the argument
+  c0
+
+Hint: The identifier `RealFrontier48` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:496:39: Function expected at
+  N0of48
+but this term has type
+  ?m.3
+
+Note: Expected a function because this term is being applied to the argument
+  c0
+
+Hint: The identifier `N0of48` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:497:14: Function expected at
+  required45
+but this term has type
+  ?m.5
+
+Note: Expected a function because this term is being applied to the argument
+  cand46
+
+Hint: The identifier `required45` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:497:55: Function expected at
+  funded45
+but this term has type
+  ?m.6
+
+Note: Expected a function because this term is being applied to the argument
+  cand46
+
+Hint: The identifier `funded45` is unknown, and Lean's `autoImplicit` option causes an unknown identifier to be treated as an implicitly bound variable with an unknown type. However, the unknown type cannot be a function, and a function is what Lean expects here. This is often the result of a typo or a missing `import` or `open` statement.
+error: GoldbachATG/NewMath.lean:499:12: Unknown identifier `priorityOrder49.length`
+error: GoldbachATG/NewMath.lean:499:43: Unknown identifier `priorityOrder49_count`
+error: GoldbachATG/NewMath.lean:500:13: Unknown identifier `priorityOrder49.filter`
+error: GoldbachATG/NewMath.lean:501:4: Unknown identifier `discharged_routes49`
+error: GoldbachATG/NewMath.lean:502:13: Unknown identifier `priorityOrder49.filter`
+error: GoldbachATG/NewMath.lean:503:4: Unknown identifier `blocked_routes49`
+error: GoldbachATG/NewMath.lean:504:18: Unknown identifier `priorityOrder49`
+error: GoldbachATG/NewMath.lean:504:35: Unknown identifier `verdict49`
+error: GoldbachATG/NewMath.lean:504:49: Invalid dotted identifier notation: The expected type of `.blocked` could not be determined
+
+Hint: Using one of these would be unambiguous:
+  [apply] `BridgeLayers.RouteStatus50.blocked`
+  [apply] `RouteAttempts.Verdict49.blocked`
+error: GoldbachATG/NewMath.lean:505:7: Unknown identifier `blockReason49`
+error: GoldbachATG/NewMath.lean:505:34: Unknown identifier `every_blocked_has_reason49`
+error: GoldbachATG/NewMath.lean:498:62: unsolved goals
+x✝⁵ : Sort u_1
+Bridge47 : x✝⁵
+x✝⁴ : Sort u_2
+EffThreshold48 : x✝⁴
+x✝³ : Sort u_3
+N0of48 : x✝³
+x✝² : Sort u_4
+RealFrontier48 : x✝²
+x✝¹ : Sort u_5
+required45 : x✝¹
+x✝ : Sort u_6
+funded45 : x✝
+BadHypothesis : Sort u_7
+c0 cK K48 A48 c1✝ LT Beps bound BKG q J w k n C : Nat
+f : CarryStep56 → Nat
+a : Nat
+BridgePred : Nat → Prop
+hB : sorry
+hEff : sorry
+hBound : sorry ≤ bound
+hBridgeHead : ∀ (N : Nat), IsEven N → N > 2 → N ≤ sorry → BridgePred N
+hReal : sorry
+hTail : ∀ (N : Nat), IsEven N → N > sorry → r N ≥ 1
+hBKGlo : sorry ≤ BKG
+hBKGhi : BKG ≤ sorry
+hBad : ¬Result2 → BadHypothesis
+c1 : sorry = 12
+c2 : sorry = 3
+c3 : sorry = 9
+⊢ Result2 ∧ Result1
+error: GoldbachATG/NewMath.lean:596:2: Application type mismatch: The argument
+  tensor56_assoc56 { pi := 1, rank := 2 } { pi := 2, rank := 3 } { pi := 3, rank := 4 }
+has type
+  tensor56 (tensor56 { pi := 1, rank := 2 } { pi := 2, rank := 3 }) { pi := 3, rank := 4 } =
+    tensor56 { pi := 1, rank := 2 } (tensor56 { pi := 2, rank := 3 } { pi := 3, rank := 4 })
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/NewMath.lean:597:2: Application type mismatch: The argument
+  wire_deletion_deficit56 10 1 3 ?m.15
+has type
+  (circuit56 (10 - 3) 1).pi + 3 * 1 = (circuit56 10 1).pi
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/NewMath.lean:598:2: Application type mismatch: The argument
+  spectral_comparison_blocks_degeneration56 10 1 1 1 0 ?m.21 ?m.22 ?m.23
+has type
+  ¬1 * (10 * 1) ≤ 1 * ((10 - 1) * 1) + 0
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/NewMath.lean:603:2: Application type mismatch: The argument
+  carry_chain_telescoping56 2 [{ a := 3, b := 4, c := 0, d := 1, cp := 3 }] ?m.46
+has type
+  List.foldl (fun acc s => acc + s.a + s.b) 0 [{ a := 3, b := 4, c := 0, d := 1, cp := 3 }] +
+      List.foldl (fun acc s => acc + s.c) 0 [{ a := 3, b := 4, c := 0, d := 1, cp := 3 }] =
+    List.foldl (fun acc s => acc + s.d) 0 [{ a := 3, b := 4, c := 0, d := 1, cp := 3 }] +
+      2 * List.foldl (fun acc s => acc + s.cp) 0 [{ a := 3, b := 4, c := 0, d := 1, cp := 3 }]
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+warning: GoldbachATG/NewMath.lean:604:47: This simp argument is unused:
+  chainOK56
+
+Hint: Omit it from the simp argument list.
+  [apply] simp
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+error: GoldbachATG/NewMath.lean:607:2: Application type mismatch: The argument
+  spectral_survival_iff56 10
+has type
+  convSum53 10 ≥ 1 ↔ ∃ m, m ≤ 10 ∧ (wireAssignment56 10 m).pi ≥ 1
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/NewMath.lean:607:31: Application type mismatch: The argument
+  realGoldbach_as_spectral_survival56
+has type
+  RealGoldbach54 ↔ ∀ (N : Nat), IsEven N → N > 2 → ∃ m, m ≤ N ∧ (wireAssignment56 N m).pi ≥ 1
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And realGoldbach_as_spectral_survival56
+error: GoldbachATG/NewMath.lean:608:2: Application type mismatch: The argument
+  wireAssignment_pi56 10 3
+has type
+  (wireAssignment56 10 3).pi ≥ 1 ↔ primePred53 3 = true ∧ primePred53 (10 - 3) = true
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/NewMath.lean:610:49: Unknown identifier `honesty56`
+error: GoldbachATG/NewMath.lean:611:2: Application type mismatch: The argument
+  reach_record56
+has type
+  realReach56_semantic = 2 ∧
+    realReach56_objects = 5 ∧ realGap56 = 3 ∧ ForwardReach56_model = 6 ∧ realReach56_semantic < ?m.1
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+warning: GoldbachATG/NewMath.lean:615:8: declaration uses `sorry`
+error: GoldbachATG/NewMath.lean:623:2: Tactic `constructor` failed: target is not an inductive datatype
+
+⊢ chainOK56 2 [{ a := 3, b := 4, c := 0, d := 1, cp := 3 }] →
+    3 + 4 + 0 = 1 + 2 * 3 ∧
+      sorry ∧ ((List.range 26).all fun d => decide (d ≥ 1 → periodicOn56 primePred53 d 50 = false)) = true
+warning: GoldbachATG/NewMath.lean:629:8: declaration uses `sorry`
+error: GoldbachATG/NewMath.lean:634:27: Unknown identifier `honesty56`
+error: GoldbachATG/NewMath.lean:638:61: Unknown identifier `core_point46`
+error: GoldbachATG/NewMath.lean:639:80: Application type mismatch: The argument
+  hp
+has type
+  GoldbachPacking
+of sort `Sort u_1` but is expected to have type
+  TwoReductions.GoldbachPacking
+of sort `Prop` in the application
+  contraction55 hp
+error: GoldbachATG/NewMath.lean:641:2: Type mismatch
+  frontier55_still_irreducible
+has type
+  ChannelLocalization.ReadElimination34 → Result2
+but is expected to have type
+  ∀ (a : ReadElimination34), Result2
+Some required targets logged failures:
+- GoldbachATG.NewMath
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
