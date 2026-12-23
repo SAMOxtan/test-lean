@@ -1253,4 +1253,40 @@ theorem progress49_chi_rise : closureNum49 status49 = closureNum48 status48 + 1 
 #eval closureNum49 status49
 #eval history49.length
 
+
+/- ---------- Deep Study 50: extended ledger (82 nodes) ---------- -/
+/-- Node 80 = cross-layer bridge theory: honesty audit (3/9 = hand-assigned
+    table, NOT a Goldbach verdict), 11-layer backward stack, order wall,
+    indispensable L5, forward termination, bidirectional gap, 16 inspirations,
+    5-round route map, chain50_real (44-step REAL proof), M54*/M55*,
+    25th mechanism, 22-stage anatomy; node 81 = single survivor.
+    Study #50, history entry #45. -/
+def claims50 : List Claim := List.range 82
+
+def status50 : Claim → Bool := fun c => status49 c || c == 80
+
+def frontierSize50 (s : Claim → Bool) : Nat :=
+  (claims50.filter (fun c => !(s c))).length
+def provedCount50 (s : Claim → Bool) : Nat :=
+  (claims50.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum50 (s : Claim → Bool) : Nat := 100 * provedCount50 s / claims50.length
+
+def history50 : List (Nat × Nat) := history49 ++ [(37,45)]
+
+theorem progress50_frontier : frontierSize50 status50 = 45 := by decide
+theorem progress50_proved : provedCount50 status50 = 37 := by decide
+theorem progress50_closure : closureNum50 status50 = 45 := by decide
+theorem progress50_history : history50.length = 45 := by decide
+theorem progress50_partition : provedCount50 status50 + frontierSize50 status50 = claims50.length := by
+  decide
+theorem progress50_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress50_chi_flat : closureNum50 status50 = closureNum49 status49 := by decide
+
+#eval frontierSize50 status50
+#eval provedCount50 status50
+#eval closureNum50 status50
+#eval history50.length
+
 end GoldbachATG.Progress
