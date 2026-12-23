@@ -3277,4 +3277,134 @@ theorem progress92_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum92 status92
 #eval history92.length
 
+/- ---------- Deep Study 93: extended ledger (131 nodes) ---------- -/
+/-- Node 130 = ORDER-SENSITIVE DEMAND-DRIVEN SELECTION-FUNCTION
+    SYNTHESIS (OSFS). THIRTEENTH method (no fixed grooves):
+    81 expressibility; 82 quantifier shape; 83 Padoa on FORMULAS;
+    84 derivation+cross-check; 85 constant chain; 86 dependency-
+    graph necessity+reading audit; 87 proof-mining/Herbrand-
+    unwinding/majorant composition; 88 oscillation/fluctuation
+    budget/learnability; 89 Padoa two-model family + tiling dual;
+    90 finite-eps-net + Dickson linearization + polynomial
+    envelope; 91 finite measure-algebra signature/Padoa pair/
+    undefinability obstruction; 92 transference-margin inversion
+    + explicit crossing-index calibration;
+    93 = ORDER-SENSITIVE DEMAND-DRIVEN SELECTION-FUNCTION
+    SYNTHESIS: the FIVE effectivizations of PAPER:473 and the
+    extraction become ONE lawful ordered chain of choice steps
+    (Step93), an order-sensitive composition composeSel93, a REAL
+    List.all reflection of lawful order, demand-invariance for
+    undemanded steps, an explicit g,t-controlled depth bound,
+    order-irreversibility sharpness, and an EXPLICIT computable
+    J_A(C)-shadow (JA93 = 8) and N_0-shadow (N0Shadow93 = 14),
+    with three further corpus choice chains instantiated.
+    NEW objects, NOT the graph, NOT the tiling, NOT a formula
+    Padoa pair, NOT the finite net, NOT the polynomial envelope,
+    NOT the finite measure-algebra signature, NOT the crossing
+    index. 6 web_search calls (18 targeted queries; NO direct-
+    conjecture-related keyword, NO news) + 20 full-text fetch
+    attempts (19 succeeded, 1 FAILED: ScienceDirect
+    S0168007226001430, robots); fine-read sources fetched IN FULL
+    (dr93/fine_reading.md), NOT abstracts; local ATG-related
+    paper details read in FULL (A1-A2). All-English
+    dr93/result.md; Chinese (1)-(7) summary separate; TWO output
+    products.
+    VERBATIM: "哥德巴赫结果2_完整论文.md:473" "**Effectivizing
+    (T9)'s covering ... Banaszczyk's r/(2 lambda_1(L*)),
+    (T7)'s separations, (16.12)'s sizes and the error exponent,
+    then extracting explicit J_A(C), gives N_0. This is effective
+    analytic/geometric number theory, not parameter tuning.**"
+    "newp41_The-abc-conjecture...:510-517" "**For the
+    quantitative application we give the order of choices ...
+    First choose B sufficiently large ... Take k sufficiently
+    large ... Proposition 8.3 gives sufficient bounds for k and
+    Hmin ... Appendix A traces all the choices needed for
+    Theorem D.**"; "newp41_Adelic-comparison...:918-920" "**We
+    choose J for the required accuracy, obtain the block maps,
+    and only then choose the extension field and chunk length.
+    All these choices precede the limit in n.**";
+    atg:4080-4085 "**We first isolate ... Next we restore ...
+    Finally we use ... Fix a positive integer B and put
+    t = ceil(J^B), q = floor(P^{1/10}), m = 2^q, U = T^t**";
+    atg:1252 "**choose H sufficiently large and then epsilon
+    sufficiently small**"; atg:3864-3900 Lemma 16.3;
+    atg:4090 "**Q/H is superpolynomial**"; atg:4109
+    "**(16.12) Q * poly * (1+t)^{O(1)}**".
+    S148 (Simmons-Towsner FULL FETCH) "**one views a proof of a
+    property sigma in an ultraproduct as a sequence of
+    statements sigma_1,...,sigma_n, sigma where each step
+    follows from the earlier ones**"; "**we replace each step
+    ... with some related fact ... true in every field**".
+    S149 (ar5iv FULL FETCH) "**the correct inductive definition
+    of the interpretation requires working with the bound
+    rather than the exact value**". S150 (Oliva-Powell FULL
+    FETCH) "**the order of the recursive calls is not fixed
+    but rather directly controlled by its parameters**".
+    S151 (Cambridge JSL FULL FETCH) "**two iterated products
+    of selection functions**". S152 (BRICS-RS-03-32 FULL
+    FETCH) "**dependence ... on the quantifier alternations in
+    the cut formulas**". S153 (LSV FULL FETCH) "**Length
+    Function Theorem**"; "**explicit and tight F_k**".
+    S154 (glyc FULL FETCH) "**g,t-controlled**".
+    S155 (AMS FULL FETCH) "**very sparse local bounds on
+    certain parameters**". S156 (Erdos Problems FULL FETCH)
+    "**cutoff delta is 3^{H(eta(delta))}**" — a REAL
+    Lean-compiled explicit constant IS a composed chain.
+    S157 (arXiv 1907.09020v1 FULL FETCH) "**Theorem 1.2 ...
+    (0.1275+o(1)) n**"; "**a roughly 20% improvement**".
+    S158 (Berkeley FULL FETCH) "**how the Odlyzko bounds can
+    be made explicit for small n**". S159 (zbMATH 1116.03318
+    FULL FETCH) "**the upper bound ... coincides with
+    Statman's lower bound**". S160 (PMC FULL FETCH) "**a
+    method due to Dale Miller ... an exponential upper bound**".
+    S161 (zbMATH 1081.03056 FULL FETCH) "**fully modular**".
+    S162 (Gerhardy thesis FULL FETCH Ch.3) "**we merely take
+    the maximum over the two realizers**"; "**a (strong)
+    majorant also majorizes itself**". S163 (MathHelm FULL
+    FETCH) "**we show how to compute the least such bound**".
+    S164 (Ruppert FULL FETCH) "**We do not know what's going
+    on in general**". S165 (ProofWiki FULL FETCH) "**the
+    function len : N -> N is primitive recursive**".
+    S166 (MathOverflow FULL FETCH) "**By Gordan's lemma, Ck
+    is generated (as a semigroup) by finitely many vectors**".
+    THEOREM 93.A: Step93, Sel93, composeSel93, orderOkBool93,
+    all93_spec, orderOk_reflect93, compose_mono93,
+    compose_ge93, compose_self_majorizes93 ==> ORDER-SENSITIVE
+    SYNTHESIS + LAWFUL-ORDER REFLECTION. THEOREM 93.B:
+    compose_cons_identity93, controlled93, chainBound93,
+    compose_bound93, depth_bound93 ==> DEMAND INVARIANCE +
+    EXPLICIT DEPTH BOUND. THEOREM 93.C: fiveChain93,
+    finiteObstructionChain93, appendixAChain93, atg16Chain93,
+    reverse93, reverse_changes_synthesis93, five_synthesis93,
+    JA93, N0Shadow93, corpus_chains_synthesized93,
+    no_uniform_illegal93 ==> THE FIVE EFFECTIVIZATIONS
+    SYNTHESIZED into ONE explicit computable N_0-shadow.
+    HONEST: Nat/Prop/List shadows, NOT analytic constants; the
+    five ANALYTIC effectivizations are NOT thereby effected;
+    (T8) remains cited corpus axiom; r has no primality
+    predicate; NO numerical N_0; NO unconditional Result2;
+    NO proof of the conjecture; NO new axioms; NO
+    Classical.choice; CI proves consistency only; NO
+    ETA/probability. OPPORTUNISTIC (k=5) but chi RISES to
+    61 (100*80/131=61) — reported as a rise. NO pure expansion:
+    forward93.length = forward92.length = 19. -/
+def claims93 : List Claim := List.range 131
+def status93 : Claim -> Bool := fun c => status92 c || c == 130
+def frontierSize93 (s : Claim -> Bool) : Nat := (claims93.filter (fun c => !(s c))).length
+def provedCount93 (s : Claim -> Bool) : Nat := (claims93.filter (fun c => s c)).length
+def closureNum93 (s : Claim -> Bool) : Nat := 100 * provedCount93 s / claims93.length
+def history93 : List (Nat × Nat) := history92 ++ [(80,88)]
+theorem progress93_frontier : frontierSize93 status93 = 51 := by decide
+theorem progress93_proved : provedCount93 status93 = 80 := by decide
+theorem progress93_closure : closureNum93 status93 = 61 := by decide
+theorem progress93_history : history93.length = 88 := by decide
+theorem progress93_partition : provedCount93 status93 + frontierSize93 status93 = claims93.length := by decide
+theorem progress93_closure_rises : closureNum92 status92 < closureNum93 status93 := by decide
+theorem progress93_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress92_dmin
+#eval frontierSize93 status93
+#eval provedCount93 status93
+#eval closureNum93 status93
+#eval history93.length
+
 end GoldbachATG.Progress
