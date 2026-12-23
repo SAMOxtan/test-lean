@@ -2620,7 +2620,7 @@ theorem progress87_proved : provedCount87 status87 = 74 := by decide
 theorem progress87_closure : closureNum87 status87 = 59 := by decide
 theorem progress87_history : history87.length = 82 := by decide
 theorem progress87_partition : provedCount87 status87 + frontierSize87 status87 = claims87.length := by decide
-theorem progress87_closure_flat : closureNum86 status86 = closureNum87 status87 := by decide
+theorem progress87_closure_rises : closureNum86 status86 < closureNum87 status87 := by decide
 theorem progress87_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress86_dmin
 #eval frontierSize87 status87

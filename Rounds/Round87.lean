@@ -189,8 +189,8 @@ theorem round87_closure : closureNum87 status87 = 59 := progress87_closure
 theorem round87_history : history87.length = 82 := progress87_history
 theorem round87_partition : provedCount87 status87 + frontierSize87 status87 = claims87.length :=
   progress87_partition
-theorem round87_closure_flat : closureNum86 status86 = closureNum87 status87 :=
-  progress87_closure_flat
+theorem round87_closure_rises : closureNum86 status86 < closureNum87 status87 :=
+  progress87_closure_rises
 theorem round87_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress87_dmin
 theorem round87_k_stays : openEdges87.length = 5 := k_stays87
