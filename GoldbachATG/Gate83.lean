@@ -483,7 +483,7 @@ def coreAdvanceProp83 : Prop :=
   (forall N : Nat, repCount53 N >= 1 <-> E83 N) /\
   (forall N : Nat, E83 N <-> P83 N) /\
   (forall (f g : Nat -> Nat), (forall N, f N >= 1 <-> g N >= 1) ->
-    Result1F83 f <-> Result1F83 g) /\
+    (Result1F83 f <-> Result1F83 g)) /\
   (Result1F83 rCanonical83 <-> RealGoldbach54) /\
   certificateComplete72 pasCertificate81 /\
   methodInputs73.length = 8 /\ stepLedger71.length = 3000
