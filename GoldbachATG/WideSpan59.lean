@@ -762,12 +762,12 @@ theorem Z214_holds : Z214_PrimePlaceLedger := by
          product_eq_rad_kernel59 _ (by decide), rad_dvd_product59 _ (by decide),
          ⟨by decide, powN59_two_eq_pow2_5759 5⟩⟩
 theorem Z215_holds : Z215_PartIII := by
-  unfold memoryCertProp59
+  unfold Z215_PartIII memoryCertProp59
   exact ⟨verifyPerm_sound59, lastWrite_filter59, pow_exponent_bound59,
          program_gate_bound59, passes_le59, memory_consistency_certificate59,
          forward59_steps, reverse59_steps⟩
 theorem Z216_holds : Z216_BSDandExistence := by
-  unfold pairCarryModelProp59
+  unfold Z216_BSDandExistence pairCarryModelProp59
   exact ⟨squeeze_gives_Q59, repCount_pos_iff_exists59, by decide,
          primePair_carry_step59 10 3 (by decide),
          glossary59_primary_count, glossary59_leanGloss_count,
