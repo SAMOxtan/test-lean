@@ -64,6 +64,8 @@ import GoldbachATG.CrossDomain
 import GoldbachATG.NewMath
 namespace GoldbachATG.DeepProof57
 
+set_option maxRecDepth 100000
+
 open GoldbachATG.CrossDomain
 
 open GoldbachATG.HardCore
@@ -217,22 +219,26 @@ theorem dsum_soft_bound57 (A B : SpecObj56) (w : Nat) :
     flattening rank (`atg:623-625`). We use the MULTIPLICATIVE convention of
     `phi = 2^{H/δ(S)}` (`atg:666`), so `phi(X⊗Y) = phi(X)phi(Y)`. -/
 def phi_rank57 (A : SpecObj56) : Nat := A.rank
-def phi_exp57 (A : SpecObj56) : Nat := 2 ^ A.pi
-def phi_mixed57 (A : SpecObj56) : Nat := A.rank * 2 ^ A.pi
+def phi_exp57 (A : SpecObj56) : Nat := pow2_57 A.pi
+def phi_mixed57 (A : SpecObj56) : Nat := A.rank * pow2_57 A.pi
 
 theorem phi_rank_hom57 (A B : SpecObj56) :
     phi_rank57 (tensor56 A B) = phi_rank57 A * phi_rank57 B := rfl
-theorem pow_add57 (a b : Nat) : 2 ^ (a + b) = 2 ^ a * 2 ^ b := by
+def pow2_57 : Nat → Nat
+  | 0 => 1
+  | n + 1 => 2 * pow2_57 n
+theorem pow2_add57 (a b : Nat) : pow2_57 (a + b) = pow2_57 a * pow2_57 b := by
   induction a with
-  | zero => simp
+  | zero => simp [pow2_57]
   | succ a ih =>
-      simp [Nat.succ_add, pow_succ, ih, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      rw [Nat.succ_add]
+      simp [pow2_57, ih, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 theorem phi_exp_hom57 (A B : SpecObj56) :
     phi_exp57 (tensor56 A B) = phi_exp57 A * phi_exp57 B := by
-  simp [phi_exp57, tensor56, pow_add57]
+  simp [phi_exp57, tensor56, pow2_add57]
 theorem phi_mixed_hom57 (A B : SpecObj56) :
     phi_mixed57 (tensor56 A B) = phi_mixed57 A * phi_mixed57 B := by
-  simp [phi_mixed57, tensor56, pow_add57, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  simp [phi_mixed57, tensor56, pow2_add57, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 theorem phi_rank_monotone57 (X Y : SpecObj56) (h : leRestr56 X Y) :
     phi_rank57 X ≤ phi_rank57 Y := h.2
 theorem phi_exp_monotone_cert57 :
@@ -247,7 +253,7 @@ theorem phi_unit_bound57 (A : SpecObj56) :
 def pointFamily57 : List (SpecObj56 → Nat) := [phi_rank57, phi_exp57, phi_mixed57]
 def allPointsStrictBool57 (X Y : SpecObj56) : Bool :=
   pointFamily57.all (fun φ => decide (φ X < φ Y))
-def allPointsStrict57 (X Y : SpecObj56) : Prop :=
+abbrev allPointsStrict57 (X Y : SpecObj56) : Prop :=
   allPointsStrictBool57 X Y = true
 
 /-- **Theorem 57.2 (ALL-POINT spectral comparison).** For every J<=8, w<=3,
@@ -256,7 +262,6 @@ def allPointsStrict57 (X Y : SpecObj56) : Prop :=
     shadow) to the FULL `for every modular spectral point phi` premise of
     ATG Lemma 5.3 / Prop 3.1 (`atg:628-630`, `:359-362`). Finite but
     non-enumerated-in-the-archive: compiled by `decide`, not asserted. -/
-set_option maxRecDepth 100000 in
 theorem all_points_strict_cert57 :
     (List.range 9).all (fun J =>
       (List.range 4).all (fun w =>
@@ -294,7 +299,6 @@ theorem exp_gap_model57 : phi_exp57 (circuit56 (8 - 3) 2) < phi_exp57 (circuit56
 def cat0Predicate57 (a b c m : Nat) : Bool :=
   decide (4 * m * m + c * c ≤ 2 * a * a + 2 * b * b)
 
-set_option maxRecDepth 100000 in
 theorem cat0_midpoint_witness57 :
     (List.range 9).all (fun a =>
       (List.range 9).all (fun b =>
@@ -358,7 +362,6 @@ theorem bridge_tail_is_semantic_edge57 :
 def noProperDivisor57 (n : Nat) : Bool :=
   (List.range n).all (fun d => decide (¬ (2 ≤ d ∧ n % d = 0)))
 
-set_option maxRecDepth 100000 in
 theorem sqrt_cutoff_sufficiency_cert57 :
     (List.range 101).all (fun n =>
       decide (primePred53 n = true ↔ (n > 1 ∧ noProperDivisor57 n = true))) = true := by
@@ -371,7 +374,6 @@ theorem primePred53_two_sided_model57 :
 /-- Together with `conv_eq_repcount53_proved55` (Study 54/55, FULL `∀N`),
     the two-sided predicate identity makes `convSum53 N >= 1` a genuine
     decidable ordered-prime-pair existence statement on the certified range. -/
-set_option maxRecDepth 100000 in
 theorem spectral_survival_cert57 :
     (List.range 101).all (fun N =>
       decide (convSum53 N ≥ 1 ↔
@@ -453,7 +455,11 @@ def M69s_Law : Prop :=
   allPointsStrict57 (circuit56 (8 - 3) 2) (circuit56 8 2) ∧
   forward57.length = 12 ∧ reverse57.length = 12 ∧
   honestyProp56 ∧
-  sqrtCertProp57 ∧ cat0Prop57
+  (List.range 101).all (fun n =>
+    decide (primePred53 n = true ↔ (n > 1 ∧ noProperDivisor57 n = true))) = true ∧
+  (List.range 9).all (fun a => (List.range 9).all (fun b =>
+    (List.range 9).all (fun c => decide (c ≤ a + b →
+      (List.range 9).any (fun m => cat0Predicate57 a b c m) = true)))) = true
 theorem M69s_holds : M69s_Law := by
   unfold M69s_Law
   exact ⟨M68s_holds, all_points_model57, forward57_steps, reverse57_steps,
