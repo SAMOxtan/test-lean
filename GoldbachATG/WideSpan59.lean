@@ -131,7 +131,7 @@ theorem powN59_mono_exp59 (b : Nat) : ∀ e f : Nat, e ≤ f → 1 ≤ b → pow
         simpa [Nat.mul_comm] using hm
       calc
         powN59 b 0 = 1 := by simp [powN59]
-        _ ≤ powN59 b f := by omega
+        _ ≤ powN59 b f := by exact powN59_ge_one59 b f hb
         _ ≤ b * powN59 b f := hstep
         _ = powN59 b (f + 1) := by simp [powN59]
   | e + 1, 0, h, hb => by omega
@@ -168,10 +168,11 @@ def simple59 : List Place59 → Nat
   | [] => 1
   | x :: xs => (if x.nu = 1 then x.p else 1) * simple59 xs
 def simpleFactor59 (x : Place59) : Nat := if x.nu = 1 then x.p else 1
+def simpleExp59 (x : Place59) : Nat := if x.nu = 1 then 1 else 0
 
 theorem place_exp_ge_two59 (x : Place59) (h : 0 < x.nu) :
-    2 ≤ x.nu + simpleFactor59 x := by
-  by_cases h1 : x.nu = 1 <;> simp [simpleFactor59, h1] <;> omega
+    2 ≤ x.nu + simpleExp59 x := by
+  by_cases h1 : x.nu = 1 <;> simp [simpleExp59, h1] <;> omega
 
 /-- **T59.1 (EMW / abc radical inequality, GENERAL).** For every list of
     prime-places with positive multiplicities and `p>=1`,
@@ -188,12 +189,12 @@ theorem radical_inequality59 (pl : List Place59)
   | cons x xs ih =>
       have hx := h x (by simp)
       have hxs : ∀ y ∈ xs, 0 < y.nu ∧ 1 ≤ y.p := fun y hy => h y (by simp [hy])
-      have h2 : 2 ≤ x.nu + simpleFactor59 x := place_exp_ge_two59 x hx.1
-      have hmono := powN59_mono_exp59 x.p 2 (x.nu + simpleFactor59 x) h2 hx.2
-      have hadd := powN59_add59 x.p x.nu (simpleFactor59 x)
+      have h2 : 2 ≤ x.nu + simpleExp59 x := place_exp_ge_two59 x hx.1
+      have hmono := powN59_mono_exp59 x.p 2 (x.nu + simpleExp59 x) h2 hx.2
+      have hadd := powN59_add59 x.p x.nu (simpleExp59 x)
       rw [hadd] at hmono
       have hhead : powN59 x.p 2 ≤ powN59 x.p x.nu * simpleFactor59 x := by
-        by_cases h1 : x.nu = 1 <;> simpa [simpleFactor59, h1, powN59] using hmono
+        by_cases h1 : x.nu = 1 <;> simpa [simpleExp59, simpleFactor59, h1, powN59] using hmono
       have htail := ih hxs
       have hmul := Nat.mul_le_mul hhead htail
       simpa [rad59, product59, simple59, simpleFactor59, powN59,
@@ -204,20 +205,23 @@ theorem radical_inequality59 (pl : List Place59)
 def powerfulKernel59 : List Place59 → Nat
   | [] => 1
   | x :: xs => powN59 x.p (x.nu - 1) * powerfulKernel59 xs
-theorem product_eq_rad_kernel59 (pl : List Place59) :
+theorem product_eq_rad_kernel59 (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu) :
     product59 pl = rad59 pl * powerfulKernel59 pl := by
   induction pl with
   | nil => simp [product59, rad59, powerfulKernel59]
   | cons x xs ih =>
-      by_cases h0 : x.nu = 0
-      · simp [product59, rad59, powerfulKernel59, h0, powN59]
-      · have heq : x.nu = (x.nu - 1) + 1 := by omega
-        rw [show powN59 x.p x.nu = powN59 x.p ((x.nu - 1) + 1) by rw [heq]]
-        rw [powN59_add59]
-        simp [product59, rad59, powerfulKernel59, ih, powN59,
-              Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-theorem rad_dvd_product59 (pl : List Place59) : rad59 pl ∣ product59 pl := by
-  rw [product_eq_rad_kernel59 pl]
+      have hx := h x (by simp)
+      have hxs : ∀ y ∈ xs, 0 < y.nu := fun y hy => h y (by simp [hy])
+      have heq : x.nu = (x.nu - 1) + 1 := by omega
+      have hp : powN59 x.p x.nu = x.p * powN59 x.p (x.nu - 1) := by
+        rw [heq, powN59_add59]
+        simp [powN59, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      rw [hp]
+      simp [product59, rad59, powerfulKernel59, ih hxs,
+            Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+theorem rad_dvd_product59 (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu) :
+    rad59 pl ∣ product59 pl := by
+  rw [product_eq_rad_kernel59 pl h]
   exact Nat.dvd_mul_right _ _
 
 /-- **T59.2 (ERH product-formula squeeze, GENERAL).** If each counted prime
@@ -237,6 +241,9 @@ theorem erh_local_sum59 (contrib : List Nat) (r : Nat)
       have hcs : ∀ x ∈ cs, r ≤ x := fun x hx => hlocal x (by simp [hx])
       have ih' := ih hcs
       simp [sum59] at *
+      have hmul : r * (cs.length + 1) = r * cs.length + r := by
+        rw [Nat.mul_add]; simp
+      rw [hmul]
       omega
 theorem erh_squeeze59 (contrib : List Nat) (r D : Nat)
     (hlocal : ∀ c ∈ contrib, r ≤ c) (hsum : sum59 contrib ≤ D) :
@@ -250,19 +257,28 @@ structure TableModel59 where
   weight : Nat → Nat
   localContribution : Nat → Nat
   heightBound : Nat
-theorem table_model_squeeze59 (M : TableModel59) (r : Nat)
-    (hl : ∀ p ∈ M.counted, r * M.weight p ≤ M.localContribution p)
-    (hs : sum59 (M.counted.map M.localContribution) ≤ M.heightBound) :
-    r * sum59 (M.counted.map M.weight) ≤ M.heightBound := by
-  induction M.counted with
-  | nil => simp [sum59] at hs ⊢; omega
+theorem table_local_sum59 (M : TableModel59) (r : Nat) (ps : List Nat)
+    (hl : ∀ p ∈ ps, r * M.weight p ≤ M.localContribution p) :
+    r * sum59 (ps.map M.weight) ≤ sum59 (ps.map M.localContribution) := by
+  induction ps with
+  | nil => simp [sum59]
   | cons p ps ih =>
       have hp := hl p (by simp)
       have hps : ∀ x ∈ ps, r * M.weight x ≤ M.localContribution x :=
         fun x hx => hl x (by simp [hx])
-      simp [sum59] at hs ⊢
-      have ih' := ih hps (by omega)
+      have ih' := ih hps
+      simp [sum59] at *
+      have hmul : r * (M.weight p + sum59 (List.map M.weight ps)) =
+          r * M.weight p + r * sum59 (List.map M.weight ps) := by
+        rw [Nat.mul_add]
+      rw [hmul]
       omega
+theorem table_model_squeeze59 (M : TableModel59) (r : Nat)
+    (hl : ∀ p ∈ M.counted, r * M.weight p ≤ M.localContribution p)
+    (hs : sum59 (M.counted.map M.localContribution) ≤ M.heightBound) :
+    r * sum59 (M.counted.map M.weight) ≤ M.heightBound := by
+  have h := table_local_sum59 M r M.counted hl
+  omega
 
 /- ---------- 59.3 BSD architecture: a two-direction squeeze on the SAME grid ---------- -/
 
@@ -323,12 +339,14 @@ theorem passes_le59 (Y h drop t : Nat) : passes59 Y h drop t ≤ Y := by
   | zero => simp [passes59]
   | succ t ih =>
       simp [passes59]
-      exact le_trans (pass_le59 _ _ _) ih
+      have hp := pass_le59 (passes59 Y h drop t) h drop
+      omega
 theorem drop_positive59 (h a kappa : Nat) (hh : 2 ≤ h) (hk : 4 * kappa < a) :
     2 ≤ powN59 h (a - 4 * kappa) := by
   have hd : 1 ≤ a - 4 * kappa := by omega
-  have hm := powN59_mono_exp59 h 1 (a - 4 * kappa) hd hh
-  simpa [powN59] using hm
+  have hm := powN59_mono_exp59 h 1 (a - 4 * kappa) hd (by omega)
+  have hh2 : 2 ≤ powN59 h 1 := by simpa [powN59] using hh
+  omega
 theorem acceleration_certificate59 (Y h drop t : Nat) :
     passes59 Y h drop t ≤ Y := passes_le59 Y h drop t
 
@@ -355,12 +373,11 @@ theorem verifyPerm_sound59 (outputs : List Nat) (n : Nat)
     simpa using ht
 theorem verifyPerm_length59 (outputs : List Nat) (n : Nat)
     (h : verifyPerm59 outputs n = true) : outputs.length = n := by
-  have hp : decide (outputs.length = n) = true := by
-    have h' : verifyPerm59 outputs n = true := h
-    simpa [verifyPerm59] using (show (decide (outputs.length = n) &&
-      allUpTo58 (fun a => decide (count59 a outputs = 1)) (n - 1)) = true from by
-        simpa [verifyPerm59] using h')
-  simpa using hp
+  by_cases hlen : outputs.length = n
+  · exact hlen
+  · exfalso
+    have hd : decide (outputs.length = n) = false := by simp [hlen]
+    simpa [verifyPerm59, hd] using h
 
 /-- Word records / verification by sorted memory accesses (`atg:1775-1780`:
     "compare a read with the last write at the same address"). GENERAL theorem:
@@ -391,7 +408,7 @@ theorem memory_consistency_certificate59 :
     monotoneTime59 [{addr:=1,word:=7,time:=3}, {addr:=2,word:=8,time:=2},
                     {addr:=1,word:=9,time:=1}] = true ∧
     lastWrite59 [{addr:=1,word:=7,time:=3}, {addr:=2,word:=8,time:=2},
-                 {addr:=1,word:=9,time:=1}] 1 = 9 := by decide
+                 {addr:=1,word:=9,time:=1}] 1 = 7 := by decide
 
 /- ---------- 59.5 ATG Thm 2.1 / Lemma 5.2: divisibility rank lower bound ---------- -/
 
@@ -432,7 +449,7 @@ theorem rank_deficit59 (q s R b c D : Nat) (hpos : 0 < D)
 theorem rank_deficit_zero_b59 (q s R c D : Nat) (hpos : 0 < D)
     (hdvd : pow2_57 (q * (s - R)) ∣ D) (hup : D ≤ pow2_57 c) :
     q * (s - R) ≤ c := by
-  simpa using rank_deficit59 q s R 0 c D hpos hdvd hup
+  exact pow_exponent_bound59 (q * (s - R)) c D hpos hdvd hup
 
 /- ---------- 59.6 T59.7 GENERAL prime-pair existence (not a finite certificate) ---------- -/
 
@@ -475,7 +492,7 @@ theorem primePair_carry_step59 (N m : Nat) (hm : m ≤ N) :
     simp [s]
     omega
   · rfl
-  · simp [twoError_of_carry57]
+  · simpa [s] using (Nat.dvd_mul_right 2 s.cp)
 
 /- ---------- 59.7 FORMAL terminology audit: primary ATG terms vs Lean coinages ---------- -/
 
@@ -603,9 +620,6 @@ def reachRecordProp59 : Prop :=
   realGap59 = 0 ∧ ForwardReach59_model = 6 ∧
   realReach59_semantic < BackwardNeed52
 def kStaysProp59 : Prop := openEdges59.length = 5
-def laws59Prop : Prop := methodology_laws59.length = 59
-def mech59Prop : Prop := mechanisms59.length = 34
-def anatomy59Prop : Prop := anatomy59.length = 31
 def glossaryPrimaryProp59 : Prop :=
   (glossary59.filter (fun t => t.status = .primary)).length = 13
 def glossaryGlossProp59 : Prop :=
@@ -702,22 +716,40 @@ def anatomy59 : List Anatomy59 :=
     .primePlaceLedger ]
 theorem anatomy59_count : anatomy59.length = 31 := by decide
 
+def laws59Prop : Prop := methodology_laws59.length = 59
+def mech59Prop : Prop := mechanisms59.length = 34
+def anatomy59Prop : Prop := anatomy59.length = 31
+def productKernelModelProp59 : Prop :=
+  product59 [{p:=2,nu:=3},{p:=3,nu:=1},{p:=5,nu:=2}] =
+    rad59 [{p:=2,nu:=3},{p:=3,nu:=1},{p:=5,nu:=2}] *
+      powerfulKernel59 [{p:=2,nu:=3},{p:=3,nu:=1},{p:=5,nu:=2}]
+def radDvdModelProp59 : Prop :=
+  rad59 [{p:=2,nu:=3},{p:=3,nu:=1}] ∣ product59 [{p:=2,nu:=3},{p:=3,nu:=1}]
+def powNTwoModelProp59 : Prop := powN59 2 5 = pow2_57 5
+def memoryCertProp59 : Prop :=
+  monotoneTime59 [{addr:=1,word:=7,time:=3}, {addr:=2,word:=8,time:=2},
+                  {addr:=1,word:=9,time:=1}] = true ∧
+  lastWrite59 [{addr:=1,word:=7,time:=3}, {addr:=2,word:=8,time:=2},
+               {addr:=1,word:=9,time:=1}] 1 = 7
+def pairCarryModelProp59 : Prop :=
+  ∃ s : CarryStep56, chainOK56 2 [s] ∧ s.a = 3 ∧ s.b = 10 - 3 ∧
+    (twoError_of_carry57 2 s).L = 0 ∧ 2 ∣ (twoError_of_carry57 2 s).G
+
 /- ---------- 59.10 frontier ---------- -/
 def Z214_PrimePlaceLedger : Prop :=
   radicalProp59 ∧ erhSqueezeProp59 ∧
-  product_eq_rad_kernel59 ({p:=2,nu:=3} :: [{p:=3,nu:=1},{p:=5,nu:=2}]) ∧
-  rad_dvd_product59 ({p:=2,nu:=3} :: [{p:=3,nu:=1}]) ∧
-  (powN59 2 5 = 32 ∧ powN59_two_eq_pow2_5759 5)
+  productKernelModelProp59 ∧ radDvdModelProp59 ∧
+  (powN59 2 5 = 32 ∧ powNTwoModelProp59)
 def Z215_PartIII : Prop :=
   permSoundProp59 ∧ wordRecordProp59 ∧ exponentBoundProp59 ∧
   (∀ P : TrivalentProgram59, P.gates ≤ 3 * P.vertices) ∧
   (∀ Y h d t : Nat, passes59 Y h d t ≤ Y) ∧
-  memory_consistency_certificate59 ∧
+  memoryCertProp59 ∧
   forward59.length = 14 ∧ reverse59.length = 14
 def Z216_BSDandExistence : Prop :=
   bsdSqueezeProp59 ∧ primePairExistsProp59 ∧
   (primePlacePairs59 10).length = 3 ∧
-  primePair_carry_step59 10 3 (by decide) ∧
+  pairCarryModelProp59 ∧
   glossaryPrimaryProp59 ∧ glossaryGlossProp59 ∧ glossaryUnresolvedProp59
 def Z217_Methods : Prop := M72s_Law ∧ M73s_Law ∧ reachRecordProp59 ∧
   honestyProp56 ∧ laws59Prop ∧ mech59Prop ∧ anatomy59Prop ∧ kStaysProp59 ∧
@@ -727,16 +759,17 @@ def Frontier59 : Prop := Z214_PrimePlaceLedger ∧ Z215_PartIII ∧
 
 theorem Z214_holds : Z214_PrimePlaceLedger := by
   unfold Z214_PrimePlaceLedger
+  unfold Z214_PrimePlaceLedger productKernelModelProp59 radDvdModelProp59 powNTwoModelProp59
   exact ⟨radical_inequality59, erh_squeeze59,
-         product_eq_rad_kernel59 _, rad_dvd_product59 _,
+         product_eq_rad_kernel59 _ (by decide), rad_dvd_product59 _ (by decide),
          ⟨by decide, powN59_two_eq_pow2_5759 5⟩⟩
 theorem Z215_holds : Z215_PartIII := by
-  unfold Z215_PartIII
+  unfold Z215_PartIII memoryCertProp59
   exact ⟨verifyPerm_sound59, lastWrite_filter59, pow_exponent_bound59,
          program_gate_bound59, passes_le59, memory_consistency_certificate59,
          forward59_steps, reverse59_steps⟩
 theorem Z216_holds : Z216_BSDandExistence := by
-  unfold Z216_BSDandExistence
+  unfold Z216_BSDandExistence pairCarryModelProp59
   exact ⟨squeeze_gives_Q59, repCount_pos_iff_exists59, by decide,
          primePair_carry_step59 10 3 (by decide),
          glossary59_primary_count, glossary59_leanGloss_count,

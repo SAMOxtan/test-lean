@@ -126,13 +126,13 @@ theorem round59_powN_mono (b e f : Nat) (h : e ≤ f) (hb : 1 ≤ b) :
     powN59 b e ≤ powN59 b f := powN59_mono_exp59 b e f h hb
 theorem round59_powN_two (e : Nat) : powN59 2 e = pow2_57 e := powN59_two_eq_pow2_5759 e
 theorem round59_place_exp (x : Place59) (h : 0 < x.nu) :
-    2 ≤ x.nu + simpleFactor59 x := place_exp_ge_two59 x h
+    2 ≤ x.nu + simpleExp59 x := place_exp_ge_two59 x h
 theorem round59_radical (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu ∧ 1 ≤ x.p) :
     powN59 (rad59 pl) 2 ≤ product59 pl * simple59 pl := radical_inequality59 pl h
-theorem round59_product_kernel (pl : List Place59) :
-    product59 pl = rad59 pl * powerfulKernel59 pl := product_eq_rad_kernel59 pl
-theorem round59_rad_dvd (pl : List Place59) : rad59 pl ∣ product59 pl :=
-  rad_dvd_product59 pl
+theorem round59_product_kernel (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu) :
+    product59 pl = rad59 pl * powerfulKernel59 pl := product_eq_rad_kernel59 pl h
+theorem round59_rad_dvd (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu) :
+    rad59 pl ∣ product59 pl := rad_dvd_product59 pl h
 theorem round59_erh_local_sum (contrib : List Nat) (r : Nat)
     (h : ∀ c ∈ contrib, r ≤ c) : r * contrib.length ≤ sum59 contrib :=
   erh_local_sum59 contrib r h
