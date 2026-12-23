@@ -279,7 +279,7 @@ theorem forward_no_cycle80 (a b c : Nat) (h1 : a < b) (h2 : b < c) :
     ¬ (c = a) := by omega
 
 def DAGProp80 : Prop := allForward80 dag_edges80 = true
-def dag_acyclic80 : DAGProp80 := by unfold DAGProp80; decide
+theorem dag_acyclic80 : DAGProp80 := by unfold DAGProp80; decide
 
 /- ====================================================================
    80.3 Reachability by a genuine 12-round transitive closure
@@ -336,16 +336,21 @@ theorem flip_resolves_of_only_gap80 : forall (x : Nat) (bs : List (Nat × Bool))
       have ht : forall q, q ∈ t -> q.2 = false -> q.1 = x := by
         intro q hq hqf
         exact h q (by simp [hq]) hqf
-      have iht : allResolved80 (flip80 x t) = true := ih ht
-      have hp_head : (if p.1 == x then true else p.2) = true := by
-        by_cases hb : p.1 = x
-        · simp [hb]
-        · cases hp2 : p.2 with
-          | true => simp [hb, hp2]
+      /- `simp` normalizes the goal to the direct characterization of
+         "only false flags sit at x" over the whole list; prove the two
+         conjuncts explicitly instead of forcing a hand-picked shape. -/
+      simp [allResolved80, flip80]
+      constructor
+      · by_cases hb : p.1 = x
+        · exact Or.inl hb
+        · right
+          cases hp2 : p.2 with
+          | true => rfl
           | false =>
               have hpx : p.1 = x := h p (by simp) hp2
               exact (hb hpx).elim
-      simp [allResolved80, flip80, hp_head, iht]
+      · intro a ha
+        exact ht (a, false) ha rfl
 
 /-- **Compiled closed facts.** Exactly one false flag, it is node 0,
     and flipping node 0 resolves every obligation. -/
