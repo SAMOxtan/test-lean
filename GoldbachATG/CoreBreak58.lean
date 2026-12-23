@@ -212,11 +212,10 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
       have hple : p ≤ n := by omega
       have hsall := (allUpTo58_true58 _ n).1 hsd
       have hpfalse := hsall p hple
-      by_cases hc : 2 ≤ p ∧ p * p ≤ n ∧ n % p = 0
-      · have ht : decide (¬ (2 ≤ p ∧ p * p ≤ n ∧ n % p = 0)) = false := by
-          simp [hc]
-        simp [ht] at hpfalse
-      · exact (hc ⟨hp2, hpsq, hpmod⟩).elim
+      rcases hpfalse with hlt | hlt | hne
+      · omega
+      · omega
+      · exact hne hpmod
     · simp [hP]
   · intro h
     rcases h with ⟨hn, hnp⟩
@@ -230,10 +229,9 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
           omega
         have hnpall := (allUpTo58_true58 _ (n - 1)).1 hnp
         have hpp := hnpall d (by omega)
-        by_cases hc : 2 ≤ d ∧ n % d = 0
-        · have ht : decide (¬ (2 ≤ d ∧ n % d = 0)) = false := by simp [hc]
-          simp [ht] at hpp
-        · exact (hc ⟨hP.1, hP.2.2⟩).elim
+        rcases hpp with hlt | hne
+        · omega
+        · exact hne hP.2.2
       · simp [hP])
     simp [primeSelf58, hd1, hsd]
 
