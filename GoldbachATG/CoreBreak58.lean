@@ -123,15 +123,15 @@ theorem allUpTo58_true58 (p : Nat → Bool) (k : Nat) :
 
 theorem allUpTo58_false58 (p : Nat → Bool) (k : Nat)
     (h : allUpTo58 p k = false) : ∃ d, d ≤ k ∧ p d = false := by
-  classical
-  by_contra hn
-  have hall : allUpTo58 p k = true := (allUpTo58_true58 p k).2 (by
-    intro d hd
-    by_contra hp
-    have hf : p d = false := by
-      cases hpd : p d <;> simp_all
-    exact hn ⟨d, hd, hf⟩)
-  simp [hall] at h
+  by_cases hex : ∃ d, d ≤ k ∧ p d = false
+  · exact hex
+  · exfalso
+    have hall : allUpTo58 p k = true := (allUpTo58_true58 p k).2 (by
+      intro d hd
+      cases hpd : p d with
+      | false => exfalso; exact hex ⟨d, hd, hpd⟩
+      | true => simp [hpd])
+    simp [hall] at h
 
 /-- **T58.0** connection to `List.range`/`List.all`, so the self-recursive
     predicates below are the SAME objects as Study 53/57's real predicates,
@@ -173,65 +173,64 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
   constructor
   · intro h
     have hn : n > 1 := by
-      by_contra hn'
-      have : decide (n > 1) = false := by simp at hn' ⊢; omega
-      simp [primeSelf58, this] at h
+      by_cases hnn : n > 1
+      · exact hnn
+      · exfalso
+        have hd : decide (n > 1) = false := by simp [hnn]
+        have hf : False := by simpa [primeSelf58, hd] using h
+        exact hf.elim
     have hsd : noSmallDiv58 n = true := by
       simpa [primeSelf58, (show decide (n > 1) = true by simp [hn])] using h
     refine ⟨hn, (allUpTo58_true58 _ (n - 1)).2 ?_⟩
     intro d hd
-    by_contra hnot
-    have hbad : 2 ≤ d ∧ n % d = 0 := by
-      by_contra hg
-      have ht : decide (¬ (2 ≤ d ∧ n % d = 0)) = true := by simp [hg]
-      exact hnot ht
-    classical
-    have hdv : d ∣ n := (Nat.dvd_iff_mod_eq_zero).2 hbad.2
-    rcases hdv with ⟨q, hq⟩
-    have hdlt : d < n := by omega
-    have hq2 : 2 ≤ q := by
-      by_contra hqsmall
-      have hqle : q ≤ 1 := by omega
-      have hmul : d * q ≤ d := by
-        simpa using Nat.mul_le_mul_left d hqle
-      omega
-    let p := if d ≤ q then d else q
-    have hp2 : 2 ≤ p := by
-      by_cases hle : d ≤ q <;> simp [p, hle] <;> omega
-    have hpdvd : p ∣ n := by
-      by_cases hle : d ≤ q
-      · simp [p, hle]; exact ⟨q, hq⟩
-      · simp [p, hle]; exact ⟨d, by rw [hq, Nat.mul_comm]⟩
-    have hpmod : n % p = 0 := (Nat.dvd_iff_mod_eq_zero).1 hpdvd
-    have hp_le_d : p ≤ d := by by_cases hle : d ≤ q <;> simp [p, hle] <;> omega
-    have hp_le_q : p ≤ q := by by_cases hle : d ≤ q <;> simp [p, hle] <;> omega
-    have hpsq : p * p ≤ n := by
-      have hm : p * p ≤ d * q := Nat.mul_le_mul hp_le_d hp_le_q
-      omega
-    have hple : p ≤ n := by omega
-    have hsall := (allUpTo58_true58 _ n).1 hsd
-    have hpfalse := hsall p hple
-    have hcontra : ¬ (2 ≤ p ∧ p * p ≤ n ∧ n % p = 0) := by
-      simpa using hpfalse
-    exact hcontra ⟨hp2, hpsq, hpmod⟩
+    by_cases hP : 2 ≤ d ∧ n % d = 0
+    · exfalso
+      have hdv : d ∣ n := (Nat.dvd_iff_mod_eq_zero).2 hP.2
+      rcases hdv with ⟨q, hq⟩
+      have hdlt : d < n := by omega
+      have hq2 : 2 ≤ q := by
+        by_cases hq2c : 2 ≤ q
+        · exact hq2c
+        · exfalso
+          have hqle : q ≤ 1 := by omega
+          have hmul : d * q ≤ d := by
+            simpa using Nat.mul_le_mul_left d hqle
+          omega
+      let p := if d ≤ q then d else q
+      have hp2 : 2 ≤ p := by
+        by_cases hle : d ≤ q <;> simp [p, hle] <;> omega
+      have hpdvd : p ∣ n := by
+        by_cases hle : d ≤ q
+        · simp [p, hle]; exact ⟨q, hq⟩
+        · simp [p, hle]; exact ⟨d, by rw [hq, Nat.mul_comm]⟩
+      have hpmod : n % p = 0 := (Nat.dvd_iff_mod_eq_zero).1 hpdvd
+      have hp_le_d : p ≤ d := by by_cases hle : d ≤ q <;> simp [p, hle] <;> omega
+      have hp_le_q : p ≤ q := by by_cases hle : d ≤ q <;> simp [p, hle] <;> omega
+      have hpsq : p * p ≤ n := by
+        have hm : p * p ≤ d * q := Nat.mul_le_mul hp_le_d hp_le_q
+        omega
+      have hple : p ≤ n := by omega
+      have hsall := (allUpTo58_true58 _ n).1 hsd
+      have hpfalse := hsall p hple
+      have hcontra : ¬ (2 ≤ p ∧ p * p ≤ n ∧ n % p = 0) := by
+        simpa using hpfalse
+      exact hcontra ⟨hp2, hpsq, hpmod⟩
+    · simp [hP]
   · intro h
     rcases h with ⟨hn, hnp⟩
     have hd1 : decide (n > 1) = true := by simp [hn]
     have hsd : noSmallDiv58 n = true := (allUpTo58_true58 _ n).2 (by
       intro d hd
-      by_contra hnot
-      have hbad : 2 ≤ d ∧ d * d ≤ n ∧ n % d = 0 := by
-        by_contra hg
-        have ht : decide (¬ (2 ≤ d ∧ d * d ≤ n ∧ n % d = 0)) = true := by
-          simp [hg]
-        exact hnot ht
-      have hdlt : d < n := by
-        have := sq_gt_self58 d hbad.1
-        omega
-      have hnpall := (allUpTo58_true58 _ (n - 1)).1 hnp
-      have hpp := hnpall d (by omega)
-      have hcontra : ¬ (2 ≤ d ∧ n % d = 0) := by simpa using hpp
-      exact hcontra ⟨hbad.1, hbad.2.2⟩)
+      by_cases hP : 2 ≤ d ∧ d * d ≤ n ∧ n % d = 0
+      · exfalso
+        have hdlt : d < n := by
+          have := sq_gt_self58 d hP.1
+          omega
+        have hnpall := (allUpTo58_true58 _ (n - 1)).1 hnp
+        have hpp := hnpall d (by omega)
+        have hcontra : ¬ (2 ≤ d ∧ n % d = 0) := by simpa using hpp
+        exact hcontra ⟨hP.1, hP.2.2⟩
+      · simp [hP])
     simp [primeSelf58, hd1, hsd]
 
 /-- **T58.1b** the self-recursive predicates coincide with the REAL Study
@@ -242,7 +241,11 @@ theorem primeSelf_eq_primePred58 (n : Nat) : primeSelf58 n = primePred53 n := by
   simp [primeSelf58, noSmallDiv58, primePred53, allUpTo_eq_range_all58]
 theorem noProper_eq_noProperDivisor58 (n : Nat) :
     noProperDiv58 n = noProperDivisor57 n := by
-  simp [noProperDiv58, noProperDivisor57, allUpTo_eq_range_all58]
+  by_cases hn : n = 0
+  · subst n
+    simp [noProperDiv58, noProperDivisor57, allUpTo58]
+  · have heq : n - 1 + 1 = n := by omega
+    simp [noProperDiv58, noProperDivisor57, allUpTo_eq_range_all58, heq]
 
 theorem sqrt_sufficiency_real58 : ∀ n : Nat,
     primePred53 n = true ↔ (n > 1 ∧ noProperDivisor57 n = true) := by
@@ -275,7 +278,9 @@ theorem pow2_strict58 : ∀ a b : Nat, a < b → pow2_57 a < pow2_57 b
       by_cases heq : a = b
       · subst a; exact pow2_succ_gt58 b
       · have hab : a < b := by omega
-        exact lt_trans (pow2_strict58 a b hab) (pow2_succ_gt58 b)
+        have ih := pow2_strict58 a b hab
+        have hs := pow2_succ_gt58 b
+        omega
 
 theorem circuit58_pi58 (J w : Nat) : (circuit58 J w).pi = J * w := rfl
 theorem circuit58_rank58 (J w : Nat) : (circuit58 J w).rank = pow2_57 J := rfl
@@ -297,12 +302,12 @@ theorem all_points_strict_general58 (J w k : Nat)
     (hk : 0 < k) (hkle : k ≤ J) (hw : 0 < w) :
     allPointsStrict57 (circuit58 (J - k) w) (circuit58 J w) := by
   have hJ : J - k < J := Nat.sub_lt (Nat.lt_of_lt_of_le hk hkle) hk
-  have hrank : phi_rank57 (circuit58 (J - k) w) < phi_rank57 (circuit58 J w) :=
-    pow2_strict58 (J - k) J hJ
+  have hrank : pow2_57 (J - k) < pow2_57 J := pow2_strict58 (J - k) J hJ
   have hpi : (J - k) * w < J * w := mul_sub_strict58 J w k hk hkle hw
-  have hexp : phi_exp57 (circuit58 (J - k) w) < phi_exp57 (circuit58 J w) :=
+  have hexp : pow2_57 ((J - k) * w) < pow2_57 (J * w) :=
     pow2_strict58 ((J - k) * w) (J * w) hpi
-  have hmix : phi_mixed57 (circuit58 (J - k) w) < phi_mixed57 (circuit58 J w) := by
+  have hmix : pow2_57 (J - k) * pow2_57 ((J - k) * w) <
+      pow2_57 J * pow2_57 (J * w) := by
     have hpos := pow2_pos58 ((J - k) * w)
     have h1 : pow2_57 (J - k) * pow2_57 ((J - k) * w) <
         pow2_57 J * pow2_57 ((J - k) * w) :=
@@ -311,8 +316,9 @@ theorem all_points_strict_general58 (J w k : Nat)
         pow2_57 J * pow2_57 (J * w) :=
       Nat.mul_le_mul_left _ (Nat.le_of_lt hexp)
     omega
-  simp [allPointsStrict57, allPointsStrictBool57, pointFamily57,
-        phi_rank57, phi_exp57, phi_mixed57, circuit58, hrank, hexp, hmix]
+  unfold allPointsStrict57 allPointsStrictBool57
+  simp [pointFamily57, phi_rank57, phi_exp57, phi_mixed57, circuit58,
+        hrank, hexp, hmix]
 
 theorem all_points_general_model58 :
     allPointsStrict57 (circuit58 (1000 - 37) 7) (circuit58 1000 7) :=
@@ -390,10 +396,11 @@ def spectralInterface_rank58 : SpectralInterface58 :=
       exact pow2_strict58 (J - k) J (Nat.sub_lt (Nat.lt_of_lt_of_le hk hkle) hk) }
 
 theorem spectralInterface_rank_hom58 :
-    spectralInterface_rank58.hom ({pi := 2, rank := 3}) ({pi := 1, rank := 4}) :=
+    phi_rank57 (tensor56 ({pi := 2, rank := 3}) ({pi := 1, rank := 4})) =
+      phi_rank57 ({pi := 2, rank := 3}) * phi_rank57 ({pi := 1, rank := 4}) :=
   spectralInterface_rank58.hom _ _
 theorem spectralInterface_rank_gap58 :
-    spectralInterface_rank58.gap 8 2 3 (by decide) (by decide) (by decide) :=
+    phi_rank57 (circuit58 (8 - 3) 2) < phi_rank57 (circuit58 8 2) :=
   spectralInterface_rank58.gap _ _ _ _ _ _
 
 /-- **T58.4b (Prop 3.1 / Lemma 5.3 literalised).** Given ANY interface
@@ -447,10 +454,7 @@ theorem realHeadOk_monotone58 (N0 M : Nat) (h : N0 ≤ M)
   unfold realHeadOk54 at hM ⊢
   simp at hM ⊢
   intro N hN
-  have hNM : N ∈ List.range (M + 1) := by
-    have := List.mem_range.mp hN
-    exact List.mem_range.mpr (by omega)
-  exact hM N hNM
+  exact hM N (by omega)
 
 theorem realHeadOk50_58 : realHeadOk54 50 = true := effective_real55
 theorem realHeadOk20_58 : realHeadOk54 20 = true := by
@@ -539,9 +543,6 @@ def reachRecordProp58 : Prop :=
   realGap58 = 1 ∧ ForwardReach58_model = 6 ∧
   realReach58_semantic < BackwardNeed52
 def kStaysProp58 : Prop := openEdges58.length = 5
-def laws58Prop : Prop := methodology_laws58.length = 58
-def mech58Prop : Prop := mechanisms58.length = 33
-def anatomy58Prop : Prop := anatomy58.length = 30
 def routeStatusProp58 : Prop :=
   (forward58.filter (fun e => e.status = "corpus")).length = 4 ∧
   (forward58.filter (fun e => e.status != "corpus")).length = 9
@@ -636,19 +637,29 @@ def anatomy58 : List Anatomy58 :=
     .crossDomainRoles, .spectralSemiring, .comparisonGeometry, .interfaceContract ]
 theorem anatomy58_count : anatomy58.length = 30 := by decide
 
+def laws58Prop : Prop := methodology_laws58.length = 58
+def mech58Prop : Prop := mechanisms58.length = 33
+def anatomy58Prop : Prop := anatomy58.length = 30
+def obstructionGeneralProp58 : Prop :=
+  ¬ (∀ φ ∈ pointFamily57, phi_exp57 (circuit58 8 2) ≤ φ (circuit58 (8 - 3) 2))
+def primeGeneralModelProp58 : Prop :=
+  primePred53 97 = true ∧ noProperDivisor57 97 = true ∧
+  primePred53 91 = false ∧ noProperDivisor57 91 = false
+def head50Prop58 : Prop := realHeadOk54 50 = true
+
 /- ---------- 58.9 frontier ---------- -/
 def Z210_GeneralSqrt : Prop :=
   sqrtGeneralProp58 ∧
-  primeSelf_eq_primePred58 97 ∧ noProper_eq_noProperDivisor58 91 ∧
-  primePred_general_model58
+  primeSelf58 97 = primePred53 97 ∧
+  noProperDiv58 91 = noProperDivisor57 91 ∧
+  primeGeneralModelProp58
 def Z211_GeneralAllPoints : Prop :=
   allPointsGeneralProp58 ∧
   allPointsStrict57 (circuit58 (1000 - 37) 7) (circuit58 1000 7) ∧
-  comparison_obstruction_general58 8 2 3 (by decide) (by decide) (by decide)
-    (pow2_strict58 ((8 - 3) * 2) (8 * 2) (by decide))
+  obstructionGeneralProp58
 def Z212_Contracts : Prop :=
   spectralContractProp58 ∧ semanticContractProp58 ∧ bridgeTailProp58 ∧
-  headMonotoneProp58 ∧ realHeadOk50_58 ∧
+  headMonotoneProp58 ∧ head50Prop58 ∧
   sieveBudgetProp58 ∧ forward58.length = 13 ∧ reverse58.length = 13
 def Z213_Methods : Prop := M70s_Law ∧ M71s_Law ∧ reachRecordProp58 ∧
   honestyProp56 ∧ laws58Prop ∧ mech58Prop ∧ anatomy58Prop ∧ kStaysProp58
@@ -660,17 +671,17 @@ theorem Z210_holds : Z210_GeneralSqrt := by
   exact ⟨sqrt_sufficiency_real58, primeSelf_eq_primePred58 97,
          noProper_eq_noProperDivisor58 91, primePred_general_model58⟩
 theorem Z211_holds : Z211_GeneralAllPoints := by
-  unfold Z211_GeneralAllPoints
+  unfold Z211_GeneralAllPoints obstructionGeneralProp58
   exact ⟨all_points_strict_general58, all_points_general_model58,
          comparison_obstruction_general58 8 2 3 (by decide) (by decide) (by decide)
            (pow2_strict58 ((8 - 3) * 2) (8 * 2) (by decide))⟩
 theorem Z212_holds : Z212_Contracts := by
-  unfold Z212_Contracts
+  unfold Z212_Contracts head50Prop58
   exact ⟨prop31_literal58, semantic_interface_gives_bridge58,
          bridge_tail_contract58, realHeadOk_monotone58, realHeadOk50_58,
          sieve_budget_general58, forward58_steps, reverse58_steps⟩
 theorem Z213_holds : Z213_Methods := by
-  unfold Z213_Methods
+  unfold Z213_Methods laws58Prop mech58Prop anatomy58Prop
   exact ⟨M70s_holds, M71s_holds, reach_record58, honesty56,
          methodology_laws58_count, mechanisms58_count, anatomy58_count, k_stays58⟩
 theorem frontier58_compiles : Frontier58 :=
