@@ -350,7 +350,7 @@ def HeightBound82 (n h : Nat) : Prop := n <= 2 ^ h
 theorem bad_prime_le_height82 (n p h : Nat) (hnpos : 0 < n)
     (hn : HeightBound82 n h) (hpn : p ∣ n) : p <= 2 ^ h := by
   unfold HeightBound82 at hn
-  exact le_trans (Nat.le_of_dvd hnpos hpn) hn
+  exact Nat.le_trans (Nat.le_of_dvd hnpos hpn) hn
 
 /-- **REAL theorem.** A finite max of height-bounded quantities is
     height-bounded (X_J = max{|M|,4H^2,(C_K e^{C_1 m})^d,c_J}). -/
@@ -358,7 +358,7 @@ theorem max_preserves_height82 (a b h : Nat)
     (ha : HeightBound82 a h) (hb : HeightBound82 b h) :
     HeightBound82 (max a b) h := by
   unfold HeightBound82 at *
-  exact max_le ha hb
+  exact (Nat.max_le).2 ⟨ha, hb⟩
 
 /-- **REAL theorem (pow_succ + omega).** Doubling increases the height
     by exactly one bit: the Bertrand slot p in [X,2X]. -/
@@ -367,7 +367,7 @@ theorem twice_height82 (X h : Nat) (hX : HeightBound82 X h) :
   unfold HeightBound82 at *
   calc
     2 * X <= 2 * 2 ^ h := Nat.mul_le_mul_left 2 hX
-    _ = 2 ^ (h + 1) := by rw [pow_succ]; omega
+    _ = 2 ^ (h + 1) := by rw [show 2 ^ (h + 1) = 2 ^ h * 2 by rfl]; omega
 
 /-- **REAL theorem (omega).** Dominance: c_J <= X_J <= p_J. -/
 theorem dominance82 (c X p : Nat) (hcX : c <= X) (hXp : X <= p) : c <= p := by
@@ -384,7 +384,7 @@ theorem bertrand_slot_height82 (c X p h : Nat)
   constructor
   · exact dominance82 c X p hcX hXp
   · have h2 := twice_height82 X h hX
-    exact le_trans hpX h2
+    exact Nat.le_trans hpX h2
 
 /-- **REAL list induction.** If p_J >= c_J for every tail index, then
     it holds over any finite list of tail indices. -/
@@ -417,12 +417,12 @@ structure Dominance82 where
   j0 : Nat
   cHeight : Prop
   tail : Prop
-deriving Repr
 
 def effective_c82 (h : Nat) : Nat := 2 ^ h
 
 theorem effective_c_height82 (h : Nat) : HeightBound82 (effective_c82 h) h := by
   unfold HeightBound82 effective_c82
+  exact Nat.le_refl _
 
 theorem study81_refined82 :
     exclusionShape82.singleDenefPasSentence = false /\
@@ -442,7 +442,7 @@ theorem study81_refined82 :
     dominance tail. himpl remains an EXPLICIT field. -/
 structure TwoHalfAssembly82 where
   shape : ExclusionShape82
-  local : LocalHalf82
+  localHalf : LocalHalf82
   arch : ArchHalf82
   glue : GlueHalf82
   dom : Dominance82
