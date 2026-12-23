@@ -2026,4 +2026,37 @@ theorem progress77_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum77 status77
 #eval history77.length
 
+/- ---------- Deep Study 78: extended ledger (116 nodes) ---------- -/
+/-- Node 114 = THE CORPUS EXPONENT DICTIONARY, THE OVERLOADED
+    CONSTANT c, AND AN EXPLICIT EFFECTIVE (B0,C2) RECIPE.
+    Self-correction: ATG:4217-4218 and 4230-4231 DO link r,N
+    to J (r<=s^5=J^{5eps}, N<=J^{n0}), so Study 77's "not
+    linked" was an artifact of reading ATG:4502-4511 alone;
+    lambda=5eps+n0+1 is a corpus constant. Derived safety
+    margin: eta^2=s^-50/N (17.2) times nD>=N/s (17.3) gives
+    s^-51, so (17.6)'s 51 is 50+1 and g=s^-52 is the saving
+    divided by one power of s; c'=52eps is tied to eps.
+    Explicit recipe B0=57eps+n0+2, C2(B)=kB+q0+p0+2 with
+    compiled budgets; no_common_C77 survives. Four distinct
+    constants named c; 2JC and QJC have DIFFERENT readings.
+    himpl STILL NOT proved; U67 OPEN; GAP69 OPEN; k=5. -/
+def claims78 : List Claim := List.range 116
+def status78 : Claim -> Bool := fun c => status77 c || c == 114
+def frontierSize78 (s : Claim -> Bool) : Nat := (claims78.filter (fun c => !(s c))).length
+def provedCount78 (s : Claim -> Bool) : Nat := (claims78.filter (fun c => s c)).length
+def closureNum78 (s : Claim -> Bool) : Nat := 100 * provedCount78 s / claims78.length
+def history78 : List (Nat × Nat) := history77 ++ [(65,73)]
+theorem progress78_frontier : frontierSize78 status78 = 51 := by decide
+theorem progress78_proved : provedCount78 status78 = 65 := by decide
+theorem progress78_closure : closureNum78 status78 = 56 := by decide
+theorem progress78_history : history78.length = 73 := by decide
+theorem progress78_partition : provedCount78 status78 + frontierSize78 status78 = claims78.length := by decide
+theorem progress78_closure_rise : closureNum77 status77 < closureNum78 status78 := by decide
+theorem progress78_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress77_dmin
+#eval frontierSize78 status78
+#eval provedCount78 status78
+#eval closureNum78 status78
+#eval history78.length
+
 end GoldbachATG.Progress
