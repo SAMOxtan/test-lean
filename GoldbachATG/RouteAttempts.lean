@@ -186,8 +186,7 @@ theorem c1_value49 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
 theorem c1_ratio49 (c0 LT : Nat) (h : RealFrontier48 c0 LT) :
     0 < LT / c0 ∧ LT / c0 = c1of49 c0 LT := by
   constructor
-  · unfold c1of49 at *
-    exact Nat.div_pos h.2.2 h.1
+  · exact Nat.div_pos h.2.2 h.1
   · rfl
 
 theorem c1_model49 : c1of49 1 8 = 8 ∧ 0 < 8 / 1 := by decide
