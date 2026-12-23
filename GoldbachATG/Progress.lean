@@ -1711,4 +1711,30 @@ theorem progress66_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum66 status66
 #eval history66.length
 
+/- ---------- Deep Study 67: extended ledger (105 nodes) ---------- -/
+/-- Node 103 = UNIFORMIZING THE PARAMETER SPACE. R67.1 positive
+    fixed-chart impossibility; R67.2 six-source uniformity inventory
+    (M88/M89); R67.3 finite audit A1-A6 + sufficiency skeleton;
+    R67.4 reverse two-horn dichotomy with fixed-prime p-adic
+    precision substitute; GAP67=P1+P2 with F67.1-F67.4.
+    Study #67, history entry #62. k=5. -/
+def claims67 : List Claim := List.range 105
+def status67 : Claim -> Bool := fun c => status66 c || c == 103
+def frontierSize67 (s : Claim -> Bool) : Nat := (claims67.filter (fun c => !(s c))).length
+def provedCount67 (s : Claim -> Bool) : Nat := (claims67.filter (fun c => s c)).length
+def closureNum67 (s : Claim -> Bool) : Nat := 100 * provedCount67 s / claims67.length
+def history67 : List (Nat × Nat) := history66 ++ [(54,62)]
+theorem progress67_frontier : frontierSize67 status67 = 51 := by decide
+theorem progress67_proved : provedCount67 status67 = 54 := by decide
+theorem progress67_closure : closureNum67 status67 = 51 := by decide
+theorem progress67_history : history67.length = 62 := by decide
+theorem progress67_partition : provedCount67 status67 + frontierSize67 status67 = claims67.length := by decide
+theorem progress67_closure_rise : closureNum66 status66 <= closureNum67 status67 := by decide
+theorem progress67_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress66_dmin
+#eval frontierSize67 status67
+#eval provedCount67 status67
+#eval closureNum67 status67
+#eval history67.length
+
 end GoldbachATG.Progress
