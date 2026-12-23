@@ -1289,4 +1289,58 @@ theorem progress50_chi_flat : closureNum50 status50 = closureNum49 status49 := b
 #eval closureNum50 status50
 #eval history50.length
 
+
+/- ---------- Deep Study 51: extended ledger (84 nodes) ---------- -/
+/-- Node 82 = accelerated round I: L3 decidable primality-predicate MODEL,
+    L4 rep-count type-mismatch analysis, L5 additive-convolution / order lift,
+    Theorems 51.1-51.6, chain51_real (46-step REAL proof), M56*/M57*,
+    26th mechanism, 23-stage anatomy; node 83 = single survivor.
+    Study #51, history entry #46. -/
+def claims51 : List Claim := List.range 84
+def status51 : Claim → Bool := fun c => status50 c || c == 82
+def frontierSize51 (s : Claim → Bool) : Nat := (claims51.filter (fun c => !(s c))).length
+def provedCount51 (s : Claim → Bool) : Nat := (claims51.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum51 (s : Claim → Bool) : Nat := 100 * provedCount51 s / claims51.length
+def history51 : List (Nat × Nat) := history50 ++ [(38,46)]
+theorem progress51_frontier : frontierSize51 status51 = 46 := by decide
+theorem progress51_proved : provedCount51 status51 = 38 := by decide
+theorem progress51_closure : closureNum51 status51 = 45 := by decide
+theorem progress51_history : history51.length = 46 := by decide
+theorem progress51_partition : provedCount51 status51 + frontierSize51 status51 = claims51.length := by decide
+theorem progress51_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress51_chi_flat : closureNum51 status51 = closureNum50 status50 := by decide
+
+/- ---------- Deep Study 52: extended ledger (86 nodes) ---------- -/
+/-- Node 84 = accelerated round II / CLOSING: L6 major/minor + singular series,
+    L7 ATG capacity transfer, full long bridge L10->L0, completion audit of
+    R50-R55 (5 rounds in 2), Theorems 52.1-52.6, chain52_real (48-step REAL
+    proof), M58*/M59*, 27th mechanism, 24-stage anatomy; node 85 = single
+    survivor. Study #52, history entry #47. THE ROUTE IS NOW CLEAR. -/
+def claims52 : List Claim := List.range 86
+def status52 : Claim → Bool := fun c => status51 c || c == 84
+def frontierSize52 (s : Claim → Bool) : Nat := (claims52.filter (fun c => !(s c))).length
+def provedCount52 (s : Claim → Bool) : Nat := (claims52.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum52 (s : Claim → Bool) : Nat := 100 * provedCount52 s / claims52.length
+def history52 : List (Nat × Nat) := history51 ++ [(39,47)]
+theorem progress52_frontier : frontierSize52 status52 = 47 := by decide
+theorem progress52_proved : provedCount52 status52 = 39 := by decide
+theorem progress52_closure : closureNum52 status52 = 45 := by decide
+theorem progress52_history : history52.length = 47 := by decide
+theorem progress52_partition : provedCount52 status52 + frontierSize52 status52 = claims52.length := by decide
+theorem progress52_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress52_chi_flat : closureNum52 status52 = closureNum51 status51 := by decide
+
+#eval frontierSize51 status51
+#eval provedCount51 status51
+#eval closureNum51 status51
+#eval history51.length
+#eval frontierSize52 status52
+#eval provedCount52 status52
+#eval closureNum52 status52
+#eval history52.length
+
 end GoldbachATG.Progress

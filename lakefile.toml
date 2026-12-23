@@ -47,6 +47,8 @@ roots = [
   "GoldbachATG.AssumptionCombination",
   "GoldbachATG.RouteAttempts",
   "GoldbachATG.BridgeLayers",
+  "GoldbachATG.PrimalityBridge",
+  "GoldbachATG.ArcCapacity",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -90,4 +92,6 @@ roots = [
   "Rounds.Round48",
   "Rounds.Round49",
   "Rounds.Round50",
+  "Rounds.Round51",
+  "Rounds.Round52",
 ]
