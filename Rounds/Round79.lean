@@ -223,7 +223,7 @@ theorem round79_reading : forward79.length = 14 /\ reverse79.length = 14 :=
   ⟨forward79_steps, reverse79_steps⟩
 /- Theorems 79.1-79.8 -/
 theorem round79_thm1 (u : Nat) (l : List Nat)
-    (h : forall a ∈ l, a <= u) : listMax79 l <= u /\ (forall a ∈ l, a <= listMax79 l) :=
+    (h : forall a, a ∈ l -> a <= u) : listMax79 l <= u /\ (forall a, a ∈ l -> a <= listMax79 l) :=
   theorem79_1 u l h
 theorem round79_thm2 :
     (exists a b : FamilyTag79, a != b /\ boundOfTag79 a = boundOfTag79 b) := theorem79_2

@@ -331,16 +331,16 @@ theorem listMax_mem79 (a : Nat) (l : List Nat) (h : a ∈ l) : a <= listMax79 l 
       simp only [List.mem_cons] at h
       rcases h with rfl | ht
       · exact Nat.le_max_left _ _
-      · exact le_trans (ih ht) (Nat.le_max_right _ _)
+      · exact Nat.le_trans (ih ht) (Nat.le_max_right _ _)
 
 /-- **REAL theorem, by induction on the list (not `decide`).** -/
 theorem listMax_bound79 (u : Nat) (l : List Nat)
-    (h : forall a ∈ l, a <= u) : listMax79 l <= u := by
+    (h : forall a, a ∈ l -> a <= u) : listMax79 l <= u := by
   induction l with
   | nil => simp [listMax79]
   | cons b t ih =>
       have hb : b <= u := h b (by simp)
-      have ht : forall a ∈ t, a <= u := by
+      have ht : forall a, a ∈ t -> a <= u := by
         intro a ha
         exact h a (by simp [ha])
       exact max_le hb (ih ht)
@@ -349,8 +349,8 @@ theorem listMax_bound79 (u : Nat) (l : List Nat)
     certificates in one application" is a FINITE conjunction
     reducible to ONE inequality on the maximum. -/
 theorem finite_conjunction79 (u : Nat) (l : List Nat)
-    (h : forall a ∈ l, a <= u) :
-    listMax79 l <= u /\ (forall a ∈ l, a <= listMax79 l) :=
+    (h : forall a, a ∈ l -> a <= u) :
+    listMax79 l <= u /\ (forall a, a ∈ l -> a <= listMax79 l) :=
   ⟨listMax_bound79 u l h, by intro a ha; exact listMax_mem79 a l ha⟩
 
 theorem finite_conjunction_concrete79 :
@@ -472,7 +472,7 @@ def reachProp79 : Prop :=
 theorem reach_record79 : reachProp79 := by unfold reachProp79; decide
 
 def coreAdvanceProp79 : Prop :=
-  (forall u l, (forall a ∈ l, a <= u) -> listMax79 l <= u) /\
+  (forall u l, (forall a, a ∈ l -> a <= u) -> listMax79 l <= u) /\
   (exists a b : FamilyTag79, a != b /\ boundOfTag79 a = boundOfTag79 b) /\
   (forall eps n0 B, expLoss78 eps n0 + expOLogT79 B = expLoss78 eps n0) /\
   (¬ (exists C, forall B, 1 * B + 1 + 1 + 1 <= C)) /\
@@ -500,7 +500,7 @@ theorem M114_holds : M114_Law := by
   exact ⟨M113_holds, reach_record79, honesty56, u67_open71⟩
 
 theorem theorem79_1 (u : Nat) (l : List Nat)
-    (h : forall a ∈ l, a <= u) : listMax79 l <= u /\ (forall a ∈ l, a <= listMax79 l) :=
+    (h : forall a, a ∈ l -> a <= u) : listMax79 l <= u /\ (forall a, a ∈ l -> a <= listMax79 l) :=
   finite_conjunction79 u l h
 theorem theorem79_2 :
     (exists a b : FamilyTag79, a != b /\ boundOfTag79 a = boundOfTag79 b) :=
@@ -528,7 +528,7 @@ def Z295_Correction : Prop :=
   uniform_bound79.familyMayVary = true /\
   uniform_bound79.subsetMayVary = true
 def Z296_Chain : Prop :=
-  (forall u l, (forall a ∈ l, a <= u) -> listMax79 l <= u) /\
+  (forall u l, (forall a, a ∈ l -> a <= u) -> listMax79 l <= u) /\
   (forall (b : Nat -> Nat) (u : Nat), (forall C, b C <= u) ->
     exists u', forall C, b C <= u') /\
   (¬ (exists C, forall B, 1 * B + 1 + 1 + 1 <= C)) /\
@@ -542,7 +542,7 @@ def Z297_Frontier : Prop := M113_Law /\ M114_Law /\
   forward79.length = 14 /\ reverse79.length = 14 /\ reachProp79 /\
   honestyProp56 /\ revisedVerdicts79.length = 10
 def Frontier79 : Prop := Z294_Ledger /\ Z295_Correction /\ Z296_Chain /\ Z297_Frontier
-theorem Z294_holds : Z294_Ledger := by decide
+theorem Z294_holds : Z294_Ledger := by unfold Z294_Ledger; decide
 theorem Z295_holds : Z295_Correction :=
   ⟨(uniform_bound_not_one_family79).2.1, by decide, by decide⟩
 theorem Z296_holds : Z296_Chain :=
