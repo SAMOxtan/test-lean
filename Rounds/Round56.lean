@@ -98,25 +98,26 @@ theorem round56_k_unchanged : openEdges56.length = openEdges49.length := k_uncha
 
 /- ---------- Theorems 56.1-56.7 ---------- -/
 theorem round56_thm1 : (forall A B : SpecObj56, (tensor56 A B).pi = A.pi + B.pi) ∧
-    tensor56_assoc56 ({pi:=1,rank:=2}) ({pi:=2,rank:=3}) ({pi:=3,rank:=4}) :=
+    specAssocProp56 :=
   ⟨pi_tensor56, tensor56_assoc56 _ _ _⟩
-theorem round56_thm2 : wire_deletion_deficit56 10 1 3 (by decide) ∧
-    spectral_comparison_model56 := ⟨wire_deletion_deficit56 10 1 3 (by decide),
-      spectral_comparison_model56⟩
-theorem round56_thm3 : spectral_comparison_blocks_degeneration56
-    10 1 1 1 0 (by decide) (by decide) (by decide) :=
+theorem round56_thm2 : deletionProp56 ∧
+    ((1 : Nat) * ((10 - 1) * 1) + 0 < 1 * (10 * 1)) := by
+  exact ⟨wire_deletion_deficit56 10 1 3 (by decide), spectral_comparison_model56⟩
+theorem round56_thm3 : spectralBlockProp56 :=
   spectral_comparison_blocks_degeneration56 10 1 1 1 0 (by decide) (by decide) (by decide)
-theorem round56_thm4 : carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
-    (by intro s hs; simp at hs; subst s; simp [chainOK56]) :=
-  carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
-    (by intro s hs; simp at hs; subst s; simp [chainOK56])
-theorem round56_thm5 :
-    (List.range 26).all (fun d => decide (d >= 1 → periodicOn56 primePred53 d 50 = false)) = true :=
-  primePred53_not_periodic56
-theorem round56_thm6 : spectral_survival_iff56 10 ∧ realGoldbach_as_spectral_survival56 :=
+theorem round56_thm4 : carryTelProp56 :=
+  by
+    unfold carryTelProp56
+    exact carry_chain_telescoping56 2 [CarryStep56.mk 3 4 0 1 3]
+      (by intro s hs; simp at hs; subst s; simp)
+theorem round56_thm5 : notPeriodicProp56 :=
+  by
+    unfold notPeriodicProp56
+    exact primePred53_not_periodic56
+theorem round56_thm6 : survivalIffProp56 ∧ realSurvivalProp56 :=
   ⟨spectral_survival_iff56 10, realGoldbach_as_spectral_survival56⟩
 theorem round56_thm7 : forward56.length = 11 ∧ reverse56.length = 11 ∧
-    M66s_Law ∧ M67s_Law ∧ honesty56 :=
+    M66s_Law ∧ M67s_Law ∧ honestyProp56 :=
   ⟨forward56_steps, reverse56_steps, M66s_holds, M67s_holds, honesty56⟩
 
 /- ---------- spectral semiring ---------- -/
@@ -144,8 +145,7 @@ theorem round56_new_route_statuses :
     (forward56.filter (fun e => e.status != "corpus")).length = 8 := by decide
 
 /- ---------- reach / methods ---------- -/
-theorem round56_reach : realReach56_semantic = 2 ∧ realReach56_objects = 5 ∧
-    realGap56 = 3 ∧ ForwardReach56_model = 6 := reach_record56
+theorem round56_reach : reachRecordProp56 := reach_record56
 theorem round56_M66s : M66s_Law := M66s_holds
 theorem round56_M67s : M67s_Law := M67s_holds
 theorem round56_56laws : methodology_laws56.length = 56 := methodology_laws56_count
