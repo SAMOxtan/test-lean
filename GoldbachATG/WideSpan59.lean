@@ -213,12 +213,10 @@ theorem product_eq_rad_kernel59 (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu)
       have hx := h x (by simp)
       have hxs : ∀ y ∈ xs, 0 < y.nu := fun y hy => h y (by simp [hy])
       have heq : x.nu = (x.nu - 1) + 1 := by omega
-      have hp : powN59 x.p x.nu = x.p * powN59 x.p (x.nu - 1) := by
-        rw [heq, powN59_add59]
-        simp [powN59, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-      rw [hp]
-      simp [product59, rad59, powerfulKernel59, ih hxs,
-            Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      have ih' := ih hxs
+      simp [product59, rad59, powerfulKernel59] at ih' ⊢
+      rw [heq, powN59_add59]
+      simp [powN59, ih', Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 theorem rad_dvd_product59 (pl : List Place59) (h : ∀ x ∈ pl, 0 < x.nu) :
     rad59 pl ∣ product59 pl := by
   rw [product_eq_rad_kernel59 pl h]
@@ -492,7 +490,7 @@ theorem primePair_carry_step59 (N m : Nat) (hm : m ≤ N) :
     simp [s]
     omega
   · rfl
-  · simpa [s] using (Nat.dvd_mul_right 2 s.cp)
+  · simp [twoError_of_carry57, s]
 
 /- ---------- 59.7 FORMAL terminology audit: primary ATG terms vs Lean coinages ---------- -/
 
@@ -759,17 +757,17 @@ def Frontier59 : Prop := Z214_PrimePlaceLedger ∧ Z215_PartIII ∧
 
 theorem Z214_holds : Z214_PrimePlaceLedger := by
   unfold Z214_PrimePlaceLedger
-  unfold Z214_PrimePlaceLedger productKernelModelProp59 radDvdModelProp59 powNTwoModelProp59
+  unfold productKernelModelProp59 radDvdModelProp59 powNTwoModelProp59
   exact ⟨radical_inequality59, erh_squeeze59,
          product_eq_rad_kernel59 _ (by decide), rad_dvd_product59 _ (by decide),
          ⟨by decide, powN59_two_eq_pow2_5759 5⟩⟩
 theorem Z215_holds : Z215_PartIII := by
-  unfold Z215_PartIII memoryCertProp59
+  unfold memoryCertProp59
   exact ⟨verifyPerm_sound59, lastWrite_filter59, pow_exponent_bound59,
          program_gate_bound59, passes_le59, memory_consistency_certificate59,
          forward59_steps, reverse59_steps⟩
 theorem Z216_holds : Z216_BSDandExistence := by
-  unfold Z216_BSDandExistence pairCarryModelProp59
+  unfold pairCarryModelProp59
   exact ⟨squeeze_gives_Q59, repCount_pos_iff_exists59, by decide,
          primePair_carry_step59 10 3 (by decide),
          glossary59_primary_count, glossary59_leanGloss_count,
