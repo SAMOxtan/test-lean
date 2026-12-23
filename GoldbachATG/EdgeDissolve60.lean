@@ -284,9 +284,11 @@ theorem headCost_le60 : ∀ (l : List Nat) (B : Nat),
         _ ≤ (B + 1) * (B + 1) * (B + 1) +
               xs.length * ((B + 1) * (B + 1) * (B + 1)) := Nat.add_le_add hc ih'
         _ = (xs.length + 1) * ((B + 1) * (B + 1) * (B + 1)) := by
-          rw [Nat.add_mul]
+          have hadd := Nat.add_mul xs.length 1 ((B + 1) * (B + 1) * (B + 1))
+          rw [hadd]
           simp only [Nat.one_mul]
-          rw [Nat.add_comm]
+          exact Nat.add_comm ((B + 1) * (B + 1) * (B + 1))
+            (xs.length * ((B + 1) * (B + 1) * (B + 1)))
         _ = (x :: xs).length * ((B + 1) * (B + 1) * (B + 1)) := by rfl
 
 theorem headCost_range60 (N0 : Nat) :
