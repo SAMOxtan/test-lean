@@ -139,7 +139,11 @@ theorem round61_sp_iso (φ : SP61) (A B : Tensor61)
 theorem round61_prop31 (A B : Tensor61)
     (h : ∀ φ ∈ spectralFamily61, φ.val A < φ.val B) : A.rank < B.rank :=
   prop31_finite61 A B h
-theorem round61_points_distinct : spectral_points_distinct61 := spectral_points_distinct61
+theorem round61_points_distinct :
+    rankSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 3 ∧
+    sizeSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 7 ∧
+    zeroSP61.val ({sites:=[0,1],rank:=3,size:=7} : Tensor61) = 0 :=
+  spectral_points_distinct61
 
 /- ---------- interpretation lattice ---------- -/
 theorem round61_edge_collapse (f : interp61) :
