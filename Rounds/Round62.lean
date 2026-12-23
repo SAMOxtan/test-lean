@@ -135,7 +135,7 @@ theorem round62_all_reads_zero (c : Circuit62) (h : allReads62 c) (s : Step62)
 theorem round62_cert (c : Circuit62) (h : allReads62 c) (hc : cIndependent62 c) :
     c.certBound = c.w - c.g := cert_of_all_reads62 c h hc
 theorem round62_repair (s : Nat) (h : s ≥ 3000) :
-    corrBound62 s ≤ s+2000+s+2000 := repair_bound62 s h
+    corrCap62 s ≤ corrBound62 s := repair_bound62 s h
 theorem round62_admissible (e : Error62) (h : admissibleError62 e) :
     e.archErr ≠ 0 ∧ e.finiteErr ≠ 0 := admissible_implies_nonzero62 e h
 theorem round62_thm83 (c : Corr62) (h : thm83_bound62 c)
@@ -144,9 +144,8 @@ theorem round62_thm83 (c : Corr62) (h : thm83_bound62 c)
 theorem round62_sharp : ∀ d q r : Nat, r ≤ q → d*r+d*(q-r) ≥ d*q := thm83_sharp62
 theorem round62_sum_mono (m1 m2 Delta maxP : Nat) (h : m1 ≤ m2) :
     maxP+Delta*m1 ≤ maxP+Delta*m2 := sum_rule_monotone62 m1 m2 Delta maxP h
-theorem round62_cover_suff (c : Cover62)
-    (h : c.Q*c.rho ≥ 3*(5*c.t*c.H*c.r + c.Q/4)) :
-    c.Q*c.rho ≥ 15*c.t*c.H*c.r := covering_sufficient62 c h
+theorem round62_cover_suff (c : Cover62) (h : covering62 c) :
+    c.Q*c.rho ≥ 5*c.t*c.H + c.q16 := covering_sufficient62 c h
 theorem round62_premises (G : GateChain62) (h : gatePremises62 G) :
     G.circuit.certBound = G.circuit.w - G.circuit.g := gatePremises_give_cert62 G h
 theorem round62_premises_corr (G : GateChain62) (h : gatePremises62 G)

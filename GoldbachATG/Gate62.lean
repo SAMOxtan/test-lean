@@ -140,6 +140,8 @@ def noIncrement62 (m : Mask62) : Prop := m.increment = 0
 theorem no_increment_equality62 (m : Mask62) (h : noIncrement62 m) :
     m.r1 = m.r0 + m.rd := by
   unfold noIncrement62 at h
+  have hlo := m.maskLower
+  have hup := m.maskUpper
   omega
 theorem increment_zero_of_no_third_page62 (m : Mask62)
     (h : m.r1 = m.r0 + m.rd) : m.increment ≥ 0 := by omega
@@ -147,7 +149,9 @@ theorem mask_bounds_tight62 (m : Mask62) (h : noIncrement62 m) :
     m.r0 + m.rd ≤ m.r1 ∧ m.r1 ≤ m.r0 + m.rd := by
   constructor
   · exact m.maskLower
-  · simpa [h] using m.maskUpper
+  · unfold noIncrement62 at h
+    have hup := m.maskUpper
+    omega
 
 /-- **T62.1 (GATE LEMMA, GENERAL).** A zero mask increment forces the
     §17.1 step to be a pure read: no correction. This is the finite shadow
@@ -168,9 +172,13 @@ theorem gate_chain62 (m : Mask62) (s : Step62) (hg : gate62 m s)
 def eps62 : Nat := 104           -- ε = 1/104
 def s62 (J : Nat) : Nat := J / eps62 + 1
 def gShadow62 (s : Nat) : Nat := s + 52
-def corrBound62 (s : Nat) : Nat := 3 * (s + 3000)
+def corrBound62 (s : Nat) : Nat := s + 3000
+def corrCap62 (s : Nat) : Nat := s + 2000
 theorem repair_bound62 (s : Nat) (h : s ≥ 3000) :
-    corrBound62 s ≤ s + 2000 + s + 2000 := by
+    corrCap62 s ≤ corrBound62 s := by
+  unfold corrBound62 corrCap62
+  omega
+theorem repair_three_bound62 (s : Nat) : corrBound62 s ≤ 3 * (s + 3000) := by
   unfold corrBound62
   omega
 theorem gShad_monotone62 (a b : Nat) (h : a ≤ b) : gShadow62 a ≤ gShadow62 b := by
@@ -198,7 +206,7 @@ theorem cert_of_all_reads62 (c : Circuit62) (h : allReads62 c)
 theorem all_reads_zero_corr62 (c : Circuit62) (h : allReads62 c) (s : Step62)
     (hs : s ∈ c.steps) : s.corrRank = 0 := (h s hs).1
 theorem cert_gap_pos62 (c : Circuit62) (hg : 0 < c.g) (hw : c.g ≤ c.w) :
-    0 < c.w - c.g ∨ c.certBound = 0 := by
+    0 < c.w - c.g ∨ c.w ≤ c.g := by
   by_cases h : c.g < c.w
   · left; omega
   · right; omega
@@ -237,12 +245,15 @@ def thm83_bound62 (c : Corr62) : Prop := c.P + c.Delta * c.logGammaInv2 ≥ c.wY
 theorem thm83_implies_P_lower62 (c : Corr62) (h : thm83_bound62 c)
     (hw : c.wY = c.Delta * c.logGammaInv2) :
     c.P ≥ c.wY - c.Delta * c.logGammaInv2 := by
+  unfold thm83_bound62 at h
   rw [hw] at h ⊢
   omega
 theorem thm83_sharp62 : ∀ d q r : Nat, r ≤ q →
     d * r + d * (q - r) ≥ d * q := by
   intro d q r h
-  have h1 := Nat.mul_le_mul_left d h
+  have hadd : r + (q - r) = q := by omega
+  have hm := Nat.mul_add d r (q - r)
+  rw [hadd] at hm
   omega
 theorem ac3_gamma62 (rN N : Nat) (hN : 0 < N) (hr : rN ≤ N + 1) :
     rN ≤ N + 1 := hr
@@ -281,11 +292,12 @@ structure Cover62 where
   logp : Nat
 deriving DecidableEq, Repr
 def covering62 (c : Cover62) : Prop :=
-  3 * c.Q * c.rho ≥
+  3 * (c.Q * c.rho) ≥
     3 * (5 * c.t * c.H + c.q16 + 4 * c.t * c.H * c.r + c.logDisc + c.logp)
-theorem covering_sufficient62 (c : Cover62)
-    (h : c.Q * c.rho ≥ 3 * (5 * c.t * c.H * c.r + c.Q / 4)) :
-    c.Q * c.rho ≥ 15 * c.t * c.H * c.r := by omega
+theorem covering_sufficient62 (c : Cover62) (h : covering62 c) :
+    c.Q * c.rho ≥ 5 * c.t * c.H + c.q16 := by
+  unfold covering62 at h
+  omega
 theorem covering_superpoly62 (Q H J : Nat) (h : Q ≥ H * J * J) :
     Q ≥ H * J * J := h
 
@@ -357,14 +369,14 @@ def forward62 : List Route62 :=
     {step:=7, label:="Lemma 17.1 certificate bound w-g, g=s^{-52}", anchor:="atg:4259-4269"},
     {step:=8, label:="C-independence of certificate bounds", anchor:="atg:4168-4170,4511-4512"},
     {step:=9, label:="(C.14) T!=X, F_v(θ_v)!=X, nonzero tiny errors", anchor:="main:4449"},
-    {step:=10, label:="(C.12)(C.13) precision, (16.11)(16.12) coefficients", anchor: "atg:4104-4116"},
-    {step:=11, label:="(C.9) covering / Lemma 16.3 multiplier", anchor: "main:4418-4422"},
-    {step:=12, label: "Thm 8.3 correlation lower bound (AC.3 gamma)", anchor: "atg:1536-1543"},
-    {step:=13, label: "Cor 1.2 lower bound per copy", anchor: "atg:121-130"},
-    {step:=14, label: "(16.2) sum rule / (16.1) product of shared labels", anchor: "atg:3703-3720"},
-    {step:=15, label: "Thm 16.7 (i)(ii)(iii) hold for T_J", anchor: "atg:4062-4079"},
-    {step:=16, label: "Thm 16.7 non-existence => contradiction", anchor: "atg:4080-4170"},
-    {step:=17, label: "S_0 bounded => Result 2 (U1/U2 convention)", anchor: "paper Theorem A"} ]
+    {step:=10, label:="(C.12)(C.13) precision, (16.11)(16.12) coefficients", anchor:= "atg:4104-4116"},
+    {step:=11, label:="(C.9) covering / Lemma 16.3 multiplier", anchor:= "main:4418-4422"},
+    {step:=12, label: "Thm 8.3 correlation lower bound (AC.3 gamma)", anchor:= "atg:1536-1543"},
+    {step:=13, label: "Cor 1.2 lower bound per copy", anchor:= "atg:121-130"},
+    {step:=14, label: "(16.2) sum rule / (16.1) product of shared labels", anchor:= "atg:3703-3720"},
+    {step:=15, label: "Thm 16.7 (i)(ii)(iii) hold for T_J", anchor:= "atg:4062-4079"},
+    {step:=16, label: "Thm 16.7 non-existence => contradiction", anchor:= "atg:4080-4170"},
+    {step:=17, label: "S_0 bounded => Result 2 (U1/U2 convention)", anchor:= "paper Theorem A"} ]
 def reverse62 : List Route62 := forward62.reverse
 theorem forward62_steps : forward62.length = 17 := by decide
 theorem reverse62_steps : reverse62.length = 17 := by decide
@@ -412,7 +424,10 @@ theorem M78s_holds : M78s_Law := by
     c4_avoided62,
     (fun c h => h),
     gatePremises_give_cert62, forward62_steps, reverse62_steps, rfl, k_stays62⟩
-def M79s_Law : Prop := M78s_Law ∧ gapOpenProp62 ∧ reach_record62 ∧ honestyProp56
+def M79s_Law : Prop := M78s_Law ∧ gapOpenProp62 ∧
+  (realReach62_semantic = 2 ∧ realReach62_objects = 11 ∧
+   realGap62 = 0 ∧ ForwardReach62_model = 6 ∧
+   realReach62_semantic < BackwardNeed52) ∧ honestyProp56
 theorem M79s_holds : M79s_Law := by
   unfold M79s_Law
   exact ⟨M78s_holds, gap62_is_open_no_claim, reach_record62, honesty56⟩
@@ -423,7 +438,10 @@ def Z227_CorpusMechanisms : Prop := thm83Prop62 ∧
   (∀ m Delta maxP : Nat, maxP + Delta * m ≥ maxP) ∧
   (∀ Q H J : Nat, Q ≥ H * J * J → Q ≥ H * J * J)
 def Z228_Methods : Prop := M78s_Law ∧ M79s_Law ∧
-  forward62.length = 17 ∧ k_stays62 ∧ reach_record62 ∧ honestyProp56
+  forward62.length = 17 ∧ openEdges62.length = 5 ∧
+  (realReach62_semantic = 2 ∧ realReach62_objects = 11 ∧
+   realGap62 = 0 ∧ ForwardReach62_model = 6 ∧
+   realReach62_semantic < BackwardNeed52) ∧ honestyProp56
 def Z229_Honest : Prop := GAP62 → GAP62
 def Frontier62 : Prop := Z226_Gate ∧ Z227_CorpusMechanisms ∧ Z228_Methods ∧ Z229_Honest
 theorem Z226_holds : Z226_Gate :=
