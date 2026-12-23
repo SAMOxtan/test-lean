@@ -121,7 +121,7 @@ def polydiscOK68 (R H J : Nat) : Prop := R >= 2 * H /\ H >= J + 1
 /-- **Theorem 68.1 (Nat shadow).** A FIXED radius R cannot dominate
     2H(J) for unbounded J. d does NOT enter this statement. -/
 theorem fixed_polydisc_impossible68 (R : Nat) :
-    exists B : Nat, forall J : Nat, J >= B -> ~ exists H : Nat, polydiscOK68 R H J := by
+    exists B : Nat, forall J : Nat, J >= B -> ¬ exists H : Nat, polydiscOK68 R H J := by
   refine ⟨R, ?_⟩
   intro J hJ hEx
   rcases hEx with ⟨H, hH⟩
@@ -130,7 +130,7 @@ theorem fixed_polydisc_impossible68 (R : Nat) :
 theorem polydisc_small_witness68 : polydiscOK68 100 20 4 := by
   unfold polydiscOK68
   omega
-theorem polydisc_large_blocked68 : ~ polydiscOK68 100 20 100 := by
+theorem polydisc_large_blocked68 : ¬ polydiscOK68 100 20 100 := by
   unfold polydiscOK68
   omega
 
@@ -147,7 +147,7 @@ def fixedPrimeOK68 (p sqrtp H normB J : Nat) : Prop :=
     condition force the same growth. -/
 theorem fixed_prime_placement_impossible68 (p : Nat) :
     exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J := by
+      ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J := by
   refine ⟨p, ?_⟩
   intro J hJ hEx
   rcases hEx with ⟨H, sqrtp, normB, h⟩
@@ -179,13 +179,20 @@ theorem finite_is_finite68 : finiteObligation68.atFinitePlace = true := by decid
     impossibility + arch obligation unrepaired by precision + finite
     obligation repaired. Hence H2 impossible under clean-room reading;
     every repair varies the parameter space, i.e. IS H1/U67. -/
-theorem h2_collapse68 :
+def h2CollapseProp68 : Prop :=
     (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H : Nat, polydiscOK68 R H J) /\
+      ¬ exists H : Nat, polydiscOK68 R H J) /\
     archObligation68.repairableByPrecision = false /\
     finiteObligation68.repairableByPrecision = true /\
     (forall p : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J) :=
+      ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J)
+theorem h2_collapse68 : h2CollapseProp68 :=
+    (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
+      ¬ exists H : Nat, polydiscOK68 R H J) /\
+    archObligation68.repairableByPrecision = false /\
+    finiteObligation68.repairableByPrecision = true /\
+    (forall p : Nat, exists B : Nat, forall J : Nat, J >= B ->
+      ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J) :=
   ⟨fixed_polydisc_impossible68, by decide, by decide,
     fixed_prime_placement_impossible68⟩
 /-- From Study 67's two-horn dichotomy, H2 false forces H1. -/
@@ -194,7 +201,7 @@ theorem h2_false_implies_h1_68 (t : TwoHorn67) (h : hornPremise67 t)
   rcases two_horn_dichotomy67 t h with h1 | h2
   · exact h1
   · simp [h2false] at h2
-theorem one_program68 : h2_collapse68 -> (openEdges67.length = 5) := by
+theorem one_program68 : h2CollapseProp68 -> (openEdges67.length = 5) := by
   intro _h
   exact k_stays67
 
@@ -217,14 +224,16 @@ def f671OK68 (x : LawExtension68) : Prop :=
 def gaussExtension68 : LawExtension68 :=
   { samePlace := true, prescribedValuation := true,
     extendedFunctional := true, distributionUnchanged := true }
-theorem f671_pass68 : f671OK68 gaussExtension68 := by decide
+theorem f671_pass68 : f671OK68 gaussExtension68 := by
+  unfold f671OK68
+  decide
 def f671Scope68 : Prop := f671OK68 gaussExtension68 ->
   f671OK68 gaussExtension68
 theorem f671_scope68 : f671Scope68 := fun h => h
 /-- F67.2: NO, and no change of d repairs it (Thm 68.1 is d-free). -/
 theorem f672_no_change_of_d68 :
     (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H : Nat, polydiscOK68 R H J) := fixed_polydisc_impossible68
+      ¬ exists H : Nat, polydiscOK68 R H J) := fixed_polydisc_impossible68
 /-- F67.3: PASS conditionally on the audit's A2 bound; the monomial
     basis 1,b,...,b^{deg_b F - 1} (ATG:4113-4116) is uniform since
     deg_b F = 2 is constant (PAPER:354). -/
@@ -239,7 +248,7 @@ theorem f674_no_third_horn68 (t : TwoHorn67) (h : hornPremise67 t) :
   two_horn_dichotomy67 t h
 theorem all_f_checks68 : f671OK68 gaussExtension68 /\
     (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H : Nat, polydiscOK68 R H J) /\
+      ¬ exists H : Nat, polydiscOK68 R H J) /\
     (forall a : Audit67, auditUniform67 a -> a.degBF = 2) /\
     (forall t : TwoHorn67, hornPremise67 t ->
       t.h1UniformThm167 = true \/ t.h2FixedPrimePrecision = true) :=
@@ -361,11 +370,13 @@ def reachProp68 : Prop :=
     realReach68_semantic = 2 /\ realReach68_objects = 15 /\
     realGap68 = 0 /\ ForwardReach68_model = 6 /\
     realReach68_semantic < BackwardNeed52
-theorem reach_record68 : reachProp68 := by decide
+theorem reach_record68 : reachProp68 := by
+  unfold reachProp68
+  decide
 
 def collapseProp68 : Prop :=
   (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-    ~ exists H : Nat, polydiscOK68 R H J) /\
+    ¬ exists H : Nat, polydiscOK68 R H J) /\
   archObligation68.repairableByPrecision = false /\
   finiteObligation68.repairableByPrecision = true
 def fChecksProp68 : Prop := f671OK68 gaussExtension68 /\
@@ -395,7 +406,7 @@ theorem M92_holds : M92_Law := by
 
 def Z250_Collapse : Prop := collapseProp68 /\
   (forall p : Nat, exists B : Nat, forall J : Nat, J >= B ->
-    ~ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J)
+    ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J)
 def Z251_FChecks : Prop := fChecksProp68 /\
   (forall a : Audit67, auditUniform67 a -> a.degBF = 2)
 def Z252_U67Shape : Prop := u67StatementShapeProp68 /\

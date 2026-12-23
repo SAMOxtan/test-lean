@@ -134,19 +134,19 @@ theorem round68_reading : forward68.length = 23 ∧ reverse68.length = 23 :=
 
 /- Theorems 68.1-68.8 -/
 theorem round68_thm1_polydisc (R : Nat) : exists B : Nat,
-    forall J : Nat, J >= B -> ~ exists H : Nat, polydiscOK68 R H J :=
+    forall J : Nat, J >= B -> ¬ exists H : Nat, polydiscOK68 R H J :=
   fixed_polydisc_impossible68 R
 theorem round68_thm1b_fixedprime (p : Nat) : exists B : Nat,
     forall J : Nat, J >= B ->
-      ~ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J :=
+      ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J :=
   fixed_prime_placement_impossible68 p
 theorem round68_thm2_collapse :
     (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H : Nat, polydiscOK68 R H J) /\
+      ¬ exists H : Nat, polydiscOK68 R H J) /\
     archObligation68.repairableByPrecision = false /\
     finiteObligation68.repairableByPrecision = true /\
     (forall p : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J) :=
+      ¬ exists H sqrtp normB : Nat, fixedPrimeOK68 p sqrtp H normB J) :=
   h2_collapse68
 theorem round68_thm2_h1 (t : TwoHorn67) (h : hornPremise67 t)
     (h2false : t.h2FixedPrimePrecision = false) : t.h1UniformThm167 = true :=
@@ -154,7 +154,7 @@ theorem round68_thm2_h1 (t : TwoHorn67) (h : hornPremise67 t)
 theorem round68_thm3_f671 : f671OK68 gaussExtension68 := f671_pass68
 theorem round68_thm3_checks : f671OK68 gaussExtension68 /\
     (forall R : Nat, exists B : Nat, forall J : Nat, J >= B ->
-      ~ exists H : Nat, polydiscOK68 R H J) /\
+      ¬ exists H : Nat, polydiscOK68 R H J) /\
     (forall a : Audit67, auditUniform67 a -> a.degBF = 2) /\
     (forall t : TwoHorn67, hornPremise67 t ->
       t.h1UniformThm167 = true \/ t.h2FixedPrimePrecision = true) :=
