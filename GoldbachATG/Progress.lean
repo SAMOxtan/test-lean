@@ -2470,4 +2470,84 @@ theorem progress85_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum85 status85
 #eval history85.length
 
+/- ---------- Deep Study 86: extended ledger (124 nodes) ---------- -/
+/-- Node 122 = THE PRECISE SHAPE OF J_A(C), A DEPENDENCY-GRAPH
+    NECESSITY THEOREM, AND THE READING-DEPENDENCE OF THE ERROR
+    EXPONENT. Method (SIXTH in six rounds) = dependency-graph /
+    information-flow NECESSITY analysis with an explicit
+    reading-tag audit: 6 targeted web queries (2 calls) + 4
+    FULL-TEXT fetches (4/4 succeeded); NO direct conjecture-
+    related keyword, NO news; fine-read sources fetched IN FULL
+    (dr86/fine_reading.md). All-English dr86/result.md.
+    Study 85's mandate: do NOT repeat constant-shadow derivation
+    or countermodel separation; derive precise J_A(C) shape from
+    ATG:4086-4092/(T8)(iii)/PAPER:430, OR prove that uniform
+    C(B) does not yield effective N0 without poly effectivization.
+    THIS ROUND DOES BOTH AND ADDS A THIRD RESULT.
+    VERBATIM: ATG:4085 "Fix a positive integer B and put
+    t = ceil(J^B), q = floor(P^{1/10}), m = 2q, U = T^{otimes t}";
+    ATG:4090 "The allowed contribution from Sigma dominates
+    5tH+q and the covering thresholds since Q/H is
+    superpolynomial"; ATG:4092 "(16.10) X^{otimes t} =
+    Tr_{K/Q}(xi U) + L, ||L||_F = J^{-omega(1)}";
+    ATG:4074 "For arbitrarily large fixed C and all
+    sufficiently large J depending on C"; ATG:4077
+    "sigma(F_v) can be approximated to Q J^C bits";
+    ATG:4078-4079 "The subset may depend on C, while the
+    polynomials F_v, the gap g and all certificate bounds are
+    independent of C"; PAPER:418 "Error 2^{-Q J_A^C +
+    Q*poly*(1+t)^{O(1)}} -> J_A^{-omega(1)}"; PAPER:430
+    "J_A=m asymp log N -> infinity ... let N0 be its supremum";
+    PAPER:473 "Effectivizing (T9)'s covering ..., Banaszczyk's
+    r/(2 lambda_1(L*)), (T7)'s separations, (16.12)'s sizes
+    and the error exponent, then extracting explicit J_A(C),
+    gives N0"; PAPER:476 "OCR/formula check against original
+    PDFs" = AUDIT.
+    THEOREM 86.A: powJ_add86, powJ_mono_exp86,
+    powJ_two_ge_succ86; polyDeg86/sizeTerm86/errDom86;
+    errDom_shape86 : 2 <= J -> errDom86 J (B+e+2) B e via
+    calc J^e(1+J^B) <= 2J^{e+B} <= J*J^{e+B} =
+    J^{e+B+1} <= J^{B+e+2}; jAShape86 B e := B+e+2.
+    THEOREM 86.B: Read86 = prod | pow; bits86; errDomRead86;
+    bits86_agree_at_C1 (both Q*J), bits86_differ86 (6 vs 8
+    at Q=1,J=2,C=3), not_uniform_prod_reading86,
+    jA_shape_reading_dependent86. ==> shape is
+    READING-DEPENDENT; resolving the OCR superscript is
+    PAPER:476's AUDIT, NOT decided here.
+    THEOREM 86.C (S40 arXiv:2112.3677 FULL FETCH barrier +
+    "not absolutely correct" warning; S42 arXiv:2601.09702
+    "What is needed is a proof that evades all three barriers";
+    S41 Hexagon "explicit lower bounds ... for all q >= Q_0",
+    "epistemic tier", "do not replace formal human peer review";
+    S43 Lean Boolean quantifiers): Node86 (10 nodes), edges86
+    (13 edges = verbatim PAPER:473 order), edgeOk86, wf86,
+    all_pair_spec86, necessityB86 (DERIVED transitive-closure
+    invariant), no_effective_N0_without_poly_eff86,
+    uniformC_and_head_insufficient86 (explicit witness
+    effNoPoly86 by decide). ==> Study 85 branch (b).
+    HONEST: necessity INSIDE the corpus's dependency graph, NOT
+    an unconditional impossibility theorem; monomial Nat
+    shadows; no numerical N0; no decision on the OCR reading.
+    openGates86_conditional = 1 (the conjecture),
+    openGates86 = 3, k = 5. NO pure expansion:
+    forward86.length = forward85.length = 19. -/
+def claims86 : List Claim := List.range 124
+def status86 : Claim -> Bool := fun c => status85 c || c == 122
+def frontierSize86 (s : Claim -> Bool) : Nat := (claims86.filter (fun c => !(s c))).length
+def provedCount86 (s : Claim -> Bool) : Nat := (claims86.filter (fun c => s c)).length
+def closureNum86 (s : Claim -> Bool) : Nat := 100 * provedCount86 s / claims86.length
+def history86 : List (Nat × Nat) := history85 ++ [(73,81)]
+theorem progress86_frontier : frontierSize86 status86 = 51 := by decide
+theorem progress86_proved : provedCount86 status86 = 73 := by decide
+theorem progress86_closure : closureNum86 status86 = 58 := by decide
+theorem progress86_history : history86.length = 81 := by decide
+theorem progress86_partition : provedCount86 status86 + frontierSize86 status86 = claims86.length := by decide
+theorem progress86_closure_flat : closureNum85 status85 = closureNum86 status86 := by decide
+theorem progress86_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress85_dmin
+#eval frontierSize86 status86
+#eval provedCount86 status86
+#eval closureNum86 status86
+#eval history86.length
+
 end GoldbachATG.Progress
