@@ -119,7 +119,9 @@ theorem round62_thm8 : GAP62 → GAP62 := gap62_is_open_no_claim
 theorem round62_M78s : M78s_Law := M78s_holds
 theorem round62_M79s : M79s_Law := M79s_holds
 theorem round62_chain : forward62.length = 17 ∧ reverse62.length = 17 ∧
-    reach_record62 ∧ honestyProp56 :=
+    (realReach62_semantic = 2 ∧ realReach62_objects = 11 ∧
+     realGap62 = 0 ∧ ForwardReach62_model = 6 ∧
+     realReach62_semantic < BackwardNeed52) ∧ honestyProp56 :=
   ⟨forward62_steps, reverse62_steps, reach_record62, honesty56⟩
 
 /- gate / mask -/
