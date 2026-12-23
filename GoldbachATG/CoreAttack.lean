@@ -150,7 +150,7 @@ theorem effective_real54_small : realHeadOk54 10 = true ∧ realHeadOk54 4 = tru
 theorem realHeadOk54_odd_guard : realHeadOk54 3 = true := by decide
 
 /-- Effective combination: head + tail give the real target. -/
-theorem effective_real_of_head_tail54 (N0 : Nat) (hN0 : 2 ≤ N0)
+theorem effective_real_of_head_tail54 (N0 : Nat) (_hN0 : 2 ≤ N0)
     (hHead : realGoldbachHead54 N0) (hTail : realGoldbachTail54 N0) :
     RealGoldbach54 := by
   intro N hEven hN
@@ -211,6 +211,15 @@ theorem honesty54_bridges :
     (∀ b : BridgeLayer, isFirstOrder b = true → isSecondOrder b = false) :=
   ⟨by decide, by decide, by decide, k_stays54, fun b h => order_wall b h⟩
 
+/-- Prop-valued aliases: theorem identifiers cannot be used directly as
+    `And` arguments in a `def ... : Prop` in this Lean version (see Study 50
+    corrective commit); Prop-valued `def`s can. -/
+def convTable53SoundProp54 : Prop :=
+  convTable53.all (fun e => decide (convSum53 e.1 = e.2 ∧ repCount53 e.1 = e.2)) = true
+def kUnchangedProp54 : Prop := openEdges54.length = openEdges49.length
+def headTailIffProp54 : Prop :=
+  RealGoldbach54 ↔ (∀ N0 : Nat, 2 ≤ N0 → realGoldbachHead54 N0 ∧ realGoldbachTail54 N0)
+
 /- ---------- 54.5 Theorems 54.1-54.6 ---------- -/
 
 /-- **Theorem 54.1**: migration from the real target to the two results,
@@ -229,7 +238,7 @@ theorem theorem54_2 :
 /-- **Theorem 54.3**: finite head verified by `decide` (N0=20). -/
 theorem theorem54_3 :
     realHeadOk54 20 = true ∧ realHeadOk54 10 = true ∧
-    realHeadOk54 4 = true ∧ convTable53_sound :=
+    realHeadOk54 4 = true ∧ convTable53SoundProp54 :=
   ⟨effective_real54, effective_real54_small.1, effective_real54_small.2,
    convTable53_sound⟩
 
@@ -350,7 +359,7 @@ theorem chain54_real
       repCount53 e.1 = e.2)) = true ∧ realReach53_semantic = 2 ∧
       realGap53 = 3 ∧ openEdges53.length = 5 := by decide
   have c51 : realHeadOk54 20 = true ∧
-      realGoldbach_head_tail_iff54 := by
+      headTailIffProp54 := by
     constructor
     · exact effective_real54
     · exact realGoldbach_head_tail_iff54
@@ -394,9 +403,9 @@ theorem M62s_holds : M62s_Law := by
 
 def M63s_Law : Prop :=
   M62s_Law ∧
-  k_unchanged54 ∧ realGap54 = 3 ∧ ForwardReach54_model = 6 ∧
+  kUnchangedProp54 ∧ realGap54 = 3 ∧ ForwardReach54_model = 6 ∧
   twoArc54.gehRequired = true ∧ twoArc54.singularSeriesPositive = true ∧
-  convTable53_sound ∧
+  convTable53SoundProp54 ∧
   (∀ b : BridgeLayer, isFirstOrder b = true → isSecondOrder b = false)
 theorem M63s_holds : M63s_Law := by
   constructor
@@ -413,7 +422,7 @@ theorem M63s_holds : M63s_Law := by
   · decide
   constructor
   · exact convTable53_sound
-  · fun b h => order_wall b h
+  · exact (fun b h => order_wall b h)
 
 inductive Law54 where
   | m1 | m2 | m3 | m4 | m5 | m6 | m7 | m8 | m9 | m10 | m11 | m12 | m13
@@ -480,13 +489,13 @@ theorem anatomy54_count : anatomy54.length = 26 := by decide
 
 /- ---------- 54.8 frontier ---------- -/
 def Z194_CoreEdge : Prop :=
-  openEdges54.length = 5 ∧ k_unchanged54 ∧
+  openEdges54.length = 5 ∧ kUnchangedProp54 ∧
   l4Status51 = .unverified ∧ l5Status51 = .inference ∧
   coreOpenEdges49.length = 3 ∧
   (∀ b : BridgeLayer, isFirstOrder b = true → isSecondOrder b = false)
 def Z195_RealGoldbach : Prop :=
   realHeadOk54 20 = true ∧ realHeadOk54 10 = true ∧
-  convTable53_sound ∧ realReach54 = 2 ∧ realReach54_objects = 3
+  convTable53SoundProp54 ∧ realReach54 = 2 ∧ realReach54_objects = 3
 def Z196_TwoArc : Prop :=
   twoArc54.majorEstablished = true ∧ twoArc54.minorOpen = true ∧
   twoArc54.gehRequired = true ∧ twoArc54.singularSeriesPositive = true ∧
@@ -505,7 +514,9 @@ theorem Z194_holds : Z194_CoreEdge :=
    fun b h => order_wall b h⟩
 theorem Z195_holds : Z195_RealGoldbach :=
   ⟨effective_real54, effective_real54_small.1, convTable53_sound, rfl, rfl⟩
-theorem Z196_holds : Z196_TwoArc := by decide
+theorem Z196_holds : Z196_TwoArc := by
+  unfold Z196_TwoArc
+  decide
 theorem honest_verdict54_holds : honest_verdict54 := honesty54_verdict_is_table
 theorem Z197_holds : Z197_Methods :=
   ⟨M62s_holds, M63s_holds, methodology_laws54_count,
