@@ -855,7 +855,7 @@ theorem channel_exclusion_witness64 : channel_exclusion64
    64.4 TWO-ROLE DECOMPOSITION OF G1 (R64.4)
    ==================================================================== -/
 
-/-- Role A (nontriviality carrier): `q(t) := χ₁(t)²−χ₁(t) ∈ J_N\{0\}`
+/-- Role A (nontriviality carrier): `q(t) := χ₁(t)²-χ₁(t) ∈ J_N\{0\}`
     (`MAIN:4372-4374`), nonzero because `ev_θ` is injective on the
     coordinate ring (`MAIN:4378`, `ATG:4021`), and `q(t)|_{A_N}=0`
     (`MAIN:4377`). It is N-INDEPENDENT as a ring element and vanishes
@@ -897,7 +897,7 @@ theorem qTheta_nonzero_of_injective64 (r : TwoRoles64)
    ==================================================================== -/
 
 /-- `G1'` (R64.4): with `F_v^{(J)} = X⊗1 + β_J q(t) G_v`, injectivity
-    gives `‖F_v(θ_v)−X‖_v = |β_J q(t)(θ_v)|_v ‖G_v(θ_v)‖_v ≠ 0`.
+    gives `‖F_v(θ_v)-X‖_v = |β_J q(t)(θ_v)|_v ‖G_v(θ_v)‖_v ≠ 0`.
     `(C.14)`/`ATG:4071` require this `<= 2^{-Q}`; Lemma 16.3's
     allowance at Σ is `|ξ|_v <= 2^{Q/3}` (`ATG:4089`), covering
     surplus `Q/H` superpolynomial (`ATG:4090`, `MAIN:4450`).
@@ -965,16 +965,16 @@ structure LinePin65 where
 deriving DecidableEq, Repr
 def linePin65a : LinePin65 := { old := 340, current := 324, shift := 16 }
 def linePin65b : LinePin65 := { old := 342, current := 326, shift := 16 }
-theorem line_shift65 : linePin65a.old − linePin65a.current = linePin65a.shift ∧
-    linePin65b.old − linePin65b.current = linePin65b.shift := by decide
+theorem line_shift65 : linePin65a.old - linePin65a.current = linePin65a.shift ∧
+    linePin65b.old - linePin65b.current = linePin65b.shift := by decide
 
 /- ====================================================================
    65.2 R65.1 p-ADIC INTEGRALITY AND THE NONEMPTY WINDOW
    ==================================================================== -/
 /-- Nat shadow of (65.1)-(65.3), all logarithms base two (`ATG:3683`):
-      Q     = required bit precision of `‖T−F_v(θ_v)‖_v ≤ 2^{-Q}` (`ATG:4071`)
-      nu    = −log₂ |q(t)(θ_v)|_v ≥ 0, finite (Nat is finite)
-      beta  = −log₂ |β_J|_v (positive = p-adically small)
+      Q     = required bit precision of `‖T-F_v(θ_v)‖_v ≤ 2^{-Q}` (`ATG:4071`)
+      nu    = -log₂ |q(t)(θ_v)|_v ≥ 0, finite (Nat is finite)
+      beta  = -log₂ |β_J|_v (positive = p-adically small)
       qUnit = `p∤M` witness, chi_1 in Z[1/M][t] (`PAPER:313,326`)
       inj   = ev_θ injective (`ATG:4021`), q(t)(θ_v)≠0 (`MAIN:4378`)
     `|q(t)(θ_v)|_v ≤ 1` becomes `nu ≥ 0`; `>0` becomes `inj=true`. -/
@@ -988,20 +988,20 @@ structure PadicFit65 where
 deriving DecidableEq, Repr
 def padic_integral65 (p : PadicFit65) : Prop :=
   p.qUnit = true ∧ p.nu ≥ 0
-def padic_nu_nonneg65 (p : PadicFit65) : p.nu ≥ 0 := Nat.zero_le _
-def padic_nu_finite65 (p : PadicFit65) : ∃ b : Nat, p.nu ≤ b := ⟨p.nu, le_rfl⟩
+theorem padic_nu_nonneg65 (p : PadicFit65) : p.nu ≥ 0 := Nat.zero_le _
+theorem padic_nu_finite65 (p : PadicFit65) : ∃ b : Nat, p.nu ≤ b := ⟨p.nu, by omega⟩
 theorem pNotDivM_gives_integral65 (p : PadicFit65) (h : p.qUnit = true) :
     padic_integral65 p := ⟨h, Nat.zero_le _⟩
 theorem injectivity_gives_nonzero65 (p : PadicFit65) (h : p.inj = true)
     (hc : p.qThetaNonzero = true) : p.qThetaNonzero = true := hc
 
 /-- **(65.2) the window is NONEMPTY with lower bound 2^{-Q}.**
-    In bit language: choose `beta = max(Q−nu, 1)`; then `beta>0` and
-    `beta + nu ≥ Q−1` (the −1 is the harmless base-two rounding of
-    `2^{−Q}/|q(t)(θ_v)|_v ≥ 2^{−Q}`). -/
-def windowBeta65 (p : PadicFit65) : Nat := max (p.Q − p.nu) 1
+    In bit language: choose `beta = max(Q-nu, 1)`; then `beta>0` and
+    `beta + nu ≥ Q-1` (the -1 is the harmless base-two rounding of
+    `2^{-Q}/|q(t)(θ_v)|_v ≥ 2^{-Q}`). -/
+def windowBeta65 (p : PadicFit65) : Nat := max (p.Q - p.nu) 1
 def window_condition65 (p : PadicFit65) : Prop :=
-  windowBeta65 p > 0 ∧ windowBeta65 p + p.nu ≥ p.Q − 1 ∧
+  windowBeta65 p > 0 ∧ windowBeta65 p + p.nu ≥ p.Q - 1 ∧
   p.qUnit = true ∧ p.inj = true
 theorem window_nonempty65 (p : PadicFit65) (hq : p.qUnit = true)
     (hi : p.inj = true) : window_condition65 p := by
@@ -1012,7 +1012,7 @@ theorem window_nonempty65 (p : PadicFit65) (hq : p.qUnit = true)
   · unfold windowBeta65; omega
   exact ⟨hq, hi⟩
 theorem window_lower_bound65 (p : PadicFit65) (h : window_condition65 p) :
-    windowBeta65 p > 0 ∧ windowBeta65 p + p.nu ≥ p.Q − 1 := ⟨h.1, h.2.1⟩
+    windowBeta65 p > 0 ∧ windowBeta65 p + p.nu ≥ p.Q - 1 := ⟨h.1, h.2.1⟩
 /-- Explicit witness, `by decide`. -/
 def padicWitness65 : PadicFit65 :=
   { Q := 100, nu := 7, beta := 0, qUnit := true, inj := true, qThetaNonzero := true }
@@ -1099,7 +1099,7 @@ structure PowerFit65 where
   beta : Nat
   t : Nat
 deriving DecidableEq, Repr
-def padicBound65 (p : PowerFit65) : Prop := p.beta + p.nu ≥ p.Q − 1
+def padicBound65 (p : PowerFit65) : Prop := p.beta + p.nu ≥ p.Q - 1
 theorem ultrametric_no_t65 (p : PowerFit65) (t1 t2 : Nat)
     (h : padicBound65 p) : padicBound65 { Q := p.Q, nu := p.nu, beta := p.beta, t := t1 } ∧
     padicBound65 { Q := p.Q, nu := p.nu, beta := p.beta, t := t2 } := by
@@ -1130,10 +1130,10 @@ theorem budget_witness65 : budget_absorbs_t65
    ==================================================================== -/
 /-- `ATG:3844-3846`: d_v = [K_v:Q_{v0}]/r, weight of a set = sum of
     d_v. Product formula: Σ_w d_w log₂|β_J|_w = 0. With
-    S := −log₂|β_J|_v ≥ Q−ν, we get Σ_{w≠v} d_w log₂|β_J|_w = d_v·S.
+    S := -log₂|β_J|_v ≥ Q-ν, we get Σ_{w≠v} d_w log₂|β_J|_w = d_v·S.
     Lemma 16.3 (`ATG:3864-3871`) and (C.9) (`MAIN:4420`) allow
     archimedean log⁺|u_µ|_w ≤ (16.12) (`ATG:4124-4125`).
-    Nat shadow: `dV*S ≤ (rTot−dV)*rInfty` is the sufficiency
+    Nat shadow: `dV*S ≤ (rTot-dV)*rInfty` is the sufficiency
     inequality; it holds with a large margin. -/
 structure ProductFit65 where
   dV : Nat
@@ -1144,7 +1144,7 @@ structure ProductFit65 where
   coveringOK : Bool
 deriving DecidableEq, Repr
 def product_formula_balance65 (p : ProductFit65) : Prop :=
-  p.dV * p.S ≤ (p.rTot − p.dV) * p.rInfty
+  p.dV * p.S ≤ (p.rTot - p.dV) * p.rInfty
 def budget_sufficient65 (p : ProductFit65) : Prop :=
   product_formula_balance65 p ∧ p.coveringOK = true ∧ p.dV ≤ p.rho
 theorem no_product_formula_obstruction65 (p : ProductFit65)
@@ -1153,9 +1153,9 @@ theorem no_product_formula_obstruction65 (p : ProductFit65)
   unfold budget_sufficient65
   exact ⟨h, hc, hr⟩
 theorem balance_general65 (p : ProductFit65) (h : product_formula_balance65 p) :
-    p.dV * p.S ≤ (p.rTot − p.dV) * p.rInfty := h
+    p.dV * p.S ≤ (p.rTot - p.dV) * p.rInfty := h
 /-- Explicit Nat witness of the margin: LHS=2*100=200,
-    RHS=(10−2)*50=400. -/
+    RHS=(10-2)*50=400. -/
 def productWitness65 : ProductFit65 :=
   { dV := 2, rTot := 10, S := 100, rInfty := 50, rho := 3, coveringOK := true }
 theorem product_witness65 : budget_sufficient65 productWitness65 := by
@@ -1170,7 +1170,7 @@ theorem product_witness65 : budget_sufficient65 productWitness65 := by
     the remaining gap is the perturbed (16.11) coefficient system:
       G1''-d  c_μ^{(J)} from (16.11), a_v within (16.12)
       G2''    M_v = Σ u_μ c_μ^{(J)}, G ∈ mZ (ATG:4127-4138)
-      G3''    (iii) half-measure w−g certificate, C/B-independent
+      G3''    (iii) half-measure w-g certificate, C/B-independent
               (ATG:4074-4079, 4167-4170, 4511-4512)
       G4''    no [ERH Lemma 3.3] prime excess.
     If GAP65 holds, (MAIN') is complete and Thm 16.7 gives Result 2
@@ -1236,8 +1236,8 @@ theorem reach_record65 :
     realReach65_semantic < BackwardNeed52 := by decide
 
 def lineShiftProp65 : Prop :=
-  linePin65a.old − linePin65a.current = linePin65a.shift ∧
-  linePin65b.old − linePin65b.current = linePin65b.shift
+  linePin65a.old - linePin65a.current = linePin65a.shift ∧
+  linePin65b.old - linePin65b.current = linePin65b.shift
 def windowProp65 : Prop := ∃ p : PadicFit65, window_condition65 p
 def cosetProp65 : Prop := ∃ c : CosetOwner65, coset_owner_is_uMu65 c ∧ beta_is_fv_coefficient65 c
 def ultrametricProp65 : Prop := ∀ (p : PowerFit65) (t : Nat),
@@ -1269,7 +1269,7 @@ def Z239_SecondCorrection : Prop := cosetProp65 ∧
   (∀ f : FreeParams65, free_parameters65 f → f.betaCoset = false)
 def Z240_NonObstructions : Prop := ultrametricProp65 ∧ budgetProp65 ∧
   (∀ p : ProductFit65, product_formula_balance65 p →
-    p.dV * p.S ≤ (p.rTot − p.dV) * p.rInfty)
+    p.dV * p.S ≤ (p.rTot - p.dV) * p.rInfty)
 def Z241_Honest : Prop := GAP65 → GAP65
 def Frontier65 : Prop := Z238_LineShiftWindow ∧ Z239_SecondCorrection ∧ Z240_NonObstructions ∧ Z241_Honest
 theorem Z238_holds : Z238_LineShiftWindow := ⟨line_shift65, ⟨padicWitness65, padic_witness65⟩⟩

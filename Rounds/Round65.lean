@@ -121,8 +121,8 @@ theorem round65_reading : forward65.length = 20 ∧ reverse65.length = 20 :=
 
 /- Theorems 65.0-65.8 -/
 theorem round65_thm0_lineshift :
-    linePin65a.old − linePin65a.current = linePin65a.shift ∧
-    linePin65b.old − linePin65b.current = linePin65b.shift := line_shift65
+    linePin65a.old - linePin65a.current = linePin65a.shift ∧
+    linePin65b.old - linePin65b.current = linePin65b.shift := line_shift65
 theorem round65_thm1_window (p : PadicFit65) (hq : p.qUnit = true)
     (hi : p.inj = true) : window_condition65 p := window_nonempty65 p hq hi
 theorem round65_thm1_witness : window_condition65 padicWitness65 := padic_witness65
