@@ -225,7 +225,7 @@ theorem round86_no_expansion : forward86.length = forward85.length := no_expansi
 /- Theorems 86.1-86.8 -/
 theorem round86_thm1 (J B e : Nat) (hJ : 2 <= J) :
     errDom86 J (jAShape86 B e) B e := theorem86_1 J B e hJ
-theorem round86_thm2 : jA_shape_reading_dependent86 := theorem86_2
+theorem round86_thm2 : ReadingAudit86 := theorem86_2
 theorem round86_thm3 (eff : Node86 -> Bool) (hwf : wf86 eff = true)
     (hn0 : eff .n0 = true) : eff .polyEff = true := theorem86_3 eff hwf hn0
 theorem round86_thm4 (h : G3Shape84) :

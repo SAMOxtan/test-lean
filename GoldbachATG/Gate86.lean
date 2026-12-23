@@ -584,7 +584,12 @@ theorem M128_holds : M128_Law := by
 
 theorem theorem86_1 (J B e : Nat) (hJ : 2 <= J) :
     errDom86 J (jAShape86 B e) B e := jA_shape_works86 J B e hJ
-theorem theorem86_2 : jA_shape_reading_dependent86 := jA_shape_reading_dependent86
+def ReadingAudit86 : Prop :=
+  (forall J B e : Nat, 2 <= J ->
+    errDomRead86 Read86.pow J (jAShape86 B e) B e) /\
+  (forall C : Nat, ¬ (forall B : Nat, errDomRead86 Read86.prod 2 C B 0)) /\
+  (exists Q J C : Nat, bits86 Read86.prod Q J C ≠ bits86 Read86.pow Q J C)
+theorem theorem86_2 : ReadingAudit86 := jA_shape_reading_dependent86
 theorem theorem86_3 (eff : Node86 -> Bool) (hwf : wf86 eff = true)
     (hn0 : eff .n0 = true) : eff .polyEff = true := necessityB86 eff hwf hn0
 theorem theorem86_4 (h : G3Shape84) :
