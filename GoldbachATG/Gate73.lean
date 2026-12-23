@@ -189,8 +189,7 @@ def certificateOfGeometricFamily73 (_g : GeometricFamily73) : UniformityCertific
     sizeBudgetUniform := true, coveringUniform := true }
 theorem certificate_complete_of_geometric73 (g : GeometricFamily73) :
     certificateComplete72 (certificateOfGeometricFamily73 g) := by
-  unfold certificateComplete72
-  decide
+  simp [certificateComplete72, certificateOfGeometricFamily73]
 theorem geometric_family_fills73 (g : GeometricFamily73) : UniformA1A6_72 :=
   ⟨certificateOfGeometricFamily73 g, certificate_complete_of_geometric73 g⟩
 theorem geometric_family_gives_u67_73 (g : GeometricFamily73)
@@ -213,7 +212,7 @@ theorem max73_ge_left73 (a b : Nat) : a <= max73 a b := by
   by_cases h : a <= b <;> simp [h] <;> omega
 theorem max73_ge_right73 (a b : Nat) : b <= max73 a b := by
   unfold max73
-  by_cases h : a <= b <;> simp [h]
+  by_cases h : a <= b <;> simp [h] <;> omega
 
 /-- The maximum of a finite list, computed by structural recursion. -/
 def listMax73 : List Nat -> Nat
@@ -261,6 +260,7 @@ def remezBound73 (d lam : Nat) : Nat := d * (lam + 2) + 1
 theorem remezBound_mono_degree73 (d lam : Nat) :
     remezBound73 d lam <= remezBound73 (d + 1) lam := by
   unfold remezBound73
+  rw [Nat.add_mul, Nat.one_mul]
   omega
 /-- Affine normalization of the polydisc preserves relative measure:
     finite certificate of the scaling law (lam*R)/R = lam. -/
@@ -303,7 +303,7 @@ theorem reach_record73 : reachProp73 := by unfold reachProp73; decide
 def coreAdvanceProp73 : Prop :=
   methodInputs73.length = 8 /\
   (exists c : UniformityCertificate72, certificateComplete72 c) /\
-  (exists C, forall j : Nat, j <= C) -> False /\
+  ((exists C, forall j : Nat, j <= C) -> False) /\
   ¬ certificateComplete72 defaultCertificate72 /\
   stepLedger71.length = 3000
 theorem core_advance73 : coreAdvanceProp73 := by
