@@ -1373,4 +1373,35 @@ theorem progress53_chi_flat : closureNum53 status53 = closureNum52 status52 := b
 #eval closureNum53 status53
 #eval history53.length
 
+
+/- ---------- Deep Study 54: extended ledger (90 nodes) ---------- -/
+/-- Node 88 = CORE ATTACK / real-Goldbach migration: `RealGoldbach54`,
+    `result2_of_realGoldbach54` (genuine core-Lean conditional from the real
+    Pi_1 target to Result2 AND Result1 via the explicit `Bridge47` parameter,
+    NO new axiom), head/tail iff, finite `realHeadOk54 20 = true`, `twoArc54`
+    two-arc model (major ESTABLISHED / minor OPEN / GEH required), Theorems
+    54.1-54.6, `chain54_real` (52-step REAL proof), M62*/M63*, 29th
+    mechanism, 26-stage anatomy; node 89 = single survivor.
+    Study #54, history entry #49. Core edge RELOCATED, NOT discharged; k=5. -/
+def claims54 : List Claim := List.range 90
+def status54 : Claim → Bool := fun c => status53 c || c == 88
+def frontierSize54 (s : Claim → Bool) : Nat := (claims54.filter (fun c => !(s c))).length
+def provedCount54 (s : Claim → Bool) : Nat := (claims54.filter (fun c => s c)).length
+/-- LEDGER CLOSURE, NOT a probability of truth. -/
+def closureNum54 (s : Claim → Bool) : Nat := 100 * provedCount54 s / claims54.length
+def history54 : List (Nat × Nat) := history53 ++ [(41,49)]
+theorem progress54_frontier : frontierSize54 status54 = 49 := by decide
+theorem progress54_proved : provedCount54 status54 = 41 := by decide
+theorem progress54_closure : closureNum54 status54 = 45 := by decide
+theorem progress54_history : history54.length = 49 := by decide
+theorem progress54_partition : provedCount54 status54 + frontierSize54 status54 = claims54.length := by decide
+theorem progress54_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progressT_dmin
+theorem progress54_chi_flat : closureNum54 status54 = closureNum53 status53 := by decide
+
+#eval frontierSize54 status54
+#eval provedCount54 status54
+#eval closureNum54 status54
+#eval history54.length
+
 end GoldbachATG.Progress
