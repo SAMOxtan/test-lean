@@ -1934,4 +1934,36 @@ theorem progress74_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
 #eval closureNum74 status74
 #eval history74.length
 
+/- ---------- Deep Study 75: extended ledger (113 nodes) ---------- -/
+/-- Node 111 = CLOSE-READING THE PAPERS, NOT THEIR TITLES.
+    12 full-text fetches of the papers/notes/docs surfaced
+    in Study 73; SourceAudit75 (15 entries) records exact
+    hypotheses, conclusions, constants, limitations and
+    transfer verdicts; RefinedLicense75 records the exact
+    extra hypotheses; license_downgrade75 tightens Study 73:
+    2 exact / 4 analogy / 2 blocked / 2 unverified certificate
+    fields. THE BORROWED LEMMA: Witt-vector Lemma 2.3 already
+    contains the unique-pair multiplicativity argument, so
+    sac698_via_witt75 reuses gauss_add_under_mul74 rather than
+    inventing a new mechanism. U67 still OPEN; GAP69 still OPEN;
+    k=5. -/
+def claims75 : List Claim := List.range 113
+def status75 : Claim -> Bool := fun c => status74 c || c == 111
+def frontierSize75 (s : Claim -> Bool) : Nat := (claims75.filter (fun c => !(s c))).length
+def provedCount75 (s : Claim -> Bool) : Nat := (claims75.filter (fun c => s c)).length
+def closureNum75 (s : Claim -> Bool) : Nat := 100 * provedCount75 s / claims75.length
+def history75 : List (Nat × Nat) := history74 ++ [(62,70)]
+theorem progress75_frontier : frontierSize75 status75 = 51 := by decide
+theorem progress75_proved : provedCount75 status75 = 62 := by decide
+theorem progress75_closure : closureNum75 status75 = 54 := by decide
+theorem progress75_history : history75.length = 70 := by decide
+theorem progress75_partition : provedCount75 status75 + frontierSize75 status75 = claims75.length := by decide
+theorem progress75_closure_flat : closureNum74 status74 = closureNum75 status75 := by decide
+theorem progress75_dmin : dMinSHA = 2 ∧ dMinATG = 3 ∧ dMinLEO = 3 ∧
+    dMinRank = 1 ∧ dMinLEO_T = 2 := progress74_dmin
+#eval frontierSize75 status75
+#eval provedCount75 status75
+#eval closureNum75 status75
+#eval history75.length
+
 end GoldbachATG.Progress
