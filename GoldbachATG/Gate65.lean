@@ -1044,10 +1044,11 @@ def beta_is_fv_coefficient65 (c : CosetOwner65) : Prop :=
 theorem correction65 (c : CosetOwner65) (h : coset_owner_is_uMu65 c)
     (hb : c.betaOwner = Owner65.fv) : beta_is_fv_coefficient65 c := by
   unfold beta_is_fv_coefficient65
+  unfold coset_owner_is_uMu65 at h
   constructor
   · exact hb
-  · unfold coset_owner_is_uMu65 at h
-    omega
+  · rw [h.1]
+    decide
 theorem coset_witness65 : coset_owner_is_uMu65
     { cosetOwner := Owner65.uMu, centreFromXiMu := true,
       idealIsAv := true, betaOwner := Owner65.fv } := by
@@ -1243,19 +1244,27 @@ def cosetProp65 : Prop := ∃ c : CosetOwner65, coset_owner_is_uMu65 c ∧ beta_
 def ultrametricProp65 : Prop := ∀ (p : PowerFit65) (t : Nat),
   padicBound65 p → padicBound65 { Q := p.Q, nu := p.nu, beta := p.beta, t := t }
 def budgetProp65 : Prop := ∃ p : ProductFit65, budget_sufficient65 p
+/-- Explicit named witness for the coset-owner proposition. -/
+def cosetWitness65 : CosetOwner65 :=
+  { cosetOwner := Owner65.uMu, centreFromXiMu := true,
+    idealIsAv := true, betaOwner := Owner65.fv }
+theorem cosetPropWitness65 : cosetProp65 := by
+  unfold cosetProp65
+  refine ⟨cosetWitness65, coset_witness65, ?_⟩
+  unfold beta_is_fv_coefficient65
+  decide
+theorem windowPropWitness65 : windowProp65 := ⟨padicWitness65, padic_witness65⟩
+theorem budgetPropWitness65 : budgetProp65 := ⟨productWitness65, product_witness65⟩
+
 def M84_Law : Prop :=
   M83_Law ∧ lineShiftProp65 ∧ windowProp65 ∧ cosetProp65 ∧
   ultrametricProp65 ∧ budgetProp65 ∧ forward65.length = 20 ∧ reverse65.length = 20 ∧
   realReach65_objects = 12 ∧ openEdges65.length = 5
 theorem M84_holds : M84_Law := by
   unfold M84_Law
-  refine ⟨M83_holds, line_shift65, ?_, ?_, padicBound_ignores_t65, ?_,
+  exact ⟨M83_holds, line_shift65, windowPropWitness65, cosetPropWitness65,
+    padicBound_ignores_t65, budgetPropWitness65,
     forward65_steps, reverse65_steps, rfl, k_stays65⟩
-  · exact ⟨padicWitness65, padic_witness65⟩
-  · refine ⟨{ cosetOwner := Owner65.uMu, centreFromXiMu := true,
-      idealIsAv := true, betaOwner := Owner65.fv }, coset_witness65, ?_⟩
-    unfold beta_is_fv_coefficient65; decide
-  · exact ⟨productWitness65, product_witness65⟩
 def M85_Law : Prop := M84_Law ∧ gapOpenProp65 ∧
   (realReach65_semantic = 2 ∧ realReach65_objects = 12 ∧
    realGap65 = 0 ∧ ForwardReach65_model = 6 ∧
