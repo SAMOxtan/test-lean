@@ -1,0 +1,742 @@
+toolchain: leanprover/lean4:v4.37.1
+commit: d294a04
+action: leanprover/lean-action@v1 (lake build)
+--- compiler output ---
+ℹ [19/205] Replayed GoldbachATG.Progress
+info: GoldbachATG/Progress.lean:74:0: 9
+info: GoldbachATG/Progress.lean:75:0: 3
+info: GoldbachATG/Progress.lean:76:0: 25
+info: GoldbachATG/Progress.lean:77:0: 11
+info: GoldbachATG/Progress.lean:78:0: 2
+info: GoldbachATG/Progress.lean:109:0: 12
+info: GoldbachATG/Progress.lean:110:0: 4
+info: GoldbachATG/Progress.lean:111:0: 25
+info: GoldbachATG/Progress.lean:112:0: 12
+info: GoldbachATG/Progress.lean:145:0: 13
+info: GoldbachATG/Progress.lean:146:0: 5
+info: GoldbachATG/Progress.lean:147:0: 27
+info: GoldbachATG/Progress.lean:148:0: 13
+info: GoldbachATG/Progress.lean:179:0: 14
+info: GoldbachATG/Progress.lean:180:0: 6
+info: GoldbachATG/Progress.lean:181:0: 30
+info: GoldbachATG/Progress.lean:182:0: 14
+info: GoldbachATG/Progress.lean:212:0: 15
+info: GoldbachATG/Progress.lean:213:0: 7
+info: GoldbachATG/Progress.lean:214:0: 31
+info: GoldbachATG/Progress.lean:215:0: 15
+info: GoldbachATG/Progress.lean:246:0: 16
+info: GoldbachATG/Progress.lean:247:0: 8
+info: GoldbachATG/Progress.lean:248:0: 33
+info: GoldbachATG/Progress.lean:249:0: 16
+info: GoldbachATG/Progress.lean:279:0: 17
+info: GoldbachATG/Progress.lean:280:0: 9
+info: GoldbachATG/Progress.lean:281:0: 34
+info: GoldbachATG/Progress.lean:282:0: 17
+info: GoldbachATG/Progress.lean:312:0: 18
+info: GoldbachATG/Progress.lean:313:0: 10
+info: GoldbachATG/Progress.lean:314:0: 35
+info: GoldbachATG/Progress.lean:315:0: 18
+info: GoldbachATG/Progress.lean:346:0: 19
+info: GoldbachATG/Progress.lean:347:0: 11
+info: GoldbachATG/Progress.lean:348:0: 36
+info: GoldbachATG/Progress.lean:349:0: 19
+info: GoldbachATG/Progress.lean:380:0: 20
+info: GoldbachATG/Progress.lean:381:0: 12
+info: GoldbachATG/Progress.lean:382:0: 37
+info: GoldbachATG/Progress.lean:383:0: 20
+info: GoldbachATG/Progress.lean:414:0: 21
+info: GoldbachATG/Progress.lean:415:0: 13
+info: GoldbachATG/Progress.lean:416:0: 38
+info: GoldbachATG/Progress.lean:417:0: 21
+info: GoldbachATG/Progress.lean:449:0: 22
+info: GoldbachATG/Progress.lean:450:0: 14
+info: GoldbachATG/Progress.lean:451:0: 38
+info: GoldbachATG/Progress.lean:452:0: 22
+info: GoldbachATG/Progress.lean:484:0: 23
+info: GoldbachATG/Progress.lean:485:0: 15
+info: GoldbachATG/Progress.lean:486:0: 39
+info: GoldbachATG/Progress.lean:487:0: 23
+info: GoldbachATG/Progress.lean:519:0: 24
+info: GoldbachATG/Progress.lean:520:0: 16
+info: GoldbachATG/Progress.lean:521:0: 40
+info: GoldbachATG/Progress.lean:522:0: 24
+info: GoldbachATG/Progress.lean:554:0: 25
+info: GoldbachATG/Progress.lean:555:0: 17
+info: GoldbachATG/Progress.lean:556:0: 40
+info: GoldbachATG/Progress.lean:557:0: 25
+info: GoldbachATG/Progress.lean:589:0: 26
+info: GoldbachATG/Progress.lean:590:0: 18
+info: GoldbachATG/Progress.lean:591:0: 40
+info: GoldbachATG/Progress.lean:592:0: 26
+info: GoldbachATG/Progress.lean:624:0: 27
+info: GoldbachATG/Progress.lean:625:0: 19
+info: GoldbachATG/Progress.lean:626:0: 41
+info: GoldbachATG/Progress.lean:627:0: 27
+info: GoldbachATG/Progress.lean:660:0: 28
+info: GoldbachATG/Progress.lean:661:0: 20
+info: GoldbachATG/Progress.lean:662:0: 41
+info: GoldbachATG/Progress.lean:663:0: 28
+info: GoldbachATG/Progress.lean:697:0: 29
+info: GoldbachATG/Progress.lean:698:0: 21
+info: GoldbachATG/Progress.lean:699:0: 42
+info: GoldbachATG/Progress.lean:700:0: 29
+info: GoldbachATG/Progress.lean:734:0: 30
+info: GoldbachATG/Progress.lean:735:0: 22
+info: GoldbachATG/Progress.lean:736:0: 42
+info: GoldbachATG/Progress.lean:737:0: 30
+info: GoldbachATG/Progress.lean:771:0: 31
+info: GoldbachATG/Progress.lean:772:0: 23
+info: GoldbachATG/Progress.lean:773:0: 42
+info: GoldbachATG/Progress.lean:774:0: 31
+info: GoldbachATG/Progress.lean:809:0: 32
+info: GoldbachATG/Progress.lean:810:0: 24
+info: GoldbachATG/Progress.lean:811:0: 42
+info: GoldbachATG/Progress.lean:812:0: 32
+info: GoldbachATG/Progress.lean:848:0: 33
+info: GoldbachATG/Progress.lean:849:0: 25
+info: GoldbachATG/Progress.lean:850:0: 43
+info: GoldbachATG/Progress.lean:851:0: 33
+info: GoldbachATG/Progress.lean:887:0: 34
+info: GoldbachATG/Progress.lean:888:0: 26
+info: GoldbachATG/Progress.lean:889:0: 43
+info: GoldbachATG/Progress.lean:890:0: 34
+info: GoldbachATG/Progress.lean:926:0: 35
+info: GoldbachATG/Progress.lean:927:0: 27
+info: GoldbachATG/Progress.lean:928:0: 43
+info: GoldbachATG/Progress.lean:929:0: 35
+info: GoldbachATG/Progress.lean:965:0: 36
+info: GoldbachATG/Progress.lean:966:0: 28
+info: GoldbachATG/Progress.lean:967:0: 43
+info: GoldbachATG/Progress.lean:968:0: 36
+info: GoldbachATG/Progress.lean:1004:0: 37
+info: GoldbachATG/Progress.lean:1005:0: 29
+info: GoldbachATG/Progress.lean:1006:0: 43
+info: GoldbachATG/Progress.lean:1007:0: 37
+info: GoldbachATG/Progress.lean:1039:0: 38
+info: GoldbachATG/Progress.lean:1040:0: 30
+info: GoldbachATG/Progress.lean:1041:0: 44
+info: GoldbachATG/Progress.lean:1042:0: 38
+info: GoldbachATG/Progress.lean:1073:0: 39
+info: GoldbachATG/Progress.lean:1074:0: 31
+info: GoldbachATG/Progress.lean:1075:0: 44
+info: GoldbachATG/Progress.lean:1076:0: 39
+info: GoldbachATG/Progress.lean:1108:0: 40
+info: GoldbachATG/Progress.lean:1109:0: 32
+info: GoldbachATG/Progress.lean:1110:0: 44
+info: GoldbachATG/Progress.lean:1111:0: 40
+info: GoldbachATG/Progress.lean:1144:0: 41
+info: GoldbachATG/Progress.lean:1145:0: 33
+info: GoldbachATG/Progress.lean:1146:0: 44
+info: GoldbachATG/Progress.lean:1147:0: 41
+info: GoldbachATG/Progress.lean:1179:0: 42
+info: GoldbachATG/Progress.lean:1180:0: 34
+info: GoldbachATG/Progress.lean:1181:0: 44
+info: GoldbachATG/Progress.lean:1182:0: 42
+info: GoldbachATG/Progress.lean:1215:0: 43
+info: GoldbachATG/Progress.lean:1216:0: 35
+info: GoldbachATG/Progress.lean:1217:0: 44
+info: GoldbachATG/Progress.lean:1218:0: 43
+info: GoldbachATG/Progress.lean:1251:0: 44
+info: GoldbachATG/Progress.lean:1252:0: 36
+info: GoldbachATG/Progress.lean:1253:0: 45
+info: GoldbachATG/Progress.lean:1254:0: 44
+info: GoldbachATG/Progress.lean:1287:0: 45
+info: GoldbachATG/Progress.lean:1288:0: 37
+info: GoldbachATG/Progress.lean:1289:0: 45
+info: GoldbachATG/Progress.lean:1290:0: 45
+info: GoldbachATG/Progress.lean:1337:0: 46
+info: GoldbachATG/Progress.lean:1338:0: 38
+info: GoldbachATG/Progress.lean:1339:0: 45
+info: GoldbachATG/Progress.lean:1340:0: 46
+info: GoldbachATG/Progress.lean:1341:0: 47
+info: GoldbachATG/Progress.lean:1342:0: 39
+info: GoldbachATG/Progress.lean:1343:0: 45
+info: GoldbachATG/Progress.lean:1344:0: 47
+info: GoldbachATG/Progress.lean:1371:0: 48
+info: GoldbachATG/Progress.lean:1372:0: 40
+info: GoldbachATG/Progress.lean:1373:0: 45
+info: GoldbachATG/Progress.lean:1374:0: 48
+info: GoldbachATG/Progress.lean:1402:0: 49
+info: GoldbachATG/Progress.lean:1403:0: 41
+info: GoldbachATG/Progress.lean:1404:0: 45
+info: GoldbachATG/Progress.lean:1405:0: 49
+info: GoldbachATG/Progress.lean:1433:0: 50
+info: GoldbachATG/Progress.lean:1434:0: 42
+info: GoldbachATG/Progress.lean:1435:0: 45
+info: GoldbachATG/Progress.lean:1436:0: 50
+info: GoldbachATG/Progress.lean:1457:0: 51
+info: GoldbachATG/Progress.lean:1458:0: 43
+info: GoldbachATG/Progress.lean:1459:0: 45
+info: GoldbachATG/Progress.lean:1460:0: 51
+info: GoldbachATG/Progress.lean:1482:0: 51
+info: GoldbachATG/Progress.lean:1483:0: 44
+info: GoldbachATG/Progress.lean:1484:0: 46
+info: GoldbachATG/Progress.lean:1485:0: 52
+info: GoldbachATG/Progress.lean:1506:0: 51
+info: GoldbachATG/Progress.lean:1507:0: 45
+info: GoldbachATG/Progress.lean:1508:0: 46
+info: GoldbachATG/Progress.lean:1509:0: 53
+⚠ [47/205] Replayed GoldbachATG.MotherInequality
+warning: GoldbachATG/MotherInequality.lean:113:48: Variable name `hGypos` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hGypos
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [55/205] Replayed GoldbachATG.OmegaIncrement
+warning: GoldbachATG/OmegaIncrement.lean:106:5: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/OmegaIncrement.lean:155:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/OmegaIncrement.lean:203:5: Variable name `hn` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hn
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [59/205] Replayed GoldbachATG.BetaBudget
+warning: GoldbachATG/BetaBudget.lean:66:38: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/BetaBudget.lean:171:51: Variable name `hc` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hc
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [65/205] Replayed GoldbachATG.ValuationLadder
+warning: GoldbachATG/ValuationLadder.lean:122:5: Variable name `hq` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hq
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:165:5: Variable name `hl` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hl
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:165:37: Variable name `hlog` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hlog
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:171:5: Variable name `hS` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hS
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ValuationLadder.lean:172:32: Variable name `hnu` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hnu
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [71/205] Replayed GoldbachATG.FourAdjectives
+warning: GoldbachATG/FourAdjectives.lean:168:5: Variable name `hP0` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hP0
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/FourAdjectives.lean:231:5: Variable name `hFA` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hFA
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [79/205] Replayed GoldbachATG.ArithmeticSaving
+warning: GoldbachATG/ArithmeticSaving.lean:208:5: Variable name `hB` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hB
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:225:29: Variable name `H` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _H
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:225:31: Variable name `eta` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _eta
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:264:5: Variable name `h16` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h16
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ArithmeticSaving.lean:311:5: Variable name `hBad` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hBad
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [81/205] Replayed GoldbachATG.ClosingConditional
+warning: GoldbachATG/ClosingConditional.lean:152:36: Variable name `bound` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bound
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:152:42: Variable name `steps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _steps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:284:6: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:285:9: Variable name `bound` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bound
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:285:15: Variable name `steps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _steps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:288:29: Variable name `hTail` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hTail
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:289:6: Variable name `hv` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hv
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:381:6: Variable name `h` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _h
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:382:9: Variable name `bound` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _bound
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/ClosingConditional.lean:382:15: Variable name `steps` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _steps
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [85/205] Replayed GoldbachATG.AssumptionCombination
+warning: GoldbachATG/AssumptionCombination.lean:286:27: Variable name `c` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _c
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [101/205] Replayed GoldbachATG.NewMath
+warning: GoldbachATG/NewMath.lean:196:23: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/NewMath.lean:196:36: Variable name `hkle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/NewMath.lean:317:72: This simp argument is unused:
+  h1
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/NewMath.lean:317:76: This simp argument is unused:
+  h2
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [h1]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/NewMath.lean:580:5: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/NewMath.lean:580:11: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/NewMath.lean:580:13: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/NewMath.lean:580:15: Variable name `C` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _C
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [103/205] Replayed GoldbachATG.DeepProof57
+warning: GoldbachATG/DeepProof57.lean:176:5: Variable name `hok` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hok
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:229:25: This simp argument is unused:
+  Nat.mul_assoc
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [pow2_57, ih, Nat.mul_comm, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/DeepProof57.lean:241:58: This simp argument is unused:
+  Nat.mul_comm
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [phi_mixed57, tensor56, pow2_add57, Nat.mul_assoc, Nat.mul_left_comm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/DeepProof57.lean:277:48: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:277:61: Variable name `hkle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:278:5: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:638:5: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:638:7: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:638:13: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:638:15: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/DeepProof57.lean:638:17: Variable name `C` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _C
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+⚠ [139/205] Replayed Rounds.Round27
+warning: Rounds/Round27.lean:79:9: Variable name `m` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _m
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+✖ [201/205] Building GoldbachATG.CoreBreak58 (1.5s)
+trace: .> LEAN_PATH=/home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean /home/runner/.elan/toolchains/leanprover--lean4---v4.37.1/bin/lean /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/GoldbachATG/CoreBreak58.lean -o /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/CoreBreak58.olean -i /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/lib/lean/GoldbachATG/CoreBreak58.ilean -c /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/CoreBreak58.c --setup /home/runner/work/goldbach-atg-lean/goldbach-atg-lean/.lake/build/ir/GoldbachATG/CoreBreak58.setup.json --json
+error: GoldbachATG/CoreBreak58.lean:127:3: unknown tactic
+error: GoldbachATG/CoreBreak58.lean:125:62: unsolved goals
+p : Nat → Bool
+k : Nat
+h : allUpTo58 p k = false
+⊢ ∃ d, d ≤ k ∧ p d = false
+error: GoldbachATG/CoreBreak58.lean:176:7: unknown tactic
+error: GoldbachATG/CoreBreak58.lean:175:23: unsolved goals
+n : Nat
+h : primeSelf58 n = true
+⊢ n > 1
+error: GoldbachATG/CoreBreak58.lean:174:2: unsolved goals
+case mp
+n : Nat
+h : primeSelf58 n = true
+hn : n > 1
+⊢ n > 1 ∧ noProperDiv58 n = true
+error: GoldbachATG/CoreBreak58.lean:171:63: unsolved goals
+case mpr
+n : Nat
+⊢ n > 1 ∧ noProperDiv58 n = true → primeSelf58 n = true
+error: GoldbachATG/CoreBreak58.lean:244:45: unsolved goals
+n : Nat
+⊢ ((List.range (n - 1 + 1)).all fun d => !decide (2 ≤ d) || !decide (n % d = 0)) =
+    (List.range n).all fun d => !decide (2 ≤ d) || !decide (n % d = 0)
+error: GoldbachATG/CoreBreak58.lean:278:14: Unknown identifier `lt_trans`
+error: GoldbachATG/CoreBreak58.lean:313:4: omega could not prove the goal:
+a possible counterexample may satisfy the constraints
+  p ≥ 0
+  o ≥ 0
+  o - p ≥ 0
+  n ≥ 0
+  m ≥ 0
+  l ≥ 0
+  l - m ≥ 1
+  l - n ≤ 0
+  j ≥ 1
+  i ≥ 0
+  h ≥ 0
+  h - i ≥ 1
+  g ≥ 0
+  f ≥ 0
+  f - g ≥ 1
+  e ≥ 0
+  d ≥ 0
+  d - e ≥ 1
+  c ≥ 0
+  b ≥ 1
+  a ≥ 0
+  a - c ≥ 1
+where
+ a := ↑J
+ b := ↑w
+ c := ↑(J - k)
+ d := ↑(phi_rank57 (circuit58 J w))
+ e := ↑(phi_rank57 (circuit58 (J - k) w))
+ f := ↑J * ↑w
+ g := ↑(J - k) * ↑w
+ h := ↑(phi_exp57 (circuit58 J w))
+ i := ↑(phi_exp57 (circuit58 (J - k) w))
+ j := ↑(pow2_57 ((J - k) * w))
+ l := ↑(pow2_57 J) * ↑(pow2_57 ((J - k) * w))
+ m := ↑(pow2_57 (J - k)) * ↑(pow2_57 ((J - k) * w))
+ n := ↑(pow2_57 J) * ↑(pow2_57 (J * w))
+ o := ↑(phi_mixed57 (circuit58 (J - k) w))
+ p := ↑(phi_mixed57 (circuit58 J w))
+error: GoldbachATG/CoreBreak58.lean:298:63: unsolved goals
+J w k : Nat
+hk : 0 < k
+hkle : k ≤ J
+hw : 0 < w
+hJ : J - k < J
+hrank : phi_rank57 (circuit58 (J - k) w) < phi_rank57 (circuit58 J w)
+hpi : (J - k) * w < J * w
+hexp : phi_exp57 (circuit58 (J - k) w) < phi_exp57 (circuit58 J w)
+hmix : phi_mixed57 (circuit58 (J - k) w) < phi_mixed57 (circuit58 J w)
+⊢ decide (pow2_57 (J - k) < pow2_57 J) = true ∧
+    decide (pow2_57 ((J - k) * w) < pow2_57 (J * w)) = true ∧
+      decide (pow2_57 (J - k) * pow2_57 ((J - k) * w) < pow2_57 J * pow2_57 (J * w)) = true
+warning: GoldbachATG/CoreBreak58.lean:315:55: This simp argument is unused:
+  hrank
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [allPointsStrict57, allPointsStrictBool57, pointFamily57, phi_rank57, phi_exp57, phi_mixed57, circuit58,
+    hexp, hmix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/CoreBreak58.lean:315:62: This simp argument is unused:
+  hexp
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [allPointsStrict57, allPointsStrictBool57, pointFamily57, phi_rank57, phi_exp57, phi_mixed57, circuit58,
+    hrank, hmix]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/CoreBreak58.lean:315:68: This simp argument is unused:
+  hmix
+
+Hint: Omit it from the simp argument list.
+  [apply] simp [allPointsStrict57, allPointsStrictBool57, pointFamily57, phi_rank57, phi_exp57, phi_mixed57, circuit58,
+    hrank, hexp]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: GoldbachATG/CoreBreak58.lean:322:5: Variable name `hk` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hk
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/CoreBreak58.lean:322:18: Variable name `hkle` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hkle
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/CoreBreak58.lean:322:33: Variable name `hw` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hw
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/CoreBreak58.lean:393:4: type expected, got
+  (spectralInterface_rank58.hom { pi := 2, rank := 3 }
+  { pi := 1,
+    rank :=
+      4 } : spectralInterface_rank58.phi (tensor56 { pi := 2, rank := 3 } { pi := 1, rank := 4 }) =
+  spectralInterface_rank58.phi { pi := 2, rank := 3 } * spectralInterface_rank58.phi { pi := 1, rank := 4 })
+error: GoldbachATG/CoreBreak58.lean:396:4: type expected, got
+  (spectralInterface_rank58.gap 8 2 3 ?m.4 ?m.5
+  ?m.6 : spectralInterface_rank58.phi (circuit58 (8 - 3) 2) < spectralInterface_rank58.phi (circuit58 8 2))
+error: GoldbachATG/CoreBreak58.lean:451:30: Application type mismatch: The argument
+  hN
+has type
+  N < N0 + 1
+but is expected to have type
+  ?m.30 ∈ List.range ?m.31
+in the application
+  List.mem_range.mp hN
+error: GoldbachATG/CoreBreak58.lean:453:13: Application type mismatch: The argument
+  hNM
+has type
+  N ∈ List.range (M + 1)
+but is expected to have type
+  N < M + 1
+in the application
+  hM N hNM
+warning: GoldbachATG/CoreBreak58.lean:530:4: Variable name `I` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _I
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+error: GoldbachATG/CoreBreak58.lean:542:25: Unknown identifier `methodology_laws58.length`
+error: GoldbachATG/CoreBreak58.lean:543:25: Unknown identifier `mechanisms58.length`
+error: GoldbachATG/CoreBreak58.lean:544:28: Unknown identifier `anatomy58.length`
+error: GoldbachATG/CoreBreak58.lean:642:2: Application type mismatch: The argument
+  primeSelf_eq_primePred58 97
+has type
+  primeSelf58 97 = primePred53 97
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/CoreBreak58.lean:642:32: Application type mismatch: The argument
+  noProper_eq_noProperDivisor58 91
+has type
+  noProperDiv58 91 = noProperDivisor57 91
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And ⋯
+error: GoldbachATG/CoreBreak58.lean:647:2: Application type mismatch: The argument
+  comparison_obstruction_general58 8 2 3 ?m.15 ?m.16 ?m.17 (pow2_strict58 ((8 - 3) * 2) (8 * 2) ?m.40)
+has type
+  ¬∀ (φ : SpecObj56 → Nat), φ ∈ pointFamily57 → phi_exp57 (circuit58 8 2) ≤ φ (circuit58 (8 - 3) 2)
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  allPointsStrict57 (circuit58 (1000 - 37) 7) (circuit58 1000 7) ∧ ⋯
+error: GoldbachATG/CoreBreak58.lean:651:23: Application type mismatch: The argument
+  realHeadOk50_58
+has type
+  realHeadOk54 50 = true
+of sort `Prop` but is expected to have type
+  Prop
+of sort `Type` in the application
+  And realHeadOk50_58
+warning: GoldbachATG/CoreBreak58.lean:658:8: declaration uses `sorry`
+warning: GoldbachATG/CoreBreak58.lean:662:8: declaration uses `sorry`
+warning: GoldbachATG/CoreBreak58.lean:667:8: declaration uses `sorry`
+error: GoldbachATG/CoreBreak58.lean:675:9: Application type mismatch: The argument
+  methodology_laws58_count
+has type
+  methodology_laws58.length = 58
+but is expected to have type
+  laws58Prop
+in the application
+  And.intro methodology_laws58_count
+error: GoldbachATG/CoreBreak58.lean:675:35: Application type mismatch: The argument
+  mechanisms58_count
+has type
+  mechanisms58.length = 33
+but is expected to have type
+  mech58Prop
+in the application
+  And.intro mechanisms58_count
+error: GoldbachATG/CoreBreak58.lean:675:55: Application type mismatch: The argument
+  anatomy58_count
+has type
+  anatomy58.length = 30
+but is expected to have type
+  anatomy58Prop
+in the application
+  And.intro anatomy58_count
+warning: GoldbachATG/CoreBreak58.lean:685:5: Variable name `q` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _q
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/CoreBreak58.lean:685:7: Variable name `e` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _e
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/CoreBreak58.lean:685:13: Variable name `k` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _k
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/CoreBreak58.lean:685:15: Variable name `n` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _n
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: GoldbachATG/CoreBreak58.lean:685:17: Variable name `C` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _C
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Some required targets logged failures:
+- GoldbachATG.CoreBreak58
+error: build failed
+--- action step log (tail) ---
+{
+  "message": "Not Found",
+  "documentation_url": "https://docs.github.com/rest",
+  "status": "404"
+}gh: Not Found (HTTP 404)
