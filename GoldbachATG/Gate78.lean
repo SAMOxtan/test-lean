@@ -324,7 +324,7 @@ def NoIdentificationProp78 : Prop :=
 
 /-- **REAL compiled theorem.** Identifying a small (0,1) constant
     with an exponent >= 1 is a TYPE error, not a choice of value. -/
-theorem no_identification78 : NoIdentificationProp78 := by decide
+theorem no_identification78 : NoIdentificationProp78 := by unfold NoIdentificationProp78; decide
 
 /- ====================================================================
    78.5 Two flattened superscripts, two different verdicts
@@ -349,7 +349,7 @@ def FlatteningNotUniformProp78 : Prop :=
     reading78 Flattening78.QJC = Reading78.linearQtimesJpowC /\
     reading78 Flattening78.twoJC != reading78 Flattening78.QJC
 
-theorem flattening_not_uniform78 : FlatteningNotUniformProp78 := by decide
+theorem flattening_not_uniform78 : FlatteningNotUniformProp78 := by unfold FlatteningNotUniformProp78; decide
 
 /- ====================================================================
    78.6 License update (revises Study 77 rather than copying it)
