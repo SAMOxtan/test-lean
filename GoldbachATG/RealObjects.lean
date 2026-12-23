@@ -118,8 +118,12 @@ theorem repCount53_symmetry53 (N : Nat) :
         (fun m => primePred53 (N - m) && primePred53 m)).length := by
   simp [repCount53, Bool.and_comm]
 
-/-- Computability: each N has a UNIQUE computed value. -/
-theorem repCount53_computable : ∀ N, ExistsUnique (fun v => repCount53 N = v) := by
+/-- Computability shape: each N has a UNIQUE computed value. Written with
+    `Exists` + `And` because Lean 4.37 core has no `ExistsUnique` identifier
+    and does not accept the unicode `∃!` notation here. -/
+def computabilityShape53 (N : Nat) : Prop :=
+  ∃ v, repCount53 N = v ∧ ∀ y, repCount53 N = y → y = v
+theorem repCount53_computable : ∀ N, computabilityShape53 N := by
   intro N
   exact ⟨repCount53 N, rfl, by intro y h; exact h.symm⟩
 
@@ -216,7 +220,7 @@ theorem theorem53_1 :
 
 /-- **Theorem 53.2** rep-count computability + ONLY verified values. -/
 theorem theorem53_2 :
-    (∀ N, ExistsUnique (fun v => repCount53 N = v)) ∧
+    (∀ N, computabilityShape53 N) ∧
     repCount53 10 = 3 ∧ repCount53 4 = 1 ∧ repCount53 11 = 0 ∧
     (List.range 21).all (fun N => decide (repCount53 N ≤ N + 1)) = true :=
   ⟨repCount53_computable, by decide, by decide, by decide, repCount53_bounded20⟩
