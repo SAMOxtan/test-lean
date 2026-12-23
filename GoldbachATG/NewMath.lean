@@ -259,7 +259,7 @@ theorem carry_chain_telescoping56 (q : Nat) (l : List CarryStep56)
       have hssok : chainOK56 q ss := by
         intro t ht; exact hok t (by simp [ht])
       have ih' := ih hssok
-      simp only [List.foldl]
+      simp only [List.foldl, Nat.zero_add]
       rw [show ss.foldl (fun acc x => acc + (x.a + x.b)) (s.a + s.b) =
             (s.a + s.b) + ss.foldl (fun acc x => acc + (x.a + x.b)) 0 from
           foldl_indicator_add55_gen (fun x => x.a + x.b) (s.a + s.b) ss]
