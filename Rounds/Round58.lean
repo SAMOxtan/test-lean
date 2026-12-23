@@ -156,7 +156,9 @@ theorem round58_interface_instance :
     (∀ A B : SpecObj56, spectralInterface_rank58.phi (tensor56 A B) =
       spectralInterface_rank58.phi A * spectralInterface_rank58.phi B) ∧
     spectralInterface_rank58.gap 8 2 3 (by decide) (by decide) (by decide) :=
-  ⟨spectralInterface_rank58.hom, spectralInterface_rank58.gap _ _ _ _ _ _⟩
+  ⟨(by intro A B; simpa [spectralInterface_rank58] using spectralInterface_rank58.hom A B),
+   (by simpa [spectralInterface_rank58] using
+      spectralInterface_rank58.gap 8 2 3 (by decide) (by decide) (by decide))⟩
 theorem round58_interface_obstruction (I : SpectralInterface58) (J w k : Nat)
     (hk : 0 < k) (hkle : k ≤ J) (hw : 0 < w) :
     ¬ (I.phi (circuit58 J w) ≤ I.phi (circuit58 (J-k) w)) :=

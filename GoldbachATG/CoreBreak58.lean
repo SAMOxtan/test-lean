@@ -212,9 +212,11 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
       have hple : p ≤ n := by omega
       have hsall := (allUpTo58_true58 _ n).1 hsd
       have hpfalse := hsall p hple
-      have hcontra : ¬ (2 ≤ p ∧ p * p ≤ n ∧ n % p = 0) := by
-        simpa using hpfalse
-      exact hcontra ⟨hp2, hpsq, hpmod⟩
+      by_cases hc : 2 ≤ p ∧ p * p ≤ n ∧ n % p = 0
+      · have ht : decide (¬ (2 ≤ p ∧ p * p ≤ n ∧ n % p = 0)) = false := by
+          simp [hc]
+        simp [ht] at hpfalse
+      · exact (hc ⟨hp2, hpsq, hpmod⟩).elim
     · simp [hP]
   · intro h
     rcases h with ⟨hn, hnp⟩
@@ -228,8 +230,10 @@ theorem sqrt_sufficiency_general58 : ∀ n : Nat,
           omega
         have hnpall := (allUpTo58_true58 _ (n - 1)).1 hnp
         have hpp := hnpall d (by omega)
-        have hcontra : ¬ (2 ≤ d ∧ n % d = 0) := by simpa using hpp
-        exact hcontra ⟨hP.1, hP.2.2⟩
+        by_cases hc : 2 ≤ d ∧ n % d = 0
+        · have ht : decide (¬ (2 ≤ d ∧ n % d = 0)) = false := by simp [hc]
+          simp [ht] at hpp
+        · exact (hc ⟨hP.1, hP.2.2⟩).elim
       · simp [hP])
     simp [primeSelf58, hd1, hsd]
 
@@ -397,11 +401,13 @@ def spectralInterface_rank58 : SpectralInterface58 :=
 
 theorem spectralInterface_rank_hom58 :
     phi_rank57 (tensor56 ({pi := 2, rank := 3}) ({pi := 1, rank := 4})) =
-      phi_rank57 ({pi := 2, rank := 3}) * phi_rank57 ({pi := 1, rank := 4}) :=
-  spectralInterface_rank58.hom _ _
+      phi_rank57 ({pi := 2, rank := 3}) * phi_rank57 ({pi := 1, rank := 4}) := by
+  simpa [spectralInterface_rank58] using
+    (spectralInterface_rank58.hom ({pi := 2, rank := 3}) ({pi := 1, rank := 4}))
 theorem spectralInterface_rank_gap58 :
-    phi_rank57 (circuit58 (8 - 3) 2) < phi_rank57 (circuit58 8 2) :=
-  spectralInterface_rank58.gap _ _ _ _ _ _
+    phi_rank57 (circuit58 (8 - 3) 2) < phi_rank57 (circuit58 8 2) := by
+  simpa [spectralInterface_rank58] using
+    (spectralInterface_rank58.gap 8 2 3 (by decide) (by decide) (by decide))
 
 /-- **T58.4b (Prop 3.1 / Lemma 5.3 literalised).** Given ANY interface
     instance (i.e. any real modular spectral point satisfying the axioms),
