@@ -3918,4 +3918,39 @@ theorem progress107_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum107 status107
 #eval history107.length
 
+
+/- ---------- Deep Study 108: extended ledger (146 nodes) ---------- -/
+/-- Node 145 = CROSS-STUDY JOINING AND END-TO-END CHAIN SYNTHESIS
+    (CSJECS). TWENTY-EIGHTH method: changes the KIND of question a
+    third time — instead of creating ONE MORE object, joins objects
+    from DIFFERENT STUDIES into one end-to-end chain. Proves a
+    primitive-recursive joining theorem (joinList108): coefficients
+    add, exponents take the max (NOT the sum), so composition does NOT
+    increase the exponent; compiles four strata (106's Uniform106/
+    lift106, 107's Charge107/chain107/channel107, ATG:4142-4153's
+    coefficient-recovery/interpolation step, ATG:3839-3842's squeeze)
+    into ONE pipeline108 with joined108 expo = 1, a FIVE-SLOT finite
+    constant table, an explicit B-free J0 threshold (squeeze_threshold108),
+    kernel-certified order irreversibility and stratum necessity, and
+    INSTANTIATES uniform_lift106 on the joined coefficient — first
+    cross-study end-to-end chain in the 108-round series. HONEST:
+    Nat/Bool/List shadow, NOT ATG's analytic inequality. -/
+def claims108 : List Claim := List.range 146
+def status108 : Claim -> Bool := fun c => status107 c || c == 145
+def frontierSize108 (s : Claim -> Bool) : Nat := (claims108.filter (fun c => !(s c))).length
+def provedCount108 (s : Claim -> Bool) : Nat := (claims108.filter (fun c => s c)).length
+def closureNum108 (s : Claim -> Bool) : Nat := 100 * provedCount108 s / claims108.length
+def history108 : List (Nat × Nat) := history107 ++ [(95,65)]
+theorem progress108_frontier : frontierSize108 status108 = 51 := by decide
+theorem progress108_proved : provedCount108 status108 = 95 := by decide
+theorem progress108_closure : closureNum108 status108 = 65 := by decide
+theorem progress108_history : history108.length = 103 := by decide
+theorem progress108_partition : provedCount108 status108 + frontierSize108 status108 = claims108.length := by decide
+theorem progress108_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress107_dmin
+#eval frontierSize108 status108
+#eval provedCount108 status108
+#eval closureNum108 status108
+#eval history108.length
+
 end GoldbachATG.Progress
