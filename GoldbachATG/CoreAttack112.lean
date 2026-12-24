@@ -111,8 +111,9 @@ theorem countPairs112_pos_of_index (N p k : Nat) (hkp : p < k)
       by_cases hpk : p < k
       · by_cases ht : (primeB k && primeB (N - k)) = true
         · simp [countPairs112, ht]
-        · simp only [countPairs112, ht, if_false, Nat.zero_add]
-          exact ih hpk
+        · have hz : (if (primeB k && primeB (N - k)) = true then 1 else 0) = 0 := by
+            simp [ht]
+          simpa [countPairs112, hz] using ih hpk
       · have hpe : p = k := by omega
         have hb1 : primeB k = true :=
           (primeB_spec k).2 (by simpa [hpe] using hp)
@@ -140,7 +141,9 @@ theorem countPairs112_pos_gives_pair (N k : Nat)
         exact ⟨k, by omega, (primeB_spec k).1 ht'.1,
           (primeB_spec (N - k)).1 ht'.2⟩
       · have h' : 1 ≤ countPairs112 N k := by
-          simpa only [countPairs112, ht, if_false, Nat.zero_add] using h
+          have hz : (if (primeB k && primeB (N - k)) = true then 1 else 0) = 0 := by
+            simp [ht]
+          simpa [countPairs112, hz] using h
         rcases ih h' with ⟨p, hpk, hp, hq⟩
         exact ⟨p, by omega, hp, hq⟩
 
@@ -260,6 +263,7 @@ theorem headB_spec (B : Nat) : headB B = true ↔ concreteHead112 B := by
 /-- **THEOREM 112.8 — a GENUINE kernel computation.** Every even N in
     4..64 has a concrete ordered prime-pair count >= 1. This is a finite
     certificate, NOT a tail theorem. -/
+set_option maxRecDepth 100000 in
 theorem head_certificate_64 : concreteHead112 64 := by
   rw [← headB_spec]
   decide
