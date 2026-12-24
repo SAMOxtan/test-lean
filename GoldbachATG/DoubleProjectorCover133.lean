@@ -293,7 +293,9 @@ theorem e_idempotent133 (q P : Nat) : e133 q P * e133 q P = e133 q P := by
   unfold e133
   have h := step129_le_one129 q P
   have he : step129 q P = 0 ∨ step129 q P = 1 := by omega
-  rcases he with h0 | h1 <;> simp [h0, h1]
+  rcases he with h0 | h1
+  · simp [h0]
+  · simp [h1]
 
 /-- Projector mass on `(a, a+t]`, structural recursion (core Lean,
     transparent to `simp`/`rfl`; the "fuel pattern" licence). -/
