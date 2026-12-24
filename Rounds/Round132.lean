@@ -150,7 +150,7 @@ def Z505_PriceOfEffectivization : Prop :=
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
   (Result2 ↔ ∃ N0, ∀ k, gapCount119 (N0 + k) = gapCount119 N0) ∧
   claims132.length = 170 /\ provedCount132 status132 = 119 /\
-  frontierSize132 status132 = 51 /\ closureNum132 status132 = 69 /\
+  frontierSize132 status132 = 51 /\ closureNum132 status132 = 70 /\
   history132.length = 127
 
 theorem Z505_holds : Z505_PriceOfEffectivization := by
@@ -217,7 +217,7 @@ theorem round132_thm7 : Frontier132 ∧ Z502_GenericKernel ∧
 theorem round132_thm8 :
     chain132_real.length = 132 /\ forward132.length = 19 /\
     claims132.length = 170 /\ provedCount132 status132 = 119 /\
-    frontierSize132 status132 = 51 /\ closureNum132 status132 = 69 /\
+    frontierSize132 status132 = 51 /\ closureNum132 status132 = 70 /\
     history132.length = 127 /\
     provedCount132 status132 + frontierSize132 status132 = claims132.length := by
   exact ⟨chain132_real_length, forward132_length, by decide,
