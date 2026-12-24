@@ -3886,4 +3886,36 @@ theorem progress106_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum106 status106
 #eval history106.length
 
+
+/- ---------- Deep Study 107: extended ledger (145 nodes) ---------- -/
+/-- Node 144 = ADDITIVE CHARGE-CHAIN VALUATION AND CHANNEL
+    FACTORIZATION (ACCVCF). TWENTY-SEVENTH method: attacks Study 106's
+    SINGLE named residual gap (ATG:4165 / Definition 16.1 effective
+    (1+t)^{O(1)} term) directly. Re-reading ATG:4104-4116 shows (16.12)
+    is FOUR additive charges t times B-free coefficients, all fixed
+    before ATG:4085's "Fix a positive integer B and put t = ceil(J^B)".
+    Compiles Charge107 / chain107 / channel107 / maj107 and PROVES
+    exponent-1 closed form, four-charge decomposition, valuation laws,
+    channel factorization with no creation of B-dependence, sharpness
+    (factorization determines only the slope, converse fails at J=1),
+    and gap relocation to effective B-free charge coefficients. HONEST:
+    Nat/structure shadow, NOT ATG's analytic inequality. -/
+def claims107 : List Claim := List.range 145
+def status107 : Claim -> Bool := fun c => status106 c || c == 144
+def frontierSize107 (s : Claim -> Bool) : Nat := (claims107.filter (fun c => !(s c))).length
+def provedCount107 (s : Claim -> Bool) : Nat := (claims107.filter (fun c => s c)).length
+def closureNum107 (s : Claim -> Bool) : Nat := 100 * provedCount107 s / claims107.length
+def history107 : List (Nat × Nat) := history106 ++ [(94,64)]
+theorem progress107_frontier : frontierSize107 status107 = 51 := by decide
+theorem progress107_proved : provedCount107 status107 = 94 := by decide
+theorem progress107_closure : closureNum107 status107 = 64 := by decide
+theorem progress107_history : history107.length = 102 := by decide
+theorem progress107_partition : provedCount107 status107 + frontierSize107 status107 = claims107.length := by decide
+theorem progress107_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress106_dmin
+#eval frontierSize107 status107
+#eval provedCount107 status107
+#eval closureNum107 status107
+#eval history107.length
+
 end GoldbachATG.Progress
