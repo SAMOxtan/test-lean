@@ -4113,4 +4113,31 @@ theorem progress114_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum114 status114
 #eval history114.length
 
+/-- Node 152 = EXCEPTION-COUNTING DEFORMATION (Study 115). NOT a new
+    method name: the round changes the TARGET itself by proving
+    Result2 <-> StableExc115 (eventual constancy of a computable
+    exception counter), proves an unconditional upper bound on that
+    counter, and PROVES that the ERH two-bound engine cannot close
+    with only the unconditionally available upper bounds
+    (arithmetic-level directional gap). HONEST: Nat/List/Bool shadow
+    over the corpus's own real prime-pair counter, NOT ATG (T8). -/
+def claims115 : List Claim := List.range 153
+def status115 : Claim -> Bool := fun c => status114 c || c == 152
+def frontierSize115 (s : Claim -> Bool) : Nat := (claims115.filter (fun c => !(s c))).length
+def provedCount115 (s : Claim -> Bool) : Nat := (claims115.filter (fun c => s c)).length
+def closureNum115 (s : Claim -> Bool) : Nat := 100 * provedCount115 s / claims115.length
+def history115 : List (Nat × Nat) := history114 ++ [(102, 66)]
+theorem progress115_frontier : frontierSize115 status115 = 51 := by decide
+theorem progress115_proved : provedCount115 status115 = 102 := by decide
+theorem progress115_closure : closureNum115 status115 = 66 := by decide
+theorem progress115_history : history115.length = 110 := by decide
+theorem progress115_partition : provedCount115 status115 + frontierSize115 status115 = claims115.length := by decide
+theorem progress115_flat : closureNum114 status114 = closureNum115 status115 := by decide
+theorem progress115_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress114_dmin
+#eval frontierSize115 status115
+#eval provedCount115 status115
+#eval closureNum115 status115
+#eval history115.length
+
 end GoldbachATG.Progress
