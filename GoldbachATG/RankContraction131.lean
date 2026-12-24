@@ -253,6 +253,8 @@ theorem nthHit_gap_le131 (N j t : Nat) (hj : 1 ≤ j)
       have ih' := ih (by omega)
       have hf := nthHit_found129 N (j + t + 1) (by omega)
       have hs := nthHit_strict_mono129 N (j + t) (by omega) (by simpa using hf)
+      have hidx : j + t + 1 = j + (t + 1) := by omega
+      rw [hidx] at hs
       omega
 
 /-- The exact half count at a CRT point, `K = m123 H P` with
@@ -268,13 +270,12 @@ def halfCount131 (z k : Nat) : Nat :=
 theorem crt_hit_lower131 (z k j : Nat) (hz : 2 ≤ z)
     (hj : 1 ≤ j) (hjT : j ≤ m123 (crtPoint123 z k) (crtPoint123 z k)) :
     2 * z + 2 ≤ nthHit129 (crtPoint123 z k) j := by
-  let P : Nat := crtPoint123 z k
   have hz0 := crt_zero_all124 z k hz
-  have hf := nthHit_found129 P j hjT
-  have hs := nthHit_step_one129 P j hj hf
-  by_cases hle : nthHit129 P j ≤ 2 * z + 1
-  · have hm := m123_mono124 (nthHit129 P j) (2 * z + 1) P hle
-    dsimp [P] at hm hs hz0
+  have hf := nthHit_found129 (crtPoint123 z k) j hjT
+  have hs := nthHit_step_one129 (crtPoint123 z k) j hj hf
+  by_cases hle : nthHit129 (crtPoint123 z k) j ≤ 2 * z + 1
+  · have hm := m123_mono124 (nthHit129 (crtPoint123 z k) j)
+      (2 * z + 1) (crtPoint123 z k) hle
     omega
   · omega
 
@@ -288,19 +289,16 @@ theorem crt_hit_lower131 (z k j : Nat) (hz : 2 ≤ z)
 theorem crt_rank_lower131 (z k j : Nat) (hz : 2 ≤ z)
     (hj : 1 ≤ j) (hjK : j ≤ halfCount131 z k) :
     2 * z + 2 + (j - 1) ≤ nthHit129 (crtPoint123 z k) j := by
-  let P : Nat := crtPoint123 z k
-  let K : Nat := halfCount131 z k
-  let T : Nat := m123 P P
   have hhalve := crt_exact_halving130 z k hz
-  have hT : 1 ≤ T := by
-    dsimp [T, P, K] at hhalve ⊢
-    omega
-  have hfirst := crt_hit_lower131 z k 1 hz (by omega) (by dsimp [T, P] at hT; omega)
-  have hgap := nthHit_gap_le131 P 1 (j - 1) (by omega)
-    (by dsimp [T, P, K] at hhalve ⊢; omega)
+  have hhalve' : m123 (crtPoint123 z k) (crtPoint123 z k) =
+      2 * halfCount131 z k := by
+    simpa [halfCount131] using hhalve
+  have hT : 1 ≤ m123 (crtPoint123 z k) (crtPoint123 z k) := by omega
+  have hfirst := crt_hit_lower131 z k 1 hz (by omega) (by omega)
+  have hgap := nthHit_gap_le131 (crtPoint123 z k) 1 (j - 1)
+    (by omega) (by omega)
   have hidx : 1 + (j - 1) = j := by omega
   rw [hidx] at hgap
-  dsimp [P] at hfirst hgap ⊢
   omega
 
 /-- **HEADLINE 131.C' (EXACT UPPER BRACKET FOR EVERY RANK).** For
@@ -313,24 +311,19 @@ theorem crt_rank_upper131 (z k j : Nat) (hz : 2 ≤ z)
     (hj : 1 ≤ j) (hjK : j ≤ halfCount131 z k) :
     nthHit129 (crtPoint123 z k) j ≤
       oddProd123 z * (k + 1) - (halfCount131 z k - j) := by
-  let P : Nat := crtPoint123 z k
-  let H : Nat := oddProd123 z * (k + 1)
-  let K : Nat := halfCount131 z k
-  let T : Nat := m123 P P
   have hhalve := crt_exact_halving130 z k hz
-  have hHle := crt_half_le_point130 z k
-  have hKle : nthHit129 P K ≤ H := by
-    apply (nthHit_le_iff129 P K H (by dsimp [K]; omega)
-      (by dsimp [P, H]; exact hHle)).2
-    dsimp [K, H, P]
-    rfl
-  have hgap := nthHit_gap_le131 P j (K - j) hj
-    (by dsimp [T, K, P, H] at hhalve ⊢; omega)
-  have hidx : j + (K - j) = K := by
-    dsimp [K] at hjK
-    omega
+  have hhalve' : m123 (crtPoint123 z k) (crtPoint123 z k) =
+      2 * halfCount131 z k := by
+    simpa [halfCount131] using hhalve
+  have hKle : nthHit129 (crtPoint123 z k) (halfCount131 z k) ≤
+      oddProd123 z * (k + 1) := by
+    apply (nthHit_le_iff129 (crtPoint123 z k) (halfCount131 z k)
+      (oddProd123 z * (k + 1)) (by omega) (crt_half_le_point130 z k)).2
+    simp [halfCount131]
+  have hgap := nthHit_gap_le131 (crtPoint123 z k) j
+    (halfCount131 z k - j) hj (by omega)
+  have hidx : j + (halfCount131 z k - j) = halfCount131 z k := by omega
   rw [hidx] at hgap
-  dsimp [P, H, K] at hKle hgap ⊢
   omega
 
 /-- **HEADLINE 131.C'' (THE REFLECTED PARTNER BRACKET).** For
@@ -346,28 +339,21 @@ theorem crt_rank_reflect131 (z k j : Nat) (hz : 2 ≤ z)
       nthHit129 (crtPoint123 z k) (m123 (crtPoint123 z k) (crtPoint123 z k) - j + 1) ∧
     nthHit129 (crtPoint123 z k) (m123 (crtPoint123 z k) (crtPoint123 z k) - j + 1) ≤
       crtPoint123 z k - (2 * z + 2 + (j - 1)) := by
-  let P : Nat := crtPoint123 z k
-  let H : Nat := oddProd123 z * (k + 1)
-  let K : Nat := halfCount131 z k
-  let T : Nat := m123 P P
-  let r : Nat := nthHit129 P (T - j + 1)
   have hhalve := crt_exact_halving130 z k hz
+  have hhalve' : m123 (crtPoint123 z k) (crtPoint123 z k) =
+      2 * halfCount131 z k := by
+    simpa [halfCount131] using hhalve
   have hP2 := crtPoint_halve129 z k
   have hPeven := crtPoint_even_mod128 z k
-  have hT : 1 ≤ T := by dsimp [T, K, P, H] at hhalve ⊢; omega
-  have hc := nthHit_reflect_commute130 P j hPeven hT hj
-    (by dsimp [T, K, P, H] at hhalve ⊢; omega)
-  have hpfound := nthHit_found129 P j (by dsimp [T, K, P, H] at hhalve ⊢; omega)
+  have hT : 1 ≤ m123 (crtPoint123 z k) (crtPoint123 z k) := by omega
+  have hc := nthHit_reflect_commute130 (crtPoint123 z k) j hPeven hT hj (by omega)
   have hlow := crt_rank_lower131 z k j hz hj hjK
   have hupp := crt_rank_upper131 z k j hz hj hjK
   constructor
-  · dsimp [r, T, P, H, K] at hc ⊢
-    omega
+  · omega
   constructor
-  · dsimp [r, T, P, H, K] at hc hP2 hupp ⊢
-    omega
-  · dsimp [r, T, P, H, K] at hc hlow ⊢
-    omega
+  · omega
+  · omega
 
 /-- **HEADLINE 131.C''' (EXACT FIXED-WIDTH SLIDING WINDOW).** The
     width of the rank-j window is `H - K - 2*z - 1`, INDEPENDENT of j.
