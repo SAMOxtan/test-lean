@@ -248,4 +248,6 @@ roots = [
   "Rounds.Round128",
   "GoldbachATG.DiscreteInversion129",
   "Rounds.Round129",
+  "GoldbachATG.ReflectionDuality130",
+  "Rounds.Round130",
 ]

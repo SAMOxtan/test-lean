@@ -4714,4 +4714,49 @@ theorem progress129_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum129 status129
 #eval history129.length
 
+
+/-- Node 167 = REFLECTION DUALITY OF THE COUNTING FUNCTION (Study 130).
+    NO new method name / interface / shadow model / target Iff
+    deformation. The round LIFTS 129's reflection symmetry from the
+    STEP PREDICATE to the COUNTING FUNCTION, and proves that the
+    generalized inverse COMMUTES with the reflection.
+     * HEADLINE `m123_reflect_complement130`: for EVEN N and W<N,
+       `m123 (N-W-1) N + m123 W N = m123 N N` (palindromic count).
+     * HEADLINE `m123_doubling130`: for N=2H,
+       `m123 N N + step129 H N = 2*m123 H N`, the EXACT
+       `|S| = |Fix| + 2k` decomposition on the real counter;
+       `odd_T_fixed130`: odd total forces a midpoint fixed point.
+     * HEADLINE `crt_fixed_point_zero130` / `crt_exact_halving130`:
+       at EVERY CRT point (z>=2), UNCONDITIONALLY,
+       `m123 P P = 2*m123 H P` with H=oddProd123 z*(k+1); hence the
+       half-interval criterion `crt_half_equiv130`.
+     * HEADLINE `nthHit_reflect_commute130`:
+       `nthHit129 N j + nthHit129 N (T-j+1) = N`; j=1 strictly
+       generalises 129's `localCut_half129`.
+     * HEADLINE `crt_plateau_exact_witness130`: the plateau forces
+       EXACTLY m123 H P of the T=2*m123 H P witnesses into the
+       explicit half interval, with a positive half count.
+    HONEST: core-Lean Nat/Bool on real primeB/rC/m123/gapCount119;
+    no analytic theorem imported; NOT (T8) / ATG Thm 16.7; NOT a
+    proof of Result2; NOT an impossibility theorem. -/
+def claims130 : List Claim := List.range 168
+def status130 : Claim -> Bool := fun c => status129 c || c == 167
+def frontierSize130 (s : Claim -> Bool) : Nat := (claims130.filter (fun c => !(s c))).length
+def provedCount130 (s : Claim -> Bool) : Nat := (claims130.filter (fun c => s c)).length
+def closureNum130 (s : Claim -> Bool) : Nat := 100 * provedCount130 s / claims130.length
+def history130 : List (Nat × Nat) := history129 ++ [(117, 69)]
+theorem progress130_frontier : frontierSize130 status130 = 51 := by decide
+theorem progress130_proved : provedCount130 status130 = 117 := by decide
+theorem progress130_closure : closureNum130 status130 = 69 := by decide
+theorem progress130_history : history130.length = 125 := by decide
+theorem progress130_partition : provedCount130 status130 + frontierSize130 status130 = claims130.length := by decide
+theorem progress130_flat_frontier : frontierSize129 status129 = frontierSize130 status130 := by decide
+theorem progress130_flat_closure : closureNum129 status129 = closureNum130 status130 := by decide
+theorem progress130_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress129_dmin
+#eval frontierSize130 status130
+#eval provedCount130 status130
+#eval closureNum130 status130
+#eval history130.length
+
 end GoldbachATG.Progress
