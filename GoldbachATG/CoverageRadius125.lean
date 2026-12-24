@@ -455,12 +455,12 @@ theorem radius_lower_bound125 (N0 X Z z : Nat) (hz : 2 ≤ z)
     attached to the window/plateau duality. -/
 theorem no_fixed_radius125 (N0 Z : Nat) (hN0 : 6 ≤ N0) :
     ∃ X, ¬ coveredWindow125 N0 X Z := by
-  let z : Nat := Z + 2
+  let z : Nat := Z + N0 + 2
   have hz : 2 ≤ z := by dsimp [z]; omega
+  have hNz : N0 ≤ z := by dsimp [z]; omega
   have hzN0 : N0 ≤ crtPoint123 z 0 := by
     have hc := crtPoint_covers124 N0
-    have hm : crtPoint123 N0 0 ≤ crtPoint123 z 0 :=
-      crtPoint_z_mono124 (show N0 ≤ z by dsimp [z]; omega)
+    have hm : crtPoint123 N0 0 ≤ crtPoint123 z 0 := crtPoint_z_mono124 hNz
     exact Nat.le_trans hc hm
   refine ⟨crtPoint123 z 0, ?_⟩
   intro hw
