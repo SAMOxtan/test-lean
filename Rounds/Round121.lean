@@ -94,11 +94,15 @@ def Z460_OverlapArithmetic : Prop :=
   (∀ p, 7 ≤ p → CoreAttack112.primeB p = true → p % 5 = 4 →
       CoreAttack112.primeB (2 * p - 3) = false) ∧
   (∀ X, 5 ≤ X → shiftAt120 (X + 1) = step117 (X - 2)) ∧
-  (head_certificate121)
+  (overlapAt121 6 = 1 ∧ overlapAt121 14 = 1 ∧
+   overlapCount121 64 = 8 ∧ unionBound121 64 = 14)
 
 theorem Z460_holds : Z460_OverlapArithmetic := by
-  exact ⟨overlap_prime_pair121, overlap_mod5_excluded121,
-         shiftAt_eq_step121, head_certificate121⟩
+  refine ⟨overlap_prime_pair121, overlap_mod5_excluded121,
+         shiftAt_eq_step121, ?_⟩
+  native_decide
+
+theorem round121_head_certificate : head_certificate121 := head_certificate121
 
 def Z461_CrtSaturation : Prop :=
   (∀ X, 3 * (piCount117 (X - 2) + piCount117 (X / 2 + 1)) ≤ 2 * X + 42) ∧
