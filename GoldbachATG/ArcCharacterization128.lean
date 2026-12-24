@@ -10,8 +10,8 @@
   theorem for the whole CRT family.
 
   Methodology licences read as BODY text this round (all methodology /
-  axiom / lemma / inspiration only, no news, no direct-conjecture
-  keyword in any query):
+  axioms / lemmas / inspiration only, no news, no
+  direct-conjecture keyword in any query):
     * CS173 "Sequence induction Lemma 1": "if a binary state change
       happens between the start and end of a sequence, there must be
       at least one specific location at which it happens"; "similar to
@@ -168,6 +168,13 @@ theorem m123_le_cutoff128 (Z N : Nat) : m123 Z N ≤ Z := by
       simp [m123]
   | succ Z ih =>
       rw [m123_succ123]
+      have hinc : (if CoreAttack112.primeB (Z + 1) = true ∧
+            (Z + 1) % 2 = 1 ∧ CoreAttack112.primeB (N - (Z + 1)) = true
+          then 1 else 0) ≤ 1 := by
+        by_cases h : (CoreAttack112.primeB (Z + 1) = true ∧
+            (Z + 1) % 2 = 1 ∧ CoreAttack112.primeB (N - (Z + 1)) = true)
+        · simp [h]
+        · simp [h]
       omega
 
 /-- **THEOREM 128.A.** For EVERY cutoff Z <= N the count is positive
@@ -321,7 +328,7 @@ theorem localCut_scan_sentinel128 (N Z : Nat) (hNZ : N ≤ Z)
       dsimp [P] at hf
       change localCut127 N ≤ N at hf
       exact False.elim (hs hf)
-    · exact h
+    · cases hp : P N <;> simp_all
   have hPfalse : ∀ W, W ≤ Z → P W = false := by
     intro W hWZ
     by_cases hNW : N ≤ W
@@ -432,7 +439,7 @@ theorem crtIndex_found_at128 (z X : Nat) :
     state-change / level-crossing lemma on the corpus's own
     arithmetic progression, proved with 127's generic least-witness
     laws only. -/
-theorem crt_arc_witness128 (z X : Nat) (hz : 2 ≤ z)
+theorem crt_arc_witness128 (z X : Nat) (_hz : 2 ≤ z)
     (hX : crtPoint123 z 0 ≤ X) :
     ∃ k, k ≤ X ∧ crtPoint123 z k ≤ X ∧ X < crtPoint123 z (k + 1) := by
   have hile := crtIndex_found_at128 z X
