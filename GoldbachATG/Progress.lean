@@ -4295,4 +4295,47 @@ theorem progress119_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum119 status119
 #eval history119.length
 
+/-- Node 157 = SHARP UNCONDITIONAL INEQUALITIES ON THE TRUE COUNTER
+    AND THE PROVED NECESSITY OF THE ANALYTIC INPUT (Study 120).
+    NO new method name / interface / shadow model / Iff deformation.
+    Decisive observation: rC N counts ALL ordered prime pairs; fixing
+    the small prime 3, if N is even, N>=6 and N-3 is prime then
+    (3,N-3) is a REAL witness, so rC N >= 1. The map q |-> q+3
+    injects primes q>=3 into certified even positions.
+     * `shiftAt_le_certEven120`: real theorem on rC.
+     * `pi_le_certEvenCount120`: unconditional effective certificate
+       rate at EVERY scale; `certificate_rate_half_scale120` improves
+       the SCALE of 119.C by roughly half.
+     * HEADLINE `excCount_pi_bound120`:
+       excCount115 X <= evenCount119 X - piCount117 (X-2), strictly
+       stronger than 115.B and 116.D (kernel check at X=64: 16 < 54).
+     * HEADLINE `sieve_ceiling120` /
+       `no_constant_gap_from_sieve_false120`: from the PROVED CRT
+       ceiling 3*pi<=k+15, the best gap upper bound obtainable by the
+       elementary/CRT direction grows at least (X-20)/6, so NO
+       constant bound can come from it; since gapCount = excCount+1
+       EXACTLY, an analytic prime-distribution LOWER bound is
+       QUANTITATIVELY NECESSARY. Theorem about the METHOD's ceiling,
+       NOT an impossibility theorem for the conjecture.
+    HONEST: core-Lean Nat/Bool on real primeB/rC; no analytic theorem
+    imported; NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims120 : List Claim := List.range 158
+def status120 : Claim -> Bool := fun c => status119 c || c == 157
+def frontierSize120 (s : Claim -> Bool) : Nat := (claims120.filter (fun c => !(s c))).length
+def provedCount120 (s : Claim -> Bool) : Nat := (claims120.filter (fun c => s c)).length
+def closureNum120 (s : Claim -> Bool) : Nat := 100 * provedCount120 s / claims120.length
+def history120 : List (Nat × Nat) := history119 ++ [(107, 67)]
+theorem progress120_frontier : frontierSize120 status120 = 51 := by decide
+theorem progress120_proved : provedCount120 status120 = 107 := by decide
+theorem progress120_closure : closureNum120 status120 = 67 := by decide
+theorem progress120_history : history120.length = 115 := by decide
+theorem progress120_partition : provedCount120 status120 + frontierSize120 status120 = claims120.length := by decide
+theorem progress120_flat : closureNum119 status119 = closureNum120 status120 := by decide
+theorem progress120_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress119_dmin
+#eval frontierSize120 status120
+#eval provedCount120 status120
+#eval closureNum120 status120
+#eval history120.length
+
 end GoldbachATG.Progress
