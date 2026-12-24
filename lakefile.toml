@@ -254,4 +254,6 @@ roots = [
   "Rounds.Round131",
   "GoldbachATG.WordRankDuality132",
   "Rounds.Round132",
+  "GoldbachATG.DoubleProjectorCover133",
+  "Rounds.Round133",
 ]

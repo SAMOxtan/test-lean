@@ -4845,4 +4845,50 @@ theorem progress132_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum132 status132
 #eval history132.length
 
+
+/-- Node 170 = DOUBLE-PROJECTOR / COVER LAYER AND THE WITNESS
+    CONTRACTION (Study 133). NO new method name / interface / shadow
+    model / target Iff deformation. The round changes the LAYER from
+    the step word to the projector/cover layer and contracts the
+    witness problem to a short interval at the reflection end.
+     * HEADLINE `step_eq_double_projector133`: step word = product of
+       two leg projectors and the parity projector (corpus shadow of
+       e=e^(1)e^(2), Theorem 3.1 of the local Result-2 paper).
+     * `e_idempotent133`, `projMass_eq_m123_133`,
+       `mass_partition133`, `crt_proj_mass133`.
+     * HEADLINE `crt_two_bounds_recoding133`: exact ERH/BSD-style
+       "two bounds cannot both hold" recoding of K>0 as an Iff.
+     * HEADLINE `crt_cover_transfer133`: (P-q)%r=0 <=> q%r=0 for
+       every odd r<=2z+1 (one-line CRT coprimality argument).
+     * HEADLINES `crt_forced_primality133`,
+       `crt_forced_witness133`, `crt_short_window_contract133`:
+       forced primality near a primorial contracts the witness
+       problem to P-thr133 z < q <= H.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/minDiv117/oddProd123; no analytic theorem imported;
+    NOT (T8) / ATG Thm 16.7; does NOT prove the UNBOUNDED
+    `0 < halfCount131 z k` (that IS the conjecture); the remaining
+    input is short-interval prime existence near a primorial, the
+    open question of MathOverflow 519653; NOT a proof of Result2;
+    NOT an impossibility theorem. -/
+def claims133 : List Claim := List.range 171
+def status133 : Claim -> Bool := fun c => status132 c || c == 170
+def frontierSize133 (s : Claim -> Bool) : Nat := (claims133.filter (fun c => !(s c))).length
+def provedCount133 (s : Claim -> Bool) : Nat := (claims133.filter (fun c => s c)).length
+def closureNum133 (s : Claim -> Bool) : Nat := 100 * provedCount133 s / claims133.length
+def history133 : List (Nat × Nat) := history132 ++ [(120, 70)]
+theorem progress133_frontier : frontierSize133 status133 = 51 := by decide
+theorem progress133_proved : provedCount133 status133 = 120 := by decide
+theorem progress133_closure : closureNum133 status133 = 70 := by decide
+theorem progress133_history : history133.length = 128 := by decide
+theorem progress133_partition : provedCount133 status133 + frontierSize133 status133 = claims133.length := by decide
+theorem progress133_flat_frontier : frontierSize132 status132 = frontierSize133 status133 := by decide
+theorem progress133_flat_closure : closureNum132 status132 = closureNum133 status133 := by decide
+theorem progress133_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress132_dmin
+#eval frontierSize133 status133
+#eval provedCount133 status133
+#eval closureNum133 status133
+#eval history133.length
+
 end GoldbachATG.Progress
