@@ -248,8 +248,10 @@ def scaleSys95 (s : Sys95) (w : Nat) (hw : 1 <= w) : Sys95 :=
     minorGcd := w * s.minorGcd
     covol := s.covol
     gcdPos := by
-      have hp : 0 < w * s.minorGcd := Nat.mul_pos (by omega) (by omega)
-      omega
+      have hw0 : 0 < w := by omega
+      have hg : 1 <= s.minorGcd := s.gcdPos
+      have hg0 : 0 < s.minorGcd := by omega
+      exact Nat.mul_pos hw0 hg0
     covolOk := by
       rw [Nat.mul_assoc]
       rw [s.covolOk] }
