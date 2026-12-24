@@ -112,15 +112,16 @@ theorem half_self_sub116 (N : Nat) (h : N % 2 = 0) : N - N / 2 = N / 2 := by
 theorem diag_one_implies_rep116 (N : Nat) (hd : diag113 N = 1) :
     1 ≤ rC N := by
   unfold diag113 at hd
-  by_cases hcond : N % 2 = 0 ∧ primeB (N / 2) = true
-  · have hmod : N % 2 = 0 := hcond.1
-    have hb : primeB (N / 2) = true := hcond.2
+  split at hd
+  · rename_i hcond
+    have hmod : N % 2 = 0 := hcond.1
+    have hb : CoreAttack112.primeB (N / 2) = true := hcond.2
     have hp : IsPrime112 (N / 2) := (primeB_spec (N / 2)).1 hb
     have hhalf : N - N / 2 = N / 2 := half_self_sub116 N hmod
     have hq : IsPrime112 (N - N / 2) := by simpa [hhalf] using hp
     unfold rC
     exact countPairs112_pos_of_index N (N / 2) (N + 1) (by omega) hp hq (by omega)
-  · simp [hcond] at hd
+  · omega
 
 /-- An exception cannot occur where the self-pairing indicator is 1. -/
 theorem diag_one_implies_not_exception116 (N : Nat) (hd : diag113 N = 1) :
@@ -264,6 +265,10 @@ theorem two_bound_squeeze_diagsum116 (f : Nat -> Nat) (err : Nat -> Nat)
   have h2 := hu (f 1)
   have h3 := hs 1
   have h4 := excCount_add_diag_le116 (f 1)
+  have hmul : b * excCount115 (f 1) ≤
+      b * (excCount115 (f 1) + diagSum116 (f 1)) := by
+    apply Nat.mul_le_mul_left
+    omega
   omega
 
 /- ===== 116.5 Frontier ===== -/
