@@ -340,7 +340,7 @@ theorem ledge_contradiction_of_zero113 (N t gamma : Nat) (L : RIL113 N)
     (hg : 0 < gamma) (ht : 0 < t)
     (hz : projZero113 N L)
     (htag : ∀ c, c ∈ L.coeff -> c.1 ∈ legal113 N)
-    (hMother : MotherBound t gamma 0 (ledgeDiscount113 N L))
+    (hMother : MotherBound t gamma (loss113 N L) (ledgeDiscount113 N L))
     (hDrop : 4 * ledgeDiscount113 N L ≤ t * gamma) : False := by
   have hleft : eF113 N L = [] := (rigidity_amplification113 N L hz htag).1
   have hloss : loss113 N L = 0 := by
