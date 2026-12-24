@@ -289,7 +289,7 @@ theorem oddProd_dvd_three130 (z : Nat) (hz : 1 ≤ z) :
         rcases ih hz1 with ⟨c, hc⟩
         rw [oddProd123_succ123, hc]
         refine ⟨c * (2 * (z + 1) + 1), ?_⟩
-        rw [Nat.mul_assoc, Nat.mul_assoc]
+        rw [Nat.mul_assoc]
 
 /-- **HEADLINE 130.C (THE CRT MIDPOINT IS NOT A FIXED POINT).** For
     z >= 2, H = oddProd123 z*(k+1) is COMPOSITE (a genuine divisor 3
@@ -401,7 +401,7 @@ theorem nthHit_reflect_commute130 (N j : Nat) (hN2 : N % 2 = 0)
   have hjT' : j' ≤ m123 N N := by dsimp [j', T]; omega
   have hfound' : nthHit129 N j' ≤ N := nthHit_found129 N j' hjT'
   have hle : nthHit129 N j' ≤ r := by
-    exact (nthHit_le_iff129 N j' r hj1 hrN).2 (by simpa [j'] using hm_r)
+    exact (nthHit_le_iff129 N j' r hj1 hrN).2 (by dsimp [j']; omega)
   have hs' := nthHit_step_one129 N j' hj1 hfound'
   have hge : r ≤ nthHit129 N j' := by
     by_cases hlt : nthHit129 N j' < r
@@ -421,6 +421,8 @@ theorem nthHit_last_eq_reflect130 (N : Nat) (hN2 : N % 2 = 0)
     nthHit129 N (m123 N N) = N - localCut127 N := by
   have hc := nthHit_reflect_commute130 N 1 hN2 hT (by omega) (by omega)
   have hone := nthHit_one_eq_localCut129 N
+  have hidx : m123 N N - 1 + 1 = m123 N N := by omega
+  rw [hidx] at hc
   rw [hone] at hc
   omega
 
@@ -439,7 +441,7 @@ theorem crt_half_le_point130 (z k : Nat) :
     corpus's own generalized-inverse language; no division, no
     Finset, no cardinality library. -/
 theorem crt_plateau_half_hits130 (N0 X z k : Nat) (_hN0 : 6 ≤ N0)
-    (_hX : N0 ≤ X) (hz : 2 ≤ z)
+    (_hX : N0 ≤ X) (_hz : 2 ≤ z)
     (_hplateau : gapCount119 X = gapCount119 (N0 - 1))
     (_hlo : N0 ≤ crtPoint123 z k) (_hhi : crtPoint123 z k ≤ X) :
     ∀ j, 1 ≤ j → j ≤ m123 (oddProd123 z * (k + 1)) (crtPoint123 z k) →
@@ -454,7 +456,7 @@ theorem crt_plateau_half_hits130 (N0 X z k : Nat) (_hN0 : 6 ≤ N0)
     this proves that EXACTLY m123 H P of the T witnesses lie in the
     explicit half interval, each paired with its reflection. -/
 theorem crt_plateau_upper_hits130 (N0 X z k : Nat) (_hN0 : 6 ≤ N0)
-    (_hX : N0 ≤ X) (hz : 2 ≤ z)
+    (_hX : N0 ≤ X) (_hz : 2 ≤ z)
     (_hplateau : gapCount119 X = gapCount119 (N0 - 1))
     (_hlo : N0 ≤ crtPoint123 z k) (_hhi : crtPoint123 z k ≤ X) :
     ∀ j, 1 ≤ j → j ≤ m123 (crtPoint123 z k) (crtPoint123 z k) →
