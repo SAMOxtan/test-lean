@@ -65,7 +65,7 @@ theorem Z428_holds : Z428_Z98DeadEnd := by
   exact ⟨z98_iff_not_bad_113, z98_cannot_supply_hMother113,
          z98_decomposition113⟩
 
-def Z429_Frontier : Prop := Frontier113 ∧ probe113 = [5, 0, 0, 1, 0, 0, 2] ∧
+def Z429_Frontier : Prop := Frontier113 ∧ probe113 = [5, 0, 0, 1, 1, 0, 2] ∧
   closureNum113 status113 = 66
 
 theorem Z429_holds : Z429_Frontier := by

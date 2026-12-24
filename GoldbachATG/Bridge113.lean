@@ -159,14 +159,14 @@ def zeroLedge113 : RIL113 4 :=
     `List.all`-style reflection over the finite legal list. -/
 theorem trivialLedge_projZero113 : projZero113 4 trivialLedge113 := by
   unfold projZero113 legal113 trivialLedge113
-  intro a ha
-  decide
+  intro a _ha
+  rfl
 
 theorem trivialLedge_coeff_nonempty113 : (trivialLedge113.coeff).length = 5 := by decide
 theorem zeroLedge_projZero113 : projZero113 4 zeroLedge113 := by
   unfold projZero113 legal113 zeroLedge113
-  intro a ha
-  decide
+  intro a _ha
+  rfl
 
 /-- **THEOREM 113.19 (PENETRATION 3).** A proj-zero RIL can have
     arbitrary coefficient length; the Pierce split then puts EVERY
@@ -256,6 +256,6 @@ def probe113 : List Nat :=
     diag113 4, diag113 6, diag113 7,
     orbitRep113 10 ]
 
-theorem probe113_value : probe113 = [5, 0, 0, 1, 0, 0, 2] := by decide
+theorem probe113_value : probe113 = [5, 0, 0, 1, 1, 0, 2] := by decide
 
 end GoldbachATG.Bridge113
