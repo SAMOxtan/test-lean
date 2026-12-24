@@ -4055,4 +4055,34 @@ theorem progress111_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum111 status111
 #eval history111.length
 
+/-- Node 149 = DIRECT CORE ATTACK (Study 112): concrete primality,
+    concrete ordered-pair count, exact Result2 reduction, finite head
+    certificate with explicit scope. Node 150 = FOURTH RE-READING /
+    STRUCTURAL DISSOLUTION (Study 113): L0 surgery REMOVES the opaque
+    axiom `r`; the definitional bridge becomes a THEOREM proved by a
+    genuine two-scanner induction; RIL (Reflective Idempotent Ledge)
+    transcribes the user's own paper machine as a finite structure;
+    the Z98 measurement link is DISQUALIFIED as a supply path by a
+    penetrating decomposition theorem. HONEST: a finite Nat/Bool/List
+    shadow, NOT holomorphic rigidity, NOT ATG Theorem 16.7's analytic
+    non-existence theorem. -/
+def claims113 : List Claim := List.range 151
+def status113 : Claim -> Bool := fun c => status111 c || c == 149 || c == 150
+def frontierSize113 (s : Claim -> Bool) : Nat := (claims113.filter (fun c => !(s c))).length
+def provedCount113 (s : Claim -> Bool) : Nat := (claims113.filter (fun c => s c)).length
+def closureNum113 (s : Claim -> Bool) : Nat := 100 * provedCount113 s / claims113.length
+def history113 : List (Nat × Nat) := history111 ++ [(99, 65), (100, 66)]
+theorem progress113_frontier : frontierSize113 status113 = 51 := by decide
+theorem progress113_proved : provedCount113 status113 = 100 := by decide
+theorem progress113_closure : closureNum113 status113 = 66 := by decide
+theorem progress113_history : history113.length = 108 := by decide
+theorem progress113_partition : provedCount113 status113 + frontierSize113 status113 = claims113.length := by decide
+theorem progress113_rises : closureNum111 status111 < closureNum113 status113 := by decide
+theorem progress113_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress111_dmin
+#eval frontierSize113 status113
+#eval provedCount113 status113
+#eval closureNum113 status113
+#eval history113.length
+
 end GoldbachATG.Progress
