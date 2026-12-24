@@ -114,6 +114,7 @@ roots = [
   "GoldbachATG.ReverseLedge114",
   "GoldbachATG.ExceptionBridge115",
   "GoldbachATG.ParitySplit116",
+  "GoldbachATG.PrimeDensity117",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -222,4 +223,5 @@ roots = [
   "Rounds.Round114",
   "Rounds.Round115",
   "Rounds.Round116",
+  "Rounds.Round117",
 ]

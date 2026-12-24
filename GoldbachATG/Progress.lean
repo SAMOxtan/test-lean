@@ -4172,4 +4172,42 @@ theorem progress116_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum116 status116
 #eval history116.length
 
+/-- Node 154 = REAL PRIME-NUMBER THEORY / DEFINITIVE QUANTITATIVE GAP
+    (Study 117). NOT a new method name and NOT an execution of Study
+    116 section 7: the round changes the KIND of proof object a third
+    time, building core-Lean prime-number theory with NO Mathlib.
+    `piCount117` is the classical prime-counting function over the
+    corpus's REAL `CoreAttack112.primeB`; `diagSum_eq_pi117` proves
+    `diagSum116 N = piCount117 (N/2+1)` (index-doubling identity);
+    `piCount117_le_half117` / `diagSum_quarter117` bound prime density
+    and show Study 116's sharpening removes at most a quarter
+    (`sharpening_ceiling117`). `newPrime117` is Euclid's genuine
+    NEW-PRIME-ABOVE-THRESHOLD theorem (factorial + least divisor +
+    witness algebra), and `euclidRate117` is the corpus's FIRST
+    unconditional effective LOWER bound on the located pi-type
+    object. HEADLINE `euclid_rate_cannot_certify117`: the Euclid chain
+    CANNOT inhabit the ERH incompatibility condition `DensityReq117`
+    for any a, via `euclidBound117_ge_pow117`, `pow_ge_sq_shift117`
+    and the linear ceiling `density_req_linear117` at B = 4a+8.
+    HONEST: Nat/Bool arithmetic on real primeB, NOT (T8) / ATG Thm
+    16.7 / the analytic prime theorem; NOT a proof of Result2. -/
+def claims117 : List Claim := List.range 155
+def status117 : Claim -> Bool := fun c => status116 c || c == 154
+def frontierSize117 (s : Claim -> Bool) : Nat := (claims117.filter (fun c => !(s c))).length
+def provedCount117 (s : Claim -> Bool) : Nat := (claims117.filter (fun c => s c)).length
+def closureNum117 (s : Claim -> Bool) : Nat := 100 * provedCount117 s / claims117.length
+def history117 : List (Nat × Nat) := history116 ++ [(104, 67)]
+theorem progress117_frontier : frontierSize117 status117 = 51 := by decide
+theorem progress117_proved : provedCount117 status117 = 104 := by decide
+theorem progress117_closure : closureNum117 status117 = 67 := by decide
+theorem progress117_history : history117.length = 112 := by decide
+theorem progress117_partition : provedCount117 status117 + frontierSize117 status117 = claims117.length := by decide
+theorem progress117_rises : closureNum116 status116 < closureNum117 status117 := by decide
+theorem progress117_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress116_dmin
+#eval frontierSize117 status117
+#eval provedCount117 status117
+#eval closureNum117 status117
+#eval history117.length
+
 end GoldbachATG.Progress
