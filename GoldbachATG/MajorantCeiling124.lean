@@ -192,7 +192,7 @@ theorem oddProd_step124 (z : Nat) : oddProd123 z ≤ oddProd123 (z + 1) := by
 theorem oddProd_mono124 {a b : Nat} (h : a ≤ b) :
     oddProd123 a ≤ oddProd123 b := by
   induction h with
-  | refl => rfl
+  | refl => omega
   | step h ih => exact Nat.le_trans ih (oddProd_step124 _)
 
 /-- For every threshold N0 the CRT point at z = N0 already exceeds it. -/
@@ -214,7 +214,7 @@ theorem crtPoint_ratio124 (z : Nat) :
     crtPoint123 (z + 1) 0 = crtPoint123 z 0 * (2 * (z + 1) + 1) := by
   unfold crtPoint123
   rw [oddProd123_succ123]
-  simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  simp [Nat.mul_comm, Nat.mul_left_comm]
 
 /- ===== 124.2 THEOREM 124.B: witness extraction and monotonicity ===== -/
 
@@ -256,7 +256,7 @@ theorem m123_pos_of_witness124 (Z N q : Nat) (hq : q ≤ Z) (hodd : q % 2 = 1)
     the proof of `a <= b`. -/
 theorem m123_mono124 (a b N : Nat) (h : a ≤ b) : m123 a N ≤ m123 b N := by
   induction h with
-  | refl => rfl
+  | refl => omega
   | step h ih =>
       rw [m123_succ123]
       omega
@@ -312,7 +312,7 @@ theorem crt_zero_all124 (z k : Nat) (hz : 2 ≤ z) :
             omega
           have heq : 2 * oddProd123 z * (k + 1) = q * (2 * c * (k + 1)) := by
             rw [hP]
-            simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+            simp [Nat.mul_comm, Nat.mul_left_comm]
           have hN : crtPoint123 z k = 2 * oddProd123 z * (k + 1) := rfl
           have hsub : crtPoint123 z k - q = q * (2 * c * (k + 1)) - q := by
             rw [hN, heq]
@@ -357,6 +357,7 @@ theorem majorant_lower_bound124 (f : Nat -> Nat) (N0 z : Nat)
     have he := crtPoint_even123 z 0
     exact evenStep_one_even123 N (by simpa [N] using he)
   rcases h N (by simpa [N] using hN) hN2 with ⟨q, hqf, hbq, hbNq⟩
+  change 2 * z + 2 ≤ f N
   have hzero := crt_zero_all124 z 0 hz
   rcases primeB_odd_or_two124 q hbq with hodd | hq2
   · have hqbig : 2 * z + 2 ≤ q := by
