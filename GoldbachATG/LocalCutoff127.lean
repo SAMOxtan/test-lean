@@ -277,11 +277,11 @@ theorem localCut127_le (N : Nat) : localCut127 N ≤ N + 1 := by
 
 theorem localCut127_spec (N : Nat) (hc : localCut127 N ≤ N) :
     0 < m123 (localCut127 N) N := by
-  unfold localCut127 at hc ⊢
-  have hs := leastBy127_spec (fun Z => localOK127 Z N) N hc
-  by_cases h : 0 < m123 (leastBy127 (fun Z => localOK127 Z N) N) N
-  · exact h
-  · simp [localOK127, h] at hs
+  have hs : localOK127 (localCut127 N) N = true := by
+    unfold localCut127 at hc ⊢
+    exact leastBy127_spec (fun Z => localOK127 Z N) N hc
+  unfold localOK127 at hs
+  exact of_decide_eq_true hs
 
 theorem localCut127_minimal (N W : Nat) (hWN : W ≤ N)
     (hW : W < localCut127 N) : m123 W N = 0 := by
