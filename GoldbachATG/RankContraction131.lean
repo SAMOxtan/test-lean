@@ -226,7 +226,7 @@ theorem hitGap_palindrome131 (N j : Nat) (hN2 : N % 2 = 0)
 /-- Gaps are strictly positive: the hit positions strictly increase.
     This is the "**increasing ordered arrangement of the sample**"
     licence made exact on the corpus's unranking. -/
-theorem hitGap_pos131 (N j : Nat) (hT : 1 ≤ m123 N N)
+theorem hitGap_pos131 (N j : Nat) (_hT : 1 ≤ m123 N N)
     (hj : 1 ≤ j) (hjT : j < m123 N N) :
     1 ≤ hitGap131 N j := by
   unfold hitGap131
