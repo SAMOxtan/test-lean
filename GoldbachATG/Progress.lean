@@ -3741,4 +3741,31 @@ theorem progress101_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum101 status101
 #eval history101.length
 
+
+/- ---------- Deep Study 102: extended ledger (140 nodes) ---------- -/
+/-- Node 139 = PARAMETRIC SHADOW ADJUNCTION (PSA).
+    TWENTY-SECOND method: the hidden exponent m of (1+t)^{O(1)} is
+    UNFROZEN; sharp sandwich e+mB <= leastCgen102 <= e+m(B+1), exact
+    B=0 closed form, 101's optimum recovered as m=1, and a FINITE
+    adjunction law from Study 99's downward scan. Probe-first, no
+    assumed closed form. HONEST: Nat exponent shadow, NOT ATG's
+    analytic inequality. -/
+def claims102 : List Claim := List.range 140
+def status102 : Claim -> Bool := fun c => status101 c || c == 139
+def frontierSize102 (s : Claim -> Bool) : Nat := (claims102.filter (fun c => !(s c))).length
+def provedCount102 (s : Claim -> Bool) : Nat := (claims102.filter (fun c => s c)).length
+def closureNum102 (s : Claim -> Bool) : Nat := 100 * provedCount102 s / claims102.length
+def history102 : List (Nat × Nat) := history101 ++ [(89,63)]
+theorem progress102_frontier : frontierSize102 status102 = 51 := by decide
+theorem progress102_proved : provedCount102 status102 = 89 := by decide
+theorem progress102_closure : closureNum102 status102 = 63 := by decide
+theorem progress102_history : history102.length = 97 := by decide
+theorem progress102_partition : provedCount102 status102 + frontierSize102 status102 = claims102.length := by decide
+theorem progress102_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress101_dmin
+#eval frontierSize102 status102
+#eval provedCount102 status102
+#eval closureNum102 status102
+#eval history102.length
+
 end GoldbachATG.Progress
