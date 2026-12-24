@@ -292,7 +292,8 @@ theorem oddInd_idempotent133 (q : Nat) :
 theorem e_idempotent133 (q P : Nat) : e133 q P * e133 q P = e133 q P := by
   unfold e133
   have h := step129_le_one129 q P
-  omega
+  have he : step129 q P = 0 ∨ step129 q P = 1 := by omega
+  rcases he with h0 | h1 <;> simp [h0, h1]
 
 /-- Projector mass on `(a, a+t]`, structural recursion (core Lean,
     transparent to `simp`/`rfl`; the "fuel pattern" licence). -/
@@ -328,6 +329,23 @@ theorem mass_partition133 (a t P : Nat) :
       have h := step129_le_one129 (a + t + 1) P
       omega
 
+/-- Shift-additivity of the projector mass: mass on `(0,a+t]` =
+    mass on `(0,a]` + mass on `(a,a+t]`. REAL induction with an
+    explicit index bridge (the honesty rule that `omega` does not
+    identify two syntactically different `projMass133` calls). -/
+theorem projMass_add133 (a t P : Nat) :
+    projMass133 0 (a + t) P =
+      projMass133 0 a P + projMass133 a t P := by
+  induction t with
+  | zero =>
+      simp [projMass133]
+  | succ t ih =>
+      have hidx : a + (t + 1) = (a + t) + 1 := by omega
+      rw [hidx]
+      simp [projMass133]
+      rw [ih]
+      omega
+
 /-- The projector mass of the first-half CRT window is exactly
     `halfCount131 z k`, using 132's `crt_zero_window132` and the
     exact halving of 130. -/
@@ -339,25 +357,15 @@ theorem crt_proj_mass133 (z k : Nat) (hz : 2 ≤ z) :
   have hsum : (2 * z + 1) + (oddProd123 z * (k + 1) - (2 * z + 1)) =
       oddProd123 z * (k + 1) := by omega
   have hz0 := crt_zero_all124 z k hz
+  have hadd := projMass_add133 (2 * z + 1)
+    (oddProd123 z * (k + 1) - (2 * z + 1)) (crtPoint123 z k)
+  rw [hsum] at hadd
   have hm := projMass_eq_m123_133 (oddProd123 z * (k + 1))
     (crtPoint123 z k)
-  have hpart := mass_partition133 0 (2 * z + 1) (crtPoint123 z k)
   have hzero : projMass133 0 (2 * z + 1) (crtPoint123 z k) = 0 := by
     have hm0 := projMass_eq_m123_133 (2 * z + 1) (crtPoint123 z k)
     omega
-  -- mass on (0, a+t] = mass on (0,a] + mass on (a,a+t]
-  have hadd : projMass133 0 ((2 * z + 1) +
-      (oddProd123 z * (k + 1) - (2 * z + 1))) (crtPoint123 z k) =
-      projMass133 0 (2 * z + 1) (crtPoint123 z k) +
-        projMass133 (2 * z + 1)
-          (oddProd123 z * (k + 1) - (2 * z + 1)) (crtPoint123 z k) := by
-    induction (oddProd123 z * (k + 1) - (2 * z + 1)) with
-    | zero =>
-        simp [projMass133]
-    | succ t ih =>
-        simp [projMass133]
-        omega
-  rw [hsum] at hadd
+  dsimp [halfCount131]
   omega
 
 /-- **HEADLINE 133.A' (THE TWO-BOUNDS RECODING).** The ERH/BSD-style
@@ -494,15 +502,17 @@ theorem crt_forced_primality133 (z k q : Nat) (hz : 2 ≤ z)
   have hr_odd : r % 2 = 1 := by
     have hIp := (CoreAttack112.primeB_spec r).1 hrprime
     by_cases heq : r = 2
-    · omega
+    · exfalso
+      have h2dvd : 2 ∣ m := by
+        rcases (Nat.dvd_iff_mod_eq_zero).2 hrdvd with ⟨b, hb⟩
+        refine ⟨b, ?_⟩
+        rw [hb, heq]
+      have hm0 : m % 2 = 0 := (Nat.dvd_iff_mod_eq_zero).1 h2dvd
+      omega
     · have h2lt : 2 < r := by omega
       have hne := hIp.2 2 (by omega) h2lt
-      have hm2' : r % 2 = 0 ∨ r % 2 = 1 := by omega
-      rcases hm2' with h0 | h1
-      · exfalso
-        apply hne
-        omega
-      · exact h1
+      have hlt2 : r % 2 < 2 := Nat.mod_lt r (by omega)
+      omega
   have hrbig : 2 * z + 2 ≤ r := by
     by_cases hle : r ≤ 2 * z + 1
     · exfalso
@@ -523,7 +533,12 @@ theorem crt_forced_primality133 (z k q : Nat) (hz : 2 ≤ z)
       rcases (Nat.dvd_iff_mod_eq_zero).2 hrdvd with ⟨s, hs⟩
       have hs2 : 2 ≤ s := by
         by_cases hsle : s ≤ 1
-        · omega
+        · have hs01 : s = 0 ∨ s = 1 := by omega
+          rcases hs01 with hs0 | hs1
+          · have hs' : m = 0 := by simpa [hs0] using hs
+            omega
+          · have hs' : m = r := by simpa [hs1] using hs
+            omega
         · omega
       have hsge : r ≤ s := by
         by_cases hlt : s < r
@@ -532,14 +547,15 @@ theorem crt_forced_primality133 (z k q : Nat) (hz : 2 ≤ z)
             apply (Nat.dvd_iff_mod_eq_zero).1
             refine ⟨r, ?_⟩
             rw [hs]
-            omega
+            exact Nat.mul_comm r s
           exact (hleast s hs2 hlt) hms
         · omega
       have hsq : thr133 z ≤ m := by
-        have h1 : (2 * z + 3) * (2 * z + 3) ≤ r * s :=
-          Nat.mul_le_mul hrbig3 hsge
-        dsimp [thr133]
-        omega
+        calc
+          thr133 z = (2 * z + 3) * (2 * z + 3) := rfl
+          _ ≤ r * s := Nat.mul_le_mul hrbig3 (by omega : 2 * z + 3 ≤ s)
+          _ = m := hs.symm
+      have hsmall' : m < thr133 z := by simpa [m, P] using hsmall
       omega
   apply (CoreAttack112.primeB_spec m).2
   refine ⟨hm2, ?_⟩
@@ -597,6 +613,8 @@ def Frontier133 : Prop :=
   (∀ q P, e133 q P * e133 q P = e133 q P) ∧
   (∀ t P, projMass133 0 t P = m123 t P) ∧
   (∀ a t P, projMass133 a t P + coverMass133 a t P = t) ∧
+  (∀ a t P, projMass133 0 (a + t) P =
+      projMass133 0 a P + projMass133 a t P) ∧
   (∀ z k, 2 ≤ z →
       projMass133 (2 * z + 1) (oddProd123 z * (k + 1) - (2 * z + 1))
         (crtPoint123 z k) = halfCount131 z k) ∧
@@ -635,7 +653,8 @@ def Frontier133 : Prop :=
 
 theorem frontier133_compiles : Frontier133 := by
   exact ⟨step_eq_double_projector133, leg_idempotent133, e_idempotent133,
-         projMass_eq_m123_133, mass_partition133, crt_proj_mass133,
+         projMass_eq_m123_133, mass_partition133, projMass_add133,
+         crt_proj_mass133,
          crt_two_bounds_recoding133, crt_cover_transfer133,
          crt_complement_no_small_divisor133, crt_forced_primality133,
          crt_forced_witness133, crt_short_window_contract133,
