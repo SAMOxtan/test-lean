@@ -196,6 +196,7 @@ theorem m123_diff_le132 (a t N : Nat) :
       have hstep := step129_le_one129 (a + t + 1) N
       have hidx : a + t + 1 = a + (t + 1) := by omega
       rw [hidx] at hs
+      rw [hidx] at hstep
       omega
 
 /- ===== 132.1 THEOREM 132.A: exact completeness of the step word ===== -/
@@ -406,8 +407,7 @@ theorem gap_telescoping132 (N j t : Nat) (hj : 1 ≤ j)
       have hs := nthHit_strict_mono129 N (j + t) (by omega) (by simpa using hf)
       have hidx : j + t + 1 = j + (t + 1) := by omega
       rw [hidx] at hs
-      unfold hitGap131
-      simp [gapSum132]
+      simp [gapSum132, hitGap131]
       have hb : nthHit129 N (j + t + 1) = nthHit129 N (j + (t + 1)) := by
         rw [hidx]
       omega
@@ -485,6 +485,15 @@ theorem crt_zero_partition132 (z k : Nat) (hz : 2 ≤ z) :
       2 * halfCount131 z k := by
     simpa [halfCount131] using hhalve
   have hP2 := crtPoint_halve129 z k
+  have hblock := crt_half_ge_block132 z k hz
+  have hHzero := crt_zero_all124 z k hz
+  have ht := m123_diff_le132 (2 * z + 1)
+    (oddProd123 z * (k + 1) - (2 * z + 1)) (crtPoint123 z k)
+  have hsum : 2 * z + 1 + (oddProd123 z * (k + 1) - (2 * z + 1)) =
+      oddProd123 z * (k + 1) := by omega
+  rw [hsum] at ht
+  have hK : halfCount131 z k =
+      m123 (oddProd123 z * (k + 1)) (crtPoint123 z k) := rfl
   omega
 
 /-- **HEADLINE 132.D'' (THE BRIDGE TO 131).** The fixed-width window
