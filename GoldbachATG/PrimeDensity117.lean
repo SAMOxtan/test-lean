@@ -409,7 +409,11 @@ theorem scan117_least117 (m f d e : Nat) (hs : scan117 m f = d)
     (hdiv : m % e = 0) : False := by
   induction f generalizing d e with
   | zero =>
-      omega
+      by_cases h : m % 2 = 0
+      · have hs0 : scan117 m 0 = 2 := by simp [scan117, h]
+        omega
+      · have hs0 : scan117 m 0 = 0 := by simp [scan117, h]
+        omega
   | succ f ih =>
       by_cases hin : scan117 m f = 0
       · by_cases hnew : m % (f + 3) = 0

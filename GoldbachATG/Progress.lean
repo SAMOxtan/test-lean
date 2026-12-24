@@ -4210,4 +4210,46 @@ theorem progress117_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum117 status117
 #eval history117.length
 
+/-- Node 155 = CHANGE THE KIND OF EVIDENCE / PLATEAU DEFORMATION
+    (Study 118). NOT a new method name. Reflection: 117 rounds added
+    only shadow-level theorems; the target never moved. This round
+    imports only the quantitative SHAPES of theorems ALREADY PROVED in
+    the literature as explicit INTERFACES, then PROVES their
+    incompatibility with the corpus's engine:
+     * CRT residue-class sieve really proved in core Lean:
+       `primeB_mul3_false118`, `piCount117_six_le118` (Elkies's
+       `pi(6m) <= 2m+1`), `piCount117_third118` (1/3 density),
+       `diagSum_sixth118`.
+     * `three_way_incompatibility118` (HEADLINE): an effective
+       divergence rate, a sublinear monotone exceptional-set majorant
+       (shape of the proved power-saving estimate), and the ERH
+       density requirement cannot coexist. Hence Studies 116/117's
+       located "pi lower bound" is the WRONG repair -- proved
+       self-correction, not a barrier assertion.
+     * `Plateau118` / `Unbounded118` and
+       `plateau_iff_result2_118`: the conjecture is DEFORMED into
+       existence of an unbounded plateau scale, proved in BOTH
+       directions. New mathematical structure.
+    HONEST: Nat/Bool arithmetic over real primeB/rC; literature used
+    ONLY for methodology and interface shapes, never as an axiom;
+    NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims118 : List Claim := List.range 156
+def status118 : Claim -> Bool := fun c => status117 c || c == 155
+def frontierSize118 (s : Claim -> Bool) : Nat := (claims118.filter (fun c => !(s c))).length
+def provedCount118 (s : Claim -> Bool) : Nat := (claims118.filter (fun c => s c)).length
+def closureNum118 (s : Claim -> Bool) : Nat := 100 * provedCount118 s / claims118.length
+def history118 : List (Nat × Nat) := history117 ++ [(105, 67)]
+theorem progress118_frontier : frontierSize118 status118 = 51 := by decide
+theorem progress118_proved : provedCount118 status118 = 105 := by decide
+theorem progress118_closure : closureNum118 status118 = 67 := by decide
+theorem progress118_history : history118.length = 113 := by decide
+theorem progress118_partition : provedCount118 status118 + frontierSize118 status118 = claims118.length := by decide
+theorem progress118_flat : closureNum117 status117 = closureNum118 status118 := by decide
+theorem progress118_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress117_dmin
+#eval frontierSize118 status118
+#eval provedCount118 status118
+#eval closureNum118 status118
+#eval history118.length
+
 end GoldbachATG.Progress
