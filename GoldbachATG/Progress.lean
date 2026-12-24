@@ -3632,4 +3632,33 @@ theorem progress97_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum97 status97
 #eval history97.length
 
+
+/- ---------- Deep Study 98: extended ledger (136 nodes) ---------- -/
+/-- Node 135 = HERBRAND SKELETON WITNESS SYNTHESIS (HSWS). EIGHTEENTH
+    method: Study 97's open item was the CONSTRUCTION of the witness
+    table `pairs`. Here the table is a HERBRAND DISJUNCTION: the leaves
+    of a chi-decision tree (`Skel98`, `table98`) with the explicit count
+    bound `leaves98 s <= 2 ^ chiCount98 s` (S243 Lemma 2.6), and the
+    conditional chain `skeleton_to_uniform98` connects it to Study 97's
+    `finite_uniform_bound97`. HONEST: skeleton is an ARGUMENT, no
+    unconditional existence, no polynomial-size claim for ATG, no
+    numerical N_0; NOT a proof of the conjecture; NO new axioms. -/
+def claims98 : List Claim := List.range 136
+def status98 : Claim -> Bool := fun c => status97 c || c == 135
+def frontierSize98 (s : Claim -> Bool) : Nat := (claims98.filter (fun c => !(s c))).length
+def provedCount98 (s : Claim -> Bool) : Nat := (claims98.filter (fun c => s c)).length
+def closureNum98 (s : Claim -> Bool) : Nat := 100 * provedCount98 s / claims98.length
+def history98 : List (Nat × Nat) := history97 ++ [(85,62)]
+theorem progress98_frontier : frontierSize98 status98 = 51 := by decide
+theorem progress98_proved : provedCount98 status98 = 85 := by decide
+theorem progress98_closure : closureNum98 status98 = 62 := by decide
+theorem progress98_history : history98.length = 93 := by decide
+theorem progress98_partition : provedCount98 status98 + frontierSize98 status98 = claims98.length := by decide
+theorem progress98_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress97_dmin
+#eval frontierSize98 status98
+#eval provedCount98 status98
+#eval closureNum98 status98
+#eval history98.length
+
 end GoldbachATG.Progress

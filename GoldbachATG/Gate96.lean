@@ -279,6 +279,19 @@ theorem join96_ge96 : forall (l : List Nat) (x : Nat), x <= join96 l x := by
       have h1 := ih (e + x + 1)
       omega
 
+/-- REAL induction (CI fix): joining two lists is joining the second
+    list starting from the join of the first. -/
+theorem join96_append96 : forall (l m : List Nat) (x : Nat),
+    join96 (l ++ m) x = join96 m (join96 l x) := by
+  intro l
+  induction l with
+  | nil =>
+      intro m x
+      simp [join96]
+  | cons e es ih =>
+      intro m x
+      simp [join96, ih]
+
 /-- **THEOREM 96.A**: a FINITE family of submodular (constant-one)
     bounds closes into ONE explicit join bound. The bound is the
     join of the budget list; no hidden per-item constant survives. -/
@@ -499,8 +512,8 @@ theorem conjunction_join96 (l : List Nat) (x : Nat) :
     x <= join96 l x ∧ join96 l x <= join96 (l ++ l) x := by
   constructor
   · exact join96_ge96 l x
-  · apply join96_mono96
-    exact join96_ge96 l x
+  · rw [join96_append96 l l x]
+    exact join96_mono96 l x (join96 l x) (join96_ge96 l x)
 
 /- ===== 96.6 Honesty boundary and ledger ===== -/
 
