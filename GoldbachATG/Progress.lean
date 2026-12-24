@@ -3531,4 +3531,42 @@ theorem progress94_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum94 status94
 #eval history94.length
 
+
+/- ---------- Deep Study 95: extended ledger (133 nodes) ---------- -/
+/-- Node 132 = MINOR-GCD HEIGHT INVERSION / INVARIANT
+    COEFFICIENT-SIZE EFFECTIVIZATION (MGHI). FIFTEENTH method:
+    the (16.12) sizes item of PAPER:473's FIVE effectivizations
+    is effectivized at the ARITHMETIC level by Bombieri-Vaaler
+    Theorem 2 (prod of sup norms <= sqrt det(A A^T)/minorGcd),
+    Vaaler cube slicing (volume >= 2^k), Minkowski second (no
+    constant), and the polynomial-time NormDet reformulation.
+    NEW objects: Sys95, covolume95, scaleSys95, pow95,
+    naiveScaled95, prod95, allPos_tail95, Basis95, Eff95,
+    sizeChainBound95, n0Shadow95; theorems gcd_covol_eq95,
+    covolume_scale_invariant95, invariance_failure95,
+    prod95_pos95, mem_le_prod95, basis_norm_le_covol95,
+    size_effectivized95, vaaler_minkowski_no_constant95,
+    size_chain_bound95, exactly_one_effectivized95.
+    HONEST: one of FIVE items, arithmetic level only; four
+    analytic items remain open; NO numerical N_0; NO
+    unconditional Result2; the conjecture is NOT refuted. -/
+def claims95 : List Claim := List.range 133
+def status95 : Claim -> Bool := fun c => status94 c || c == 132
+def frontierSize95 (s : Claim -> Bool) : Nat := (claims95.filter (fun c => !(s c))).length
+def provedCount95 (s : Claim -> Bool) : Nat := (claims95.filter (fun c => s c)).length
+def closureNum95 (s : Claim -> Bool) : Nat := 100 * provedCount95 s / claims95.length
+def history95 : List (Nat × Nat) := history94 ++ [(82,61)]
+theorem progress95_frontier : frontierSize95 status95 = 51 := by decide
+theorem progress95_proved : provedCount95 status95 = 82 := by decide
+theorem progress95_closure : closureNum95 status95 = 61 := by decide
+theorem progress95_history : history95.length = 90 := by decide
+theorem progress95_partition : provedCount95 status95 + frontierSize95 status95 = claims95.length := by decide
+theorem progress95_closure_flat : closureNum94 status94 = closureNum95 status95 := by decide
+theorem progress95_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress94_dmin
+#eval frontierSize95 status95
+#eval provedCount95 status95
+#eval closureNum95 status95
+#eval history95.length
+
 end GoldbachATG.Progress
