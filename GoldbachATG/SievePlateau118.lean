@@ -256,32 +256,34 @@ theorem three_way_incompatibility118 (f err : Nat -> Nat) (a : Nat)
     (hm : Mono118 err)
     (hsl : EventuallySublinear118 err)
     (hs : DensityReq117 f a) : False := by
-  rcases hsl (4 * a + 4) with ⟨M, hM⟩
-  let B := M + 2
-  let U := 4 * (a * B) + 4 + M
-  have hlin := density_req_linear117 f a hs B
-  have hfU : f B ≤ U := by dsimp [U]; omega
-  have herrU : err (f B) ≤ err U := hm (f B) U hfU
-  have hMU : M ≤ U := by dsimp [U]; omega
-  have hsubU := hM U hMU
-  have hB := hr B
-  have huB := hu (f B)
-  have hBu : B ≤ err U := by omega
   by_cases ha : a = 0
   · subst a
-    have hzero := density_req_linear117 f 0 hs B
-    have hc0 := head_certificate115.2.2.1
+    have h0 := hs 0
     omega
-  · let c := 4 * a + 5
+  · rcases hsl (4 * a + 4) with ⟨M, hM⟩
+    let B := M + 2
+    let U := 4 * (a * B) + 4 + M
+    have hBeq : B = M + 2 := rfl
+    have hUeq : U = 4 * (a * B) + 4 + M := rfl
+    have hlin := density_req_linear117 f a hs B
+    have hfU : f B ≤ U := by dsimp [U]; omega
+    have herrU : err (f B) ≤ err U := hm (f B) U hfU
+    have hMU : M ≤ U := by dsimp [U]; omega
+    have hB := hr B
+    have huB := hu (f B)
+    have hBu : B ≤ err U := by omega
+    let c := 4 * a + 5
     have hc : (4 * a + 4) + 1 = c := by dsimp [c]
-    rw [hc] at hsubU
+    have hsubU : err U * c ≤ U := by
+      have h := hM U hMU
+      rw [hc] at h
+      exact h
     have hmul : B * c ≤ err U * c := Nat.mul_le_mul_right c hBu
     have hexp : B * c = 4 * (a * B) + 5 * B := by
       dsimp [c]
       rw [Nat.mul_add]
       simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
     rw [hexp] at hmul
-    dsimp [U, B] at hsubU
     omega
 
 /- ===== 118.C The plateau-scale deformation ===== -/
