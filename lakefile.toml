@@ -108,6 +108,7 @@ roots = [
   "GoldbachATG.Gate109",
   "GoldbachATG.Gate110",
   "GoldbachATG.Gate111",
+  "GoldbachATG.CoreAttack112",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
