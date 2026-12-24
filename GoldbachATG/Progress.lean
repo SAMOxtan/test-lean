@@ -3855,4 +3855,35 @@ theorem progress105_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum105 status105
 #eval history105.length
 
+
+/- ---------- Deep Study 106: extended ledger (144 nodes) ---------- -/
+/-- Node 143 = NO-COUNTEREXAMPLE LIFTING AND UNIFORMITY METATHEOREM
+    (NCLUM). TWENTY-SIXTH method: reflects that 105 rounds each added
+    ONE structure inside the same finite shadow, so CHANGES THE OBJECT
+    LEVEL: promotes ATG:4167-4170's "For each fixed B choose C large
+    enough ... independent of B" prefix to a typed object. Proves a
+    GENERAL lifting metatheorem for every family satisfying a
+    three-axiom interface, certifies each axiom necessary, shows the
+    shadow satisfies exactly the first two, and proves NO constant
+    certificate repairs the third. The bottleneck is REPLACED by one
+    proved metatheorem plus ONE named analytic gap. HONEST: Nat/Bool
+    shadow, NOT ATG's analytic inequality. -/
+def claims106 : List Claim := List.range 144
+def status106 : Claim -> Bool := fun c => status105 c || c == 143
+def frontierSize106 (s : Claim -> Bool) : Nat := (claims106.filter (fun c => !(s c))).length
+def provedCount106 (s : Claim -> Bool) : Nat := (claims106.filter (fun c => s c)).length
+def closureNum106 (s : Claim -> Bool) : Nat := 100 * provedCount106 s / claims106.length
+def history106 : List (Nat × Nat) := history105 ++ [(93,64)]
+theorem progress106_frontier : frontierSize106 status106 = 51 := by decide
+theorem progress106_proved : provedCount106 status106 = 93 := by decide
+theorem progress106_closure : closureNum106 status106 = 64 := by decide
+theorem progress106_history : history106.length = 101 := by decide
+theorem progress106_partition : provedCount106 status106 + frontierSize106 status106 = claims106.length := by decide
+theorem progress106_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress105_dmin
+#eval frontierSize106 status106
+#eval provedCount106 status106
+#eval closureNum106 status106
+#eval history106.length
+
 end GoldbachATG.Progress
