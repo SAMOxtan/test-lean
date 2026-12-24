@@ -4759,4 +4759,44 @@ theorem progress130_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum130 status130
 #eval history130.length
 
+
+/-- Node 168 = RANK-RESOLVED CONTRACTION OF THE WITNESS INTERVAL
+    (Study 131). NO new method name / interface / shadow model /
+    target Iff deformation. The round changes the OBJECT from the
+    counting function's reflection duality to the RANK-RESOLVED
+    GEOMETRY OF THE HIT SEQUENCE, and proves an UNCONDITIONAL
+    fixed-width sliding window for EVERY rank at every CRT point.
+     * HEADLINE `m123_reflect_conjugate131`: exact conjugation
+       identity `m123 (N-q) N + m123 q N = T + step129 q N`.
+     * HEADLINE `hitGap_palindrome131`: the gap sequence of the hit
+       positions is PALINDROMIC, `hitGap N j = hitGap N (T-j)`.
+     * HEADLINE `crt_rank_contraction131`: for every rank j<=K,
+       `2z+2+(j-1) <= nthHit P j <= H-(K-j)`; the partner equals
+       `P - nthHit P j`; the window width `H-K-2z-1` is INDEPENDENT
+       of j; `crt_first_hit_window131` STRICTLY tightens 130's upper
+       endpoint H by K-1. NO plateau hypothesis anywhere.
+    HONEST: core-Lean Nat/Bool on real primeB/m123/nthHit129; no
+    analytic theorem imported; NOT (T8) / ATG Thm 16.7; does NOT
+    prove `0 < halfCount131 z k` (that IS the conjecture); NOT a
+    proof of Result2; NOT an impossibility theorem. -/
+def claims131 : List Claim := List.range 169
+def status131 : Claim -> Bool := fun c => status130 c || c == 168
+def frontierSize131 (s : Claim -> Bool) : Nat := (claims131.filter (fun c => !(s c))).length
+def provedCount131 (s : Claim -> Bool) : Nat := (claims131.filter (fun c => s c)).length
+def closureNum131 (s : Claim -> Bool) : Nat := 100 * provedCount131 s / claims131.length
+def history131 : List (Nat × Nat) := history130 ++ [(118, 69)]
+theorem progress131_frontier : frontierSize131 status131 = 51 := by decide
+theorem progress131_proved : provedCount131 status131 = 118 := by decide
+theorem progress131_closure : closureNum131 status131 = 69 := by decide
+theorem progress131_history : history131.length = 126 := by decide
+theorem progress131_partition : provedCount131 status131 + frontierSize131 status131 = claims131.length := by decide
+theorem progress131_flat_frontier : frontierSize130 status130 = frontierSize131 status131 := by decide
+theorem progress131_flat_closure : closureNum130 status130 = closureNum131 status131 := by decide
+theorem progress131_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress130_dmin
+#eval frontierSize131 status131
+#eval provedCount131 status131
+#eval closureNum131 status131
+#eval history131.length
+
 end GoldbachATG.Progress
