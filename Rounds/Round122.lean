@@ -110,7 +110,7 @@ def Z465_FullUnion : Prop :=
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
   (Result2 ↔ ∃ N0, ∀ k, gapCount119 (N0 + k) = gapCount119 N0) ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
-  closureNum122 status122 = 67
+  closureNum122 status122 = 68
 
 theorem Z465_holds : Z465_FullUnion := by
   exact ⟨full_union_iff_cert122, frontier122_compiles,
@@ -164,7 +164,7 @@ theorem round122_thm7 : Z462_PrimeFamilies ∧ Z463_CrtStructure ∧
 theorem round122_thm8 :
     chain122_real.length = 122 /\ forward122.length = 19 /\
     claims122.length = 160 /\ provedCount122 status122 = 109 /\
-    frontierSize122 status122 = 51 /\ closureNum122 status122 = 67 /\
+    frontierSize122 status122 = 51 /\ closureNum122 status122 = 68 /\
     history122.length = 117 /\
     provedCount122 status122 + frontierSize122 status122 = claims122.length := by
   exact ⟨chain122_real_length, forward122_length, by decide,

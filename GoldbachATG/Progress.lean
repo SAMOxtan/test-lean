@@ -4413,13 +4413,13 @@ def status122 : Claim -> Bool := fun c => status121 c || c == 159
 def frontierSize122 (s : Claim -> Bool) : Nat := (claims122.filter (fun c => !(s c))).length
 def provedCount122 (s : Claim -> Bool) : Nat := (claims122.filter (fun c => s c)).length
 def closureNum122 (s : Claim -> Bool) : Nat := 100 * provedCount122 s / claims122.length
-def history122 : List (Nat × Nat) := history121 ++ [(109, 67)]
+def history122 : List (Nat × Nat) := history121 ++ [(109, 68)]
 theorem progress122_frontier : frontierSize122 status122 = 51 := by decide
 theorem progress122_proved : provedCount122 status122 = 109 := by decide
-theorem progress122_closure : closureNum122 status122 = 67 := by decide
+theorem progress122_closure : closureNum122 status122 = 68 := by decide
 theorem progress122_history : history122.length = 117 := by decide
 theorem progress122_partition : provedCount122 status122 + frontierSize122 status122 = claims122.length := by decide
-theorem progress122_flat : closureNum121 status121 = closureNum122 status122 := by decide
+theorem progress122_rise : closureNum121 status121 < closureNum122 status122 := by decide
 theorem progress122_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress121_dmin
 #eval frontierSize122 status122
