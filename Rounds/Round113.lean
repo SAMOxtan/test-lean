@@ -50,7 +50,7 @@ def Z427_RIL : Prop :=
   (eF113 4 trivialLedge113 = [] ∧
     (oneMinusEF113 4 trivialLedge113).length = 5) ∧
   (projNonzero113 4 trivialLedge113 ↔ ¬ projZero113 4 trivialLedge113) ∧
-  diag_le_one113 4
+  diag113 4 ≤ 1
 
 theorem Z427_holds : Z427_RIL := by
   exact ⟨trivialLedge_split113, exact_criterion113 4 trivialLedge113,
@@ -103,7 +103,7 @@ theorem round113_thm7 :
     chain113_real.length = 113 /\ forward113.length = 19 /\
     claims113.length = 151 /\ provedCount113 status113 = 100 /\
     frontierSize113 status113 = 51 /\ closureNum113 status113 = 66 /\
-    history113.length = 108 /\ progress113_rises := by
+    history113.length = 108 /\ closureNum111 status111 < closureNum113 status113 := by
   exact ⟨chain113_real_length, forward113_length, by decide,
          progress113_proved, progress113_frontier, progress113_closure,
          progress113_history, progress113_rises⟩
