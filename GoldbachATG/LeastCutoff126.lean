@@ -345,7 +345,8 @@ theorem cutoff126_spec (N0 X : Nat) (hc : cutoff126 N0 X ≤ X) :
 theorem cutoff126_minimal (N0 X W : Nat) (hW : W < cutoff126 N0 X) :
     coveredWindowBool126 N0 X W = false := by
   unfold cutoff126 at hW
-  exact cutoffScan126_minimal N0 X X W (by have := cutoff126_le N0 X; omega) hW
+  have hle := cutoffScan126_le N0 X X
+  exact cutoffScan126_minimal N0 X X W (by omega) hW
 
 /-- **THEOREM 126.B (sentinel).** The sentinel X+1 occurs EXACTLY
     when no cutoff <= X covers: the exact finite-window certificate
