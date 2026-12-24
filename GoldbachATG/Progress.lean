@@ -4469,4 +4469,45 @@ theorem progress123_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum123 status123
 #eval history123.length
 
+/-- Node 161 = GENERAL CRT UNCOVERED CLASS, UNCONDITIONAL
+    DIVERGENCE AND THE PRICE OF EFFECTIVIZATION (Study 124).
+    NO new method name / interface / shadow model / target Iff
+    deformation. Attacks the object named by Study 123 directly.
+     * `oddProd_pos124`, `oddProd_ge_three124`, `oddProd_ge_self124`,
+       `oddProd_ge_twice124`, `oddProd_step124`, `oddProd_mono124`,
+       `crtPoint_covers124`, `crtPoint_z_mono124`,
+       `crtPoint_ratio124` (X_{z+1} = X_z*(2z+3)).
+     * `primeB_odd_or_two124`, `m123_pos_of_witness124`,
+       `m123_mono124`: real witness extraction / cutoff monotonicity.
+     * HEADLINE `crt_zero_all124`: for ALL z >= 2 and ALL k,
+       `m123 (2z+1) (crtPoint123 z k) = 0`; REPLACES 123's
+       `native_decide` head certificate by a GENERAL THEOREM, so
+       `unconditional_divergence124` discharges 123's hypothesis.
+     * `majorant_lower_bound124`: ANY effective witness majorant f
+       valid from N0 satisfies `2z+2 <= f (crtPoint123 z 0)`;
+       `no_constant_majorant124`, `majorant_unbounded124`,
+       `majorant_discrete_rate124`. Unconditional LOWER bound on
+       EVERY candidate majorant = the exact price of effectivization.
+       NOT an impossibility theorem for the conjecture.
+    HONEST: core-Lean Nat/Bool on real primeB/rC; no analytic theorem
+    imported; NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims124 : List Claim := List.range 162
+def status124 : Claim -> Bool := fun c => status123 c || c == 161
+def frontierSize124 (s : Claim -> Bool) : Nat := (claims124.filter (fun c => !(s c))).length
+def provedCount124 (s : Claim -> Bool) : Nat := (claims124.filter (fun c => s c)).length
+def closureNum124 (s : Claim -> Bool) : Nat := 100 * provedCount124 s / claims124.length
+def history124 : List (Nat × Nat) := history123 ++ [(111, 68)]
+theorem progress124_frontier : frontierSize124 status124 = 51 := by decide
+theorem progress124_proved : provedCount124 status124 = 111 := by decide
+theorem progress124_closure : closureNum124 status124 = 68 := by decide
+theorem progress124_history : history124.length = 119 := by decide
+theorem progress124_partition : provedCount124 status124 + frontierSize124 status124 = claims124.length := by decide
+theorem progress124_flat : closureNum123 status123 = closureNum124 status124 := by decide
+theorem progress124_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress123_dmin
+#eval frontierSize124 status124
+#eval provedCount124 status124
+#eval closureNum124 status124
+#eval history124.length
+
 end GoldbachATG.Progress
