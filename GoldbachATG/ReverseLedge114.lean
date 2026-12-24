@@ -193,20 +193,25 @@ def GeometricSupply114 (t gamma : Nat) (N : Nat) (L : RIL113 N)
     section 7 asked for, obtained by REVERSING the direction rather than
     by formalising an impossible input. -/
 theorem geometric_supply_nonempty114 :
-    GeometricSupply114 8 1 4 trivialLedge113 1 := by decide
+    GeometricSupply114 8 1 4 trivialLedge113 1 := by
+  unfold GeometricSupply114 ReverseMother114
+  decide
 
 /-- **THEOREM 114.5 (reversed is not the old bound).** A kernel
     counterexample showing `ReverseMother114` and `MotherBound` are
     different logical shapes; neither is a restatement of the other. -/
 theorem reverse_is_not_mother114 :
-    ReverseMother114 8 1 0 2 ∧ ¬ MotherBound 8 1 0 2 := by decide
+    ReverseMother114 8 1 0 2 ∧ ¬ MotherBound 8 1 0 2 := by
+  unfold ReverseMother114 MotherBound
+  decide
 
 /-- **THEOREM 114.6 (positive gap lower bound).** The geometric supply
     produces a GENUINE positive lower bound on `Gap114`. Real omega. -/
 theorem geometric_supply_gives_gap114 (t gamma N : Nat) (L : RIL113 N)
     (delta : Nat) (h : GeometricSupply114 t gamma N L delta) :
     delta ≤ Gap114 t gamma N L := by
-  unfold GeometricSupply114 ReverseMother114 Gap114 at h
+  unfold GeometricSupply114 ReverseMother114 at h
+  unfold Gap114
   omega
 
 /-- **THEOREM 114.7 (NONVACUOUS two-bound squeeze).** The ERH shape
@@ -229,7 +234,9 @@ theorem two_bound_squeeze114 (t gamma N : Nat) (L : RIL113 N)
     independence looks like in the finite shadow. -/
 theorem squeeze_premises_satisfiable114 :
     GeometricSupply114 8 1 4 trivialLedge113 1 ∧
-    Gap114 8 1 4 trivialLedge113 ≤ 7 := by decide
+    Gap114 8 1 4 trivialLedge113 ≤ 7 := by
+  unfold GeometricSupply114 ReverseMother114
+  decide
 
 /- ===== 114.4 Frontier: self-correction joined to the real reduction ===== -/
 
