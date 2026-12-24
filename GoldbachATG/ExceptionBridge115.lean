@@ -86,9 +86,11 @@
 import GoldbachATG.Basic
 import GoldbachATG.CoreAttack112
 import GoldbachATG.Ledge113
+import GoldbachATG.Bridge113
 import GoldbachATG.ReverseLedge114
 import GoldbachATG.Progress
 import GoldbachATG.CrossDomain
+import GoldbachATG.SharedLink
 
 namespace GoldbachATG.ExceptionBridge115
 
@@ -96,9 +98,11 @@ set_option maxRecDepth 100000
 
 open GoldbachATG.CoreAttack112
 open GoldbachATG.Ledge113
+open GoldbachATG.Bridge113
 open GoldbachATG.ReverseLedge114
 open GoldbachATG.Progress
 open GoldbachATG.CrossDomain
+open GoldbachATG.SharedLink
 
 /- ===== 115.1 The exception-counting object ===== -/
 
