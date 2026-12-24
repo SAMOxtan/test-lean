@@ -103,7 +103,7 @@ theorem Z472_holds : Z472_GeneralCrt := by
          fun z K _ hz' h => crtCover_le_coverCount123 z K hz' h⟩
 
 def Z473_MajorantCeiling : Prop :=
-  (∀ f N0 z, 2 ≤ z → N0 ≤ crtPoint123 z 0 →
+  (∀ (f : Nat -> Nat) N0 z, 2 ≤ z → N0 ≤ crtPoint123 z 0 →
       (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ f N ∧
         CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true) →
       2 * z + 2 ≤ f (crtPoint123 z 0)) ∧
@@ -111,7 +111,7 @@ def Z473_MajorantCeiling : Prop :=
       (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ C ∧
         CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true)
       → False) ∧
-  (∀ f N0,
+  (∀ (f : Nat -> Nat) N0,
       (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ f N ∧
         CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true) →
       ∀ C, ∃ X, C < f X) ∧
@@ -153,11 +153,11 @@ theorem round124_thm3 :
   exact ⟨crt_zero_all124, unconditional_divergence124⟩
 
 theorem round124_thm4 :
-    (∀ f N0 z, 2 ≤ z → N0 ≤ crtPoint123 z 0 →
+    (∀ (f : Nat -> Nat) N0 z, 2 ≤ z → N0 ≤ crtPoint123 z 0 →
         (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ f N ∧
           CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true) →
         2 * z + 2 ≤ f (crtPoint123 z 0)) ∧
-    (∀ f N0 z, 2 ≤ z → N0 ≤ crtPoint123 z 0 →
+    (∀ (f : Nat -> Nat) N0 z, 2 ≤ z → N0 ≤ crtPoint123 z 0 →
         (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ f N ∧
           CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true) →
         2 * z + 2 ≤ f (crtPoint123 z 0) ∧
@@ -169,7 +169,7 @@ theorem round124_thm5 :
         (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ C ∧
           CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true)
         → False) ∧
-    (∀ f N0,
+    (∀ (f : Nat -> Nat) N0,
         (∀ N, N0 ≤ N → N % 2 = 0 → ∃ q, q ≤ f N ∧
           CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true) →
         ∀ C, ∃ X, C < f X) := by
