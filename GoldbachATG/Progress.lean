@@ -3953,4 +3953,75 @@ theorem progress108_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum108 status108
 #eval history108.length
 
+
+/- ---------- Deep Study 109: extended ledger (147 nodes) ---------- -/
+/-- Node 146 = CERTIFICATE REFLECTION AND ORDER-CHECKING DUALITY
+    (CROCD). TWENTY-NINTH method: FOURTH change of the KIND of
+    question, from "which objects compose / in what order" to "what
+    does it COST to CHECK a derivation, and is the ORDER a property
+    of the PROOF or of its ENCODING?" A de Bruijn-style finite
+    checker certOK109 over a 4-bit state; REAL soundness
+    (run109_sem -> soundness109), minimal certificate length 4
+    (cert_length109 via pop109_run_le telescoping induction),
+    minimal checking cost 20 (minCost109), 24 enumerated permutations
+    with depOKcount109 = 1 (order FORCED by preconditions),
+    weak109 WEAKENING makes all 24 confluent while faithful108
+    (Study 108) still rejects the 23 non-canonical ones => the
+    DUALITY theorem (order irreversibility is an ENCODING artifact),
+    reflection trade-off kernel-certified, and a kernel-certified
+    NO to Study 108's inverse problem (two DIFFERENT five-slot
+    tables share the SAME verified certificate); TypedCert109
+    isolates the missing datum. HONEST: Nat/Bool/List shadow, MODEL
+    checker and MODEL cost, NOT ATG's analytic inequality. -/
+def claims109 : List Claim := List.range 147
+def status109 : Claim -> Bool := fun c => status108 c || c == 146
+def frontierSize109 (s : Claim -> Bool) : Nat := (claims109.filter (fun c => !(s c))).length
+def provedCount109 (s : Claim -> Bool) : Nat := (claims109.filter (fun c => s c)).length
+def closureNum109 (s : Claim -> Bool) : Nat := 100 * provedCount109 s / claims109.length
+def history109 : List (Nat × Nat) := history108 ++ [(96,65)]
+theorem progress109_frontier : frontierSize109 status109 = 51 := by decide
+theorem progress109_proved : provedCount109 status109 = 96 := by decide
+theorem progress109_closure : closureNum109 status109 = 65 := by decide
+theorem progress109_history : history109.length = 104 := by decide
+theorem progress109_partition : provedCount109 status109 + frontierSize109 status109 = claims109.length := by decide
+theorem progress109_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress108_dmin
+#eval frontierSize109 status109
+#eval provedCount109 status109
+#eval closureNum109 status109
+#eval history109.length
+
+
+/- ---------- Deep Study 110: extended ledger (148 nodes) ---------- -/
+/-- Node 147 = EXTERNAL-CATALOG CROSS-VERIFICATION AND
+    CONFIGURATION-STRENGTH SEPARATION (ECCVCSS). THIRTIETH method:
+    NOT a mechanical fifth kind-of-question change; the SOURCE OF TRUTH
+    is changed to an external machine-readable catalogue actually
+    parsed and fetched (openai/math). Real inductions (pop110_setFalse_le,
+    sub110_refl, sub110_trans, needs109_mono110), real soundness
+    (certified110_sound), kernel counterexamples (second-kernel
+    separation, coverage gap, statement-fidelity blindness), and a
+    p-simulation-style preorder (sim110_refl / sim110_trans, 36-entry
+    matrix, 6 strict pairs). HONEST: Nat/Bool/List shadow and MODEL
+    verification configuration, NOT Lean's actual kernel, NOT ATG's
+    analytic inequality. -/
+def claims110 : List Claim := List.range 148
+def status110 : Claim -> Bool := fun c => status109 c || c == 147
+def frontierSize110 (s : Claim -> Bool) : Nat := (claims110.filter (fun c => !(s c))).length
+def provedCount110 (s : Claim -> Bool) : Nat := (claims110.filter (fun c => s c)).length
+def closureNum110 (s : Claim -> Bool) : Nat := 100 * provedCount110 s / claims110.length
+def history110 : List (Nat × Nat) := history109 ++ [(97,65)]
+theorem progress110_frontier : frontierSize110 status110 = 51 := by decide
+theorem progress110_proved : provedCount110 status110 = 97 := by decide
+theorem progress110_closure : closureNum110 status110 = 65 := by decide
+theorem progress110_history : history110.length = 105 := by decide
+theorem progress110_partition : provedCount110 status110 + frontierSize110 status110 = claims110.length := by decide
+theorem progress110_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress109_dmin
+#eval frontierSize110 status110
+#eval provedCount110 status110
+#eval closureNum110 status110
+#eval history110.length
+
+
 end GoldbachATG.Progress
