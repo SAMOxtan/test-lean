@@ -4338,4 +4338,46 @@ theorem progress120_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum120 status120
 #eval history120.length
 
+/-- Node 158 = THE UNION OF CERTIFICATE FAMILIES ON THE TRUE COUNTER
+    AND THE PROVED SELF-CORRECTION OF THE CRT OBSTRUCTION (Study 121).
+    NO new method name / interface / shadow model / Iff deformation.
+    Decisive observation: Study 120's fixed-prime-3 family and Study
+    116/119's self-pairing family are BOTH subsets of certEvenStep119;
+    they are NOT disjoint, so the overlap must be measured.
+     * `overlapAt_eq_mul121` and `union_bound_point121` /
+       `union_bound_prefix121`: exact inclusion-exclusion on rC.
+     * HEADLINE `excCount_union_bound121` with certLower121 /
+       unionBound121: sharpest unconditional exception bound in the
+       corpus; kernel check at X=64: 14 < 15 (Study 120).
+     * `overlap_prime_pair121`: overlap = primes p with 2p-3 prime;
+       `overlap_mod5_excluded121`: p%5=4 excluded (witness divisor 5).
+     * `shiftCount_eq_pi121` (EXACT identity) and
+       `improvement_exact121`: improvement = diagSum - overlap - 2,
+       EXACTLY the primes p<=X/2 with 2p-3 composite minus 2.
+     * HEADLINE `crt_saturation121` /
+       `no_linear_obstruction_after_union121`: CRT ceiling is SATURATED
+       at the two pi scales, so Study 120's linear obstruction was an
+       ARTIFACT of using only ONE certificate family. PROVED
+       self-correction by a kernel counterexample at X=64.
+    HONEST: core-Lean Nat/Bool on real primeB/rC; no analytic theorem
+    imported; NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims121 : List Claim := List.range 159
+def status121 : Claim -> Bool := fun c => status120 c || c == 158
+def frontierSize121 (s : Claim -> Bool) : Nat := (claims121.filter (fun c => !(s c))).length
+def provedCount121 (s : Claim -> Bool) : Nat := (claims121.filter (fun c => s c)).length
+def closureNum121 (s : Claim -> Bool) : Nat := 100 * provedCount121 s / claims121.length
+def history121 : List (Nat × Nat) := history120 ++ [(108, 67)]
+theorem progress121_frontier : frontierSize121 status121 = 51 := by decide
+theorem progress121_proved : provedCount121 status121 = 108 := by decide
+theorem progress121_closure : closureNum121 status121 = 67 := by decide
+theorem progress121_history : history121.length = 116 := by decide
+theorem progress121_partition : provedCount121 status121 + frontierSize121 status121 = claims121.length := by decide
+theorem progress121_flat : closureNum120 status120 = closureNum121 status121 := by decide
+theorem progress121_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress120_dmin
+#eval frontierSize121 status121
+#eval provedCount121 status121
+#eval closureNum121 status121
+#eval history121.length
+
 end GoldbachATG.Progress

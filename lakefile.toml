@@ -118,6 +118,7 @@ roots = [
   "GoldbachATG.SievePlateau118",
   "GoldbachATG.ExactAccounting119",
   "GoldbachATG.ShiftCertificate120",
+  "GoldbachATG.UnionCertificates121",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -230,4 +231,5 @@ roots = [
   "Rounds.Round118",
   "Rounds.Round119",
   "Rounds.Round120",
+  "Rounds.Round121",
 ]
