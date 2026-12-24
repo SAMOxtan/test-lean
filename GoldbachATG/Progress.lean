@@ -3825,4 +3825,34 @@ theorem progress104_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum104 status104
 #eval history104.length
 
+
+/- ---------- Deep Study 105: extended ledger (143 nodes) ---------- -/
+/-- Node 142 = BASE-CHANGE TRANSPORT AND UNIFORMITY / NON-INVARIANCE
+    DICHOTOMY (BCTUD). TWENTY-FIFTH method: does NOT execute Study
+    104's capacity-axis naturality-square suggestion, does NOT do a
+    third marginal adjoint in e, does NOT repeat BTAIC. Unfreezes the
+    base J: transports the iterated m-fold certificate to every
+    J >= 2, proves the J-UNIFORM upper bound / sandwich / adjunctions
+    / transpose / independent checker, and CERTIFIES by kernel-checked
+    counterexample that the optimal least capacity and BOTH marginals
+    are J-DEPENDENT. HONEST: Nat exponent shadow, NOT ATG's analytic
+    inequality. -/
+def claims105 : List Claim := List.range 143
+def status105 : Claim -> Bool := fun c => status104 c || c == 142
+def frontierSize105 (s : Claim -> Bool) : Nat := (claims105.filter (fun c => !(s c))).length
+def provedCount105 (s : Claim -> Bool) : Nat := (claims105.filter (fun c => s c)).length
+def closureNum105 (s : Claim -> Bool) : Nat := 100 * provedCount105 s / claims105.length
+def history105 : List (Nat × Nat) := history104 ++ [(92,64)]
+theorem progress105_frontier : frontierSize105 status105 = 51 := by decide
+theorem progress105_proved : provedCount105 status105 = 92 := by decide
+theorem progress105_closure : closureNum105 status105 = 64 := by decide
+theorem progress105_history : history105.length = 100 := by decide
+theorem progress105_partition : provedCount105 status105 + frontierSize105 status105 = claims105.length := by decide
+theorem progress105_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress104_dmin
+#eval frontierSize105 status105
+#eval provedCount105 status105
+#eval closureNum105 status105
+#eval history105.length
+
 end GoldbachATG.Progress
