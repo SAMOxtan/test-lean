@@ -95,7 +95,7 @@ theorem primeB_spec (p : Nat) : primeB p = true ↔ IsPrime112 p := by
 def countPairs112 (N : Nat) : Nat -> Nat
   | 0 => 0
   | k + 1 =>
-      (if (primeB k && primeB (N - k)) = true then 1 else 0) + countPairs112 N k
+      (if primeB k = true ∧ primeB (N - k) = true then 1 else 0) + countPairs112 N k
 
 def rC (N : Nat) : Nat := countPairs112 N (N + 1)
 
@@ -109,11 +109,14 @@ theorem countPairs112_pos_of_index (N p k : Nat) (hkp : p < k)
   | zero => omega
   | succ k ih =>
       by_cases hpk : p < k
-      · by_cases ht : (primeB k && primeB (N - k)) = true
-        · simp [countPairs112, ht]
-        · have hz : (if (primeB k && primeB (N - k)) = true then 1 else 0) = 0 := by
-            simp [ht]
-          simpa [countPairs112, hz] using ih hpk
+      · by_cases ht : primeB k = true ∧ primeB (N - k) = true
+        · have heq : countPairs112 N (k + 1) = 1 + countPairs112 N k := by
+            simp [countPairs112, ht]
+          omega
+        · have heq : countPairs112 N (k + 1) = countPairs112 N k := by
+            simp [countPairs112, ht]
+          rw [heq]
+          exact ih hpk
       · have hpe : p = k := by omega
         have hb1 : primeB k = true :=
           (primeB_spec k).2 (by simpa [hpe] using hp)
@@ -135,15 +138,12 @@ theorem countPairs112_pos_gives_pair (N k : Nat)
   induction k with
   | zero => simp [countPairs112] at h
   | succ k ih =>
-      by_cases ht : (primeB k && primeB (N - k)) = true
-      · have ht' : primeB k = true ∧ primeB (N - k) = true := by
-          simpa only [Bool.and_eq_true] using ht
-        exact ⟨k, by omega, (primeB_spec k).1 ht'.1,
-          (primeB_spec (N - k)).1 ht'.2⟩
-      · have h' : 1 ≤ countPairs112 N k := by
-          have hz : (if (primeB k && primeB (N - k)) = true then 1 else 0) = 0 := by
-            simp [ht]
-          simpa [countPairs112, hz] using h
+      by_cases ht : primeB k = true ∧ primeB (N - k) = true
+      · exact ⟨k, by omega, (primeB_spec k).1 ht.1,
+          (primeB_spec (N - k)).1 ht.2⟩
+      · have heq : countPairs112 N (k + 1) = countPairs112 N k := by
+          simp [countPairs112, ht]
+        have h' : 1 ≤ countPairs112 N k := by simpa [heq] using h
         rcases ih h' with ⟨p, hpk, hp, hq⟩
         exact ⟨p, by omega, hp, hq⟩
 
@@ -263,7 +263,8 @@ theorem headB_spec (B : Nat) : headB B = true ↔ concreteHead112 B := by
 /-- **THEOREM 112.8 — a GENUINE kernel computation.** Every even N in
     4..64 has a concrete ordered prime-pair count >= 1. This is a finite
     certificate, NOT a tail theorem. -/
-set_option maxRecDepth 100000 in
+set_option maxRecDepth 100000
+
 theorem head_certificate_64 : concreteHead112 64 := by
   rw [← headB_spec]
   decide
