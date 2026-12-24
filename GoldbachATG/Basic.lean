@@ -7,9 +7,29 @@
 -/
 namespace GoldbachATG
 
-/-- `r N` is the number of ordered representations `N = p + q` with `p`, `q` prime.
-    Kept abstract: no primality predicate enters the formalization yet. -/
-axiom r : Nat → Nat
+/-- **L0 SURGERY (Study #113).** The user's own paper, Theorem 3.1 and §3.3,
+    states: "`r_N` enters only through a specialization in a finite product
+    of fields" and "`r_N ≥ 1 ⟺ e ≠ 0 ∈ R/J_N`" with `R/J_N ≅ ∏_{a∈A_N} Q`.
+    An opaque `axiom r` cannot be specialised into such a projector; hence
+    the fourth re-reading DISSOLVES the ill-chosen framing "`r` is an axiom"
+    (cf. section 8 "Methodological genesis" of the project's Result-2 paper:
+    each re-reading dissolved an ill-chosen framing). `r` becomes a CONCRETE,
+    COMPUTABLE ordered-pair count with a real primality predicate.
+    No new axioms are introduced; one opaque axiom is REMOVED. -/
+def divScan (p : Nat) : Nat -> Bool
+  | 0 => true
+  | k + 1 => divScan p k && decide (p % (k + 2) ≠ 0)
+
+def primeB (p : Nat) : Bool := decide (2 ≤ p) && divScan p (p - 2)
+
+/-- `countPairs N k` counts p = 0..k-1 with both p and N-p prime. -/
+def countPairs (N : Nat) : Nat -> Nat
+  | 0 => 0
+  | k + 1 =>
+      (if primeB k = true ∧ primeB (N - k) = true then 1 else 0) + countPairs N k
+
+/-- `r N` is NOW DEFINED: the number of ordered Goldbach representations. -/
+def r (N : Nat) : Nat := countPairs N (N + 1)
 
 /-- The full strong Goldbach conjecture (Result 1 in the program's ledger). -/
 def IsEven (n : Nat) : Prop := ∃ k : Nat, n = 2 * k
