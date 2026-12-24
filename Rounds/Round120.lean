@@ -95,10 +95,9 @@ theorem Z456_holds : Z456_ExceptionBound := by
          gap_eq_exc119, certEvenCount_excCount_eq119⟩
 
 def Z457_AnalyticNecessity : Prop :=
-  (∀ X, 20 ≤ X → X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 20) ∧
+  (∀ X, 20 ≤ X → X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 23) ∧
   (∀ C, ¬ (∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C)) ∧
-  (∀ C, (∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C) →
-        6 * C + 20 ≥ 6 * C + 21) ∧
+  (∀ C, (∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C) → False) ∧
   Frontier120 ∧
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
   closureNum120 status120 = 67
@@ -132,7 +131,7 @@ theorem round120_thm3 :
          strictly_stronger_than_116_120.1⟩
 
 theorem round120_thm4 :
-    (∀ X, 20 ≤ X → X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 20) ∧
+    (∀ X, 20 ≤ X → X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 23) ∧
     (∀ C, ¬ (∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C)) := by
   exact ⟨sieve_ceiling120, no_constant_gap_from_sieve_false120⟩
 

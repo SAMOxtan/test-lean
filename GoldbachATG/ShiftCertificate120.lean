@@ -35,7 +35,7 @@
        piCount117 (X/2+1)`; kernel check at X=64: 16 < 54.
   120.E (HEADLINE 2, proved necessity of the analytic input)
        `sieve_ceiling120 (X) (hX : 20 <= X)`:
-       `X <= 6 * (evenCount119 X - piCount117 (X-2)) + 20`.
+       `X <= 6 * (evenCount119 X - piCount117 (X-2)) + 23`.
        From the PROVED CRT density ceiling `piCount117_third118`
        (`3*piCount117 k <= k+15`). Therefore the sharpest upper bound
        on the gap derivable from the shifted-prime certificate rate
@@ -161,10 +161,9 @@ theorem shiftCount_le_certEvenCount120 (N : Nat) :
 theorem shiftAt_of_step120 (q : Nat) (hq : q ≠ 2) :
     step117 q ≤ shiftAt120 (q + 3) := by
   by_cases hp : CoreAttack112.primeB q = true
-  · have hIp : CoreAttack112.IsPrime112 q :=
-      (CoreAttack112.primeB_spec q).1 hp
+  · rcases (CoreAttack112.primeB_spec q).1 hp with ⟨hge2, hnodiv⟩
     have hge3 : 3 ≤ q := by omega
-    have hmodq : q % 2 ≠ 0 := hIp.2 2 (by omega) (by omega)
+    have hmodq : q % 2 ≠ 0 := hnodiv 2 (by omega) (by omega)
     have heven : (q + 3) % 2 = 0 := by omega
     have hsub : q + 3 - 3 = q := by omega
     have hs : shiftAt120 (q + 3) = 1 := by
@@ -188,6 +187,8 @@ theorem pi_le_shiftCount120 (K : Nat) :
         subst K
         native_decide
       · have hs := shiftAt_of_step120 (K + 1) hq
+        have hidx : K + 1 + 3 = K + 4 := by omega
+        rw [hidx] at hs
         change piCount117 (K + 1) + step117 (K + 1) ≤
           (shiftCount120 (K + 3) + shiftAt120 (K + 4)) + 1
         omega
@@ -220,11 +221,9 @@ theorem evenCount_eq_div120 (X : Nat) : evenCount119 X = X / 2 + 1 := by
       · have hs : evenStep119 (X + 1) = 1 := by simp [evenStep119, he]
         have hd : (X + 1) / 2 = X / 2 + 1 := by omega
         rw [hs, hd]
-        omega
       · have hs : evenStep119 (X + 1) = 0 := by simp [evenStep119, he]
         have hd : (X + 1) / 2 = X / 2 := by omega
         rw [hs, hd]
-        omega
 
 /- ===== 120.4 THEOREM 120.D: strongest unconditional exception bound ===== -/
 
@@ -258,7 +257,7 @@ theorem strictly_stronger_than_116_120 :
     `evenCount119 X = X/2+1`, the quantity
     `evenCount119 X - piCount117 (X-2)` -- the sharpest upper bound on
     `excCount115 X` reachable by the shifted-prime certificate rate
-    alone -- grows at least `(X-20)/6`. Hence NO constant upper bound
+    alone -- grows at least `(X-23)/6`. Hence NO constant upper bound
     on the gap can come from the elementary/CRT direction; since
     `gapCount119 X = excCount115 X + 1` EXACTLY (Study 119), an
     analytic prime-distribution LOWER bound of near positive density
@@ -267,7 +266,7 @@ theorem strictly_stronger_than_116_120 :
     This is a theorem about the METHOD's ceiling, NOT an impossibility
     theorem for the conjecture and NOT a barrier assertion. -/
 theorem sieve_ceiling120 (X : Nat) (hX : 20 ≤ X) :
-    X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 20 := by
+    X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 23 := by
   have hE := evenCount_eq_div120 X
   have hP := piCount117_third118 (X - 2)
   have hEP : piCount117 (X - 2) ≤ evenCount119 X := by omega
@@ -275,20 +274,19 @@ theorem sieve_ceiling120 (X : Nat) (hX : 20 ≤ X) :
 
 /-- The same ceiling expressed on the object that the plateau is about:
     if the gap were bounded by a constant C from this method, then
-    X <= 6*C + 20 for every X >= 20 -- impossible. Real omega. -/
+    X <= 6*C + 23 for every X >= 20 -- impossible. Real omega. -/
 theorem no_constant_gap_from_sieve120 (C : Nat)
     (hC : ∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C) :
-    6 * C + 20 ≥ 6 * C + 21 := by
-  have h := sieve_ceiling120 (6 * C + 21) (by omega)
-  have hb := hC (6 * C + 21) (by omega)
+    False := by
+  have h := sieve_ceiling120 (6 * C + 24) (by omega)
+  have hb := hC (6 * C + 24) (by omega)
   omega
 
 /-- Honest corollary: the hypothesis above is uninhabitable. -/
 theorem no_constant_gap_from_sieve_false120 (C : Nat) :
     ¬ (∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C) := by
   intro hC
-  have h := no_constant_gap_from_sieve120 C hC
-  omega
+  exact no_constant_gap_from_sieve120 C hC
 
 /- ===== 120.6 Frontier and kernel probes ===== -/
 
@@ -299,7 +297,7 @@ def Frontier120 : Prop :=
   (∀ k, k + 1 ≤ certEvenCount119 (euclidBound117 k + 3) + 1) ∧
   (∀ X, 3 ≤ X → excCount115 X ≤ evenCount119 X - piCount117 (X - 2)) ∧
   (∀ X, evenCount119 X = X / 2 + 1) ∧
-  (∀ X, 20 ≤ X → X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 20) ∧
+  (∀ X, 20 ≤ X → X ≤ 6 * (evenCount119 X - piCount117 (X - 2)) + 23) ∧
   (∀ C, ¬ (∀ X, 20 ≤ X → evenCount119 X - piCount117 (X - 2) ≤ C)) ∧
   (evenCount119 64 - piCount117 62 + 1 < 64 + 1 - diagSum116 64) ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
