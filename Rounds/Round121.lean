@@ -102,7 +102,6 @@ theorem Z460_holds : Z460_OverlapArithmetic := by
          shiftAt_eq_step121, ?_⟩
   native_decide
 
-theorem round121_head_certificate : head_certificate121 := head_certificate121
 
 def Z461_CrtSaturation : Prop :=
   (∀ X, 3 * (piCount117 (X - 2) + piCount117 (X / 2 + 1)) ≤ 2 * X + 42) ∧
