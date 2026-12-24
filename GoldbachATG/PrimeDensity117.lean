@@ -287,8 +287,10 @@ theorem fac117_le_add117 (n k : Nat) : fac117 n ≤ fac117 (n + k) := by
       have hs : n + (k + 1) = n + k + 1 := by omega
       rw [hs]
       change fac117 n ≤ fac117 (n + k) * (n + k + 1)
-      exact Nat.le_trans ih
-        (Nat.mul_le_mul_left (fac117 (n + k)) (show 1 ≤ n + k + 1 by omega))
+      have hstep : fac117 (n + k) ≤ fac117 (n + k) * (n + k + 1) := by
+        simpa using
+          (Nat.mul_le_mul_left (fac117 (n + k)) (show 1 ≤ n + k + 1 by omega))
+      exact Nat.le_trans ih hstep
 
 theorem fac117_ge_two117 (m : Nat) (hm : 2 ≤ m) : 2 ≤ fac117 m := by
   have h := fac117_le_add117 2 (m - 2)
@@ -376,42 +378,39 @@ theorem scan117_spec117 (m f : Nat) :
           exact ⟨h2, by omega, hd⟩
 
 theorem scan117_zero_spec117 (m f e : Nat) (he2 : 2 ≤ e) (hef : e ≤ f + 2)
-    (hzero : scan117 m f = 0) : m % e ≠ 0 := by
+    (hzero : scan117 m f = 0) (hdiv : m % e = 0) : False := by
   induction f generalizing e with
   | zero =>
-      intro e he2 hef hzero
       have he : e = 2 := by omega
       subst e
       by_cases h : m % 2 = 0
       · have hs : scan117 m 0 = 2 := by simp [scan117, h]
         omega
-      · exact h
+      · exact h hdiv
   | succ f ih =>
-      intro e he2 hef hzero
       by_cases hin : scan117 m f = 0
-      · have hnew : m % (f + 3) ≠ 0 := by
+      · have hnew : m % (f + 3) = 0 → False := by
           by_cases h : m % (f + 3) = 0
           · have hs : scan117 m (f + 1) = f + 3 := by
               simp [scan117, hin, h]
             omega
           · exact h
         by_cases hele : e ≤ f + 2
-        · exact ih e he2 hele hin
+        · exact ih e he2 hele hin hdiv
         · have he : e = f + 3 := by omega
           subst e
-          exact hnew
+          exact hnew hdiv
       · have hs : scan117 m (f + 1) = scan117 m f := by
           simp [scan117, hin]
         omega
 
 theorem scan117_least117 (m f d e : Nat) (hs : scan117 m f = d)
-    (hd2 : 2 ≤ d) (he2 : 2 ≤ e) (helt : e < d) : m % e ≠ 0 := by
+    (hd2 : 2 ≤ d) (he2 : 2 ≤ e) (helt : e < d)
+    (hdiv : m % e = 0) : False := by
   induction f generalizing d e with
   | zero =>
-      intro d e hs hd2 he2 helt
       omega
   | succ f ih =>
-      intro d e hs hd2 he2 helt
       by_cases hin : scan117 m f = 0
       · by_cases hnew : m % (f + 3) = 0
         · have hsd : d = f + 3 := by
@@ -419,13 +418,13 @@ theorem scan117_least117 (m f d e : Nat) (hs : scan117 m f = d)
               simp [scan117, hin, hnew]
             omega
           subst d
-          exact scan117_zero_spec117 m f e he2 (by omega) hin
+          exact scan117_zero_spec117 m f e he2 (by omega) hin hdiv
         · have hs' : scan117 m (f + 1) = 0 := by
             simp [scan117, hin, hnew]
           omega
       · have hs' : scan117 m (f + 1) = scan117 m f := by
           simp [scan117, hin]
-        exact ih d e (by omega) hd2 he2 helt
+        exact ih d e (by omega) hd2 he2 helt hdiv
 
 /-- `minDiv117 m` is the least divisor d >= 2 of m (for m >= 2), with
     d <= m. The fuel m-2 covers exactly the range 2..m. -/
@@ -439,10 +438,9 @@ theorem minDiv117_props117 (m : Nat) (hm : 2 ≤ m) :
   have hs := scan117_spec117 m (m - 2)
   rcases hs with hzero | hpos
   · exfalso
-    have hleast := scan117_zero_spec117 m (m - 2) m hm (by omega)
-      (by simpa [minDiv117] using hzero)
     have hmm : m % m = 0 := by simp
-    exact hleast hmm
+    exact scan117_zero_spec117 m (m - 2) m hm (by omega)
+      (by simpa [minDiv117] using hzero) hmm
   · rcases hpos with ⟨h2, hle, hd⟩
     have hdres : scan117 m (m - 2) = minDiv117 m := by rfl
     refine ⟨h2, by omega, hd, ?_⟩
