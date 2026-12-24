@@ -3768,4 +3768,32 @@ theorem progress102_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum102 status102
 #eval history102.length
 
+
+/- ---------- Deep Study 103: extended ledger (141 nodes) ---------- -/
+/-- Node 140 = HYPOTHESIS MUTATION AND GALOIS COMPOSITION LAWS (HMGCL).
+    TWENTY-THIRD method: mutate the hypotheses of Study 102's own
+    adjunction102, discard hbound / hm / hC in turn, test by computation
+    before any proof; TWO are removable, ONE (e <= C) is necessary with
+    a kernel-checked counterexample. The strengthened adjunction103
+    carries unit, counit, monotonicities, triangle identities and
+    closure/kernel operators. HONEST: Nat exponent shadow, NOT ATG's
+    analytic inequality. -/
+def claims103 : List Claim := List.range 141
+def status103 : Claim -> Bool := fun c => status102 c || c == 140
+def frontierSize103 (s : Claim -> Bool) : Nat := (claims103.filter (fun c => !(s c))).length
+def provedCount103 (s : Claim -> Bool) : Nat := (claims103.filter (fun c => s c)).length
+def closureNum103 (s : Claim -> Bool) : Nat := 100 * provedCount103 s / claims103.length
+def history103 : List (Nat × Nat) := history102 ++ [(90,63)]
+theorem progress103_frontier : frontierSize103 status103 = 51 := by decide
+theorem progress103_proved : provedCount103 status103 = 90 := by decide
+theorem progress103_closure : closureNum103 status103 = 63 := by decide
+theorem progress103_history : history103.length = 98 := by decide
+theorem progress103_partition : provedCount103 status103 + frontierSize103 status103 = claims103.length := by decide
+theorem progress103_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress102_dmin
+#eval frontierSize103 status103
+#eval provedCount103 status103
+#eval closureNum103 status103
+#eval history103.length
+
 end GoldbachATG.Progress
