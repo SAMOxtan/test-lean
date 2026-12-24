@@ -88,7 +88,7 @@ def Z445_Frontier : Prop :=
   Frontier117 ∧
   (∀ j, (4 + j) * (4 + j) ≤ 2 ^ (4 + j)) ∧
   (Result2 ↔ StableExc115) ∧
-  closureNum117 status117 = 66
+  closureNum117 status117 = 67
 
 theorem Z445_holds : Z445_Frontier := by
   exact ⟨frontier117_compiles, pow_ge_sq_shift117,

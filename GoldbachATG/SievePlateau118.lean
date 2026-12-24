@@ -258,11 +258,11 @@ theorem three_way_incompatibility118 (f err : Nat -> Nat) (a : Nat)
     (hs : DensityReq117 f a) : False := by
   rcases hsl (4 * a + 4) with ⟨M, hM⟩
   let B := M + 2
-  let U := 4 * (a * B) + 4
+  let U := 4 * (a * B) + 4 + M
   have hlin := density_req_linear117 f a hs B
   have hfU : f B ≤ U := by dsimp [U]; omega
   have herrU : err (f B) ≤ err U := hm (f B) U hfU
-  have hMU : M ≤ U := by dsimp [U, B]; omega
+  have hMU : M ≤ U := by dsimp [U]; omega
   have hsubU := hM U hMU
   have hB := hr B
   have huB := hu (f B)
@@ -273,14 +273,13 @@ theorem three_way_incompatibility118 (f err : Nat -> Nat) (a : Nat)
     have hc0 := head_certificate115.2.2.1
     omega
   · let c := 4 * a + 5
-    have hc : (4 * a + 4) + 1 = c := by dsimp [c]; omega
+    have hc : (4 * a + 4) + 1 = c := by dsimp [c]
     rw [hc] at hsubU
     have hmul : B * c ≤ err U * c := Nat.mul_le_mul_right c hBu
     have hexp : B * c = 4 * (a * B) + 5 * B := by
       dsimp [c]
       rw [Nat.mul_add]
       simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-      omega
     rw [hexp] at hmul
     dsimp [U, B] at hsubU
     omega
@@ -333,7 +332,7 @@ theorem result2_plateau118 (h : Result2) :
   refine ⟨fun K => K, N0 + 1, ?_, ?_⟩
   · intro M
     refine ⟨M, ?_⟩
-    omega
+    simp
   · intro K
     change excCount115 (N0 + 1 + (K + 1)) = excCount115 (N0 + 1 + K)
     have he1 : N0 + 1 + (K + 1) = N0 + (K + 2) := by omega
