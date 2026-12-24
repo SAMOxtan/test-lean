@@ -4085,4 +4085,32 @@ theorem progress113_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum113 status113
 #eval history113.length
 
+/-- Node 151 = CHECK-THE-INTERFACE-FIRST / DIRECTION REVERSAL
+    (Study 114). NOT a new method name: the round checks Study 113's
+    named analytic interface BEFORE trying to formalise it, proves it
+    is EMPTY (analytic_supply_vacuous114), establishes directional
+    incompatibility with the corpus amplifier (t unbounded, gamma
+    absolute), and repairs the bridge by REVERSING the inequality:
+    ReverseMother114 / GeometricSupply114 / Gap114 with an explicit
+    nonempty witness and a nonvacuous two-bound squeeze.
+    HONEST: finite Nat shadow, NOT ATG Theorem 16.7, NOT (T8). -/
+def claims114 : List Claim := List.range 152
+def status114 : Claim -> Bool := fun c => status113 c || c == 151
+def frontierSize114 (s : Claim -> Bool) : Nat := (claims114.filter (fun c => !(s c))).length
+def provedCount114 (s : Claim -> Bool) : Nat := (claims114.filter (fun c => s c)).length
+def closureNum114 (s : Claim -> Bool) : Nat := 100 * provedCount114 s / claims114.length
+def history114 : List (Nat × Nat) := history113 ++ [(101, 66)]
+theorem progress114_frontier : frontierSize114 status114 = 51 := by decide
+theorem progress114_proved : provedCount114 status114 = 101 := by decide
+theorem progress114_closure : closureNum114 status114 = 66 := by decide
+theorem progress114_history : history114.length = 109 := by decide
+theorem progress114_partition : provedCount114 status114 + frontierSize114 status114 = claims114.length := by decide
+theorem progress114_flat : closureNum113 status113 = closureNum114 status114 := by decide
+theorem progress114_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress113_dmin
+#eval frontierSize114 status114
+#eval provedCount114 status114
+#eval closureNum114 status114
+#eval history114.length
+
 end GoldbachATG.Progress
