@@ -137,16 +137,21 @@ open GoldbachATG.Progress
 
 /- ===== 123.1 THEOREM 123.A: the exact truncation identity ===== -/
 
-/-- Pascal structural recursion; the ONLY combinatorial object
-    imported from the methodology licences. -/
-def choose123 : Nat -> Nat -> Nat
-  | _, 0 => 1
-  | 0, _ + 1 => 0
-  | n + 1, r + 1 => choose123 n r + choose123 n (r + 1)
+/-- Pascal structural recursion ON THE SECOND ARGUMENT, so the three
+    defining equations are `rfl` (CI fix 1: the previous match order
+    made `choose123 n 0 = 1` non-definitional). -/
+def choose123 (n : Nat) : Nat -> Nat
+  | 0 => 1
+  | r + 1 =>
+      match n with
+      | 0 => 0
+      | n' + 1 => choose123 n' r + choose123 n' (r + 1)
 
-theorem choose123_zero123 (n : Nat) : choose123 n 0 = 1 := rfl
-theorem choose123_succ123 (n r : Nat) :
+theorem choose_zero123 (n : Nat) : choose123 n 0 = 1 := rfl
+theorem choose_zero_succ123 (r : Nat) : choose123 0 (r + 1) = 0 := rfl
+theorem choose_pascal123 (n r : Nat) :
     choose123 (n + 1) (r + 1) = choose123 n r + choose123 n (r + 1) := rfl
+
 /-- `choose123 n r = 0` for `n < r`: REAL induction, no axioms. -/
 theorem choose_eq_zero_of_lt123 (n r : Nat) (h : n < r) :
     choose123 n r = 0 := by
@@ -159,24 +164,17 @@ theorem choose_eq_zero_of_lt123 (n r : Nat) (h : n < r) :
       cases r with
       | zero => omega
       | succ r =>
-          rw [choose123_succ123]
-          have h1 : n < r ∨ n = r := by omega
-          rcases h1 with hlt | heq
-          · have a := ih r (by omega)
-            have b := ih (r + 1) (by omega)
-            omega
-          · subst r
-            have a := ih n (by omega)
-            have b := ih (n + 1) (by omega)
-            omega
+          rw [choose_pascal123]
+          have a := ih r (by omega)
+          have b := ih (r + 1) (by omega)
+          omega
 
 /-- The Bonferroni even-level truncation value, as a NONNEGATIVE
     closed form (Ramare Lemma 1.1 / AMS GSM-163 Thm 4.1). -/
 def bonf123 (k t : Nat) : Nat :=
   if k = 0 then 1 else choose123 (k - 1) (2 * t)
 
-theorem bonf_zero123 (t : Nat) : bonf123 0 t = 1 := by
-  simp [bonf123]
+theorem bonf_zero123 (t : Nat) : bonf123 0 t = 1 := by simp [bonf123]
 
 /-- **THEOREM 123.A.** Exact full-level threshold: once 2t >= k,
     the truncation is exactly the full inclusion-exclusion. -/
@@ -187,8 +185,6 @@ theorem bonf_eventual_zero123 (k t : Nat) (hk : 1 ≤ k) (h : k ≤ 2 * t) :
 
 /- ===== 123.2 The true hit-count of a finite family set ===== -/
 
-/-- `m123 z N` counts the odd primes q <= z with `primeB (N-q)`.
-    Structural recursion on z; no primality assumption is hidden. -/
 def m123 : Nat -> Nat -> Nat
   | 0, _ => 0
   | z + 1, N =>
@@ -217,6 +213,45 @@ theorem unionZ_add_coverZ123 (z N : Nat) :
   unfold unionZ123 coverZ123
   split <;> simp
 
+/-- Extraction of a REAL witness from a positive hit-count. Genuine
+    induction on z, CI fix 2 (the previous version left an unsolved
+    neg-branch goal). -/
+theorem m_pos_gives_pair123 (z N : Nat) (h : 0 < m123 z N) :
+    ∃ q, CoreAttack112.primeB q = true ∧ q % 2 = 1 ∧
+      CoreAttack112.primeB (N - q) = true := by
+  induction z with
+  | zero => simp [m123] at h
+  | succ z ih =>
+      rw [m123_succ123] at h
+      by_cases hc : CoreAttack112.primeB (z + 1) = true ∧ (z + 1) % 2 = 1 ∧
+          CoreAttack112.primeB (N - (z + 1)) = true
+      · exact ⟨z + 1, hc.1, hc.2.1, hc.2.2⟩
+      · have hs : (if CoreAttack112.primeB (z + 1) = true ∧
+              (z + 1) % 2 = 1 ∧ CoreAttack112.primeB (N - (z + 1)) = true
+            then 1 else 0) = 0 := by simp [hc]
+        rw [hs] at h
+        simpa using ih (by omega)
+
+/-- `unionZ` is a SUBSET of the true certificate indicator: a REAL
+    theorem on rC via primeB_spec + rC_ge_one_of_pair. -/
+theorem unionZ_le_cert123 (z N : Nat) :
+    unionZ123 z N ≤ certEvenStep119 N := by
+  unfold unionZ123
+  split
+  · omega
+  · rename_i hm
+    have hpos : 0 < m123 z N := by omega
+    rcases m_pos_gives_pair123 z N hpos with ⟨q, hbq, _hodd, hbNq⟩
+    have hpI : CoreAttack112.IsPrime112 q := (CoreAttack112.primeB_spec q).1 hbq
+    have hqI : CoreAttack112.IsPrime112 (N - q) :=
+      (CoreAttack112.primeB_spec (N - q)).1 hbNq
+    have hle : q ≤ N := by
+      rcases hqI with ⟨hge2, _⟩
+      omega
+    have hr : 1 ≤ CoreAttack112.rC N :=
+      CoreAttack112.rC_ge_one_of_pair N q hpI hqI hle
+    simp [certEvenStep119, show 0 < CoreAttack112.rC N by omega]
+
 /- ===== 123.3 THEOREM 123.B: Bonferroni even-level upper bound ===== -/
 
 /-- **THEOREM 123.B.** Purely combinatorial: the uncovered indicator
@@ -227,6 +262,7 @@ theorem bonf_point123 (z N t : Nat) :
   split
   · rename_i hm
     rw [hm, bonf_zero123]
+    omega
   · omega
 
 /- ===== 123.4 THEOREM 123.C: family conservation and Bonferroni bound ===== -/
@@ -243,15 +279,11 @@ def bonfCount123 (z t : Nat) : Nat -> Nat
   | 0 => evenStep119 0 * bonf123 (m123 z 0) t
   | X + 1 => bonfCount123 z t X + evenStep119 (X + 1) * bonf123 (m123 z (X + 1)) t
 
-theorem unionZCount_succ123 (z X : Nat) :
-    unionZCount123 z (X + 1) =
-      unionZCount123 z X + evenStep119 (X + 1) * unionZ123 z (X + 1) := rfl
-theorem coverCount_succ123 (z X : Nat) :
-    coverCount123 z (X + 1) =
-      coverCount123 z X + evenStep119 (X + 1) * coverZ123 z (X + 1) := rfl
-theorem bonfCount_succ123 (z t X : Nat) :
-    bonfCount123 z t (X + 1) =
-      bonfCount123 z t X + evenStep119 (X + 1) * bonf123 (m123 z (X + 1)) t := rfl
+/-- Small helper: evenStep119 is 0 or 1, made explicit so omega never
+    sees a product of two opaque atoms (CI fix 3). -/
+theorem evenStep_eq123 (N : Nat) : evenStep119 N = 0 ∨ evenStep119 N = 1 := by
+  unfold evenStep119
+  split <;> omega
 
 /-- **THEOREM 123.C, exact conservation.** Family version of Study
     119's `certEvenCount_excCount_eq119`; real aligned induction. -/
@@ -262,83 +294,16 @@ theorem cover_exact123 (z X : Nat) :
       change evenStep119 0 * unionZ123 z 0 +
         evenStep119 0 * coverZ123 z 0 = evenStep119 0
       have h := unionZ_add_coverZ123 z 0
-      omega
+      rcases evenStep_eq123 0 with he | he <;> rw [he] <;> omega
   | succ X ih =>
       change (unionZCount123 z X + evenStep119 (X + 1) * unionZ123 z (X + 1)) +
         (coverCount123 z X + evenStep119 (X + 1) * coverZ123 z (X + 1)) =
         evenCount119 X + evenStep119 (X + 1)
       have h := unionZ_add_coverZ123 z (X + 1)
-      omega
+      rcases evenStep_eq123 (X + 1) with he | he <;> rw [he] <;> omega
 
-/-- `unionZ` is a SUBSET of the true certificate indicator: a real
-    hit gives a genuine ordered prime-pair witness for rC. -/
-theorem m_pos_gives_cert123 (z N : Nat) (h : 0 < m123 z N) :
-    certEvenStep119 N = 1 := by
-  induction z generalizing N with
-  | zero => simp [m123] at h
-  | succ z ih =>
-      rw [m123_succ123] at h
-      by_cases hc : CoreAttack112.primeB (z + 1) = true ∧
-          (z + 1) % 2 = 1 ∧ CoreAttack112.primeB (N - (z + 1)) = true
-      · have hst : (if CoreAttack112.primeB (z + 1) = true ∧ (z + 1) % 2 = 1 ∧
-              CoreAttack112.primeB (N - (z + 1)) = true then 1 else 0) = 1 := by
-          simp [hc]
-        rw [hst] at h
-        by_cases hz : 0 < m123 z N
-        · exact ih N hz
-        · have hz0 : m123 z N = 0 := by omega
-          rw [hz0] at h
-          have hpI : CoreAttack112.IsPrime112 (z + 1) :=
-            (CoreAttack112.primeB_spec (z + 1)).1 hc.1
-          have hqI : CoreAttack112.IsPrime112 (N - (z + 1)) :=
-            (CoreAttack112.primeB_spec (N - (z + 1))).1 hc.2.2
-          have hle : z + 1 ≤ N := by
-            rcases hqI with ⟨hge2, _⟩
-            omega
-          have hr : 1 ≤ CoreAttack112.rC N :=
-            CoreAttack112.rC_ge_one_of_pair N (z + 1) hpI hqI hle
-          simp [certEvenStep119, hc.2.1, show 0 < CoreAttack112.rC N by omega]
-      · have hst : (if CoreAttack112.primeB (z + 1) = true ∧ (z + 1) % 2 = 1 ∧
-              CoreAttack112.primeB (N - (z + 1)) = true then 1 else 0) = 0 := by
-          simp [hc]
-        rw [hst] at h
-        simpa using ih N (by omega)
-
-theorem unionZ_le_cert123 (z N : Nat) :
-    unionZ123 z N ≤ certEvenStep119 N := by
-  unfold unionZ123
-  split
-  · omega
-  · rename_i hm
-    have hpos : 0 < m123 z N := by omega
-    rw [m_pos_gives_cert123 z N hpos]
-
-/-- Unconditional exception bound from the family conservation law
-    and Study 119's exact law, WITHOUT any analytic input. -/
-theorem excCount_family_bound123 (z X : Nat) :
-    excCount115 X ≤ coverCount123 z X + gapCount119 X + 1 := by
-  have hU := cover_exact123 z X
-  have hC := certEvenCount_excCount_eq119 X
-  have hG := gap_eq_exc119 X
-  have hL : unionZCount123 z X ≤ certEvenCount119 X := by
-    induction X with
-    | zero =>
-        change evenStep119 0 * unionZ123 z 0 ≤ certEvenStep119 0
-        have hs := unionZ_le_cert123 z 0
-        have he := evenStep_le_one119 0
-        omega
-    | succ X ih =>
-        change unionZCount123 z X +
-            evenStep119 (X + 1) * unionZ123 z (X + 1) ≤
-          certEvenCount119 X + certEvenStep119 (X + 1)
-        have hs := unionZ_le_cert123 z (X + 1)
-        have he := evenStep_le_one119 (X + 1)
-        omega
-  unfold gapCount119 at hG
-  omega
-
-/-- **THEOREM 123.C'.** The coverage deficit is bounded by the
-    COMPILABLE Bonferroni count; aligned induction with `bonf_point123`. -/
+/-- Coverage deficit is bounded by the COMPILABLE Bonferroni count;
+    aligned induction with `bonf_point123`. -/
 theorem cover_le_bonf123 (z t X : Nat) :
     coverCount123 z X ≤ bonfCount123 z t X := by
   induction X with
@@ -346,15 +311,36 @@ theorem cover_le_bonf123 (z t X : Nat) :
       change evenStep119 0 * coverZ123 z 0 ≤
         evenStep119 0 * bonf123 (m123 z 0) t
       have hs := bonf_point123 z 0 t
-      have he := evenStep_le_one119 0
-      omega
+      rcases evenStep_eq123 0 with he | he <;> rw [he] <;> omega
   | succ X ih =>
       change coverCount123 z X +
           evenStep119 (X + 1) * coverZ123 z (X + 1) ≤
         bonfCount123 z t X + evenStep119 (X + 1) * bonf123 (m123 z (X + 1)) t
       have hs := bonf_point123 z (X + 1) t
-      have he := evenStep_le_one119 (X + 1)
-      omega
+      rcases evenStep_eq123 (X + 1) with he | he <;> rw [he] <;> omega
+
+/-- `unionZCount` is at most the true certified count (real induction). -/
+theorem unionZCount_le_cert123 (z X : Nat) :
+    unionZCount123 z X ≤ certEvenCount119 X := by
+  induction X with
+  | zero =>
+      change evenStep119 0 * unionZ123 z 0 ≤ certEvenStep119 0
+      have hs := unionZ_le_cert123 z 0
+      rcases evenStep_eq123 0 with he | he <;> rw [he] <;> omega
+  | succ X ih =>
+      change unionZCount123 z X +
+          evenStep119 (X + 1) * unionZ123 z (X + 1) ≤
+        certEvenCount119 X + certEvenStep119 (X + 1)
+      have hs := unionZ_le_cert123 z (X + 1)
+      rcases evenStep_eq123 (X + 1) with he | he <;> rw [he] <;> omega
+
+/-- Unconditional exception bound from the family conservation law and
+    Study 119's exact law, WITHOUT any analytic input. -/
+theorem excCount_family_bound123 (z X : Nat) :
+    excCount115 X ≤ evenCount119 X - unionZCount123 z X + 1 := by
+  have hU := unionZCount_le_cert123 z X
+  have hC := certEvenCount_excCount_eq119 X
+  omega
 
 /-- **THEOREM 123.D (full level = exact inclusion-exclusion).**
     When `m123 z N <= 2*t` for every N <= X, the Bonferroni count
@@ -376,7 +362,7 @@ theorem full_level_exact123 (z t X : Nat)
       have hc : coverZ123 z 0 = 0 := by
         unfold coverZ123
         split <;> omega
-      omega
+      rcases evenStep_eq123 0 with he | he <;> rw [he, hb, hc] <;> omega
   | succ X ih =>
       have ih' := ih (fun N hN => h N (by omega))
       change bonfCount123 z t X +
@@ -391,9 +377,9 @@ theorem full_level_exact123 (z t X : Nat)
       have hc : coverZ123 z (X + 1) = 0 := by
         unfold coverZ123
         split <;> omega
-      omega
+      rcases evenStep_eq123 (X + 1) with he | he <;> rw [he, hb, hc] <;> omega
 
-/- ===== 123.5 THEOREM 123.E: the CRT primorial construction ===== -/
+/- ===== 123.5 THEOREM 123.E: the CRT construction ===== -/
 
 /-- Product of the first n odd numbers 3,5,...,2n+1. Purely
     arithmetic structural recursion; NO primality test inside. -/
@@ -405,7 +391,8 @@ theorem oddProd123_succ123 (n : Nat) :
     oddProd123 (n + 1) = oddProd123 n * (2 * (n + 1) + 1) := rfl
 
 /-- Explicit quotient: every odd q <= 2n+1 divides oddProd123 n,
-    proved by REAL induction constructing the witness c. -/
+    proved by REAL induction constructing the witness c (CI fix 4:
+    explicit `succ` alternative and no unknown tactic). -/
 theorem oddProd_factor123 (n q : Nat) (hq : q ≤ 2 * n + 1)
     (hodd : q % 2 = 1) :
     ∃ c, oddProd123 n = q * c := by
@@ -424,10 +411,11 @@ theorem oddProd_factor123 (n q : Nat) (hq : q ≤ 2 * n + 1)
         rw [oddProd123_succ123, hc]
         simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
 
-/-- **THEOREM 123.E.** If `P = q*c`, `3 <= q`, `1 <= k`, `2 <= c*k`,
-    then `q*(2*c*k) - q` is COMPOSITE. Real proof: q divides it,
-    q >= 3 is a genuine divisor smaller than the number, so
-    `primeB_spec`'s witness-divisor condition fails. No sieve. -/
+/-- **THEOREM 123.E.** If `3 <= q`, `1 <= k`, `2 <= c*k`, then
+    `q*(2*c*k) - q` is COMPOSITE. Real proof: q divides it and is a
+    genuine divisor strictly smaller than the number, so
+    `primeB_spec`'s witness-divisor condition fails (CI fix 5: a real
+    multiplication law instead of guessing with omega). -/
 theorem crt_composite123 (q c k : Nat) (hq : 3 ≤ q) (hk : 1 ≤ k)
     (hc : 2 ≤ c * k) :
     CoreAttack112.primeB (q * (2 * c * k) - q) = false := by
@@ -435,27 +423,38 @@ theorem crt_composite123 (q c k : Nat) (hq : 3 ≤ q) (hk : 1 ≤ k)
   · exfalso
     rcases (CoreAttack112.primeB_spec (q * (2 * c * k) - q)).1 hb with
       ⟨_hge2, hnodiv⟩
+    have hpos : 1 ≤ 2 * c * k := by omega
+    have hsub : q * (2 * c * k) - q = q * (2 * c * k - 1) := by
+      symm
+      rw [Nat.mul_sub_left_distrib, Nat.mul_one]
     have hmod : (q * (2 * c * k) - q) % q = 0 := by
-      have hsub : q * (2 * c * k) - q = q * (2 * c * k - 1) := by
-        have hpos : 1 ≤ 2 * c * k := by omega
-        omega
       rw [hsub]
-      omega
-    have hlt : q < q * (2 * c * k) - q := by omega
-    exact (hnodiv q (by omega) hlt) hmod
+      simp [Nat.mul_mod]
+    have hbig : 3 ≤ 2 * c * k - 1 := by omega
+    have hle : q * 3 ≤ q * (2 * c * k - 1) := Nat.mul_le_mul_left q hbig
+    have hlt : q < q * (2 * c * k - 1) := by omega
+    have hlt' : q < q * (2 * c * k) - q := by
+      rw [hsub]
+      exact hlt
+    exact (hnodiv q (by omega) hlt') hmod
   · cases hb' : CoreAttack112.primeB (q * (2 * c * k) - q) with
     | false => rfl
     | true => exact False.elim (hb hb')
 
 /- ===== 123.6 THEOREM 123.F: the proved quantitative ceiling ===== -/
 
-/-- The CRT class positions `2*oddProd123 z*(k+1)`, k = 0..K-1. -/
 def crtPoint123 (z k : Nat) : Nat := 2 * oddProd123 z * (k + 1)
 
 theorem crtPoint_step123 (z k : Nat) :
     crtPoint123 z (k + 1) = crtPoint123 z k + 2 * oddProd123 z := by
   unfold crtPoint123
   simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+
+theorem crtPoint_even123 (z k : Nat) :
+    evenStep119 (crtPoint123 z k) = 1 := by
+  unfold evenStep119 crtPoint123
+  have hm : (2 * oddProd123 z * (k + 1)) % 2 = 0 := by omega
+  simp [hm]
 
 theorem crtPoint_pos123 (z k : Nat) (hz : 1 ≤ oddProd123 z) :
     1 ≤ crtPoint123 z k := by
@@ -466,14 +465,9 @@ def zeroHits123 (z : Nat) : Nat -> Nat
   | 0 => 0
   | K + 1 => zeroHits123 z K + coverZ123 z (crtPoint123 z K)
 
-theorem zeroHits_succ123 (z K : Nat) :
-    zeroHits123 z (K + 1) = zeroHits123 z K +
-      coverZ123 z (crtPoint123 z K) := rfl
-
 /-- **THEOREM 123.F, first half.** If the CRT class is uncovered for
-    k <= K (an explicit FINITE verification hypothesis, NOT an axiom),
-    then `zeroHits123 z K = K` and each CRT point is even. Real
-    aligned induction, no analytic input. -/
+    k < K (an explicit FINITE verification hypothesis, NOT an axiom),
+    then `zeroHits123 z K = K`. Real aligned induction. -/
 theorem zeroHits_exact123 (z K : Nat)
     (h : ∀ k, k < K → m123 z (crtPoint123 z k) = 0) :
     zeroHits123 z K = K := by
@@ -481,15 +475,11 @@ theorem zeroHits_exact123 (z K : Nat)
   | zero => rfl
   | succ K ih =>
       have ih' := ih (fun k hk => h k (by omega))
-      rw [zeroHits_succ123, ih']
+      change zeroHits123 z K + coverZ123 z (crtPoint123 z K) = K + 1
+      rw [ih']
       have hm := h K (by omega)
       unfold coverZ123
       simp [hm]
-
-theorem crtPoint_even123 (z k : Nat) :
-    evenStep119 (crtPoint123 z k) = 1 := by
-  unfold evenStep119 crtPoint123
-  simp
 
 /-- `coverCount123` is monotone in X (real induction). -/
 theorem coverCount_mono123 (z X k : Nat) :
@@ -506,15 +496,13 @@ theorem coverCount_mono123 (z X k : Nat) :
       rw [hidx]
       omega
 
-/-- The last step of `coverCount123` at X >= 1 includes X itself. -/
+/-- The last step of `coverCount123` at X >= 1 includes X itself
+    (CI fix 6: rewrite the lhs, not `change` in the wrong direction). -/
 theorem coverCount_step123 (z X : Nat) (hX : 1 ≤ X) :
     coverCount123 z X = coverCount123 z (X - 1) +
       evenStep119 X * coverZ123 z X := by
   have he : X - 1 + 1 = X := by omega
-  change coverCount123 z (X - 1) +
-      evenStep119 ((X - 1) + 1) * coverZ123 z ((X - 1) + 1) =
-    coverCount123 z X
-  rw [he]
+  rw [← he]
 
 /-- **THEOREM 123.F (HEADLINE 2).** Each uncovered CRT point
     contributes one to `coverCount123`: a genuine induction along the
@@ -544,18 +532,16 @@ theorem crtCover_le_coverCount123 (z K : Nat)
         unfold coverZ123
         simp [hm]
       have he := crtPoint_even123 z (K + 1)
+      have hgap : crtPoint123 z K ≤ crtPoint123 z (K + 1) - 1 := by omega
       have hmono := coverCount_mono123 z (crtPoint123 z K)
         (crtPoint123 z (K + 1) - 1 - crtPoint123 z K)
       have hidx : crtPoint123 z K +
           (crtPoint123 z (K + 1) - 1 - crtPoint123 z K) =
-          crtPoint123 z (K + 1) - 1 := by
-        omega
+          crtPoint123 z (K + 1) - 1 := by omega
       rw [hidx] at hmono
       omega
 
-/-- **THEOREM 123.F'.** The family bound itself diverges: the number
-    of even positions NOT covered by the fixed family set at
-    `X = crtPoint123 z K` is at least K+1. -/
+/-- **THEOREM 123.F'.** The family bound itself diverges. -/
 theorem family_bound_diverges123 (z K : Nat)
     (hz : 1 ≤ oddProd123 z)
     (h : ∀ k, k ≤ K → m123 z (crtPoint123 z k) = 0) :
@@ -589,7 +575,7 @@ def Frontier123 : Prop :=
   (∀ z N t, coverZ123 z N ≤ bonf123 (m123 z N) t) ∧
   (∀ z X, unionZCount123 z X + coverCount123 z X = evenCount119 X) ∧
   (∀ z t X, coverCount123 z X ≤ bonfCount123 z t X) ∧
-  (∀ z X, excCount115 X ≤ coverCount123 z X + gapCount119 X + 1) ∧
+  (∀ z X, excCount115 X ≤ evenCount119 X - unionZCount123 z X + 1) ∧
   (∀ q c k, 3 ≤ q → 1 ≤ k → 2 ≤ c * k →
       CoreAttack112.primeB (q * (2 * c * k) - q) = false) ∧
   (∀ n q, q ≤ 2 * n + 1 → q % 2 = 1 → ∃ c, oddProd123 n = q * c) ∧

@@ -77,7 +77,7 @@ theorem Z466_holds : Z466_Truncation := by
 def Z467_Conservation : Prop :=
   (∀ z X, unionZCount123 z X + coverCount123 z X = evenCount119 X) ∧
   (∀ z t X, coverCount123 z X ≤ bonfCount123 z t X) ∧
-  (∀ z X, excCount115 X ≤ coverCount123 z X + gapCount119 X + 1) ∧
+  (∀ z X, excCount115 X ≤ evenCount119 X - unionZCount123 z X + 1) ∧
   (∀ z t X, (∀ N, N ≤ X → m123 z N ≤ 2 * t) →
       bonfCount123 z t X = coverCount123 z X) ∧
   (∀ z N, unionZ123 z N ≤ certEvenStep119 N)
@@ -136,7 +136,7 @@ theorem round123_thm2 :
     (∀ z N t, coverZ123 z N ≤ bonf123 (m123 z N) t) ∧
     (∀ z X, unionZCount123 z X + coverCount123 z X = evenCount119 X) ∧
     (∀ z t X, coverCount123 z X ≤ bonfCount123 z t X) ∧
-    (∀ z X, excCount115 X ≤ coverCount123 z X + gapCount119 X + 1) := by
+    (∀ z X, excCount115 X ≤ evenCount119 X - unionZCount123 z X + 1) := by
   exact ⟨bonf_point123, cover_exact123, cover_le_bonf123,
          excCount_family_bound123⟩
 
