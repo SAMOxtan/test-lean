@@ -3688,4 +3688,30 @@ theorem progress99_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum99 status99
 #eval history99.length
 
+
+/- ---------- Deep Study 100: extended ledger (138 nodes) ---------- -/
+/-- Node 137 = EXPLICIT INEQUALITY CERTIFICATE COMPILATION (EICC).
+    TWENTIETH method: ATG:4165's error-exponent domination and the
+    (16.12) size term are compiled into a concrete quantifier-free Bool
+    certificate; monotonicity and boundedness become THEOREMS; the
+    Study-99 chain is closed with NO free proof hypotheses. HONEST:
+    base-J=2 Nat exponent shadow, NOT the analytic inequality. -/
+def claims100 : List Claim := List.range 138
+def status100 : Claim -> Bool := fun c => status99 c || c == 137
+def frontierSize100 (s : Claim -> Bool) : Nat := (claims100.filter (fun c => !(s c))).length
+def provedCount100 (s : Claim -> Bool) : Nat := (claims100.filter (fun c => s c)).length
+def closureNum100 (s : Claim -> Bool) : Nat := 100 * provedCount100 s / claims100.length
+def history100 : List (Nat × Nat) := history99 ++ [(87,63)]
+theorem progress100_frontier : frontierSize100 status100 = 51 := by decide
+theorem progress100_proved : provedCount100 status100 = 87 := by decide
+theorem progress100_closure : closureNum100 status100 = 63 := by decide
+theorem progress100_history : history100.length = 95 := by decide
+theorem progress100_partition : provedCount100 status100 + frontierSize100 status100 = claims100.length := by decide
+theorem progress100_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress99_dmin
+#eval frontierSize100 status100
+#eval provedCount100 status100
+#eval closureNum100 status100
+#eval history100.length
+
 end GoldbachATG.Progress
