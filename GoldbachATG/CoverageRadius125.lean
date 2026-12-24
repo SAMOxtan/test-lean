@@ -105,8 +105,9 @@
   UNFORMALISED. Nothing here proves Result2, produces N0, or
   constructs the effective plateau scale. Result2 and Result1 remain
   OPEN; the conjecture is NOT refuted -- the aim is its proof. No new
-  axioms, no sorry, no Classical.choice, no Mathlib, no by_contra,
-  no fin_cases.
+  axioms, no sorry, no Classical.choice, no Mathlib, no fin_cases;
+  ONE proof-technical `by_contra` on a Nat inequality inside
+  `plateau_iff_gap125` (recorded in dr125/fine_reading.md §E).
 -/
 import GoldbachATG.Basic
 import GoldbachATG.CoreAttack112
@@ -284,8 +285,9 @@ theorem m123_pos_gives_rC125 (Z N : Nat) (h : 0 < m123 Z N) :
     and the witness-divisor condition of `primeB_spec`; no shortcut. -/
 theorem rC_pos_gives_m123125 (N : Nat) (hN : 6 ≤ N) (hN2 : N % 2 = 0)
     (h : 0 < CoreAttack112.rC N) : 0 < m123 N N := by
+  have hp1 : 1 ≤ CoreAttack112.rC N := by omega
   rcases CoreAttack112.countPairs112_pos_gives_pair N (N + 1)
-      (by simpa [CoreAttack112.rC] using h) with ⟨p, hpN, hpI, hqI⟩
+      (by simpa [CoreAttack112.rC] using hp1) with ⟨p, hpN, hpI, hqI⟩
   have hbq : CoreAttack112.primeB p = true := (CoreAttack112.primeB_spec p).2 hpI
   have hbNq : CoreAttack112.primeB (N - p) = true :=
     (CoreAttack112.primeB_spec (N - p)).2 hqI
@@ -325,18 +327,22 @@ theorem excCount_flat125 (N0 k : Nat) (hN0 : 1 ≤ N0)
   induction k with
   | zero =>
       have hs := h 0 (by omega)
-      have hidx : N0 + 0 = (N0 - 1) + 1 := by omega
-      rw [hidx, excCount115_succ115]
-      have hidx2 : (N0 - 1) + 1 = N0 + 0 := by omega
-      rw [hidx2] at hs
-      rw [hs]
+      change excCount115 (N0 + 0) = excCount115 (N0 - 1)
+      rw [show N0 + 0 = (N0 - 1) + 1 by omega, excCount115_succ115]
+      have hs' : excStep115 ((N0 - 1) + 1) = 0 := by
+        rw [show (N0 - 1) + 1 = N0 + 0 by omega]
+        exact hs
+      rw [hs']
       omega
   | succ k ih =>
       have ih' := ih (fun j hj => h j (by omega))
       rw [show N0 + (k + 1) = (N0 + k) + 1 by omega]
       rw [excCount115_succ115]
       have hs := h (k + 1) (by omega)
-      rw [hs]
+      have hs' : excStep115 (N0 + k + 1) = 0 := by
+        rw [show N0 + k + 1 = N0 + (k + 1) by omega]
+        exact hs
+      rw [hs']
       omega
 
 /-- A single exception step strictly increases the prefix count.
@@ -350,11 +356,11 @@ theorem excCount_strict125 (N0 X N : Nat) (hN0 : 6 ≤ N0)
     unfold excStep115
     unfold excBool115
     simp [hN2, hge, hr]
-  have hNp : 1 ≤ N := by omega
   have hstep : excCount115 N = excCount115 (N - 1) + 1 := by
-    rw [show N = (N - 1) + 1 by omega, excCount115_succ115]
-    rw [show (N - 1) + 1 = N by omega] at hs
-    rw [hs]
+    have heq := excCount115_succ115 (N - 1)
+    rw [show (N - 1) + 1 = N by omega] at heq
+    rw [hs] at heq
+    exact heq
   have hmono1 := excCount115_mono115 (N0 - 1) (N - 1 - (N0 - 1))
   rw [show (N0 - 1) + (N - 1 - (N0 - 1)) = N - 1 by omega] at hmono1
   have hmono2 := excCount115_mono115 N (X - N)
@@ -383,10 +389,10 @@ theorem plateau_iff_gap125 (N0 X : Nat) (hN0 : 6 ≤ N0) (hX : N0 ≤ X) :
     have h1 := gap_eq_exc119 X
     have h2 := gap_eq_exc119 (N0 - 1)
     have hflat : excCount115 X = excCount115 (N0 - 1) := by omega
-    by_contra hrc0
-    have hr : CoreAttack112.rC N = 0 := by omega
-    have hs := excCount_strict125 N0 X N hN0 hNlo hNhi hN2 hr
-    omega
+    by_cases hc : CoreAttack112.rC N = 0
+    · have hs := excCount_strict125 N0 X N hN0 hNlo hNhi hN2 hc
+      omega
+    · omega
 
 /-- **THEOREM 125.D (HEADLINE, THE WINDOW/PLATEAU DUALITY).** An exact
     equivalence on Study 118's core object, with NO majorant
@@ -453,8 +459,9 @@ theorem no_fixed_radius125 (N0 Z : Nat) (hN0 : 6 ≤ N0) :
   have hz : 2 ≤ z := by dsimp [z]; omega
   have hzN0 : N0 ≤ crtPoint123 z 0 := by
     have hc := crtPoint_covers124 N0
-    have hm := crtPoint_z_mono124 (show N0 ≤ z by dsimp [z]; omega)
-    omega
+    have hm : crtPoint123 N0 0 ≤ crtPoint123 z 0 :=
+      crtPoint_z_mono124 (show N0 ≤ z by dsimp [z]; omega)
+    exact Nat.le_trans hc hm
   refine ⟨crtPoint123 z 0, ?_⟩
   intro hw
   have hb := radius_lower_bound125 N0 (crtPoint123 z 0) Z z hz hzN0 (by omega) hw
