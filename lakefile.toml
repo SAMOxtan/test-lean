@@ -124,6 +124,7 @@ roots = [
   "GoldbachATG.MajorantCeiling124",
   "GoldbachATG.CoverageRadius125",
   "GoldbachATG.LeastCutoff126",
+  "GoldbachATG.LocalCutoff127",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -242,4 +243,5 @@ roots = [
   "Rounds.Round124",
   "Rounds.Round125",
   "Rounds.Round126",
+  "Rounds.Round127",
 ]

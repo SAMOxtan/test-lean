@@ -4591,4 +4591,44 @@ theorem progress126_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum126 status126
 #eval history126.length
 
+
+/-- Node 164 = LOCALIZATION OF THE LEAST CUTOFF (Study 127).
+    NO new method name / interface / shadow model / target Iff
+    deformation. `leastBy127` is the GENERIC structural
+    bounded-search kernel (A1/A2's `least-witness`, generic over the
+    decidable P), proved to BE 126's `cutoffScan126` by induction;
+    `localCut127` is the per-instance least witness; `maxOf127` the
+    finite max envelope; `demand127` the saturated local demand.
+     * HEADLINE `cutoff_eq_maxDemand127`: UNCONDITIONAL EXACT IDENTITY
+       `cutoff126 N0 X = maxDemand127 N0 X` -- the global least cutoff
+       IS a finite maximum of local demands, no hypothesis.
+     * HEADLINE `gap_plateau_local127`: gapCount119 flat <->
+       EVERY eligible even N <= X has localCut127 N <= N; a global
+       forall-exists becomes a finite conjunction of local existentials.
+     * HEADLINE `cutoff_crt_local_witness127`: 126's constraint on ANY
+       upper bound B is WITNESSED BY ONE eligible even position.
+     * `m123_saturate127`, `localCut127_le_iff_rC127`,
+       `localCut_crt_lower127`, `leastBy_eq_maxOf127`.
+    HONEST: core-Lean Nat/Bool on real primeB/rC/m123/gapCount119;
+    no analytic theorem imported; NOT (T8) / ATG Thm 16.7; NOT a
+    proof of Result2; NOT an impossibility theorem. -/
+def claims127 : List Claim := List.range 165
+def status127 : Claim -> Bool := fun c => status126 c || c == 164
+def frontierSize127 (s : Claim -> Bool) : Nat := (claims127.filter (fun c => !(s c))).length
+def provedCount127 (s : Claim -> Bool) : Nat := (claims127.filter (fun c => s c)).length
+def closureNum127 (s : Claim -> Bool) : Nat := 100 * provedCount127 s / claims127.length
+def history127 : List (Nat × Nat) := history126 ++ [(114, 69)]
+theorem progress127_frontier : frontierSize127 status127 = 51 := by decide
+theorem progress127_proved : provedCount127 status127 = 114 := by decide
+theorem progress127_closure : closureNum127 status127 = 69 := by decide
+theorem progress127_history : history127.length = 122 := by decide
+theorem progress127_partition : provedCount127 status127 + frontierSize127 status127 = claims127.length := by decide
+theorem progress127_flat_frontier : frontierSize126 status126 = frontierSize127 status127 := by decide
+theorem progress127_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress126_dmin
+#eval frontierSize127 status127
+#eval provedCount127 status127
+#eval closureNum127 status127
+#eval history127.length
+
 end GoldbachATG.Progress
