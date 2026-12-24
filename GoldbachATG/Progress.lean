@@ -4427,4 +4427,46 @@ theorem progress122_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum122 status122
 #eval history122.length
 
+/-- Node 160 = BONFERRONI TRUNCATION, FAMILY CONSERVATION, CRT
+    PRIMORIAL CONSTRUCTION AND THE PROVED METHOD CEILING (Study 123).
+    NO new method name / interface / shadow model / target Iff
+    deformation. Attacks Study 122's (7) bottleneck directly.
+     * `choose123` (Pascal structural recursion), `bonf123`,
+       `choose_eq_zero_of_lt123`, `bonf_eventual_zero123`; the guessed
+       monotonicity bonf(k,t+1) <= bonf(k,t) was REJECTED by
+       independent computation (k=5: 1,6,1,0).
+     * `bonf_point123`: uncovered indicator <= even-level truncation.
+     * `cover_exact123`: family version of 119's conservation law;
+       `cover_le_bonf123`, `excCount_family_bound123`,
+       `full_level_exact123` (exactness only costs terms).
+     * `oddProd_factor123` (explicit quotient by real induction),
+       `crt_composite123` (witness divisor q in primeB_spec).
+     * HEADLINE `crtCover_le_coverCount123`,
+       `family_bound_diverges123`, `finite_family_necessity123`:
+       NO FIXED finite family set gives a constant bound; z MUST grow
+       with X, and the required growth rate is exactly an effective
+       bound on the least witness function -- the quantitative core
+       of the conjecture. PROVED method ceiling, NOT an impossibility
+       theorem for the conjecture.
+    HONEST: core-Lean Nat/Bool on real primeB/rC; no analytic theorem
+    imported; NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims123 : List Claim := List.range 161
+def status123 : Claim -> Bool := fun c => status122 c || c == 160
+def frontierSize123 (s : Claim -> Bool) : Nat := (claims123.filter (fun c => !(s c))).length
+def provedCount123 (s : Claim -> Bool) : Nat := (claims123.filter (fun c => s c)).length
+def closureNum123 (s : Claim -> Bool) : Nat := 100 * provedCount123 s / claims123.length
+def history123 : List (Nat × Nat) := history122 ++ [(110, 68)]
+theorem progress123_frontier : frontierSize123 status123 = 51 := by decide
+theorem progress123_proved : provedCount123 status123 = 110 := by decide
+theorem progress123_closure : closureNum123 status123 = 68 := by decide
+theorem progress123_history : history123.length = 118 := by decide
+theorem progress123_partition : provedCount123 status123 + frontierSize123 status123 = claims123.length := by decide
+theorem progress123_flat : closureNum122 status122 = closureNum123 status123 := by decide
+theorem progress123_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress122_dmin
+#eval frontierSize123 status123
+#eval provedCount123 status123
+#eval closureNum123 status123
+#eval history123.length
+
 end GoldbachATG.Progress
