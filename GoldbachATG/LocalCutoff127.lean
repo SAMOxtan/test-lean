@@ -279,7 +279,9 @@ theorem localCut127_spec (N : Nat) (hc : localCut127 N ≤ N) :
     0 < m123 (localCut127 N) N := by
   unfold localCut127 at hc ⊢
   have hs := leastBy127_spec (fun Z => localOK127 Z N) N hc
-  simpa [localOK127] using hs
+  by_cases h : 0 < m123 (leastBy127 (fun Z => localOK127 Z N) N) N
+  · exact h
+  · simp [localOK127, h] at hs
 
 theorem localCut127_minimal (N W : Nat) (hWN : W ≤ N)
     (hW : W < localCut127 N) : m123 W N = 0 := by
@@ -443,7 +445,7 @@ def maxDemand127 (N0 X : Nat) : Nat := maxOf127 (demand127 N0 X) X
     sentinel branch uses `m123_saturate127`; the found branch uses
     `localCut127_spec` / `m123_mono124` /
     `localCut127_le_of_ok127`. -/
-theorem demand_le_iff_ok127 (N0 X Z N : Nat) (hZ : Z ≤ X) (hN : N ≤ X) :
+theorem demand_le_iff_ok127 (N0 X Z N : Nat) (hZ : Z ≤ X) (_hN : N ≤ X) :
     demand127 N0 X N ≤ Z ↔ (eligible127 N0 N = true → 0 < m123 Z N) := by
   unfold demand127
   by_cases he : eligible127 N0 N = false
@@ -571,17 +573,15 @@ theorem gap_plateau_local127 (N0 X : Nat) (hN0 : 6 ≤ N0) (hX : N0 ≤ X) :
     into a genuine local growth statement. -/
 theorem localCut_crt_lower127 (z : Nat) (hz : 2 ≤ z) :
     2 * z + 2 ≤ localCut127 (crtPoint123 z 0) := by
-  let N : Nat := crtPoint123 z 0
-  have hbound : 2 * z + 1 ≤ N := by
-    dsimp [N]
+  have hbound : 2 * z + 1 ≤ crtPoint123 z 0 := by
     have h := crtPoint_ge_two_z126 z hz
     omega
-  have hz0 : m123 (2 * z + 1) N = 0 := by
-    dsimp [N]
-    exact crt_zero_all124 z 0 hz
-  by_cases hle : localCut127 N ≤ 2 * z + 1
-  · have hs := localCut127_spec N (by omega)
-    have hm := m123_mono124 (localCut127 N) (2 * z + 1) N hle
+  have hz0 : m123 (2 * z + 1) (crtPoint123 z 0) = 0 :=
+    crt_zero_all124 z 0 hz
+  by_cases hle : localCut127 (crtPoint123 z 0) ≤ 2 * z + 1
+  · have hs := localCut127_spec (crtPoint123 z 0) (by omega)
+    have hm := m123_mono124 (localCut127 (crtPoint123 z 0)) (2 * z + 1)
+      (crtPoint123 z 0) hle
     omega
   · omega
 
@@ -594,8 +594,8 @@ theorem maxDemand_crt_lower127 (N0 X z : Nat) (hz : 2 ≤ z)
 
 /-- Any function B bounding `cutoff126` bounds the whole finite
     demand envelope. The localized version of 126's constraint on B. -/
-theorem cutoff_upper_bound_local127 (N0 : Nat) (B : Nat -> Nat)
-    (hB : ∀ X, cutoff126 N0 X ≤ B X) (X : Nat) :
+theorem cutoff_upper_bound_local127 (N0 : Nat) (B : Nat -> Nat) (X : Nat)
+    (hB : ∀ X, cutoff126 N0 X ≤ B X) :
     maxDemand127 N0 X ≤ B X := by
   rw [← cutoff_eq_maxDemand127 N0 X]
   exact hB X
@@ -605,8 +605,8 @@ theorem cutoff_upper_bound_local127 (N0 : Nat) (B : Nat -> Nat)
     max identity shows the constraint is not a diffuse global fact
     but is carried by a SINGLE eligible even position N <= X_z. This
     is the exact localized shape of the missing effective bound. -/
-theorem cutoff_crt_local_witness127 (N0 : Nat) (B : Nat -> Nat)
-    (hB : ∀ X, cutoff126 N0 X ≤ B X) (z : Nat) (hz : 2 ≤ z)
+theorem cutoff_crt_local_witness127 (N0 : Nat) (B : Nat -> Nat) (z : Nat)
+    (hB : ∀ X, cutoff126 N0 X ≤ B X) (hz : 2 ≤ z)
     (hN0c : N0 ≤ crtPoint123 z 0) :
     ∃ N, N ≤ crtPoint123 z 0 ∧ eligible127 N0 N = true ∧
       2 * z + 2 ≤ demand127 N0 (crtPoint123 z 0) N ∧
@@ -624,10 +624,10 @@ theorem cutoff_crt_local_witness127 (N0 : Nat) (B : Nat -> Nat)
     ⟨N, hNX, hWN⟩
   have hMleB : maxDemand127 N0 X ≤ B (crtPoint123 z 0) := by
     dsimp [X]
-    exact cutoff_upper_bound_local127 N0 B hB (crtPoint123 z 0)
+    exact cutoff_upper_bound_local127 N0 B (crtPoint123 z 0) hB
   have hdem_le : demand127 N0 X N ≤ B (crtPoint123 z 0) := by
     have hg := maxOf_ge127 (demand127 N0 X) X N hNX
-    change maxOf127 (demand127 N0 X) X = maxDemand127 N0 X at hMleB
+    have heq : maxOf127 (demand127 N0 X) X = maxDemand127 N0 X := rfl
     omega
   have heT : eligible127 N0 N = true := by
     by_cases he : eligible127 N0 N = false
