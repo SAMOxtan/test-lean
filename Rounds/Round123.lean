@@ -80,7 +80,7 @@ def Z467_Conservation : Prop :=
   (∀ z X, excCount115 X ≤ evenCount119 X - unionZCount123 z X + 1) ∧
   (∀ z t X, (∀ N, N ≤ X → m123 z N ≤ 2 * t) →
       bonfCount123 z t X = coverCount123 z X) ∧
-  (∀ z N, unionZ123 z N ≤ certEvenStep119 N)
+  (∀ z N, N % 2 = 0 → unionZ123 z N ≤ certEvenStep119 N)
 
 theorem Z467_holds : Z467_Conservation := by
   exact ⟨cover_exact123, cover_le_bonf123, excCount_family_bound123,
@@ -143,7 +143,7 @@ theorem round123_thm2 :
 theorem round123_thm3 :
     (∀ z t X, (∀ N, N ≤ X → m123 z N ≤ 2 * t) →
         bonfCount123 z t X = coverCount123 z X) ∧
-    (∀ z N, unionZ123 z N ≤ certEvenStep119 N) := by
+    (∀ z N, N % 2 = 0 → unionZ123 z N ≤ certEvenStep119 N) := by
   exact ⟨full_level_exact123, unionZ_le_cert123⟩
 
 theorem round123_thm4 :
