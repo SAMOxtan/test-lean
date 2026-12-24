@@ -34,6 +34,8 @@ import GoldbachATG.Basic
 
 namespace GoldbachATG.CoreAttack112
 
+set_option maxRecDepth 100000
+
 /- ===== 112.1 Concrete, computable primality ===== -/
 
 /-- `allNoDivFrom2 p k` checks d = 2, ..., k+1 for `p % d ≠ 0`. -/
@@ -263,7 +265,6 @@ theorem headB_spec (B : Nat) : headB B = true ↔ concreteHead112 B := by
 /-- **THEOREM 112.8 — a GENUINE kernel computation.** Every even N in
     4..64 has a concrete ordered prime-pair count >= 1. This is a finite
     certificate, NOT a tail theorem. -/
-set_option maxRecDepth 100000
 
 theorem head_certificate_64 : concreteHead112 64 := by
   rw [← headB_spec]
