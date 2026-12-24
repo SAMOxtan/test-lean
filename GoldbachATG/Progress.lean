@@ -3601,4 +3601,35 @@ theorem progress96_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum96 status96
 #eval history96.length
 
+
+/- ---------- Deep Study 97: extended ledger (135 nodes) ---------- -/
+/-- Node 134 = FINITE MINIMAX DETERMINIZATION OF THE CONTRADICTION
+    PREFIX (FMD). SEVENTEENTH method: attacks the QUANTIFIER PREFIX of
+    ATG:3840-3843 / ATG:4160-4170 rather than adding a sixth item to any
+    list. Fine-read licences: S233 Simmons-Towsner (Pi_2 identity and
+    unwinding ultraproduct proofs), S235 Zermelo determinacy in Lean,
+    S236 bar induction Hyp 4 percolation, S234 finite minimax weak
+    duality, S238/S239 finite metastability uniformity, S237 the honest
+    PSPACE-hard non-constructivity obstruction. The finite de Morgan dual
+    of the contradiction prefix is a maxl97 over a finite witness table;
+    every theorem is CONDITIONAL on that table. HONEST: no numerical N_0,
+    NOT a proof of the conjecture; NO new axioms. -/
+def claims97 : List Claim := List.range 135
+def status97 : Claim -> Bool := fun c => status96 c || c == 134
+def frontierSize97 (s : Claim -> Bool) : Nat := (claims97.filter (fun c => !(s c))).length
+def provedCount97 (s : Claim -> Bool) : Nat := (claims97.filter (fun c => s c)).length
+def closureNum97 (s : Claim -> Bool) : Nat := 100 * provedCount97 s / claims97.length
+def history97 : List (Nat × Nat) := history96 ++ [(84,62)]
+theorem progress97_frontier : frontierSize97 status97 = 51 := by decide
+theorem progress97_proved : provedCount97 status97 = 84 := by decide
+theorem progress97_closure : closureNum97 status97 = 62 := by decide
+theorem progress97_history : history97.length = 92 := by decide
+theorem progress97_partition : provedCount97 status97 + frontierSize97 status97 = claims97.length := by decide
+theorem progress97_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress96_dmin
+#eval frontierSize97 status97
+#eval provedCount97 status97
+#eval closureNum97 status97
+#eval history97.length
+
 end GoldbachATG.Progress
