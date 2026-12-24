@@ -320,7 +320,7 @@ theorem result2_iff_certFull119 :
     rcases h with ⟨N0, hN0, hf⟩
     exact result2_iff_stable_exc115.mpr (certFull_stable119 N0 hN0 hf)
 
-theorem certFull_iff_growth119 (N0 : Nat) (hN0 : 2 ≤ N0) :
+theorem certFull_iff_growth119 (N0 : Nat) (_hN0 : 2 ≤ N0) :
     CertFull119 N0 ↔ CertGrowth119 N0 := by
   constructor
   · intro h k
@@ -358,6 +358,7 @@ theorem result2_iff_gap_plateau119 :
     intro k
     have g1 := gap_eq_exc119 (N0 + k)
     have g2 := gap_eq_exc119 N0
+    have hk := hN0 k
     omega
   · intro h
     rcases h with ⟨N0, hN0⟩
@@ -366,6 +367,7 @@ theorem result2_iff_gap_plateau119 :
     intro k
     have g1 := gap_eq_exc119 (N0 + k)
     have g2 := gap_eq_exc119 N0
+    have hk := hN0 k
     omega
 
 /- ===== 119.6 Frontier and kernel probes ===== -/
