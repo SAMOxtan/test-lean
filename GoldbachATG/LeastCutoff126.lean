@@ -344,7 +344,7 @@ theorem cutoff126_spec (N0 X : Nat) (hc : cutoff126 N0 X ≤ X) :
 
 theorem cutoff126_minimal (N0 X W : Nat) (hW : W < cutoff126 N0 X) :
     coveredWindowBool126 N0 X W = false := by
-  unfold cutoff126 at hW ⊢
+  unfold cutoff126 at hW
   exact cutoffScan126_minimal N0 X X W (by have := cutoff126_le N0 X; omega) hW
 
 /-- **THEOREM 126.B (sentinel).** The sentinel X+1 occurs EXACTLY
@@ -457,7 +457,7 @@ theorem cutoff_no_constant_bound126 (N0 C : Nat) :
     exact Nat.le_trans hc hm
   refine ⟨crtPoint123 z 0, ?_⟩
   have h := cutoff_crt_lower126 N0 (crtPoint123 z 0) z hz hN0c (by omega)
-  dsimp [z] at h
+  dsimp [z] at h ⊢
   omega
 
 /-- **THEOREM 126.D'' (TWO-POINT GROWTH).** Any B bounding the least
@@ -466,8 +466,8 @@ theorem cutoff_no_constant_bound126 (N0 C : Nat) :
     "every B fails somewhere" is NOT made -- an arbitrary B may grow
     faster than the proved lower bound, so it is FALSE (recorded in
     dr126/fine_reading.md §D). -/
-theorem cutoff_bound_growth126 (N0 : Nat) (B : Nat -> Nat)
-    (hB : ∀ X, cutoff126 N0 X ≤ B X) (z : Nat) (hz : 2 ≤ z)
+theorem cutoff_bound_growth126 (N0 : Nat) (B : Nat -> Nat) (z : Nat)
+    (hB : ∀ X, cutoff126 N0 X ≤ B X) (hz : 2 ≤ z)
     (hN0c : N0 ≤ crtPoint123 z 0) :
     2 * z + 2 ≤ B (crtPoint123 z 0) ∧
       2 * z + 4 ≤ B (crtPoint123 (z + 1) 0) ∧
