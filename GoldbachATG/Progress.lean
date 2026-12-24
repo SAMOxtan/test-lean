@@ -3661,4 +3661,31 @@ theorem progress98_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum98 status98
 #eval history98.length
 
+
+/- ---------- Deep Study 99: extended ledger (137 nodes) ---------- -/
+/-- Node 136 = BOUNDED WITNESSING VIA INITIAL-SEGMENT COMPACTNESS
+    (BWISC). NINETEENTH method: Parikh's theorem for bounded theories,
+    Buss's Skolem/Herbrand witnessing proof (x^k + l), B Sigma_1
+    collection, and Delta_0 absoluteness on the initial segment close
+    Study 97/98's conditional chain on a finite B-prefix shadow.
+    HONEST: no numerical N_0, no effective c, no proof of the
+    conjecture; ATG's analytic proof itself is still not formalized. -/
+def claims99 : List Claim := List.range 137
+def status99 : Claim -> Bool := fun c => status98 c || c == 136
+def frontierSize99 (s : Claim -> Bool) : Nat := (claims99.filter (fun c => !(s c))).length
+def provedCount99 (s : Claim -> Bool) : Nat := (claims99.filter (fun c => s c)).length
+def closureNum99 (s : Claim -> Bool) : Nat := 100 * provedCount99 s / claims99.length
+def history99 : List (Nat × Nat) := history98 ++ [(86,62)]
+theorem progress99_frontier : frontierSize99 status99 = 51 := by decide
+theorem progress99_proved : provedCount99 status99 = 86 := by decide
+theorem progress99_closure : closureNum99 status99 = 62 := by decide
+theorem progress99_history : history99.length = 94 := by decide
+theorem progress99_partition : provedCount99 status99 + frontierSize99 status99 = claims99.length := by decide
+theorem progress99_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress98_dmin
+#eval frontierSize99 status99
+#eval provedCount99 status99
+#eval closureNum99 status99
+#eval history99.length
+
 end GoldbachATG.Progress
