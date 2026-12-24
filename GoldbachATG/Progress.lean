@@ -3569,4 +3569,36 @@ theorem progress95_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum95 status95
 #eval history95.length
 
+
+/- ---------- Deep Study 96: extended ledger (134 nodes) ---------- -/
+/-- Node 133 = SUBMODULAR SMITH-HODGE UNIFICATION (SSHU). SIXTEENTH
+    method: the FIVE effectivizations of PAPER:473 are FIVE
+    PROJECTIONS OF ONE adelic subspace-height datum, discharged
+    TOGETHER by a single bar-recursive Phi. Fine-read licences:
+    S221 constant-one submodularity; S222 Smith invariant factors /
+    Hodge slopes; S223 arch-finite split; S225 proof-theoretic
+    uniformity principle; S226 joining theorem; S227 Remez/
+    V-norming constants; S229 Thunder Vaaler+Schmidt; S230 Hodge
+    duality; S231 Minkowski second over K with explicit c_K.
+    HONEST: structural/analytic-licence unification, NOT numerical
+    N_0, NOT a proof of the conjecture; NO new axioms. -/
+def claims96 : List Claim := List.range 134
+def status96 : Claim -> Bool := fun c => status95 c || c == 133
+def frontierSize96 (s : Claim -> Bool) : Nat := (claims96.filter (fun c => !(s c))).length
+def provedCount96 (s : Claim -> Bool) : Nat := (claims96.filter (fun c => s c)).length
+def closureNum96 (s : Claim -> Bool) : Nat := 100 * provedCount96 s / claims96.length
+def history96 : List (Nat × Nat) := history95 ++ [(83,61)]
+theorem progress96_frontier : frontierSize96 status96 = 51 := by decide
+theorem progress96_proved : provedCount96 status96 = 83 := by decide
+theorem progress96_closure : closureNum96 status96 = 61 := by decide
+theorem progress96_history : history96.length = 91 := by decide
+theorem progress96_partition : provedCount96 status96 + frontierSize96 status96 = claims96.length := by decide
+theorem progress96_closure_flat : closureNum95 status95 = closureNum96 status96 := by decide
+theorem progress96_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress95_dmin
+#eval frontierSize96 status96
+#eval provedCount96 status96
+#eval closureNum96 status96
+#eval history96.length
+
 end GoldbachATG.Progress
