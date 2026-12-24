@@ -4140,4 +4140,36 @@ theorem progress115_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum115 status115
 #eval history115.length
 
+/-- Node 153 = ARITHMETIC SELF-PAIRING DECOMPOSITION (Study 116).
+    NOT a new method name and NOT an execution of Study 115 section 7:
+    the round changes the KIND of proof object from equivalence /
+    meta-threshold to a real decomposition of the corpus's own counter
+    rC. `diag113 N = 1` FORCES `1 <= rC N` (the index N/2 is its own
+    partner for even N), hence `excStep115 + diag113 <= 1` pointwise,
+    hence by genuine induction
+    `excCount115 N + diagSum116 N <= N+1`: a STRICTLY STRONGER
+    unconditional upper bound containing the real pi-type count
+    diagSum116 N = #{prime p : 2p <= N}. Any effective rate forces
+    diagSum116 (f B) <= f B + 1 - B, so the missing analytic input is
+    LOCATED as a pi-type LOWER bound (prime-distribution estimate).
+    HONEST: Nat arithmetic on the real primeB, NOT (T8) / ATG Thm 16.7. -/
+def claims116 : List Claim := List.range 154
+def status116 : Claim -> Bool := fun c => status115 c || c == 153
+def frontierSize116 (s : Claim -> Bool) : Nat := (claims116.filter (fun c => !(s c))).length
+def provedCount116 (s : Claim -> Bool) : Nat := (claims116.filter (fun c => s c)).length
+def closureNum116 (s : Claim -> Bool) : Nat := 100 * provedCount116 s / claims116.length
+def history116 : List (Nat × Nat) := history115 ++ [(103, 66)]
+theorem progress116_frontier : frontierSize116 status116 = 51 := by decide
+theorem progress116_proved : provedCount116 status116 = 103 := by decide
+theorem progress116_closure : closureNum116 status116 = 66 := by decide
+theorem progress116_history : history116.length = 111 := by decide
+theorem progress116_partition : provedCount116 status116 + frontierSize116 status116 = claims116.length := by decide
+theorem progress116_flat : closureNum115 status115 = closureNum116 status116 := by decide
+theorem progress116_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress115_dmin
+#eval frontierSize116 status116
+#eval provedCount116 status116
+#eval closureNum116 status116
+#eval history116.length
+
 end GoldbachATG.Progress
