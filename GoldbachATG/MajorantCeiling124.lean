@@ -312,7 +312,7 @@ theorem crt_zero_all124 (z k : Nat) (hz : 2 ≤ z) :
             omega
           have heq : 2 * oddProd123 z * (k + 1) = q * (2 * c * (k + 1)) := by
             rw [hP]
-            simp [Nat.mul_comm, Nat.mul_left_comm]
+            simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
           have hN : crtPoint123 z k = 2 * oddProd123 z * (k + 1) := rfl
           have hsub : crtPoint123 z k - q = q * (2 * c * (k + 1)) - q := by
             rw [hN, heq]
