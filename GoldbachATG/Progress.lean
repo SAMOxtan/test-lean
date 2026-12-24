@@ -4631,4 +4631,44 @@ theorem progress127_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum127 status127
 #eval history127.length
 
+
+/-- Node 165 = ARITHMETIC CHARACTERIZATION AND CRT ARC (Study 128).
+    NO new method name / interface / shadow model / target Iff
+    deformation. The round goes BACK to the corpus's own recursion
+    `m123_succ123`: the count is a UNIT-STEP sequence; the first
+    nonzero increment is exactly an odd prime with a prime complement;
+    the saturated bounded search has an UNCONDITIONAL two-branch
+    closed form (found witness frozen / sentinel Z+1); 127's GENERIC
+    kernel instantiates to `crtIndex128` which locates the LAST CRT
+    point of ANY window with effective gap `2*oddProd123 z`.
+     * HEADLINE `crt_arc_demand128`: UNCONDITIONAL localized lower
+       bound on maxDemand127, INDEPENDENT of 126's growth theorem.
+     * HEADLINE `crt_plateau_witness128`: IF the gap plateau holds,
+       EVERY CRT point MUST carry an odd prime witness >= 2z+2 --
+       a POSITIVE EXISTENCE / LOWER-BOUND conclusion, re-encoded as
+       an explicitly bounded, finitely checkable local obligation.
+       CONDITIONAL: does NOT prove the plateau or Result2.
+    HONEST: core-Lean Nat/Bool on real primeB/rC/m123/gapCount119;
+    no analytic theorem imported; NOT (T8) / ATG Thm 16.7; NOT a
+    proof of Result2; NOT an impossibility theorem. -/
+def claims128 : List Claim := List.range 166
+def status128 : Claim -> Bool := fun c => status127 c || c == 165
+def frontierSize128 (s : Claim -> Bool) : Nat := (claims128.filter (fun c => !(s c))).length
+def provedCount128 (s : Claim -> Bool) : Nat := (claims128.filter (fun c => s c)).length
+def closureNum128 (s : Claim -> Bool) : Nat := 100 * provedCount128 s / claims128.length
+def history128 : List (Nat × Nat) := history127 ++ [(115, 69)]
+theorem progress128_frontier : frontierSize128 status128 = 51 := by decide
+theorem progress128_proved : provedCount128 status128 = 115 := by decide
+theorem progress128_closure : closureNum128 status128 = 69 := by decide
+theorem progress128_history : history128.length = 123 := by decide
+theorem progress128_partition : provedCount128 status128 + frontierSize128 status128 = claims128.length := by decide
+theorem progress128_flat_frontier : frontierSize127 status127 = frontierSize128 status128 := by decide
+theorem progress128_flat_closure : closureNum127 status127 = closureNum128 status128 := by decide
+theorem progress128_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress127_dmin
+#eval frontierSize128 status128
+#eval provedCount128 status128
+#eval closureNum128 status128
+#eval history128.length
+
 end GoldbachATG.Progress
