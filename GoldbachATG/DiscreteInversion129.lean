@@ -235,8 +235,8 @@ theorem m123_attains_all129 (Z N j : Nat) (hj : j ≤ m123 Z N) :
           have hle := step129_le_one129 (Z + 1) N
           omega
         rw [hstep0] at heq
-        apply ih
-        omega
+        rcases ih j (by omega) with ⟨W, hWZ, hW⟩
+        exact ⟨W, by omega, hW⟩
 
 /- ===== 129.2 THEOREM 129.B: the generalized inverse `nthHit129` ===== -/
 
@@ -279,7 +279,7 @@ theorem nthHit_found129 (N j : Nat) (hj : j ≤ m123 N N) :
     inverse transform sampling, and the "smallest integer k for which
     the prefix count reaches j" of ranking/unranking. Both directions
     use ONLY the four generic 127 laws plus `m123_mono124`. -/
-theorem nthHit_le_iff129 (N j Z : Nat) (hj : 1 ≤ j) (hZ : Z ≤ N) :
+theorem nthHit_le_iff129 (N j Z : Nat) (_hj : 1 ≤ j) (hZ : Z ≤ N) :
     nthHit129 N j ≤ Z ↔ j ≤ m123 Z N := by
   constructor
   · intro hle
@@ -301,9 +301,12 @@ theorem nthHit_one_eq_localCut129 (N : Nat) :
   unfold nthHit129 localCut127
   apply congrArg (fun P : Nat -> Bool => leastBy127 P N)
   funext W
-  by_cases h : 0 < m123 W N
-  · simp [localOK127, h]
-  · simp [localOK127, h]
+  unfold localOK127
+  by_cases h1 : 1 ≤ m123 W N
+  · have h0 : 0 < m123 W N := by omega
+    simp [h1, h0]
+  · have h0 : ¬ 0 < m123 W N := by omega
+    simp [h1, h0]
 
 /- ===== 129.3 THEOREM 129.C: inversion of the WHOLE counting sequence ===== -/
 
@@ -366,12 +369,11 @@ theorem nthHit_strict_mono129 (N j : Nat) (hj : 1 ≤ j)
     by_cases h0 : p = 0
     · rw [h0] at hm
       simp [m123] at hm
-      omega
     · omega
   have hpN : p ≤ N := by simpa [p] using hc
   have heq := m123_succ_step129 (p - 1) N
   rw [show p - 1 + 1 = p by omega] at heq
-  have hle := step129_le_one129 p N
+  have hinc : step129 p N = 1 := by simpa [p] using hs.1
   have hmprev : m123 (p - 1) N = j := by omega
   have hadj := (nthHit_le_iff129 N j (p - 1) hj (by omega)).2 (by omega)
   dsimp [p] at hadj ⊢
