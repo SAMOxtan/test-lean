@@ -123,13 +123,29 @@ theorem certAt_le_certEven122 (q N : Nat)
   · rename_i hc
     have hp : CoreAttack112.IsPrime112 q :=
       (CoreAttack112.primeB_spec q).1 hq
-    have hq' : CoreAttack112.IsPrime112 (N - q) :=
-      (CoreAttack112.primeB_spec (N - q)).1 hc.2
+    rcases (CoreAttack112.primeB_spec (N - q)).1 hc.2 with ⟨hge2, _hnodiv⟩
+    have hq' : CoreAttack112.IsPrime112 (N - q) := by
+      exact ⟨hge2, _hnodiv⟩
     have hle : q ≤ N := by omega
     have hr : 1 ≤ CoreAttack112.rC N :=
       CoreAttack112.rC_ge_one_of_pair N q hp hq' hle
     simp [certEvenStep119, hc.1, show 0 < CoreAttack112.rC N by omega]
   · omega
+
+/- ===== 122.1' A genuine multiplication lemma ===== -/
+
+/-- omega treats a*b as a nonlinear atom, so the product=1 step for
+    two indicators is a REAL lemma proved by case analysis, not a
+    guess. -/
+theorem mul_eq_one_both_122 (a b : Nat) (ha : a ≤ 1) (hb : b ≤ 1)
+    (h : a * b = 1) : a = 1 ∧ b = 1 := by
+  by_cases ha0 : a = 0
+  · subst a
+    simp at h
+  · have ha1 : a = 1 := by omega
+    subst a
+    simp at h
+    omega
 
 /- ===== 122.2 THEOREM 122.B: the mod-3 CRT ceiling ===== -/
 
@@ -180,10 +196,9 @@ theorem crt3_ceiling122 (N : Nat) (hN : 16 ≤ N) :
 /-- The pairwise overlap F_3 ∩ F_5 can only occur at N ≡ 1 (mod 3). -/
 theorem pair35_mod3_122 (N : Nat) (hN : 16 ≤ N)
     (h : certAt122 3 N * certAt122 5 N = 1) : N % 3 = 1 := by
-  have l3 := certAt_le_one122 3 N
-  have l5 := certAt_le_one122 5 N
-  have h3 : certAt122 3 N = 1 := by omega
-  have h5 : certAt122 5 N = 1 := by omega
+  rcases mul_eq_one_both_122 (certAt122 3 N) (certAt122 5 N)
+      (certAt_le_one122 3 N) (certAt_le_one122 5 N) h with
+    ⟨h3, h5⟩
   have hb3 : CoreAttack112.primeB (N - 3) = true := by
     unfold certAt122 at h3
     split at h3
@@ -203,10 +218,9 @@ theorem pair35_mod3_122 (N : Nat) (hN : 16 ≤ N)
 /-- The pairwise overlap F_3 ∩ F_7 can only occur at N ≡ 2 (mod 3). -/
 theorem pair37_mod3_122 (N : Nat) (hN : 16 ≤ N)
     (h : certAt122 3 N * certAt122 7 N = 1) : N % 3 = 2 := by
-  have l3 := certAt_le_one122 3 N
-  have l7 := certAt_le_one122 7 N
-  have h3 : certAt122 3 N = 1 := by omega
-  have h7 : certAt122 7 N = 1 := by omega
+  rcases mul_eq_one_both_122 (certAt122 3 N) (certAt122 7 N)
+      (certAt_le_one122 3 N) (certAt_le_one122 7 N) h with
+    ⟨h3, h7⟩
   have hb3 : CoreAttack112.primeB (N - 3) = true := by
     unfold certAt122 at h3
     split at h3
@@ -227,10 +241,9 @@ theorem pair37_mod3_122 (N : Nat) (hN : 16 ≤ N)
     so the three pairwise overlaps live in DISJOINT mod-3 classes. -/
 theorem pair57_mod3_122 (N : Nat) (hN : 16 ≤ N)
     (h : certAt122 5 N * certAt122 7 N = 1) : N % 3 = 0 := by
-  have l5 := certAt_le_one122 5 N
-  have l7 := certAt_le_one122 7 N
-  have h5 : certAt122 5 N = 1 := by omega
-  have h7 : certAt122 7 N = 1 := by omega
+  rcases mul_eq_one_both_122 (certAt122 5 N) (certAt122 7 N)
+      (certAt_le_one122 5 N) (certAt_le_one122 7 N) h with
+    ⟨h5, h7⟩
   have hb5 : CoreAttack112.primeB (N - 5) = true := by
     unfold certAt122 at h5
     split at h5
