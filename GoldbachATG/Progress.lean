@@ -4799,4 +4799,50 @@ theorem progress131_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum131 status131
 #eval history131.length
 
+
+/-- Node 169 = EXACT CONJUGATION OF THE STEP WORD WITH THE RANK
+    SEQUENCE AND THE EXACT ZERO-BLOCK PARTITION (Study 132). NO new
+    method name / interface / shadow model / target Iff deformation.
+    The round changes the OBJECT from the rank-resolved hit sequence
+    to the STEP WORD and its ZERO-BLOCKS.
+     * HEADLINE `step_zero_between_hits132`: EXACT COMPLETENESS of the
+       step word, no hit strictly between consecutive order stats.
+     * HEADLINE `crt_word_rank_duality132` and
+       `crt_reflected_word_duality132`: on the CRT windows,
+       `step q P = 1` iff q (resp. P-q) is one of the first K hits.
+     * HEADLINE `gap_telescoping132` / `zeroRun_telescoping132`:
+       real-induction discrete antiderivative, hit positions
+       reconstructed exactly from the zero-run word.
+     * HEADLINE `crt_zero_partition132`: exact zero-block partition
+       `P - m123 P P = 2*zeroIn132 (2z+1) H P + 2*(2z+1)`.
+     * BRIDGE HEADLINE `crt_window_width_is_zero_count132`: 131's
+       fixed-width window width IS the exact zero count of the
+       first-half CRT window.
+     * `halfCount_pos_step132` / `step_pos_halfCount132`: exact
+       finite-window criterion for the decidable quantity K.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/m123/step129/nthHit129; no analytic theorem imported;
+    NOT (T8) / ATG Thm 16.7; does NOT prove
+    `0 < halfCount131 z k` (that IS the conjecture); NOT a proof of
+    Result2; NOT an impossibility theorem. -/
+def claims132 : List Claim := List.range 170
+def status132 : Claim -> Bool := fun c => status131 c || c == 169
+def frontierSize132 (s : Claim -> Bool) : Nat := (claims132.filter (fun c => !(s c))).length
+def provedCount132 (s : Claim -> Bool) : Nat := (claims132.filter (fun c => s c)).length
+def closureNum132 (s : Claim -> Bool) : Nat := 100 * provedCount132 s / claims132.length
+def history132 : List (Nat × Nat) := history131 ++ [(119, 69)]
+theorem progress132_frontier : frontierSize132 status132 = 51 := by decide
+theorem progress132_proved : provedCount132 status132 = 119 := by decide
+theorem progress132_closure : closureNum132 status132 = 69 := by decide
+theorem progress132_history : history132.length = 127 := by decide
+theorem progress132_partition : provedCount132 status132 + frontierSize132 status132 = claims132.length := by decide
+theorem progress132_flat_frontier : frontierSize131 status131 = frontierSize132 status132 := by decide
+theorem progress132_flat_closure : closureNum131 status131 = closureNum132 status132 := by decide
+theorem progress132_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress131_dmin
+#eval frontierSize132 status132
+#eval provedCount132 status132
+#eval closureNum132 status132
+#eval history132.length
+
 end GoldbachATG.Progress
