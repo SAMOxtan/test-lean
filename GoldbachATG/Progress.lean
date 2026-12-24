@@ -4550,4 +4550,45 @@ theorem progress125_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum125 status125
 #eval history125.length
 
+/-- Node 163 = THE LEAST-CUTOFF FUNCTION AND THE DUALITY OF EFFECTIVE
+    UPPER BOUNDS (Study 126).
+    NO new method name / interface / shadow model / target Iff
+    deformation. `coverScan126` and `cutoffScan126` are STRUCTURAL
+    BOUNDED SCANS over the existing `m123` / `coveredWindow125`
+    (methodology: bounded_search / minimal_n, bounded-domain exhaustive
+    search, Herbrand witness construction, finite-period explicitness).
+     * Boolean scan specification `coverScan126_true_iff126` and
+       exact bridge `coveredWindowBool_iff126`.
+     * `cutoff126` = least Z <= X covering the window (sentinel X+1):
+       le / spec / minimal / found / sentinel theorems.
+     * HEADLINE `gap_plateau_cutoff126`: gapCount119 flat <->
+       cutoff126 N0 X <= X — exact duality on 118's core object.
+     * HEADLINE `cutoff_crt_lower126` (2z+2 <= cutoff126 N0 X),
+       `cutoff_upper_bound_duality126`, `cutoff_bound_growth126`,
+       `cutoff_no_constant_bound126`: unconditional growth of the
+       corpus's OWN least cutoff, and the exact constraint on ANY B.
+     * HEADLINE `cutoff_price126`: 2z+2 <= cutoff126 N0 X <= X under
+       the flat-gap hypothesis, with X_{z+1} = X_z(2z+3).
+    HONEST: core-Lean Nat/Bool on real primeB/rC/m123/gapCount119;
+    no analytic theorem imported; NOT (T8) / ATG Thm 16.7; NOT a
+    proof of Result2; NOT an impossibility theorem. -/
+def claims126 : List Claim := List.range 164
+def status126 : Claim -> Bool := fun c => status125 c || c == 163
+def frontierSize126 (s : Claim -> Bool) : Nat := (claims126.filter (fun c => !(s c))).length
+def provedCount126 (s : Claim -> Bool) : Nat := (claims126.filter (fun c => s c)).length
+def closureNum126 (s : Claim -> Bool) : Nat := 100 * provedCount126 s / claims126.length
+def history126 : List (Nat × Nat) := history125 ++ [(113, 68)]
+theorem progress126_frontier : frontierSize126 status126 = 51 := by decide
+theorem progress126_proved : provedCount126 status126 = 113 := by decide
+theorem progress126_closure : closureNum126 status126 = 68 := by decide
+theorem progress126_history : history126.length = 121 := by decide
+theorem progress126_partition : provedCount126 status126 + frontierSize126 status126 = claims126.length := by decide
+theorem progress126_flat : closureNum125 status125 = closureNum126 status126 := by decide
+theorem progress126_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress125_dmin
+#eval frontierSize126 status126
+#eval provedCount126 status126
+#eval closureNum126 status126
+#eval history126.length
+
 end GoldbachATG.Progress
