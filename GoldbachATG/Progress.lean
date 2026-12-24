@@ -3714,4 +3714,31 @@ theorem progress100_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum100 status100
 #eval history100.length
 
+
+/- ---------- Deep Study 101: extended ledger (139 nodes) ---------- -/
+/-- Node 138 = OPTIMAL THRESHOLD CLOSED FORM (OTCF).
+    TWENTY-FIRST method: the exact optimum minC101 e B = e+B+1 is DERIVED
+    for every J>=2; the derived shape is exactly +1 away on the whole
+    family; vOpt101 e u = u+e+1 is the LEAST uniform bound; Study 99's
+    "least witness" annotation is CORRECTED by a compiled theorem and a
+    genuine least-witness search is CONSTRUCTED and solved. HONEST: Nat
+    exponent shadow / errDom86 family, NOT ATG's analytic inequality. -/
+def claims101 : List Claim := List.range 139
+def status101 : Claim -> Bool := fun c => status100 c || c == 138
+def frontierSize101 (s : Claim -> Bool) : Nat := (claims101.filter (fun c => !(s c))).length
+def provedCount101 (s : Claim -> Bool) : Nat := (claims101.filter (fun c => s c)).length
+def closureNum101 (s : Claim -> Bool) : Nat := 100 * provedCount101 s / claims101.length
+def history101 : List (Nat × Nat) := history100 ++ [(88,63)]
+theorem progress101_frontier : frontierSize101 status101 = 51 := by decide
+theorem progress101_proved : provedCount101 status101 = 88 := by decide
+theorem progress101_closure : closureNum101 status101 = 63 := by decide
+theorem progress101_history : history101.length = 96 := by decide
+theorem progress101_partition : provedCount101 status101 + frontierSize101 status101 = claims101.length := by decide
+theorem progress101_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress100_dmin
+#eval frontierSize101 status101
+#eval provedCount101 status101
+#eval closureNum101 status101
+#eval history101.length
+
 end GoldbachATG.Progress
