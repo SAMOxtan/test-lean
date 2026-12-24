@@ -4252,4 +4252,47 @@ theorem progress118_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum118 status118
 #eval history118.length
 
+/-- Node 156 = EXACT ACCOUNTING ON THE TRUE COUNTER (Study 119).
+    NO new method name, NO new interface, NO new shadow model: the
+    round moves onto `rC`, the real ordered-prime-pair counter on
+    which Result2 is actually stated.
+     * `certEvenStep_excStep119`: at every even position >= 2 the real
+       counter is either zero (exception) or positive (certified);
+       the two steps EXACTLY partition the even step.
+     * HEADLINE `certEvenCount_excCount_eq119`:
+       certEvenCount + excCount + 1 = evenCount for EVERY N (exact
+       conservation law; strictly stronger than 116.D's inequality,
+       because the certified class is all N with rC N > 0).
+     * `gap_eq_exc119`: gapCount = excCount + 1 exactly.
+     * `euclid_certificate_family119`: an unconditional, effective,
+       UNBOUNDED family of even integers with a certified
+       representation (from 117's euclidRate117, 116's self-pairing
+       and 117's index-doubling identity).
+     * HEADLINE `result2_iff_certFull119`,
+       `result2_iff_certified_growth119`,
+       `result2_iff_gap_plateau119`: the conjecture EXACTLY
+       reformulated on rC with NO exception counter in two of the
+       statements; 118's plateau is exactly eventual constancy of the
+       gap. All Iff's proved in BOTH directions.
+    HONEST: core-Lean Nat/Bool on real rC; no analytic theorem
+    imported; NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims119 : List Claim := List.range 157
+def status119 : Claim -> Bool := fun c => status118 c || c == 156
+def frontierSize119 (s : Claim -> Bool) : Nat := (claims119.filter (fun c => !(s c))).length
+def provedCount119 (s : Claim -> Bool) : Nat := (claims119.filter (fun c => s c)).length
+def closureNum119 (s : Claim -> Bool) : Nat := 100 * provedCount119 s / claims119.length
+def history119 : List (Nat × Nat) := history118 ++ [(106, 67)]
+theorem progress119_frontier : frontierSize119 status119 = 51 := by decide
+theorem progress119_proved : provedCount119 status119 = 106 := by decide
+theorem progress119_closure : closureNum119 status119 = 67 := by decide
+theorem progress119_history : history119.length = 114 := by decide
+theorem progress119_partition : provedCount119 status119 + frontierSize119 status119 = claims119.length := by decide
+theorem progress119_flat : closureNum118 status118 = closureNum119 status119 := by decide
+theorem progress119_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress118_dmin
+#eval frontierSize119 status119
+#eval provedCount119 status119
+#eval closureNum119 status119
+#eval history119.length
+
 end GoldbachATG.Progress
