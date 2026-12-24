@@ -3796,4 +3796,33 @@ theorem progress103_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum103 status103
 #eval history103.length
 
+
+/- ---------- Deep Study 104: extended ledger (142 nodes) ---------- -/
+/-- Node 141 = BIAXIAL TRANSPOSE AND INDEPENDENT CHECKER (BTAIC).
+    TWENTY-FOURTH method: does NOT study fixed points of cl103/ker103
+    and does NOT repeat hypothesis mutation. Reads cap102 as a binary
+    relation on the (B,m) axes, constructs the SECOND marginal adjoint
+    maxB104 by bounded maximization, proves the TRANSPOSE rectangle law
+    exchanging the two marginals, and proves an independently written
+    upward primitive recursion agrees with the compiled downward scan
+    for ALL inputs. HONEST: Nat exponent shadow, NOT ATG's analytic
+    inequality. -/
+def claims104 : List Claim := List.range 142
+def status104 : Claim -> Bool := fun c => status103 c || c == 141
+def frontierSize104 (s : Claim -> Bool) : Nat := (claims104.filter (fun c => !(s c))).length
+def provedCount104 (s : Claim -> Bool) : Nat := (claims104.filter (fun c => s c)).length
+def closureNum104 (s : Claim -> Bool) : Nat := 100 * provedCount104 s / claims104.length
+def history104 : List (Nat × Nat) := history103 ++ [(91,64)]
+theorem progress104_frontier : frontierSize104 status104 = 51 := by decide
+theorem progress104_proved : provedCount104 status104 = 91 := by decide
+theorem progress104_closure : closureNum104 status104 = 64 := by decide
+theorem progress104_history : history104.length = 99 := by decide
+theorem progress104_partition : provedCount104 status104 + frontierSize104 status104 = claims104.length := by decide
+theorem progress104_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress103_dmin
+#eval frontierSize104 status104
+#eval provedCount104 status104
+#eval closureNum104 status104
+#eval history104.length
+
 end GoldbachATG.Progress
