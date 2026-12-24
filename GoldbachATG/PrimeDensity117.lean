@@ -183,8 +183,8 @@ theorem diagSum_eq_pi117 (N : Nat) :
             simp [step117, hb]
         rw [hdiag, hdiv]
         change piCount117 (N / 2 + 1) + step117 (N / 2 + 1) =
-          piCount117 (N / 2 + 1 + 1)
-        rw [piCount117_succ117]
+          piCount117 ((N / 2 + 1) + 1)
+        rw [piCount117_succ117 (N / 2 + 1)]
       · have hdiv : (N + 1) / 2 = N / 2 := by omega
         have hdiag : diag113 (N + 1) = 0 := by
           unfold diag113
@@ -194,6 +194,7 @@ theorem diagSum_eq_pi117 (N : Nat) :
             exact hpar hc.1
           · rfl
         rw [hdiag, hdiv]
+        omega
 
 /- ===== 117.3 THEOREM 117.B: prime-density upper bounds ===== -/
 
@@ -286,7 +287,8 @@ theorem fac117_le_add117 (n k : Nat) : fac117 n ≤ fac117 (n + k) := by
       have hs : n + (k + 1) = n + k + 1 := by omega
       rw [hs]
       change fac117 n ≤ fac117 (n + k) * (n + k + 1)
-      exact Nat.le_trans ih (Nat.mul_le_mul_left (fac117 (n + k)) (by omega))
+      exact Nat.le_trans ih
+        (Nat.mul_le_mul_left (fac117 (n + k)) (show 1 ≤ n + k + 1 by omega))
 
 theorem fac117_ge_two117 (m : Nat) (hm : 2 ≤ m) : 2 ≤ fac117 m := by
   have h := fac117_le_add117 2 (m - 2)
@@ -373,8 +375,8 @@ theorem scan117_spec117 (m f : Nat) :
           rcases hp with ⟨h2, hle, hd⟩
           exact ⟨h2, by omega, hd⟩
 
-theorem scan117_zero_spec117 (m f : Nat) :
-    ∀ e, 2 ≤ e → e ≤ f + 2 → scan117 m f = 0 → m % e ≠ 0 := by
+theorem scan117_zero_spec117 (m f e : Nat) (he2 : 2 ≤ e) (hef : e ≤ f + 2)
+    (hzero : scan117 m f = 0) : m % e ≠ 0 := by
   induction f generalizing e with
   | zero =>
       intro e he2 hef hzero
@@ -402,8 +404,8 @@ theorem scan117_zero_spec117 (m f : Nat) :
           simp [scan117, hin]
         omega
 
-theorem scan117_least117 (m f : Nat) :
-    ∀ d e, scan117 m f = d → 2 ≤ d → 2 ≤ e → e < d → m % e ≠ 0 := by
+theorem scan117_least117 (m f d e : Nat) (hs : scan117 m f = d)
+    (hd2 : 2 ≤ d) (he2 : 2 ≤ e) (helt : e < d) : m % e ≠ 0 := by
   induction f generalizing d e with
   | zero =>
       intro d e hs hd2 he2 helt
@@ -518,26 +520,21 @@ theorem euclidRate117 (k : Nat) : k + 1 ≤ piCount117 (euclidBound117 k + 1) :=
   induction k with
   | zero => native_decide
   | succ k ih =>
-      let E := euclidBound117 k
-      rcases newPrime117 E (euclidBound117_pos117 k) with ⟨p, hpE, hpp, hple⟩
-      have hstep : piCount117 (p + 1) = piCount117 p + 1 :=
-        piCount117_step_true117 p hpp
-      have hmono : piCount117 (p + 1) ≤ piCount117 (euclidBound117 (k + 1) + 1) := by
-        have harg : p + 1 ≤ euclidBound117 (k + 1) + 1 := by
-          dsimp [E] at hple
-          omega
-        have h := piCount117_mono117 (p + 1)
-          (euclidBound117 (k + 1) + 1 - (p + 1))
-        have heq : p + 1 + (euclidBound117 (k + 1) + 1 - (p + 1)) =
-            euclidBound117 (k + 1) + 1 := by omega
-        rw [heq] at h
-        exact h
-      have hmonoE : piCount117 (E + 1) ≤ piCount117 p := by
-        have harg : E + 1 ≤ p := by omega
-        have h := piCount117_mono117 (E + 1) (p - (E + 1))
-        have heq : E + 1 + (p - (E + 1)) = p := by omega
-        rw [heq] at h
-        exact h
+      rcases newPrime117 (euclidBound117 k) (euclidBound117_pos117 k) with
+        ⟨p, hpE, hpp, hple⟩
+      have hdef : euclidBound117 (k + 1) = fac117 (euclidBound117 k) + 1 := rfl
+      have hpbound : p + 1 ≤ euclidBound117 (k + 1) + 1 := by omega
+      have hstep := piCount117_step_true117 p hpp
+      have hmono := piCount117_mono117 (p + 1)
+        (euclidBound117 (k + 1) + 1 - (p + 1))
+      have heq : p + 1 + (euclidBound117 (k + 1) + 1 - (p + 1)) =
+          euclidBound117 (k + 1) + 1 := by omega
+      rw [heq] at hmono
+      have hEarg : euclidBound117 k + 1 ≤ p := by omega
+      have hmonoE := piCount117_mono117 (euclidBound117 k + 1)
+        (p - (euclidBound117 k + 1))
+      have heqE : euclidBound117 k + 1 + (p - (euclidBound117 k + 1)) = p := by omega
+      rw [heqE] at hmonoE
       change k + 1 + 1 ≤ piCount117 (euclidBound117 (k + 1) + 1)
       omega
 
@@ -598,7 +595,7 @@ theorem pow_ge_sq_shift117 (j : Nat) :
       rw [hp]
       have hmul : 2 * (4 + j) + 1 ≤ (4 + j) * (4 + j) := by
         have h3 : 3 * (4 + j) ≤ (4 + j) * (4 + j) :=
-          Nat.mul_le_mul_left (4 + j) (by omega)
+          Nat.mul_le_mul_right (4 + j) (show 3 ≤ 4 + j by omega)
         omega
       have hexp : (4 + (j + 1)) * (4 + (j + 1)) =
           (4 + j) * (4 + j) + (2 * (4 + j) + 1) := by
@@ -627,7 +624,9 @@ theorem euclid_rate_cannot_certify117 (a : Nat) :
   have hbig : 4 * (a * B) ≤ euclidBound117 B := by
     have hB : 4 * a ≤ B := by dsimp [B]; omega
     have hBB : 4 * a * B ≤ B * B := Nat.mul_le_mul_right B hB
+    rw [Nat.mul_assoc] at hBB
     omega
+  have hge := euclidBound117_ge_add117 B
   omega
 
 /- ===== 117.6 Frontier ===== -/
