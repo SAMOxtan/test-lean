@@ -181,7 +181,7 @@ theorem bonf_zero123 (t : Nat) : bonf123 0 t = 1 := by simp [bonf123]
 
 /-- **THEOREM 123.A.** Exact full-level threshold: once 2t >= k,
     the truncation is exactly the full inclusion-exclusion. -/
-theorem bonf_eventual_zero123 (k t : Nat) (hk : 1 ≤ k) (h : k ≤ 2 * t) :
+theorem bonf_eventual_zero123 (k t : Nat) (_hk : 1 ≤ k) (h : k ≤ 2 * t) :
     bonf123 k t = 0 := by
   simp [bonf123, show k ≠ 0 by omega]
   exact choose_eq_zero_of_lt123 (k - 1) (2 * t) (by omega)
@@ -422,11 +422,12 @@ theorem oddProd_factor123 (n q : Nat) (hq : q ≤ 2 * n + 1)
       by_cases heq : q = 2 * (n + 1) + 1
       · refine ⟨oddProd123 n, ?_⟩
         rw [oddProd123_succ123, heq]
+        rw [Nat.mul_comm]
       · have hle : q ≤ 2 * n + 1 := by omega
         rcases ih q hle hodd with ⟨c, hc⟩
         refine ⟨c * (2 * (n + 1) + 1), ?_⟩
         rw [oddProd123_succ123, hc]
-        simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+        simp [Nat.mul_assoc, Nat.mul_comm]
 
 /-- **THEOREM 123.E.** If `3 <= q`, `1 <= k`, `2 <= c*k`, then
     `q*(2*c*k) - q` is COMPOSITE. Real proof: q divides it and is a
@@ -434,7 +435,7 @@ theorem oddProd_factor123 (n q : Nat) (hq : q ≤ 2 * n + 1)
     `primeB_spec`'s witness-divisor condition fails. The nonlinear
     product is isolated in a single `let A` so omega only sees linear
     arithmetic (CI fix). No sieve is imported. -/
-theorem crt_composite123 (q c k : Nat) (hq : 3 ≤ q) (hk : 1 ≤ k)
+theorem crt_composite123 (q c k : Nat) (hq : 3 ≤ q) (_hk : 1 ≤ k)
     (hc : 2 ≤ c * k) :
     CoreAttack112.primeB (q * (2 * c * k) - q) = false := by
   let A : Nat := 2 * (c * k)
@@ -447,7 +448,7 @@ theorem crt_composite123 (q c k : Nat) (hq : 3 ≤ q) (hk : 1 ≤ k)
     rw [Nat.mul_sub_left_distrib, Nat.mul_one]
   have hmod : (q * A - q) % q = 0 := by
     rw [hsub]
-    simp [Nat.mul_mod]
+    simp
   have hbig : 3 ≤ A - 1 := by omega
   have hle : q * 3 ≤ q * (A - 1) := Nat.mul_le_mul_left q hbig
   have hlt : q < q * (A - 1) := by omega
@@ -479,7 +480,7 @@ theorem crtPoint_even123 (z k : Nat) :
     have h : 2 * oddProd123 z * (k + 1) =
         2 * (oddProd123 z * (k + 1)) := by rw [Nat.mul_assoc]
     rw [h]
-    simp [Nat.mul_mod]
+    simp
   simp [hm]
 
 theorem crtPoint_pos123 (z k : Nat) (hz : 1 ≤ oddProd123 z) :
