@@ -4380,4 +4380,51 @@ theorem progress121_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum121 status121
 #eval history121.length
 
+/-- Node 159 = THE FAMILY OF FAMILIES {F_q} AND THE EXACT
+    FULL-UNION CHARACTERISATION (Study 122).
+    NO new method name / interface / shadow model / target Iff
+    deformation. Study 120 built F_3 only; Study 121 unioned F_3
+    with self-pairing. This round studies the whole family of
+    fixed-odd-prime certificate families.
+     * `certAt_le_certEven122`: every F_q subset of the TRUE
+       indicator (real theorem on rC).
+     * HEADLINE `crt3_ceiling122`: F_3+F_5+F_7 <= 2 pointwise for
+       N >= 16 (3,5,7 complete residue system mod 3); the three
+       pairwise overlaps live in DISJOINT mod-3 classes.
+     * HEADLINE `excCount_union4_bound122`: UNCONDITIONAL bound
+       excCount115 X <= evenCount119 X - union4Count122 X + 1;
+       kernel at X=64: 3 < 14 (121) < 15 (120) < 54 (116);
+       true value 1. union4Count122 64 = certEvenCount119 64 = 31,
+       so within 2 of the EXACT optimum.
+     * `coverage_deficit_exact122`: bound = gapCount119 + 1 +
+       coverage deficit EXACTLY.
+     * HEADLINE `four_families_insufficient122`: kernel counterexample
+       N=98 (all four families vanish, certEvenStep119 98 = 1,
+       witness q=19, 98-19=79 prime).
+     * HEADLINE `full_union_iff_cert122`: EXACT characterisation of
+       certEvenStep119 as the union over ALL odd primes q <= N/2,
+       proved both ways via countPairs112_pos_gives_pair and
+       rC_ge_one_of_pair. Finite subfamilies leave a prime-pair
+       coverage deficit = the analytic input needed.
+    HONEST: core-Lean Nat/Bool on real primeB/rC; no analytic theorem
+    imported; NOT (T8) / ATG Thm 16.7; NOT a proof of Result2. -/
+def claims122 : List Claim := List.range 160
+def status122 : Claim -> Bool := fun c => status121 c || c == 159
+def frontierSize122 (s : Claim -> Bool) : Nat := (claims122.filter (fun c => !(s c))).length
+def provedCount122 (s : Claim -> Bool) : Nat := (claims122.filter (fun c => s c)).length
+def closureNum122 (s : Claim -> Bool) : Nat := 100 * provedCount122 s / claims122.length
+def history122 : List (Nat × Nat) := history121 ++ [(109, 67)]
+theorem progress122_frontier : frontierSize122 status122 = 51 := by decide
+theorem progress122_proved : provedCount122 status122 = 109 := by decide
+theorem progress122_closure : closureNum122 status122 = 67 := by decide
+theorem progress122_history : history122.length = 117 := by decide
+theorem progress122_partition : provedCount122 status122 + frontierSize122 status122 = claims122.length := by decide
+theorem progress122_flat : closureNum121 status121 = closureNum122 status122 := by decide
+theorem progress122_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress121_dmin
+#eval frontierSize122 status122
+#eval provedCount122 status122
+#eval closureNum122 status122
+#eval history122.length
+
 end GoldbachATG.Progress

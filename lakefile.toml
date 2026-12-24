@@ -119,6 +119,7 @@ roots = [
   "GoldbachATG.ExactAccounting119",
   "GoldbachATG.ShiftCertificate120",
   "GoldbachATG.UnionCertificates121",
+  "GoldbachATG.PrimeFamily122",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -232,4 +233,5 @@ roots = [
   "Rounds.Round119",
   "Rounds.Round120",
   "Rounds.Round121",
+  "Rounds.Round122",
 ]
