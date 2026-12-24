@@ -276,7 +276,7 @@ theorem overlap_prime_pair121 (N : Nat) (h : overlapAt121 N = 1) :
     `diagSum116 - overlapCount121` grows by at least the number of
     primes p <= X/2 with p % 5 = 4. -/
 theorem overlap_mod5_excluded121 (p : Nat) (hp7 : 7 ≤ p)
-    (hp : CoreAttack112.primeB p = true) (hmod : p % 5 = 4) :
+    (_hp : CoreAttack112.primeB p = true) (hmod : p % 5 = 4) :
     CoreAttack112.primeB (2 * p - 3) = false := by
   by_cases h : CoreAttack112.primeB (2 * p - 3) = true
   · exfalso
@@ -338,13 +338,35 @@ theorem shiftCount_eq_pi121 (X : Nat) (hX : 5 ≤ X) :
 theorem improvement_exact121 (X : Nat) (hX : 5 ≤ X) :
     (evenCount119 X - piCount117 (X - 2)) - unionBound121 X =
       diagSum116 X - overlapCount121 X - 2 := by
-  have hS := shiftCount_eq_pi121 X hX
-  have hL := certLower_le_cert121 X
-  have hC := certEvenCount_excCount_eq119 X
-  have hO := overlapCount_le_diagSum121 X
-  have hSl : shiftCount120 X ≤ evenCount119 X := by omega
-  have hpi : piCount117 (X - 2) ≤ evenCount119 X := by omega
-  unfold unionBound121 certLower121
+  let S := shiftCount120 X
+  let D := diagSum116 X
+  let O := overlapCount121 X
+  let C := certEvenCount119 X
+  let EV := evenCount119 X
+  let E := excCount115 X
+  let P := piCount117 (X - 2)
+  let L := S + D - O
+  let U := EV - L + 1
+  have hLeq : L = S + D - O := rfl
+  have hUeq : U = EV - L + 1 := rfl
+  have hS : S + 1 = P := by
+    dsimp [S, P]
+    exact shiftCount_eq_pi121 X hX
+  have hL : L ≤ C := by
+    dsimp [L, S, D, O, C]
+    simpa [certLower121] using certLower_le_cert121 X
+  have hC : C + E + 1 = EV := by
+    dsimp [C, E, EV]
+    exact certEvenCount_excCount_eq119 X
+  have hO : O ≤ D := by
+    dsimp [O, D]
+    exact overlapCount_le_diagSum121 X
+  have hSc : S ≤ C := by
+    dsimp [S, C]
+    exact shiftCount_le_certEvenCount120 X
+  have hU : U = unionBound121 X := by
+    dsimp [U, L, S, D, O, EV, unionBound121, certLower121]
+  change (EV - P) - U = D - O - 2
   omega
 
 /- ===== 121.6 THEOREM 121.F: proved self-correction (HEADLINE 2) ===== -/
@@ -375,7 +397,9 @@ theorem no_linear_obstruction_after_union121 :
                  piCount117 (X / 2 + 1) + 2) + 23) := by
   intro h
   have h64 := h 64 (by omega)
-  native_decide at h64
+  have hn : ¬ (64 ≤ 6 * (evenCount119 64 - piCount117 (64 - 2) -
+      piCount117 (64 / 2 + 1) + 2) + 23) := by native_decide
+  exact hn h64
 
 /- ===== 121.7 Frontier and kernel probes ===== -/
 
