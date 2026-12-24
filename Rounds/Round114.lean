@@ -15,6 +15,8 @@ import GoldbachATG.CoreAttack112
 import GoldbachATG.Ledge113
 import GoldbachATG.Bridge113
 import GoldbachATG.ReverseLedge114
+import GoldbachATG.MotherInequality
+import GoldbachATG.SharedLink
 
 namespace GoldbachATG.Rounds.Round114
 
@@ -23,6 +25,8 @@ open GoldbachATG.CoreAttack112
 open GoldbachATG.Ledge113
 open GoldbachATG.Bridge113
 open GoldbachATG.ReverseLedge114
+open GoldbachATG.MotherInequality
+open GoldbachATG.SharedLink
 
 set_option maxRecDepth 100000
 
@@ -122,7 +126,8 @@ theorem round114_thm7 :
     chain114_real.length = 114 /\ forward114.length = 19 /\
     claims114.length = 152 /\ provedCount114 status114 = 101 /\
     frontierSize114 status114 = 51 /\ closureNum114 status114 = 66 /\
-    history114.length = 109 /\ progress114_partition := by
+    history114.length = 109 /\
+    provedCount114 status114 + frontierSize114 status114 = claims114.length := by
   exact ⟨chain114_real_length, forward114_length, by decide,
          progress114_proved, progress114_frontier, progress114_closure,
          progress114_history, progress114_partition⟩
