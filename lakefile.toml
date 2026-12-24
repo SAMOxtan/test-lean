@@ -122,6 +122,7 @@ roots = [
   "GoldbachATG.PrimeFamily122",
   "GoldbachATG.BonferroniCeiling123",
   "GoldbachATG.MajorantCeiling124",
+  "GoldbachATG.CoverageRadius125",
   "GoldbachATG.FourAdjectives",
   "GoldbachATG.PhaseDuality",
   "Rounds.RoundL",
@@ -238,4 +239,5 @@ roots = [
   "Rounds.Round122",
   "Rounds.Round123",
   "Rounds.Round124",
+  "Rounds.Round125",
 ]

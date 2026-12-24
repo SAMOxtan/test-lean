@@ -4510,4 +4510,44 @@ theorem progress124_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum124 status124
 #eval history124.length
 
+/-- Node 162 = WINDOW / PLATEAU DUALITY AND THE UNCONDITIONAL
+    RADIUS GROWTH LAW (Study 125).
+    NO new method name / interface / shadow model / target Iff
+    deformation. `coveredWindow125` and `plateauOn125` are
+    BOUNDED-QUANTIFIER RE-ENCODINGS of the existing `m123` / `rC`.
+     * `minWit125` structural minimal-witness scan;
+       `minWit_eq_zero_iff_m125`, `minWit_spec125`,
+       `minWit_minimal125`, `minWit_crt_zero125`.
+     * `m123_pos_gives_rC125`, `rC_pos_gives_m123125`,
+       `window_duality125`: plateauOn <-> exists Z, coveredWindow.
+     * `excCount_flat125`, `excCount_strict125`,
+       `plateau_iff_gap125`, HEADLINE `gap_plateau_duality125`:
+       gapCount119 flat <-> exists Z, coveredWindow.
+     * HEADLINE `crt_obstacle125`, `radius_lower_bound125`
+       (`2z+2 <= Z`), `no_fixed_radius125`,
+       `gap_plateau_price125`: internalises 124's majorant lower
+       bound onto the corpus's OWN counters, with NO majorant
+       hypothesis h.
+    HONEST: core-Lean Nat/Bool on real primeB/rC/m123/gapCount119;
+    no analytic theorem imported; NOT (T8) / ATG Thm 16.7; NOT a
+    proof of Result2; NOT a barrier or impossibility theorem. -/
+def claims125 : List Claim := List.range 163
+def status125 : Claim -> Bool := fun c => status124 c || c == 162
+def frontierSize125 (s : Claim -> Bool) : Nat := (claims125.filter (fun c => !(s c))).length
+def provedCount125 (s : Claim -> Bool) : Nat := (claims125.filter (fun c => s c)).length
+def closureNum125 (s : Claim -> Bool) : Nat := 100 * provedCount125 s / claims125.length
+def history125 : List (Nat × Nat) := history124 ++ [(112, 68)]
+theorem progress125_frontier : frontierSize125 status125 = 51 := by decide
+theorem progress125_proved : provedCount125 status125 = 112 := by decide
+theorem progress125_closure : closureNum125 status125 = 68 := by decide
+theorem progress125_history : history125.length = 120 := by decide
+theorem progress125_partition : provedCount125 status125 + frontierSize125 status125 = claims125.length := by decide
+theorem progress125_flat : closureNum124 status124 = closureNum125 status125 := by decide
+theorem progress125_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress124_dmin
+#eval frontierSize125 status125
+#eval provedCount125 status125
+#eval closureNum125 status125
+#eval history125.length
+
 end GoldbachATG.Progress
