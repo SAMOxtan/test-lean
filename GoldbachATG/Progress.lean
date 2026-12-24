@@ -4024,4 +4024,35 @@ theorem progress110_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval history110.length
 
 
+
+/- ---------- Deep Study 111: extended ledger (149 nodes) ---------- -/
+/-- Node 148 = TRANSITIVE TRUST CLOSURE AND DEPENDENCY-GRAPH
+    PROPAGATION (TTC-DGP). THIRTY-FIRST method: the OBJECT OF STUDY is
+    changed to trust propagation along a finite dependency graph.
+    Real inductions (boolAt111_mono, allDeps111_mono, step111_mono,
+    F111_mono, iter111_mono, iter111_least, bannedAt111_mono,
+    clean111_antitone, closure111_least), real soundness
+    (verifyClosure111_sound, closure_implies_flat111), and kernel
+    counterexamples (flat_to_closure_gap111, closure_cert_gap111,
+    fidelity_still_blind111). HONEST: a finite Nat/Bool/List graph
+    shadow and a MODEL dependency closure, NOT Lean's actual export
+    environment, NOT ATG's analytic inequality. -/
+def claims111 : List Claim := List.range 149
+def status111 : Claim -> Bool := fun c => status110 c || c == 148
+def frontierSize111 (s : Claim -> Bool) : Nat := (claims111.filter (fun c => !(s c))).length
+def provedCount111 (s : Claim -> Bool) : Nat := (claims111.filter (fun c => s c)).length
+def closureNum111 (s : Claim -> Bool) : Nat := 100 * provedCount111 s / claims111.length
+def history111 : List (Nat × Nat) := history110 ++ [(98,65)]
+theorem progress111_frontier : frontierSize111 status111 = 51 := by decide
+theorem progress111_proved : provedCount111 status111 = 98 := by decide
+theorem progress111_closure : closureNum111 status111 = 65 := by decide
+theorem progress111_history : history111.length = 106 := by decide
+theorem progress111_partition : provedCount111 status111 + frontierSize111 status111 = claims111.length := by decide
+theorem progress111_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress110_dmin
+#eval frontierSize111 status111
+#eval provedCount111 status111
+#eval closureNum111 status111
+#eval history111.length
+
 end GoldbachATG.Progress
