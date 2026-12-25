@@ -252,7 +252,7 @@ theorem round139_thm8 :
 theorem round139_thm9 :
     (∀ g k n, n ≤ gIter139 g k n) ∧
     (∀ g k n, gIter139 g (k + 1) n = gIter139 g k n + g (gIter139 g k n)) ∧
-    (∀ a g K, (∀ n, a (n + 1) ≤ a n) → a 0 ≤ K →
+    (∀ (a g : Nat → Nat) (K : Nat), (∀ n, a (n + 1) ≤ a n) → a 0 ≤ K →
         ∃ i, i < K + 1 ∧
           a (metaChain139 g (i + 1)) = a (metaChain139 g i)) ∧
     (∀ z q p, apConstPeriod139 z q p → ∀ j m,

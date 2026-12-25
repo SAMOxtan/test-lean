@@ -492,7 +492,7 @@ def Frontier140 : Prop :=
   (enterSum140 3 4 3 105 2 ≠ enterSum140 3 7 3 105 2) ∧
   (bilin140 2 2 3 2 60 ≠ bilin140 2 5 3 2 60) ∧
   (chainCorr137 2 0 3 60 < chainCorr137 2 1 3 60) ∧
-  Frontier139 ∧ Frontier138 ∧ Frontier137 ∧
+  Frontier139 ∧ Frontier138 ∧ GoldbachATG.CorrelationHierarchy137.Frontier137 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
   (Result2 ↔ ∃ N0, ∀ k, gapCount119 (N0 + k) = gapCount119 N0)
@@ -517,7 +517,7 @@ theorem frontier140_compiles : Frontier140 := by
          bilin_le_chain140, bilin_le_shift140,
          mass_witness_3_140, bilin_witness_140, mono_witness_140,
          frontier139_compiles, frontier138_compiles,
-         frontier137_compiles, gap_eq_exc119,
+         GoldbachATG.CorrelationHierarchy137.frontier137_compiles, gap_eq_exc119,
          result2_iff_certFull119, result2_iff_gap_plateau119⟩
 
 /-- Kernel-certified closed values. EVERY value was computed
