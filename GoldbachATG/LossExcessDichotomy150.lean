@@ -222,6 +222,7 @@ theorem twoPow_ge_self150 (A : Nat) : A ≤ twoPow148 A := by
   | zero => simp [twoPow148]
   | succ A ih =>
       rw [twoPow_succ148]
+      have hpos := twoPow_pos148 A
       omega
 
 /-- `twoPow148 (A+1) > A`. The STRICT growth needed for the
@@ -258,7 +259,7 @@ theorem chainCorr_mono_add150 (z k n t s : Nat) :
 theorem chainCorr_mono150 (z k n t u : Nat) (h : t ≤ u) :
     chainCorr137 z k n t ≤ chainCorr137 z k n u := by
   rcases Nat.le.dest h with ⟨s, hs⟩
-  rw [hs]
+  rw [← hs]
   exact chainCorr_mono_add150 z k n t s
 
 /-- The CRT half-interval mass is monotone along the AP. Explicit
@@ -490,7 +491,7 @@ theorem uniform_loss_deficit_of_eventual_halfCount150 (z : Nat)
   apply (e148_pos_iff_loss_deficit150 z k A).mp
   have hp : 0 < halfCount131 z k := hK k hk
   have hcc : 0 < chainCorr137 z k 1 (oddProd123 z * (k + 1)) := by
-    rw [halfCount_eq_chainCorr148]
+    rw [← halfCount_eq_chainCorr148]
     exact hp
   have hd : 1 ≤ twoPow148 A := by
     have hpos := twoPow_pos148 A
@@ -678,10 +679,10 @@ def Frontier150 : Prop :=
   (∀ z k d, 2 ≤ z → certWinD149 z k d = hitWindow150 z k d) ∧
   (∀ z k d, 0 < hitWindow150 z k d ↔
     ∃ j, j < d ∧ 0 < halfCount131 z (k + j)) ∧
-  (∀ z k, 2 ≤ z → (∀ A, 0 < certWin149 z k A) ↔ 0 < halfCount131 z k) ∧
+  (∀ z k, 2 ≤ z → ((∀ A, 0 < certWin149 z k A) ↔ 0 < halfCount131 z k)) ∧
   (∀ z, uniformLossDeficit150 z ↔ eventualHalfCount150 z) ∧
   (∀ z, 2 ≤ z → Result2 → uniformLossDeficit150 z) ∧
-  (∀ z k, 2 ≤ z → unboundedHit150 z k ↔ windowCover150 z k) ∧
+  (∀ z k, 2 ≤ z → (unboundedHit150 z k ↔ windowCover150 z k)) ∧
   (∀ z k, 2 ≤ z → Result2 → windowCover150 z k) ∧
   Frontier149 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
