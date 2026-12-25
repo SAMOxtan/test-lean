@@ -5038,4 +5038,54 @@ theorem progress136_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum136 status136
 #eval history136.length
 
+
+/-- Node 174 = CORRELATION-HIERARCHY LAYER (Study 137). NO new
+    method name / interface / shadow model / target Iff /
+    certificate family / target bound. The round changes the LAYER
+    again and PROVES the exact n-point chain correlation balance plus
+    a kernel-certified DISCRIMINATING FALSIFICATION on REAL primeB.
+     * HEADLINE `prod_split137`: exact first-bit split of the n-bit
+       chain product; `apTailProd_le_one137`, `prod_two_eq_one137`.
+     * HEADLINE `point_balance137` / `hierarchy_balance137`:
+       `chain(k,n) + enter(k,n) = chain(k+1,n) + leave(k,n)`, the
+       exact corpus shadow of the BBGKY / N-point hierarchy
+       "information at the nth level ... interactions at the (n+1)
+       level".
+     * HEADLINE `chain_one137` / `chain_two137`: the hierarchy
+       STARTS at 136's fibre hit mass and two-point correlation.
+     * HEADLINE `hierarchy_n2_137`: the two-point level's evolution
+       requires three-point enter/leave masses (NOT closed).
+     * HEADLINE `two_point_insufficiency137` /
+       `two_point_insufficiency_3_137`: kernel-certified witnesses
+       where the FULL 136-layer statistic vector is identical at two
+       CRT indices while the THREE-POINT chain correlation differs
+       (z=2,t=60: 8 vs 6; z=3,t=105: 6 vs 7).
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/step129/apTail136/corr136/admFib136; no analytic
+    theorem imported; NOT (T8)/ATG Thm 16.7; does NOT prove the
+    UNBOUNDED `0 < halfCount131 z k` (that IS the conjecture);
+    remaining input is the higher-order correlation / Type-II
+    bilinear structure (correlation condition, linear forms
+    condition, Gowers U3, large sieve), NOT a two-point-only
+    argument; NOT a proof of Result2; NOT an impossibility theorem. -/
+def claims137 : List Claim := List.range 175
+def status137 : Claim -> Bool := fun c => status136 c || c == 174
+def frontierSize137 (s : Claim -> Bool) : Nat := (claims137.filter (fun c => !(s c))).length
+def provedCount137 (s : Claim -> Bool) : Nat := (claims137.filter (fun c => s c)).length
+def closureNum137 (s : Claim -> Bool) : Nat := 100 * provedCount137 s / claims137.length
+def history137 : List (Nat × Nat) := history136 ++ [(124, 70)]
+theorem progress137_frontier : frontierSize137 status137 = 51 := by decide
+theorem progress137_proved : provedCount137 status137 = 124 := by decide
+theorem progress137_closure : closureNum137 status137 = 70 := by decide
+theorem progress137_history : history137.length = 132 := by decide
+theorem progress137_partition : provedCount137 status137 + frontierSize137 status137 = claims137.length := by decide
+theorem progress137_flat_frontier : frontierSize136 status136 = frontierSize137 status137 := by decide
+theorem progress137_flat_closure : closureNum136 status136 = closureNum137 status137 := by decide
+theorem progress137_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress136_dmin
+#eval frontierSize137 status137
+#eval provedCount137 status137
+#eval closureNum137 status137
+#eval history137.length
+
 end GoldbachATG.Progress
