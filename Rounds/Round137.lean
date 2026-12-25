@@ -16,7 +16,7 @@
   green corpus, and the methodology-only full texts of dr137/
   fine_reading.md A1-A12, B1-B10 (5 web_search calls / 25
   methodology-only queries, NO direct-conjecture keyword, NO news;
-  12 successful full-text BODY reads, 1 fetch failure, NO abstract
+  11 successful full-text BODY reads, 1 fetch failure, NO abstract
   as evidence). All-English dr137/result.md; Chinese (1)-(7)
   summary; TWO output products. No new axioms, no Classical.choice,
   no sorry, no Mathlib, no by_contra.

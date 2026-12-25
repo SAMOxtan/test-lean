@@ -23,7 +23,7 @@
   Methodology licences read as BODY text this round (methodology /
   axioms / lemmas / inspiration ONLY; 5 web_search calls / 25
   methodology-only queries, NO direct-conjecture keyword in ANY
-  query, NO news, NO abstract used as evidence; 12 successful
+  query, NO news, NO abstract used as evidence; 11 successful (12 calls)
   full-text web_fetch BODY reads, 1 fetch failure): see
   dr137/fine_reading.md A1-A12, B1-B10. Key ones, verbatim:
     * Green-Tao "linear forms condition" / "correlation condition"
@@ -312,113 +312,52 @@ theorem point_balance137 (z q k n : Nat) :
     rw [← hs, hp]
   by_cases hbq : CoreAttack112.primeB q = true
   · by_cases ho : q % 2 = 1
-    ·
-      by_cases hA1 : apTail136 z q k = 1
-        ·
-          by_cases hB1 : apTail136 z q (k+n) = 1
-            ·
-              by_cases hP1 : apTailProd137 z q k n = 1
-                ·
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA1, hB1, hP1, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA1, hB1, hP1, hQ0] at hrel ⊢ <;> omega
-                ·
-                  have hP0 : apTailProd137 z q k n = 0 := by
-                    have hh := apTailProd_le_one137 z q k n
-                    omega
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA1, hB1, hP0, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA1, hB1, hP0, hQ0] at hrel ⊢ <;> omega
-            ·
-              have hB0 : apTail136 z q (k+n) = 0 := by
-                have hh := apTail_le_one136 z q (k+n)
-                omega
-              by_cases hP1 : apTailProd137 z q k n = 1
-                ·
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA1, hB0, hP1, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA1, hB0, hP1, hQ0] at hrel ⊢ <;> omega
-                ·
-                  have hP0 : apTailProd137 z q k n = 0 := by
-                    have hh := apTailProd_le_one137 z q k n
-                    omega
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA1, hB0, hP0, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA1, hB0, hP0, hQ0] at hrel ⊢ <;> omega
-        ·
-          have hA0 : apTail136 z q k = 0 := by
-            have hh := apTail_le_one136 z q k
-            omega
-          by_cases hB1 : apTail136 z q (k+n) = 1
-            ·
-              by_cases hP1 : apTailProd137 z q k n = 1
-                ·
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA0, hB1, hP1, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA0, hB1, hP1, hQ0] at hrel ⊢ <;> omega
-                ·
-                  have hP0 : apTailProd137 z q k n = 0 := by
-                    have hh := apTailProd_le_one137 z q k n
-                    omega
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA0, hB1, hP0, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA0, hB1, hP0, hQ0] at hrel ⊢ <;> omega
-            ·
-              have hB0 : apTail136 z q (k+n) = 0 := by
-                have hh := apTail_le_one136 z q (k+n)
-                omega
-              by_cases hP1 : apTailProd137 z q k n = 1
-                ·
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA0, hB0, hP1, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA0, hB0, hP1, hQ0] at hrel ⊢ <;> omega
-                ·
-                  have hP0 : apTailProd137 z q k n = 0 := by
-                    have hh := apTailProd_le_one137 z q k n
-                    omega
-                  by_cases hQ1 : apTailProd137 z q (k+1) n = 1
-                    ·
-                      simp [hbq, ho, hA0, hB0, hP0, hQ1] at hrel ⊢ <;> omega
-                    ·
-                      have hQ0 : apTailProd137 z q (k+1) n = 0 := by
-                        have hh := apTailProd_le_one137 z q (k+1) n
-                        omega
-                      simp [hbq, ho, hA0, hB0, hP0, hQ0] at hrel ⊢ <;> omega
+    · by_cases hA1 : apTail136 z q k = 1
+      · by_cases hB1 : apTail136 z q (k+n) = 1
+        · by_cases hP1 : apTailProd137 z q k n = 1
+          · by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA1, hB1, hP1, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA1, hB1, hP1, hQ0] at hrel ⊢ <;> omega
+          · have hP0 : apTailProd137 z q k n = 0 := by have hh := apTailProd_le_one137 z q k n; omega
+            by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA1, hB1, hP0, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA1, hB1, hP0, hQ0] at hrel ⊢ <;> omega
+        · have hB0 : apTail136 z q (k+n) = 0 := by have hh := apTail_le_one136 z q (k+n); omega
+          by_cases hP1 : apTailProd137 z q k n = 1
+          · by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA1, hB0, hP1, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA1, hB0, hP1, hQ0] at hrel ⊢ <;> omega
+          · have hP0 : apTailProd137 z q k n = 0 := by have hh := apTailProd_le_one137 z q k n; omega
+            by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA1, hB0, hP0, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA1, hB0, hP0, hQ0] at hrel ⊢ <;> omega
+      · have hA0 : apTail136 z q k = 0 := by have hh := apTail_le_one136 z q k; omega
+        by_cases hB1 : apTail136 z q (k+n) = 1
+        · by_cases hP1 : apTailProd137 z q k n = 1
+          · by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA0, hB1, hP1, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA0, hB1, hP1, hQ0] at hrel ⊢ <;> omega
+          · have hP0 : apTailProd137 z q k n = 0 := by have hh := apTailProd_le_one137 z q k n; omega
+            by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA0, hB1, hP0, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA0, hB1, hP0, hQ0] at hrel ⊢ <;> omega
+        · have hB0 : apTail136 z q (k+n) = 0 := by have hh := apTail_le_one136 z q (k+n); omega
+          by_cases hP1 : apTailProd137 z q k n = 1
+          · by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA0, hB0, hP1, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA0, hB0, hP1, hQ0] at hrel ⊢ <;> omega
+          · have hP0 : apTailProd137 z q k n = 0 := by have hh := apTailProd_le_one137 z q k n; omega
+            by_cases hQ1 : apTailProd137 z q (k+1) n = 1
+            · simp [hbq, ho, hA0, hB0, hP0, hQ1] at hrel ⊢ <;> omega
+            · have hQ0 : apTailProd137 z q (k+1) n = 0 := by have hh := apTailProd_le_one137 z q (k+1) n; omega
+              simp [hbq, ho, hA0, hB0, hP0, hQ0] at hrel ⊢ <;> omega
     · simp [hbq, ho]
   · simp [hbq]
 
