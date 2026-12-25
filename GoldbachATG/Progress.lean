@@ -5089,7 +5089,7 @@ theorem progress137_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval history137.length
 
 
-/-- Node 174 = MINIMAL-COUNTEREXAMPLE / BISECTION-DESCENT /
+/- Node 174 (DESCENT-BISECTION BRANCH) = MINIMAL-COUNTEREXAMPLE / BISECTION-DESCENT /
     STRUCTURAL-INVERSE LAYER (Study 137). NO new method name /
     interface / shadow model / target Iff / certificate family /
     target bound. The round changes the LAYER again and PROVES the
