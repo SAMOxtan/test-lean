@@ -247,7 +247,13 @@ theorem hendSum_eq_bilinEnter144 (z k n d t : Nat) :
             apTailProd137 z (t + 1) (k + d) n = 1
         · simp [hP, hB, trajBit142, upEnd144] at ih ⊢ <;> omega
         · simp [hP, hB, trajBit142, upEnd144] at ih ⊢ <;> omega
-      · simp [hP, trajBit142, upEnd144] at ih ⊢ <;> omega
+      · have hQ : ¬ (CoreAttack112.primeB (t + 1) = true ∧
+            (t + 1) % 2 = 1 ∧
+            apTailProd137 z (t + 1) k n = 0 ∧
+            apTailProd137 z (t + 1) (k + d) n = 1) := by
+          intro h
+          exact hP ⟨h.1, h.2.1⟩
+        simp [hP, hQ, trajBit142, upEnd144] at ih ⊢ <;> omega
 
 /-- **144.C' (EXACT FIBRE DECOMPOSITION OF THE UP MASS).**
       `upMass143 = hendSum144 + excMass144`.
