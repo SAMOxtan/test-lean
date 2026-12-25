@@ -586,6 +586,8 @@ theorem thr_le_oddProd134 (z : Nat) (hz : 3 ≤ z) :
       by_cases hz3 : 3 ≤ z
       · have ih' := ih hz3
         rw [oddProd123_succ123]
+        have hfac : 2*(z+1)+1 = 2*z+3 := by omega
+        rw [hfac]
         have hA : thr133 z * (2*z+3) ≤ oddProd123 z * (2*z+3) :=
           Nat.mul_le_mul_right (2*z+3) ih'
         have hB : thr133 (z+1) ≤ thr133 z * (2*z+3) := by
