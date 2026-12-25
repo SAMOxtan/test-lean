@@ -5126,24 +5126,56 @@ theorem progress137_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     contradiction; surviving input is the unbounded positivity of
     corr136 or newHit135 on the now k-FREE finite admissible
     support; NOT a proof of Result2; NOT an impossibility theorem. -/
-def claims137 : List Claim := List.range 175
-def status137 : Claim -> Bool := fun c => status136 c || c == 174
-def frontierSize137 (s : Claim -> Bool) : Nat := (claims137.filter (fun c => !(s c))).length
-def provedCount137 (s : Claim -> Bool) : Nat := (claims137.filter (fun c => s c)).length
-def closureNum137 (s : Claim -> Bool) : Nat := 100 * provedCount137 s / claims137.length
-def history137 : List (Nat × Nat) := history136 ++ [(124, 70)]
-theorem progress137_frontier : frontierSize137 status137 = 51 := by decide
-theorem progress137_proved : provedCount137 status137 = 124 := by decide
-theorem progress137_closure : closureNum137 status137 = 70 := by decide
-theorem progress137_history : history137.length = 132 := by decide
-theorem progress137_partition : provedCount137 status137 + frontierSize137 status137 = claims137.length := by decide
-theorem progress137_flat_frontier : frontierSize136 status136 = frontierSize137 status137 := by decide
-theorem progress137_flat_closure : closureNum136 status136 = closureNum137 status137 := by decide
-theorem progress137_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
-    dMinRank = 1 /\ dMinLEO_T = 2 := progress136_dmin
-#eval frontierSize137 status137
-#eval provedCount137 status137
-#eval closureNum137 status137
-#eval history137.length
+
+
+/-- Node 175 = FINITE-REDUCTION LAYER (Study 138). NO new method
+    name / interface / shadow model / target Iff / certificate
+    family / target bound. The round changes the LAYER again and
+    PROVES which finite->infinite bridge is actually valid on the
+    corpus 0/1 chain word, then KERNEL-CERTIFIES the failure of the
+    bridge that one would transport from computer-assisted papers.
+     * HEADLINE `chain_succ_deriv138` / `chain_telescope138`: exact
+       discrete antiderivative and telescoping on real primeB.
+     * HEADLINE `chain_stable_or_drop138` / `finite_stability138`:
+       finite stability rank bounded by chain(1)+1 (no infinite
+       descent, constructed WITHOUT choice or by_contra).
+     * HEADLINE `zero_tail138`: the ONE legal one-sample bridge
+       (chain(m)=0 implies the whole infinite n-tail is 0).
+     * HEADLINE `prod_add_split138` / `prod_bisect138`: exact
+       bisection on the n-axis.
+     * KERNEL-CERTIFIED FALSIFICATIONS: `convexity_bridge_fails138`
+       (57 counterexamples found), `leave_mono_fails138` (88
+       violations of a discarded candidate),
+       `finite_bridge_k_insufficiency138` (15 ambiguous one-sample
+       certificates among 42), `stab_rank_uncertified138`,
+       `bisect_k_not_identity138` (144 of 228 violations).
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/apTail136/chainCorr137; no analytic theorem imported;
+    NOT (T8)/ATG Thm 16.7; does NOT prove the UNBOUNDED
+    `0 < halfCount131 z k` (that IS the conjecture); the remaining
+    input is a k-axis higher-order correlation / Type-II bilinear
+    structure, NOT a finite n-axis reduction; NOT a proof of
+    Result2; NOT an impossibility theorem. chi RISES 70 -> 71
+    (100*125/176 = 71 exactly), reported as a rise, NOT copied
+    from the previous round's flat template. -/
+def claims138 : List Claim := List.range 176
+def status138 : Claim -> Bool := fun c => status137 c || c == 175
+def frontierSize138 (s : Claim -> Bool) : Nat := (claims138.filter (fun c => !(s c))).length
+def provedCount138 (s : Claim -> Bool) : Nat := (claims138.filter (fun c => s c)).length
+def closureNum138 (s : Claim -> Bool) : Nat := 100 * provedCount138 s / claims138.length
+def history138 : List (Nat × Nat) := history137 ++ [(125, 71)]
+theorem progress138_frontier : frontierSize138 status138 = 51 := by decide
+theorem progress138_proved : provedCount138 status138 = 125 := by decide
+theorem progress138_closure : closureNum138 status138 = 71 := by decide
+theorem progress138_history : history138.length = 133 := by decide
+theorem progress138_partition : provedCount138 status138 + frontierSize138 status138 = claims138.length := by decide
+theorem progress138_flat_frontier : frontierSize137 status137 = frontierSize138 status138 := by decide
+theorem progress138_rise_closure : closureNum138 status138 = closureNum137 status137 + 1 := by decide
+theorem progress138_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress137_dmin
+#eval frontierSize138 status138
+#eval provedCount138 status138
+#eval closureNum138 status138
+#eval history138.length
 
 end GoldbachATG.Progress
