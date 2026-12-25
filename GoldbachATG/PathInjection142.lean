@@ -292,7 +292,8 @@ theorem downPoint_eq_leave142 (z k n d t : Nat) (hn : 1 ≤ n) :
                   apTailProd137 z (t + 1) (k + (d + 1)) (m + 1) = 0 then 1 else 0) =
                 (if apTailProd137 z (t + 1) (k + d) (m + 1) = 1 ∧
                     apTail136 z (t + 1) (k + d + (m + 1)) = 0 then 1 else 0) := by
-            simpa using hp
+            have hidx : k + d + 1 = k + (d + 1) := by omega
+            simpa [hidx] using hp
           by_cases hbq : CoreAttack112.primeB (t + 1) = true
           · by_cases ho : (t + 1) % 2 = 1
             · simp [hbq, ho] at ih ⊢
