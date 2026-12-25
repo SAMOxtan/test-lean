@@ -4989,4 +4989,53 @@ theorem progress135_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum135 status135
 #eval history135.length
 
+
+/-- Node 173 = REDUCED-RESIDUE AP-FIBRE / SHADOW-BLINDNESS LAYER
+    (Study 136). NO new method name / interface / shadow model /
+    target Iff / certificate family / target bound. The round
+    changes the LAYER again and PROVES the exact AP-fibre
+    decomposition of 135's transfer wall plus a kernel-certified
+    SEPARATION of the finite shadow from the true k-dynamics.
+     * HEADLINE `apTail_fibre136`: the REAL step word at a CRT point
+       is exactly the primality word of one AP of difference O136.
+     * HEADLINE `fibre_hit_decomp136` / `K_fibre136`: exact AP-fibre
+       decomposition of the corpus's K.
+     * HEADLINE `fibre_partition136` / `fibre_partition_next136`:
+       exact lag-O136 two-point correlation partition
+       hit = corr + loss, hit' = corr + gain.
+     * HEADLINE `flip_decomp136`: loss + gain = count of
+       reduced-residue AP fibres whose two consecutive terms differ
+       in primality (a genuine two-point correlation at fixed lag).
+     * HEADLINE `shadow_blind136`: the finite admissibility shadow's
+       fibre mass is EXACTLY k-INVARIANT at fixed cutoff;
+       `shadow_blind_witness136` gives the kernel-certified
+       separation (shadow 56 = 56 while hit 19 != 16).
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/step129/m123/oddProd123/crtPoint123; no analytic
+    theorem imported; NOT (T8)/ATG Thm 16.7; does NOT prove the
+    UNBOUNDED `0 < halfCount131 z k` (that IS the conjecture);
+    remaining input is the lag-O136 two-point correlation
+    (Type-II / bilinear / singular series), with fixed-modulus
+    Dirichlet / PNT-in-AP as the WEAKER Type-I input; NOT a proof of
+    Result2; NOT an impossibility theorem. -/
+def claims136 : List Claim := List.range 174
+def status136 : Claim -> Bool := fun c => status135 c || c == 173
+def frontierSize136 (s : Claim -> Bool) : Nat := (claims136.filter (fun c => !(s c))).length
+def provedCount136 (s : Claim -> Bool) : Nat := (claims136.filter (fun c => s c)).length
+def closureNum136 (s : Claim -> Bool) : Nat := 100 * provedCount136 s / claims136.length
+def history136 : List (Nat × Nat) := history135 ++ [(123, 70)]
+theorem progress136_frontier : frontierSize136 status136 = 51 := by decide
+theorem progress136_proved : provedCount136 status136 = 123 := by decide
+theorem progress136_closure : closureNum136 status136 = 70 := by decide
+theorem progress136_history : history136.length = 131 := by decide
+theorem progress136_partition : provedCount136 status136 + frontierSize136 status136 = claims136.length := by decide
+theorem progress136_flat_frontier : frontierSize135 status135 = frontierSize136 status136 := by decide
+theorem progress136_flat_closure : closureNum135 status135 = closureNum136 status136 := by decide
+theorem progress136_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress135_dmin
+#eval frontierSize136 status136
+#eval provedCount136 status136
+#eval closureNum136 status136
+#eval history136.length
+
 end GoldbachATG.Progress
