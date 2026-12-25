@@ -4,22 +4,24 @@
   NO new method name, NO new interface, NO new shadow model, NO new
   Iff deformation OF THE TARGET, NO new certificate family, NO new
   bound ON THE TARGET. The round changes the LAYER again, to the
-  CORRELATION-HIERARCHY LAYER: exact n-point chain correlation
-  balance (the n-th level's k-evolution requires the (n+1)-st level),
-  n=1/2 specialisations, the two-point level proven NOT closed, and
-  a kernel-certified DISCRIMINATING FALSIFICATION showing the whole
-  136-layer statistic vector is identical at two CRT indices while
-  the three-point chain correlation differs. See
-  GoldbachATG.CorrelationHierarchy137.
+  MINIMAL-COUNTEREXAMPLE / BISECTION-DESCENT / STRUCTURAL-INVERSE
+  LAYER: exact merge of 135's recurrence with 136's correlation
+  partition, a second-order conservation law, exact monotonicity
+  defect Iff, a structural inverse theorem (no flips => plateau
+  transfers), the first-zero decidable triple, n-fold dyadic
+  bisection with proved shadow stability, a k-FREE finite
+  admissible support for the new window, and an exact reduction of
+  the unbounded plateau to a per-k decidable finite triple.
+  See GoldbachATG.DescentBisection137.
 
   Sources: the user's local ATG papers (read line-by-line), the
   green corpus, and the methodology-only full texts of dr137/
-  fine_reading.md A1-A12, B1-B10 (5 web_search calls / 25
+  fine_reading.md A1-A12, B1-B8 (5 web_search calls / 24
   methodology-only queries, NO direct-conjecture keyword, NO news;
-  11 successful full-text BODY reads, 1 fetch failure, NO abstract
-  as evidence). All-English dr137/result.md; Chinese (1)-(7)
-  summary; TWO output products. No new axioms, no Classical.choice,
-  no sorry, no Mathlib, no by_contra.
+  5 successful full-text BODY reads, NO abstract as evidence).
+  All-English dr137/result.md; Chinese (1)-(7) summary; TWO output
+  products. No new axioms, no Classical.choice, no sorry, no
+  Mathlib, no by_contra.
 -/
 import GoldbachATG.Basic
 import GoldbachATG.Progress
@@ -50,7 +52,7 @@ import GoldbachATG.DoubleProjectorCover133
 import GoldbachATG.AdmissibilityCover134
 import GoldbachATG.IncrementTransfer135
 import GoldbachATG.APFibre136
-import GoldbachATG.CorrelationHierarchy137
+import GoldbachATG.DescentBisection137
 import GoldbachATG.SharedLink
 import GoldbachATG.MotherInequality
 
@@ -84,7 +86,7 @@ open GoldbachATG.DoubleProjectorCover133
 open GoldbachATG.AdmissibilityCover134
 open GoldbachATG.IncrementTransfer135
 open GoldbachATG.APFibre136
-open GoldbachATG.CorrelationHierarchy137
+open GoldbachATG.DescentBisection137
 open GoldbachATG.SharedLink
 open GoldbachATG.MotherInequality
 
@@ -238,26 +240,44 @@ theorem round137_thm8 :
 /- ---------- Study 128 HEADLINES ---------- -/
 
 theorem round137_thm9 :
-    (∀ z q k n, apTailProd137 z q k (n+1) =
-        apTail136 z q k * apTailProd137 z q (k+1) n) ∧
-    (∀ z k n t, chainCorr137 z k n t + enterCorr137 z k n t =
-        chainCorr137 z (k+1) n t + leaveCorr137 z k n t) ∧
-    (∀ z k t, chainCorr137 z k 1 t = fibreHit136 z k t) ∧
-    (∀ z k t, chainCorr137 z k 2 t = corr136 z k t) ∧
-    (∀ z k t, corr136 z k t + enterCorr137 z k 2 t =
-        corr136 z (k+1) t + leaveCorr137 z k 2 t) ∧
-    (fibreHit136 2 1 60 = fibreHit136 2 2 60 ∧
-        corr136 2 1 60 = corr136 2 2 60 ∧
-        admFib136 2 1 60 = admFib136 2 2 60 ∧
-        chainCorr137 2 1 3 60 ≠ chainCorr137 2 2 3 60) ∧
-    (chainCorr137 3 1 3 105 ≠ chainCorr137 3 2 3 105) := by
-  exact ⟨prod_split137, hierarchy_balance137, chain_one137,
-         chain_two137, hierarchy_n2_137,
-         ⟨(two_point_insufficiency137).1,
-          (two_point_insufficiency137).2.1,
-          (two_point_insufficiency137).2.2.2.2.2.1,
-          chain3_witness_2_137⟩,
-         chain3_witness_3_137⟩
+    (∀ z k, transfer135 z k = fibreHit136 z (k+1) (H135 z k)) ∧
+    (∀ z k, halfCount131 z k =
+        corr136 z k (H135 z k) + fibreLoss136 z k (H135 z k)) ∧
+    (∀ z k, halfCount131 z (k+1) =
+        corr136 z k (H135 z k) + fibreGain136 z k (H135 z k) +
+          newHit135 z k) ∧
+    (∀ z k t, corr136 z k t + fibreGain136 z k t =
+        corr136 z (k+1) t + fibreLoss136 z (k+1) t) ∧
+    (∀ z k, (halfCount131 z (k+1) < halfCount131 z k) ↔
+        (loss135 z k > gain135 z k + newHit135 z k)) ∧
+    (∀ z k, fibreFlip136 z k (H135 z k) = 0 →
+        halfCount131 z k ≤ halfCount131 z (k+1)) ∧
+    (∀ z k, halfCount131 z (k+1) = 0 ↔
+        (corr136 z k (H135 z k) = 0 ∧ gain135 z k = 0 ∧
+          newHit135 z k = 0)) ∧
+    (∀ z, Plateau137 z ↔ 0 < halfCount131 z 0 ∧
+        (∀ k, 0 < corr136 z k (H135 z k) + gain135 z k +
+          newHit135 z k)) ∧
+    (∀ z n k, crtPoint123 z (bisectIdx137 n k) =
+        bisectMod137 z n * (k+1)) ∧
+    (∀ z n k q, apTail136 z q (bisectIdx137 n k) =
+        (if CoreAttack112.primeB (bisectMod137 z n * (k+1) - q) =
+            true then 1 else 0)) ∧
+    (∀ z n k q, 2 ≤ z → q ≤ crtPoint123 z (bisectIdx137 n k) →
+        adm134 z (crtPoint123 z (bisectIdx137 n k) - q) =
+          adm134 z q) ∧
+    (∀ z k u, 2 ≤ z → H135 z k + u ≤ crtPoint123 z (k+1) →
+        adm134 z (crtPoint123 z (k+1) - (H135 z k + u)) =
+          adm134 z u) ∧
+    (∀ z k u, 2 ≤ z → H135 z k + u ≤ crtPoint123 z (k+1) →
+        adm134 z u = 0 →
+          step129 (H135 z k + u) (crtPoint123 z (k+1)) = 0) := by
+  exact ⟨transfer_fibre137, K_curr_fibre137, K_next_fibre137,
+         corr_conservation137, monotone_defect_iff137,
+         no_flip_transfer137, first_zero_iff_triple137,
+         plateau_reduce137, bisect_crt137, bisect_apTail137,
+         bisect_shadow_stable137, newWin_shadow_k_free137,
+         newWin_forced_zero137⟩
 
 /- ---------- Explicit mirrors ---------- -/
 theorem round137_kernel : Z522_GenericKernel := Z522_holds

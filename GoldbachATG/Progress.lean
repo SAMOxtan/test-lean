@@ -5088,4 +5088,62 @@ theorem progress137_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum137 status137
 #eval history137.length
 
+
+/-- Node 174 = MINIMAL-COUNTEREXAMPLE / BISECTION-DESCENT /
+    STRUCTURAL-INVERSE LAYER (Study 137). NO new method name /
+    interface / shadow model / target Iff / certificate family /
+    target bound. The round changes the LAYER again and PROVES the
+    exact merge of 135's recurrence with 136's correlation
+    partition, plus a genuine finite-decision reduction of the
+    unbounded plateau.
+     * HEADLINE `K_curr_fibre137` / `K_next_fibre137`: exact
+       correlation decompositions K(k)=corr+loss,
+       K(k+1)=corr+gain+newHit.
+     * HEADLINE `corr_conservation137`: second-order conservation
+       corr(k)+gain(k) = corr(k+1)+loss(k+1) at ANY cutoff.
+     * HEADLINE `monotone_defect_iff137`: exact Iff upgrading 135's
+       monotonicity refutation to a necessary & sufficient
+       condition.
+     * HEADLINE `no_flip_transfer137` / `no_flip_platform137`:
+       STRUCTURAL INVERSE THEOREM, delta=0 => AP word constant on
+       the old window => plateau transfers.
+     * HEADLINE `first_zero_iff_triple137` / `first_zero_triple137`:
+       minimal-counterexample necessary condition as a FINITE
+       DECIDABLE TRIPLE; first zero = TOTAL FLIP EVENT.
+     * HEADLINE `plateau_reduce137`: exact reduction of the
+       UNBOUNDED plateau to one initial value plus a per-k finite
+       decidable triple.
+     * HEADLINE `bisect_crt137` / `bisect_apTail137` /
+       `bisect_shadow_stable137`: n-FOLD DYADIC BISECTION of the
+       CRT index, AP modulus doubling, shadow stable for EVERY n.
+     * HEADLINE `newWin_shadow_k_free137` / `newWin_forced_zero137`:
+       the new-window admissible support is ONE k-FREE finite set.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/step129/m123/oddProd123/crtPoint123; no analytic
+    theorem imported; NOT (T8)/ATG Thm 16.7; does NOT prove the
+    UNBOUNDED `0 < halfCount131 z k` (that IS the conjecture);
+    the descent/conservation laws give EXACT IDENTITIES, NOT a
+    contradiction; surviving input is the unbounded positivity of
+    corr136 or newHit135 on the now k-FREE finite admissible
+    support; NOT a proof of Result2; NOT an impossibility theorem. -/
+def claims137 : List Claim := List.range 175
+def status137 : Claim -> Bool := fun c => status136 c || c == 174
+def frontierSize137 (s : Claim -> Bool) : Nat := (claims137.filter (fun c => !(s c))).length
+def provedCount137 (s : Claim -> Bool) : Nat := (claims137.filter (fun c => s c)).length
+def closureNum137 (s : Claim -> Bool) : Nat := 100 * provedCount137 s / claims137.length
+def history137 : List (Nat × Nat) := history136 ++ [(124, 70)]
+theorem progress137_frontier : frontierSize137 status137 = 51 := by decide
+theorem progress137_proved : provedCount137 status137 = 124 := by decide
+theorem progress137_closure : closureNum137 status137 = 70 := by decide
+theorem progress137_history : history137.length = 132 := by decide
+theorem progress137_partition : provedCount137 status137 + frontierSize137 status137 = claims137.length := by decide
+theorem progress137_flat_frontier : frontierSize136 status136 = frontierSize137 status137 := by decide
+theorem progress137_flat_closure : closureNum136 status136 = closureNum137 status137 := by decide
+theorem progress137_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress136_dmin
+#eval frontierSize137 status137
+#eval provedCount137 status137
+#eval closureNum137 status137
+#eval history137.length
+
 end GoldbachATG.Progress

@@ -262,6 +262,8 @@ roots = [
   "Rounds.Round135",
   "GoldbachATG.APFibre136",
   "Rounds.Round136",
+  "GoldbachATG.DescentBisection137",
+  "Rounds.Round137",
   "GoldbachATG.CorrelationHierarchy137",
   "Rounds.Round137",
 ]
