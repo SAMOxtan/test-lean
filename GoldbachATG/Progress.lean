@@ -5319,4 +5319,34 @@ theorem progress142_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum142 status142
 #eval history142.length
 
+/- Node 180 (UP-MASS EXCHANGE BRANCH, Study 143). NO new LAYER,
+   NO new method name, NO new interface, NO new shadow model, NO
+   new target Iff, NO new certificate family, NO new bound ON THE
+   TARGET. The UP half of 142's own scan balance is transferred to
+   the corpus word: upMass143 = enterSum140 (n>=1), so roundTrip141
+   is IDENTIFIED as the up-transition mass not seen by the endpoint
+   Type-II split; the summed exchange, the exact d-step recurrences
+   and the n=0 decoupling are proved. The 141.E discriminating
+   witness survives. chi FLAT at 71 (100*130/181 = 71 in Nat
+   division), reported as FLAT, NOT copied from a RISE template. -/
+def claims143 : List Claim := List.range 181
+def status143 : Claim -> Bool := fun c => status142 c || c == 180
+def frontierSize143 (s : Claim -> Bool) : Nat := (claims143.filter (fun c => !(s c))).length
+def provedCount143 (s : Claim -> Bool) : Nat := (claims143.filter (fun c => s c)).length
+def closureNum143 (s : Claim -> Bool) : Nat := 100 * provedCount143 s / claims143.length
+def history143 : List (Nat × Nat) := history142 ++ [(128, 71)]
+theorem progress143_frontier : frontierSize143 status143 = 51 := by decide
+theorem progress143_proved : provedCount143 status143 = 130 := by decide
+theorem progress143_closure : closureNum143 status143 = 71 := by decide
+theorem progress143_history : history143.length = 138 := by decide
+theorem progress143_partition : provedCount143 status143 + frontierSize143 status143 = claims143.length := by decide
+theorem progress143_flat_frontier : frontierSize142 status142 = frontierSize143 status143 := by decide
+theorem progress143_flat_closure : closureNum142 status142 = closureNum143 status143 := by decide
+theorem progress143_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress142_dmin
+#eval frontierSize143 status143
+#eval provedCount143 status143
+#eval closureNum143 status143
+#eval history143.length
+
 end GoldbachATG.Progress
