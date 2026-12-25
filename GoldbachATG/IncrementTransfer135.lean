@@ -222,8 +222,8 @@ def transfer135 (z k : Nat) : Nat :=
 theorem halfCount_increment135 (z k : Nat) :
     halfCount131 z (k + 1) = transfer135 z k + newHit135 z k := by
   unfold halfCount131 transfer135 newHit135
-  rw [show oddProd123 z * (k + 1 + 1) =
-      H135 z k + oddProd123 z by rw [← H_step135]]
+  have hH : oddProd123 z * (k + 1 + 1) = H135 z (k + 1) := by rfl
+  rw [hH, H_step135]
   rw [m123_seg_add135]
 
 /- ===== 135.B THE TRANSFER BALANCE ===== -/
@@ -260,19 +260,18 @@ theorem trans_balance_gen135 (N0 N1 t : Nat) :
   | zero => rfl
   | succ t ih =>
       simp [projMass133, transLoss135, transGain135]
-      rw [ih]
       have h0 := step129_le_one129 (t + 1) N0
       have h1 := step129_le_one129 (t + 1) N1
       by_cases hA : step129 (t + 1) N0 = 1
       · by_cases hB : step129 (t + 1) N1 = 1
-        · simp [hA, hB]
+        · simp [hA, hB] <;> omega
         · have hB0 : step129 (t + 1) N1 = 0 := by omega
-          simp [hA, hB0]
+          simp [hA, hB0] <;> omega
       · have hA0 : step129 (t + 1) N0 = 0 := by omega
         by_cases hB : step129 (t + 1) N1 = 1
-        · simp [hA0, hB]
+        · simp [hA0, hB] <;> omega
         · have hB0 : step129 (t + 1) N1 = 0 := by omega
-          simp [hA0, hB0]
+          simp [hA0, hB0] <;> omega
 
 theorem transfer_balance135 (z k : Nat) :
     transfer135 z k + loss135 z k =
@@ -316,7 +315,8 @@ theorem new_window_bound135 (z k : Nat) :
   have hstep : H135 z k + oddProd123 z = oddProd123 z * (k + 2) := by
     unfold H135
     rw [show k + 2 = (k + 1) + 1 by omega]
-    rw [Nat.mul_succ]
+    simp only [Nat.mul_succ]
+    omega
   have hP : crtPoint123 z (k + 1) =
       2 * (oddProd123 z * (k + 2)) := by
     unfold crtPoint123
@@ -367,7 +367,6 @@ theorem telescoping135 (z K : Nat) :
   | zero => rfl
   | succ K ih =>
       simp [sumLoss135, sumGain135, sumNewHit135]
-      rw [ih]
       have hib := increment_balance135 z K
       omega
 
