@@ -154,6 +154,7 @@ def Z548_SurvivingWitness : Prop :=
   (bilinLoss140 2 0 0 1 60 = 0)
 
 theorem Z548_holds : Z548_SurvivingWitness := by
+  unfold Z548_SurvivingWitness
   native_decide
 
 def Z549_PriceOfEffectivization : Prop :=
