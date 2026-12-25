@@ -156,6 +156,7 @@ def Z544_RoundTripRemainder : Prop :=
    bilinLoss140 3 4 3 2 105 = bilinLoss140 3 7 3 2 105)
 
 theorem Z544_holds : Z544_RoundTripRemainder := by
+  unfold Z544_RoundTripRemainder
   native_decide
 
 def Z545_PriceOfEffectivization : Prop :=
@@ -229,8 +230,8 @@ theorem round141_thm6 :
     (∀ z k n t, bilin140 z k n 0 t = chainCorr137 z k n t) ∧
     (∀ z k n t d, chainCorr137 z k n t + enterSum140 z k n t d =
         chainCorr137 z (k + d) n t + leaveSum140 z k n t d) := by
-  exact ⟨chain_split_bilin140, chain_shift_split140,
-         bilin_zero140, k_axis_balance140⟩
+  exact ⟨(fun z k n t d => chain_split_bilin140 z k n d t),
+         chain_shift_split140, bilin_zero140, k_axis_balance140⟩
 
 theorem round141_thm7 :
     chain140_real.length = 140 /\ forward140.length = 19 /\

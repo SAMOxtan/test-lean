@@ -280,6 +280,8 @@ theorem downPoint_eq_leave142 (z k n d t : Nat) (hn : 1 ≤ n) :
           simp only [downPoint142, leaveCorr137]
           have hp := point_leave_bit142 z (t + 1) k d m
           simp [trajBit142]
+          have hidx : k + (d + 1) = k + d + 1 := by omega
+          rw [hidx]
           by_cases hbq : CoreAttack112.primeB (t + 1) = true
           · by_cases ho : (t + 1) % 2 = 1
             · simp [hbq, ho] at ih ⊢
@@ -323,15 +325,9 @@ theorem bilinLoss_le_downMass142 (z k n d t : Nat) :
         intro j
         exact apTailProd_le_one137 z (t + 1) (k + j) n
       have hd := down_endpoint142 (trajBit142 z (t + 1) k n) hf d
-      have hd' :
-          (if apTailProd137 z (t + 1) k n = 1 ∧
-              apTailProd137 z (t + 1) (k + d) n = 0 then 1 else 0) ≤
-            downCount142 (trajBit142 z (t + 1) k n) d := by
-        simpa [trajBit142] using hd
       by_cases hbq : CoreAttack112.primeB (t + 1) = true
       · by_cases ho : (t + 1) % 2 = 1
-        · simp [hbq, ho] at ih ⊢
-          omega
+        · simp [hbq, ho, trajBit142] at ih hd ⊢ <;> omega
         · simp [hbq, ho] at ih ⊢ <;> omega
       · simp [hbq] at ih ⊢ <;> omega
 
