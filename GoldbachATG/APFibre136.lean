@@ -258,7 +258,11 @@ theorem step_fibre_zero136 (z k q : Nat)
     (hleg : ¬ (CoreAttack112.primeB q = true ∧ q % 2 = 1)) :
     step129 q (crtPoint123 z k) = 0 := by
   rw [apTail_fibre136]
-  simp [hleg]
+  by_cases hbq : CoreAttack112.primeB q = true
+  · by_cases ho : q % 2 = 1
+    · exact (hleg ⟨hbq, ho⟩).elim
+    · simp [hbq, ho]
+  · simp [hbq]
 
 /-- **HEADLINE 136.A' (ONE ARITHMETIC PROGRESSION PER FIBRE).**
     Consecutive AP terms differ by exactly `O136 z`; the whole
