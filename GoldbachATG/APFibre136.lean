@@ -221,6 +221,45 @@ theorem apTail_fibre136 (z k q : Nat) :
     · simp [hb, ho]
   · simp [hb]
 
+/-- Bool-reflection bridge: `step129 q P(k) = 1` iff the fibre's
+    prime-leg condition AND `apTail(q,k)=1`. Real proof from
+    `apTail_fibre136` by a single by_cases; avoids letting `simp`
+    push a negated conjunction into implication form (a defect
+    diagnosed by CI in the first push of this round). -/
+theorem step_eq_one_iff_fibre136 (z k q : Nat) :
+    step129 q (crtPoint123 z k) = 1 ↔
+      (CoreAttack112.primeB q = true ∧ q % 2 = 1 ∧
+        apTail136 z q k = 1) := by
+  rw [apTail_fibre136]
+  by_cases h : (CoreAttack112.primeB q = true ∧ q % 2 = 1 ∧
+      apTail136 z q k = 1)
+  · simp [h]
+  · simp [h]
+
+/-- On a genuine prime-leg fibre the step word IS the AP indicator. -/
+theorem step_fibre_val136 (z k q : Nat)
+    (hleg : CoreAttack112.primeB q = true ∧ q % 2 = 1) :
+    step129 q (crtPoint123 z k) = apTail136 z q k := by
+  have hi := step_eq_one_iff_fibre136 z k q
+  have hle := step129_le_one129 q (crtPoint123 z k)
+  have ha := apTail_le_one136 z q k
+  by_cases ha1 : apTail136 z q k = 1
+  · have hs : step129 q (crtPoint123 z k) = 1 :=
+      hi.mpr ⟨hleg.1, hleg.2, ha1⟩
+    omega
+  · have ha0 : apTail136 z q k = 0 := by omega
+    have hn : step129 q (crtPoint123 z k) ≠ 1 := by
+      intro hs
+      exact ha1 ((hi.mp hs).2.2)
+    omega
+
+/-- On a non-prime-leg fibre the step word is identically zero. -/
+theorem step_fibre_zero136 (z k q : Nat)
+    (hleg : ¬ (CoreAttack112.primeB q = true ∧ q % 2 = 1)) :
+    step129 q (crtPoint123 z k) = 0 := by
+  rw [apTail_fibre136]
+  simp [hleg]
+
 /-- **HEADLINE 136.A' (ONE ARITHMETIC PROGRESSION PER FIBRE).**
     Consecutive AP terms differ by exactly `O136 z`; the whole
     k-dependence of the corpus is therefore a finite family of
@@ -309,18 +348,20 @@ theorem fibre_partition136 (z k t : Nat) :
       simp [fibreHit136, corr136, fibreLoss136]
       have ha := apTail_le_one136 z (t + 1) k
       have hb := apTail_le_one136 z (t + 1) (k + 1)
-      by_cases hleg : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · by_cases ha1 : apTail136 z (t + 1) k = 1
-        · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, hb1, hb0] <;> omega
-        · have ha0 : apTail136 z (t + 1) k = 0 := by omega
-          by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, ha0, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, ha0, hb1, hb0] <;> omega
-      · simp [hleg] <;> omega
+      by_cases hbq : CoreAttack112.primeB (t + 1) = true
+      · by_cases ho : (t + 1) % 2 = 1
+        · by_cases ha1 : apTail136 z (t + 1) k = 1
+          · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, hb1, hb0] <;> omega
+          · have ha0 : apTail136 z (t + 1) k = 0 := by omega
+            by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, ha0, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, ha0, hb1, hb0] <;> omega
+        · simp [hbq, ho] <;> omega
+      · simp [hbq] <;> omega
 
 /-- **HEADLINE 136.B''' (NEXT-STEP CORRELATION PARTITION).**
     `hit(k+1) = corr(k) + gain(k)`. -/
@@ -332,18 +373,20 @@ theorem fibre_partition_next136 (z k t : Nat) :
       simp [fibreHit136, corr136, fibreGain136]
       have ha := apTail_le_one136 z (t + 1) k
       have hb := apTail_le_one136 z (t + 1) (k + 1)
-      by_cases hleg : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · by_cases ha1 : apTail136 z (t + 1) k = 1
-        · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, hb1, hb0] <;> omega
-        · have ha0 : apTail136 z (t + 1) k = 0 := by omega
-          by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, ha0, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, ha0, hb1, hb0] <;> omega
-      · simp [hleg] <;> omega
+      by_cases hbq : CoreAttack112.primeB (t + 1) = true
+      · by_cases ho : (t + 1) % 2 = 1
+        · by_cases ha1 : apTail136 z (t + 1) k = 1
+          · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, hb1, hb0] <;> omega
+          · have ha0 : apTail136 z (t + 1) k = 0 := by omega
+            by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, ha0, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, ha0, hb1, hb0] <;> omega
+        · simp [hbq, ho] <;> omega
+      · simp [hbq] <;> omega
 
 /-- **HEADLINE 136.C (135's LOSS IS EXACTLY AN AP-FIBRE FLIP COUNT).** -/
 theorem fibre_loss_eq136 (z k t : Nat) :
@@ -353,21 +396,33 @@ theorem fibre_loss_eq136 (z k t : Nat) :
   | zero => rfl
   | succ t ih =>
       simp [transLoss135, fibreLoss136]
-      rw [apTail_fibre136 z k (t + 1), apTail_fibre136 z (k + 1) (t + 1)]
       have ha := apTail_le_one136 z (t + 1) k
       have hb := apTail_le_one136 z (t + 1) (k + 1)
-      by_cases hleg : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · by_cases ha1 : apTail136 z (t + 1) k = 1
-        · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, hb1, hb0] <;> omega
-        · have ha0 : apTail136 z (t + 1) k = 0 := by omega
-          by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, ha0, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, ha0, hb1, hb0] <;> omega
-      · simp [hleg] <;> omega
+      by_cases hbq : CoreAttack112.primeB (t + 1) = true
+      · by_cases ho : (t + 1) % 2 = 1
+        · have hs0 := step_fibre_val136 z k (t + 1) ⟨hbq, ho⟩
+          have hs1 := step_fibre_val136 z (k + 1) (t + 1) ⟨hbq, ho⟩
+          rw [hs0, hs1]
+          by_cases ha1 : apTail136 z (t + 1) k = 1
+          · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, hb1, hb0] <;> omega
+          · have ha0 : apTail136 z (t + 1) k = 0 := by omega
+            by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, ha0, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, ha0, hb1, hb0] <;> omega
+        · have hleg : ¬ (CoreAttack112.primeB (t + 1) = true ∧
+              (t + 1) % 2 = 1) := by intro h; exact ho h.2
+          have hs0 := step_fibre_zero136 z k (t + 1) hleg
+          have hs1 := step_fibre_zero136 z (k + 1) (t + 1) hleg
+          simp [hs0, hs1, hbq, ho] <;> omega
+      · have hleg : ¬ (CoreAttack112.primeB (t + 1) = true ∧
+            (t + 1) % 2 = 1) := by intro h; exact hbq h.1
+        have hs0 := step_fibre_zero136 z k (t + 1) hleg
+        have hs1 := step_fibre_zero136 z (k + 1) (t + 1) hleg
+        simp [hs0, hs1, hbq] <;> omega
 
 /-- **HEADLINE 136.C' (135's GAIN IS EXACTLY AN AP-FIBRE FLIP COUNT).** -/
 theorem fibre_gain_eq136 (z k t : Nat) :
@@ -377,21 +432,33 @@ theorem fibre_gain_eq136 (z k t : Nat) :
   | zero => rfl
   | succ t ih =>
       simp [transGain135, fibreGain136]
-      rw [apTail_fibre136 z k (t + 1), apTail_fibre136 z (k + 1) (t + 1)]
       have ha := apTail_le_one136 z (t + 1) k
       have hb := apTail_le_one136 z (t + 1) (k + 1)
-      by_cases hleg : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · by_cases ha1 : apTail136 z (t + 1) k = 1
-        · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, hb1, hb0] <;> omega
-        · have ha0 : apTail136 z (t + 1) k = 0 := by omega
-          by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
-          · simp [hleg, ha1, ha0, hb1] <;> omega
-          · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
-            simp [hleg, ha1, ha0, hb1, hb0] <;> omega
-      · simp [hleg] <;> omega
+      by_cases hbq : CoreAttack112.primeB (t + 1) = true
+      · by_cases ho : (t + 1) % 2 = 1
+        · have hs0 := step_fibre_val136 z k (t + 1) ⟨hbq, ho⟩
+          have hs1 := step_fibre_val136 z (k + 1) (t + 1) ⟨hbq, ho⟩
+          rw [hs0, hs1]
+          by_cases ha1 : apTail136 z (t + 1) k = 1
+          · by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, hb1, hb0] <;> omega
+          · have ha0 : apTail136 z (t + 1) k = 0 := by omega
+            by_cases hb1 : apTail136 z (t + 1) (k + 1) = 1
+            · simp [hbq, ho, ha1, ha0, hb1] <;> omega
+            · have hb0 : apTail136 z (t + 1) (k + 1) = 0 := by omega
+              simp [hbq, ho, ha1, ha0, hb1, hb0] <;> omega
+        · have hleg : ¬ (CoreAttack112.primeB (t + 1) = true ∧
+              (t + 1) % 2 = 1) := by intro h; exact ho h.2
+          have hs0 := step_fibre_zero136 z k (t + 1) hleg
+          have hs1 := step_fibre_zero136 z (k + 1) (t + 1) hleg
+          simp [hs0, hs1, hbq, ho] <;> omega
+      · have hleg : ¬ (CoreAttack112.primeB (t + 1) = true ∧
+            (t + 1) % 2 = 1) := by intro h; exact hbq h.1
+        have hs0 := step_fibre_zero136 z k (t + 1) hleg
+        have hs1 := step_fibre_zero136 z (k + 1) (t + 1) hleg
+        simp [hs0, hs1, hbq] <;> omega
 
 /-- **HEADLINE 136.C'' (EXACT LOCALISATION OF 135's WALL).**
     `loss135 + gain135 = fibreFlip136`, i.e. the transfer wall is
@@ -473,7 +540,7 @@ theorem fibre_hit_le_adm136 (z k t : Nat) (hz : 2 ≤ z)
     fibreHit136 z k t ≤ admFib136 z k t := by
   revert ht
   induction t with
-  | zero => intro ht; rfl
+  | zero => intro ht; simp [fibreHit136, admFib136]
   | succ t ih =>
       intro ht
       have hq : t + 1 ≤ crtPoint123 z k := by omega
