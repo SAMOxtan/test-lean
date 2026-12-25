@@ -353,7 +353,7 @@ theorem certWinD_add_excWinD149 (z k d : Nat) (hz : 2 ≤ z) :
   | succ d ih =>
       simp only [certWinD149, excWinD149]
       have hpart := certEvenStep_excStep119 (crtPoint123 z (k + d))
-        (crtPoint_ge_six149 z (k + d) hz)
+        (by have h6 := crtPoint_ge_six149 z (k + d) hz; omega)
       have heven := crtPoint_even123 z (k + d)
       omega
 
@@ -404,7 +404,7 @@ theorem chainMassN_pos_iff_hitWinD149 (z k t d : Nat) :
       · have hC0 : chainCorr137 z (k + d) 1 t = 0 := by omega
         have hI0 : (if 0 < chainCorr137 z (k + d) 1 t then 1 else 0) = 0 := by
           simp [hc]
-        rw [hC0, hI0]
+        rw [hI0, hC0]
         simpa using ih
 
 /- ===== 149.D NO UNIFORM EXCEPTION (THE ROUND'S MAIN RESULT) ===== -/
