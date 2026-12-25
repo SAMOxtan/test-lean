@@ -4939,4 +4939,54 @@ theorem progress134_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum134 status134
 #eval history134.length
 
+
+/-- Node 172 = INCREMENT / TRANSFER LAYER, EXACT DYNAMICAL
+    RECODING, AND A KERNEL-CERTIFIED REFUTATION OF THE MONOTONICITY
+    SHORTCUT (Study 135). NO new method name / interface / shadow
+    model / target Iff / certificate family / target bound. The
+    round changes the LAYER again and proves the exact dynamical
+    system underlying `halfCount131 z k`.
+     * HEADLINE `halfCount_increment135`: exact recurrence
+       halfCount(z,k+1) = transfer(z,k) + newHit(z,k).
+     * HEADLINE `trans_balance_gen135` / `transfer_balance135` /
+       `increment_balance135`: lossless Nat identity, exact
+       increment decomposition Δ = newHit + gain - loss in
+       subtraction-free form.
+     * HEADLINE `adm_window_exact135` / `newHit_bound135`:
+       increment localised to EXACTLY phi(O) admissible slots.
+     * HEADLINE `telescoping135`: exact partial-sum recoding,
+       corpus shadow of the Fundamental Theorem of Summation
+       Theory.
+     * HEADLINE `monotonicity_refuted135`: kernel-certified
+       halfCount 2 7 = 18 < 19 = halfCount 2 6; monotone-in-k
+       shortcut is FALSE. BARRIER TO A SHORTCUT, NOT an
+       impossibility theorem.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/step129/m123/oddProd123/crtPoint123; no analytic
+    theorem imported; NOT (T8)/ATG Thm 16.7; does NOT prove the
+    UNBOUNDED `0 < halfCount131 z k` (that IS the conjecture);
+    remaining input is the JOINT primality distribution of the
+    transferred complements (Type-II / level-of-distribution),
+    NOT short-interval primes per se; NOT a proof of Result2;
+    NOT an impossibility theorem. -/
+def claims135 : List Claim := List.range 173
+def status135 : Claim -> Bool := fun c => status134 c || c == 172
+def frontierSize135 (s : Claim -> Bool) : Nat := (claims135.filter (fun c => !(s c))).length
+def provedCount135 (s : Claim -> Bool) : Nat := (claims135.filter (fun c => s c)).length
+def closureNum135 (s : Claim -> Bool) : Nat := 100 * provedCount135 s / claims135.length
+def history135 : List (Nat × Nat) := history134 ++ [(122, 70)]
+theorem progress135_frontier : frontierSize135 status135 = 51 := by decide
+theorem progress135_proved : provedCount135 status135 = 122 := by decide
+theorem progress135_closure : closureNum135 status135 = 70 := by decide
+theorem progress135_history : history135.length = 130 := by decide
+theorem progress135_partition : provedCount135 status135 + frontierSize135 status135 = claims135.length := by decide
+theorem progress135_flat_frontier : frontierSize134 status134 = frontierSize135 status135 := by decide
+theorem progress135_flat_closure : closureNum134 status134 = closureNum135 status135 := by decide
+theorem progress135_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress134_dmin
+#eval frontierSize135 status135
+#eval provedCount135 status135
+#eval closureNum135 status135
+#eval history135.length
+
 end GoldbachATG.Progress
