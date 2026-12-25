@@ -243,8 +243,13 @@ theorem hendSum_eq_bilinEnter144 (z k n d t : Nat) :
   | succ t ih =>
       simp only [hendSum144, bilinEnter140]
       by_cases hP : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · simp [leg144, hP, trajBit142, upEnd144] at ih ⊢ <;> omega
-      · simp [leg144, hP, trajBit142, upEnd144] at ih ⊢ <;> omega
+      · have hL : leg144 (t + 1) = 1 := by simp [leg144, hP]
+        by_cases hB : apTailProd137 z (t + 1) k n = 0 ∧
+            apTailProd137 z (t + 1) (k + d) n = 1
+        · simp [hL, hB, trajBit142, upEnd144] at ih ⊢ <;> omega
+        · simp [hL, hB, trajBit142, upEnd144] at ih ⊢ <;> omega
+      · have hL : leg144 (t + 1) = 0 := by simp [leg144, hP]
+        simp [hL, hP, trajBit142, upEnd144] at ih ⊢ <;> omega
 
 /-- **144.C' (EXACT FIBRE DECOMPOSITION OF THE UP MASS).**
       `upMass143 = hendSum144 + excMass144`.
@@ -398,9 +403,9 @@ def Frontier144 : Prop :=
       roundTrip141 z k n t d = excMass144 z k n d t) ∧
   (∀ z k n t d, 1 ≤ n →
       2 * roundTrip141 z k n t d ≤ d * legCount144 t) ∧
-  abstract_bracket_sharp144 ∧
-  bracket_slack144 ∧
-  n0_bracket_counterexample144 ∧
+  (2 * excWord144 (fun j => if j % 2 = 0 then 0 else 1) 4 = 4) ∧
+  (2 * roundTrip141 3 7 3 105 2 = 2 ∧ 2 * legCount144 105 = 52) ∧
+  (2 * roundTrip141 2 0 0 15 3 > 3 * legCount144 15) ∧
   Frontier143 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
