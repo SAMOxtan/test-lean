@@ -287,9 +287,16 @@ theorem downPoint_eq_leave142 (z k n d t : Nat) (hn : 1 ≤ n) :
                   apTailProd137 z (t + 1) (k + d) (m + 1) = 1 ∧
                   apTail136 z (t + 1) (k + d + (m + 1)) = 0 then 1 else 0)
           have hp := point_leave_bit142 z (t + 1) k d m
+          have hp' :
+              (if apTailProd137 z (t + 1) (k + d) (m + 1) = 1 ∧
+                  apTailProd137 z (t + 1) (k + (d + 1)) (m + 1) = 0 then 1 else 0) =
+                (if apTailProd137 z (t + 1) (k + d) (m + 1) = 1 ∧
+                    apTail136 z (t + 1) (k + d + (m + 1)) = 0 then 1 else 0) := by
+            simpa using hp
           by_cases hbq : CoreAttack112.primeB (t + 1) = true
           · by_cases ho : (t + 1) % 2 = 1
-            · simp [hbq, ho] at ih hp ⊢
+            · simp [hbq, ho] at ih ⊢
+              rw [hp']
               omega
             · simp [hbq, ho] at ih ⊢ <;> omega
           · simp [hbq] at ih ⊢ <;> omega
