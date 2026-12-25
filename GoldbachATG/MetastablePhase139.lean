@@ -240,7 +240,7 @@ theorem metaChain_succ139 (g : Nat → Nat) (k : Nat) :
 theorem gIter_mono139 (g : Nat → Nat) (k n : Nat) :
     n ≤ gIter139 g k n := by
   induction k generalizing n with
-  | zero => rfl
+  | zero => exact Nat.le_refl n
   | succ k ih =>
       change n ≤ gIter139 g k (n + g n)
       have h := ih (n + g n)
@@ -398,10 +398,8 @@ theorem period_prime_step139 (z q k p : Nat)
   · by_cases hR : CoreAttack112.primeB (O136 z * (k + 1) - q) = true
     · simp [hL, hR]
     · simp [hR, hL] at hp
-      omega
   · by_cases hR : CoreAttack112.primeB (O136 z * (k + 1) - q) = true
     · simp [hR, hL] at hp
-      omega
     · simp [hL, hR]
 
 /-- **HEADLINE 139.B (PHASE SEPARATION REFUTES THE PERIOD).** If the
@@ -519,7 +517,7 @@ def Frontier139 : Prop :=
   (∀ g k n, n ≤ gIter139 g k n) ∧
   (∀ g k n, gIter139 g (k + 1) n = gIter139 g k n + g (gIter139 g k n)) ∧
   (∀ g k, gIter139 g k 0 = metaChain139 g k) ∧
-  (∀ a g K, (∀ n, a (n + 1) ≤ a n) → a 0 ≤ K →
+  (∀ (a g : Nat → Nat) (K : Nat), (∀ n, a (n + 1) ≤ a n) → a 0 ≤ K →
       ∃ i, i < K + 1 ∧
         a (metaChain139 g (i + 1)) = a (metaChain139 g i)) ∧
   (∀ z q p, apConstPeriod139 z q p → ∀ j m,
@@ -536,7 +534,7 @@ def Frontier139 : Prop :=
   (metaChain139 (fun _ => 1) (chainCorr137 2 2 1 60 + 1) ≠
       metaChain139 (fun n => n + 1) (chainCorr137 2 2 1 60 + 1)) ∧
   (fibreHit136 2 2 60 ≠ fibreHit136 2 5 60) ∧
-  Frontier138 ∧ Frontier137 ∧ Frontier136 ∧ Frontier135 ∧
+  Frontier138 ∧ GoldbachATG.CorrelationHierarchy137.Frontier137 ∧ Frontier136 ∧ Frontier135 ∧
   Frontier134 ∧ Frontier133 ∧ Frontier132 ∧ Frontier131 ∧
   Frontier130 ∧ Frontier129 ∧ Frontier128 ∧ Frontier127 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
@@ -549,7 +547,7 @@ theorem frontier139_compiles : Frontier139 := by
          apTail_eq_one_iff139, period_prime_step139,
          phase_witness139, period_witness139,
          functional_witness139, kaxis_witness139,
-         frontier138_compiles, frontier137_compiles,
+         frontier138_compiles, GoldbachATG.CorrelationHierarchy137.frontier137_compiles,
          frontier136_compiles, frontier135_compiles,
          frontier134_compiles, frontier133_compiles,
          frontier132_compiles, frontier131_compiles,
