@@ -203,7 +203,7 @@ theorem twoPow_succ148 (A : Nat) :
 
 theorem twoPow_pos148 (A : Nat) : 0 < twoPow148 A := by
   induction A with
-  | zero => rfl
+  | zero => simp [twoPow148]
   | succ A ih =>
       simp only [twoPow148]
       omega
@@ -281,7 +281,7 @@ theorem chainMassN_add148 (z k t d e : Nat) :
     chainMassN147 z k 1 t (d + e) =
       chainMassN147 z k 1 t d + chainMassN147 z (k + d) 1 t e := by
   induction e with
-  | zero => simp
+  | zero => simp [chainMassN147]
   | succ e ih =>
       rw [show d + (e + 1) = (d + e) + 1 by omega]
       simp only [chainMassN147]
