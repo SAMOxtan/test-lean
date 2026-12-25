@@ -5527,4 +5527,37 @@ theorem progress149_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum149 status149
 #eval history149.length
 
+
+/- Node 187 (LOSS-EXCESS DICHOTOMY + EXACT FINITE/UNBOUNDED BRIDGE,
+   Study 150). NO new LAYER, NO new method name, NO new interface,
+   NO new shadow model, NO new target Iff, NO new certificate family,
+   NO new bound ON THE TARGET. 150 proves the EXACT two-way transfer
+   of 149's open existence input into the corpus's OWN upper-bound
+   language (`e148_pos_iff_loss_deficit150`, `dichotomy_iff150`),
+   the EXACT window identification completing 149's one-way
+   domination (`certWinD_eq_hitWindow150`,
+   `certWin_all_precisions_iff_halfCount150`), and the CONSTRUCTIVE
+   finite-window <-> unbounded-hit bridge with an explicit rate
+   (`unbounded_hit_iff_window_cover150`). chi FLAT at 72
+   (100*137/188 = 72 in Nat division); reported FLAT. -/
+def claims150 : List Claim := List.range 188
+def status150 : Claim -> Bool := fun c => status149 c || c == 187
+def frontierSize150 (s : Claim -> Bool) : Nat := (claims150.filter (fun c => !(s c))).length
+def provedCount150 (s : Claim -> Bool) : Nat := (claims150.filter (fun c => s c)).length
+def closureNum150 (s : Claim -> Bool) : Nat := 100 * provedCount150 s / claims150.length
+def history150 : List (Nat × Nat) := history149 ++ [(134, 72)]
+theorem progress150_frontier : frontierSize150 status150 = 51 := by decide
+theorem progress150_proved : provedCount150 status150 = 137 := by decide
+theorem progress150_closure : closureNum150 status150 = 72 := by decide
+theorem progress150_history : history150.length = 145 := by decide
+theorem progress150_partition : provedCount150 status150 + frontierSize150 status150 = claims150.length := by decide
+theorem progress150_flat_frontier : frontierSize149 status149 = frontierSize150 status150 := by decide
+theorem progress150_chi_flat : closureNum149 status149 = closureNum150 status150 := by decide
+theorem progress150_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress149_dmin
+#eval frontierSize150 status150
+#eval provedCount150 status150
+#eval closureNum150 status150
+#eval history150.length
+
 end GoldbachATG.Progress
