@@ -5349,4 +5349,32 @@ theorem progress143_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum143 status143
 #eval history143.length
 
+/- Node 181 (EXCURSION-INJECTION BRANCH, Study 144). NO new LAYER,
+   NO new method name, NO new interface, NO new shadow model, NO
+   new target Iff, NO new certificate family, NO new bound ON THE
+   TARGET. Study 142 declared `2*R_d <= d*P(t)` impossible as a Lean
+   theorem because of a variable x variable product; 144 proves it
+   by edge injection + double counting + the core Nat.left_distrib
+   law. chi FLAT at 71 (100*131/182 = 71 in Nat division), reported
+   FLAT, NOT copied from a RISE template. -/
+def claims144 : List Claim := List.range 182
+def status144 : Claim -> Bool := fun c => status143 c || c == 181
+def frontierSize144 (s : Claim -> Bool) : Nat := (claims144.filter (fun c => !(s c))).length
+def provedCount144 (s : Claim -> Bool) : Nat := (claims144.filter (fun c => s c)).length
+def closureNum144 (s : Claim -> Bool) : Nat := 100 * provedCount144 s / claims144.length
+def history144 : List (Nat × Nat) := history143 ++ [(129, 71)]
+theorem progress144_frontier : frontierSize144 status144 = 51 := by decide
+theorem progress144_proved : provedCount144 status144 = 131 := by decide
+theorem progress144_closure : closureNum144 status144 = 71 := by decide
+theorem progress144_history : history144.length = 139 := by decide
+theorem progress144_partition : provedCount144 status144 + frontierSize144 status144 = claims144.length := by decide
+theorem progress144_flat_frontier : frontierSize143 status143 = frontierSize144 status144 := by decide
+theorem progress144_flat_closure : closureNum143 status143 = closureNum144 status144 := by decide
+theorem progress144_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress143_dmin
+#eval frontierSize144 status144
+#eval provedCount144 status144
+#eval closureNum144 status144
+#eval history144.length
+
 end GoldbachATG.Progress
