@@ -5495,4 +5495,36 @@ theorem progress148_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum148 status148
 #eval history148.length
 
+
+/- Node 186 (THIRD-BRANCH UNIFICATION + Result2 UNWINDING,
+   Study 149). NO new LAYER, NO new method name, NO new interface,
+   NO new shadow model, NO new target Iff, NO new certificate family,
+   NO new bound ON THE TARGET. 149 identifies the 115-127 Result2
+   exception/certificate ledger at CRT points with the 148 frontier
+   variable (`crtPoint_certEvenStep_iff_halfCount149`,
+   `crtPoint_excStep_iff_halfCount_zero149`), proves the EXACT
+   certificate-window conservation law and no-uniform-exception,
+   and UNWINDS Result2 into eventual halfCount positivity with an
+   explicit rate. chi FLAT at 72 (100*136/187 = 72 in Nat division);
+   reported FLAT. -/
+def claims149 : List Claim := List.range 187
+def status149 : Claim -> Bool := fun c => status148 c || c == 186
+def frontierSize149 (s : Claim -> Bool) : Nat := (claims149.filter (fun c => !(s c))).length
+def provedCount149 (s : Claim -> Bool) : Nat := (claims149.filter (fun c => s c)).length
+def closureNum149 (s : Claim -> Bool) : Nat := 100 * provedCount149 s / claims149.length
+def history149 : List (Nat × Nat) := history148 ++ [(133, 72)]
+theorem progress149_frontier : frontierSize149 status149 = 51 := by decide
+theorem progress149_proved : provedCount149 status149 = 136 := by decide
+theorem progress149_closure : closureNum149 status149 = 72 := by decide
+theorem progress149_history : history149.length = 144 := by decide
+theorem progress149_partition : provedCount149 status149 + frontierSize149 status149 = claims149.length := by decide
+theorem progress149_flat_frontier : frontierSize148 status148 = frontierSize149 status149 := by decide
+theorem progress149_chi_flat : closureNum148 status148 = closureNum149 status149 := by decide
+theorem progress149_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress148_dmin
+#eval frontierSize149 status149
+#eval provedCount149 status149
+#eval closureNum149 status149
+#eval history149.length
+
 end GoldbachATG.Progress
