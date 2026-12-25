@@ -305,7 +305,7 @@ theorem point_enter_mono138 (z q k n : Nat) :
 theorem enter_mono_n138 (z k n t : Nat) :
     enterCorr137 z k (n + 1) t ≤ enterCorr137 z k n t := by
   induction t with
-  | zero => omega
+  | zero => simp [enterCorr137]
   | succ t ih =>
       simp [enterCorr137]
       have hp := point_enter_mono138 z (t + 1) k n
