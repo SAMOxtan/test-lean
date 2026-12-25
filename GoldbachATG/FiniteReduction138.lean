@@ -305,7 +305,7 @@ theorem point_enter_mono138 (z q k n : Nat) :
 theorem enter_mono_n138 (z k n t : Nat) :
     enterCorr137 z k (n + 1) t ≤ enterCorr137 z k n t := by
   induction t with
-  | zero => rfl
+  | zero => omega
   | succ t ih =>
       simp [enterCorr137]
       have hp := point_enter_mono138 z (t + 1) k n
@@ -341,7 +341,7 @@ theorem zero_leave_tail138 (z k m t : Nat)
   have h0 := zero_tail138 z k m t hz s
   have h1 := zero_tail138 z k m t hz (s + 1)
   have hidx : (m + s) + 1 = m + (s + 1) := by omega
-  rw [hidx] at h1
+  rw [← hidx] at h1
   omega
 
 /-- **HEADLINE 138.B' (DISJUNCTIVE DESCENT / NO INFINITE DESCENT).**
@@ -379,12 +379,19 @@ theorem chain_stable_or_drop138 (z k t s : Nat) :
 theorem finite_stability138 (z k t : Nat) :
     ∃ m, 1 ≤ m ∧ m ≤ chainCorr137 z k 1 t + 1 ∧
       chainCorr137 z k m t = chainCorr137 z k (m + 1) t := by
-  have h := chain_stable_or_drop138 z k t (chainCorr137 z k 1 t + 1)
+  have h := chain_stable_or_drop138 z k t (chainCorr137 z k 1 t)
   rcases h with hd | hex
-  · have hfalse : False := by omega
-    exact False.elim hfalse
+  · let c := chainCorr137 z k 1 t
+    have hz : chainCorr137 z k (1 + c) t = 0 := by dsimp [c]; omega
+    have hm := chain_mono_n138 z k (1 + c) t
+    have hz2 : chainCorr137 z k ((1 + c) + 1) t = 0 := by omega
+    refine ⟨1 + c, by omega, by dsimp [c]; omega, ?_⟩
+    have hidx : (1 + c) + 1 = 1 + c + 1 := by omega
+    rw [hidx]
+    dsimp [c] at hz hz2 ⊢
+    omega
   · rcases hex with ⟨m, hm1, hm2, hm3⟩
-    exact ⟨m, hm1, hm2, hm3⟩
+    exact ⟨m, hm1, by omega, hm3⟩
 
 /-- Constructive finite stability search (fuel recursion on ONE
     argument), and the derived rank. Used only for kernel-certified

@@ -5140,4 +5140,57 @@ theorem progress138_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum138 status138
 #eval history138.length
 
+
+/-- Node 176 = NO-COUNTEREXAMPLE / METASTABLE-PHASE LAYER (Study
+    139). NO new method name / interface / shadow model / target
+    Iff / certificate family / target bound. The round changes the
+    LAYER again and resolves 138's uniform-certificate blindness by
+    the precise logical distinction between a g-INDEPENDENT uniform
+    certificate and a g-DEPENDENT metastable window (Kreisel's
+    no-counterexample interpretation, Tao's metastability, proof
+    mining). It PROVES an EXACT SHARP constructive discrete rate of
+    metastability (NO choice / classical / by_contra), and
+    transports the analytic "phases cannot align" input DOWN to a
+    FINITE Nat/Bool AP-primality separation certificate which
+    REFUTES every global period hypothesis on the REAL k-axis word.
+     * HEADLINE `metastable_rate139` / `meta_stable_construct139` /
+       `rate_sharp139` / `gIter_add139` / `gIter_eq_metaChain139`.
+     * HEADLINE `period_refutation139` / `phase_separation139` /
+       `period_iter139` / `period_prime_step139` /
+       `apTail_eq_one_iff139` / `kShift139`.
+     * HEADLINE `uniform_vs_functional139` / `periodicity_fails139`
+       / `metastable_witness139`: kernel-certified discriminating
+       falsifications; 1,024 period violations, 292 non-empty phase
+       certificates, 42/42 g-dependent windows distinct with 15
+       ambiguous uniform certificates.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/apTail136/chainCorr137; no analytic theorem imported;
+    effective Baker constants remain UNFORMALISED; NOT (T8)/ATG
+    Thm 16.7; does NOT prove the UNBOUNDED `0 < halfCount131 z k`
+    (that IS the conjecture); the remaining input is a k-axis
+    higher-order correlation / Type-II bilinear / phase-cancellation
+    structure, NOT a uniform finite n-axis certificate; NOT a proof
+    of Result2; NOT an impossibility theorem. chi FLAT at 71
+    (100*126/177 = 71 in Nat division), reported as FLAT, NOT copied
+    from the previous round's RISE template. -/
+def claims139 : List Claim := List.range 177
+def status139 : Claim -> Bool := fun c => status138 c || c == 176
+def frontierSize139 (s : Claim -> Bool) : Nat := (claims139.filter (fun c => !(s c))).length
+def provedCount139 (s : Claim -> Bool) : Nat := (claims139.filter (fun c => s c)).length
+def closureNum139 (s : Claim -> Bool) : Nat := 100 * provedCount139 s / claims139.length
+def history139 : List (Nat × Nat) := history138 ++ [(126, 71)]
+theorem progress139_frontier : frontierSize139 status139 = 51 := by decide
+theorem progress139_proved : provedCount139 status139 = 126 := by decide
+theorem progress139_closure : closureNum139 status139 = 71 := by decide
+theorem progress139_history : history139.length = 134 := by decide
+theorem progress139_partition : provedCount139 status139 + frontierSize139 status139 = claims139.length := by decide
+theorem progress139_flat_frontier : frontierSize138 status138 = frontierSize139 status139 := by decide
+theorem progress139_flat_closure : closureNum138 status138 = closureNum139 status139 := by decide
+theorem progress139_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress138_dmin
+#eval frontierSize139 status139
+#eval provedCount139 status139
+#eval closureNum139 status139
+#eval history139.length
+
 end GoldbachATG.Progress

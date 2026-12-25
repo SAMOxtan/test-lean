@@ -259,7 +259,8 @@ theorem no_flip_transfer137 (z k : Nat)
   have hg := fibre_gain_eq136 z k (H135 z k)
   have hb := increment_balance135 z k
   unfold fibreFlip136 at h
-  unfold loss135 gain135
+  change loss135 z k = fibreLoss136 z k (H135 z k) at hl
+  change gain135 z k = fibreGain136 z k (H135 z k) at hg
   omega
 
 /-- Platform TRANSFER: a positive counter cannot die at the next
@@ -285,7 +286,7 @@ theorem first_zero_iff_triple137 (z k : Nat) :
         newHit135 z k = 0) := by
   have hn := K_next_fibre137 z k
   have hg := fibre_gain_eq136 z k (H135 z k)
-  unfold gain135 at hg
+  change gain135 z k = fibreGain136 z k (H135 z k) at hg
   constructor
   · intro h; omega
   · intro h; omega
@@ -306,7 +307,9 @@ theorem first_zero_triple137 (z k : Nat)
   have hc := K_curr_fibre137 z k
   have hl := fibre_loss_eq136 z k (H135 z k)
   have hg := fibre_gain_eq136 z k (H135 z k)
-  unfold fibreFlip136 loss135 gain135
+  unfold fibreFlip136
+  change loss135 z k = fibreLoss136 z k (H135 z k) at hl
+  change gain135 z k = fibreGain136 z k (H135 z k) at hg
   omega
 
 /-- **TWO-HIT BRIDGE.** The two-point correlation is bounded by
@@ -346,7 +349,7 @@ theorem plateau_reduce137 (z : Nat) :
     · intro k
       have hn := K_next_fibre137 z k
       have hg := fibre_gain_eq136 z k (H135 z k)
-      unfold gain135 at hg
+      change gain135 z k = fibreGain136 z k (H135 z k) at hg
       have hp := h (k + 1)
       omega
   · intro h k
@@ -355,7 +358,7 @@ theorem plateau_reduce137 (z : Nat) :
     | succ j =>
         have hn := K_next_fibre137 z j
         have hg := fibre_gain_eq136 z j (H135 z j)
-        unfold gain135 at hg
+        change gain135 z j = fibreGain136 z j (H135 z j) at hg
         have hp := h.2 j
         omega
 
