@@ -5406,4 +5406,34 @@ theorem progress145_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum145 status145
 #eval history145.length
 
+
+/- Node 183 (WEIGHTED-TELESCOPING BRANCH, Study 146). NO new LAYER,
+   NO new method name, NO new interface, NO new shadow model, NO
+   new target Iff, NO new certificate family, NO new bound ON THE
+   TARGET. 146 applies Abel summation by parts to 145's j-axis
+   chain mass, relating it EXACTLY to the 137/140 enter/leave
+   hierarchy via triangular weights, and transports the round-trip
+   slack identity into an exact conservation law. chi FLAT at 72
+   (100*133/184 = 72 in Nat division); reported FLAT, NOT copied
+   from the RISE template of Study 145. -/
+def claims146 : List Claim := List.range 184
+def status146 : Claim -> Bool := fun c => status145 c || c == 183
+def frontierSize146 (s : Claim -> Bool) : Nat := (claims146.filter (fun c => !(s c))).length
+def provedCount146 (s : Claim -> Bool) : Nat := (claims146.filter (fun c => s c)).length
+def closureNum146 (s : Claim -> Bool) : Nat := 100 * provedCount146 s / claims146.length
+def history146 : List (Nat × Nat) := history145 ++ [(131, 72)]
+theorem progress146_frontier : frontierSize146 status146 = 51 := by decide
+theorem progress146_proved : provedCount146 status146 = 133 := by decide
+theorem progress146_closure : closureNum146 status146 = 72 := by decide
+theorem progress146_history : history146.length = 141 := by decide
+theorem progress146_partition : provedCount146 status146 + frontierSize146 status146 = claims146.length := by decide
+theorem progress146_flat_frontier : frontierSize145 status145 = frontierSize146 status146 := by decide
+theorem progress146_chi_flat : closureNum145 status145 = closureNum146 status146 := by decide
+theorem progress146_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress145_dmin
+#eval frontierSize146 status146
+#eval provedCount146 status146
+#eval closureNum146 status146
+#eval history146.length
+
 end GoldbachATG.Progress
