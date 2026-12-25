@@ -5436,4 +5436,33 @@ theorem progress146_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum146 status146
 #eval history146.length
 
+
+/- Node 184 (CHAIN-LENGTH RENEWAL BRANCH, Study 147). NO new LAYER,
+   NO new method name, NO new interface, NO new shadow model, NO
+   new target Iff, NO new certificate family, NO new bound ON THE
+   TARGET. 147 turns the ledger over: fixes the window and
+   telescopes the CHAIN-LENGTH axis via exact per-fibre 0/1 bit
+   splits, giving an exact closed form for the accumulated leave
+   hierarchy. chi FLAT at 72 (100*134/185 = 72 in Nat division);
+   reported FLAT, NOT copied from the RISE template of Study 145. -/
+def claims147 : List Claim := List.range 185
+def status147 : Claim -> Bool := fun c => status146 c || c == 184
+def frontierSize147 (s : Claim -> Bool) : Nat := (claims147.filter (fun c => !(s c))).length
+def provedCount147 (s : Claim -> Bool) : Nat := (claims147.filter (fun c => s c)).length
+def closureNum147 (s : Claim -> Bool) : Nat := 100 * provedCount147 s / claims147.length
+def history147 : List (Nat × Nat) := history146 ++ [(132, 72)]
+theorem progress147_frontier : frontierSize147 status147 = 51 := by decide
+theorem progress147_proved : provedCount147 status147 = 134 := by decide
+theorem progress147_closure : closureNum147 status147 = 72 := by decide
+theorem progress147_history : history147.length = 142 := by decide
+theorem progress147_partition : provedCount147 status147 + frontierSize147 status147 = claims147.length := by decide
+theorem progress147_flat_frontier : frontierSize146 status146 = frontierSize147 status147 := by decide
+theorem progress147_chi_flat : closureNum146 status146 = closureNum147 status147 := by decide
+theorem progress147_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress146_dmin
+#eval frontierSize147 status147
+#eval provedCount147 status147
+#eval closureNum147 status147
+#eval history147.length
+
 end GoldbachATG.Progress

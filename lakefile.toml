@@ -283,4 +283,6 @@ roots = [
   "Rounds.Round145",
   "GoldbachATG.TelescopeExchange146",
   "Rounds.Round146",
+  "GoldbachATG.ChainLengthRenewal147",
+  "Rounds.Round147",
 ]
