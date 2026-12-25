@@ -278,13 +278,18 @@ theorem downPoint_eq_leave142 (z k n d t : Nat) (hn : 1 ≤ n) :
       | zero => rfl
       | succ t ih =>
           simp only [downPoint142, leaveCorr137]
+          change downPoint142 z k (m + 1) d t +
+              (if CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1 ∧
+                  apTailProd137 z (t + 1) (k + d) (m + 1) = 1 ∧
+                  apTailProd137 z (t + 1) (k + (d + 1)) (m + 1) = 0 then 1 else 0) =
+            leaveCorr137 z (k + d) (m + 1) t +
+              (if CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1 ∧
+                  apTailProd137 z (t + 1) (k + d) (m + 1) = 1 ∧
+                  apTail136 z (t + 1) (k + d + (m + 1)) = 0 then 1 else 0)
           have hp := point_leave_bit142 z (t + 1) k d m
-          simp [trajBit142]
-          have hidx : k + (d + 1) = k + d + 1 := by omega
-          rw [hidx]
           by_cases hbq : CoreAttack112.primeB (t + 1) = true
           · by_cases ho : (t + 1) % 2 = 1
-            · simp [hbq, ho] at ih ⊢
+            · simp [hbq, ho] at ih hp ⊢
               omega
             · simp [hbq, ho] at ih ⊢ <;> omega
           · simp [hbq] at ih ⊢ <;> omega
@@ -325,9 +330,21 @@ theorem bilinLoss_le_downMass142 (z k n d t : Nat) :
         intro j
         exact apTailProd_le_one137 z (t + 1) (k + j) n
       have hd := down_endpoint142 (trajBit142 z (t + 1) k n) hf d
+      have hd' :
+          (if CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1 ∧
+              apTailProd137 z (t + 1) k n = 1 ∧
+              apTailProd137 z (t + 1) (k + d) n = 0 then 1 else 0) ≤
+            downCount142 (trajBit142 z (t + 1) k n) d := by
+        by_cases hbq : CoreAttack112.primeB (t + 1) = true
+        · by_cases ho : (t + 1) % 2 = 1
+          · simp [hbq, ho, trajBit142] at hd ⊢
+            exact hd
+          · simp [hbq, ho]
+        · simp [hbq]
       by_cases hbq : CoreAttack112.primeB (t + 1) = true
       · by_cases ho : (t + 1) % 2 = 1
-        · simp [hbq, ho, trajBit142] at ih hd ⊢ <;> omega
+        · simp [hbq, ho] at ih hd' ⊢
+          omega
         · simp [hbq, ho] at ih ⊢ <;> omega
       · simp [hbq] at ih ⊢ <;> omega
 
