@@ -315,8 +315,7 @@ theorem new_window_bound135 (z k : Nat) :
   have hstep : H135 z k + oddProd123 z = oddProd123 z * (k + 2) := by
     unfold H135
     rw [show k + 2 = (k + 1) + 1 by omega]
-    simp only [Nat.mul_succ]
-    omega
+    simp only [Nat.mul_succ] <;> omega
   have hP : crtPoint123 z (k + 1) =
       2 * (oddProd123 z * (k + 2)) := by
     unfold crtPoint123
