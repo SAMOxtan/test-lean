@@ -5247,4 +5247,40 @@ theorem progress140_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum140 status140
 #eval history140.length
 
+/- Node 178 (EXCHANGE-COMPATIBILITY BRANCH, Study 141). NO new
+   LAYER, NO new method name, NO new interface, NO new shadow
+   model, NO new target Iff, NO new certificate family, NO new
+   bound ON THE TARGET. The two exact Study-140 structures are
+   joined by an explicit-constant exchange law; 140's finite
+   certificate is shown to be a RESTATEMENT of its conclusion
+   and positivity is reduced to the endpoint Type-II split;
+   the remaining finite freedom is the explicit round-trip
+   remainder R_d, which the endpoint split does NOT determine
+   (kernel-certified true counterexample). The exact missing
+   finite lemma is the endpoint-domination / path-injection
+   input; NO analytic control is claimed. chi FLAT at 71
+   (100*128/179 = 71 in Nat division), reported as FLAT, NOT
+   copied from a RISE template. CI channel UNAVAILABLE this
+   round: no green Actions run was obtained; see mainline
+   chapter 141.6 for the exact reproducible diagnosis. -/
+def claims141 : List Claim := List.range 179
+def status141 : Claim -> Bool := fun c => status140 c || c == 178
+def frontierSize141 (s : Claim -> Bool) : Nat := (claims141.filter (fun c => !(s c))).length
+def provedCount141 (s : Claim -> Bool) : Nat := (claims141.filter (fun c => s c)).length
+def closureNum141 (s : Claim -> Bool) : Nat := 100 * provedCount141 s / claims141.length
+def history141 : List (Nat × Nat) := history140 ++ [(127, 71)]
+theorem progress141_frontier : frontierSize141 status141 = 51 := by decide
+theorem progress141_proved : provedCount141 status141 = 128 := by decide
+theorem progress141_closure : closureNum141 status141 = 71 := by decide
+theorem progress141_history : history141.length = 136 := by decide
+theorem progress141_partition : provedCount141 status141 + frontierSize141 status141 = claims141.length := by decide
+theorem progress141_flat_frontier : frontierSize140 status140 = frontierSize141 status141 := by decide
+theorem progress141_flat_closure : closureNum140 status140 = closureNum141 status141 := by decide
+theorem progress141_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress140_dmin
+#eval frontierSize141 status141
+#eval provedCount141 status141
+#eval closureNum141 status141
+#eval history141.length
+
 end GoldbachATG.Progress
