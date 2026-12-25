@@ -62,6 +62,7 @@ import GoldbachATG.KAxisStructure140
 import GoldbachATG.ExchangeLaw141
 import GoldbachATG.SharedLink
 import GoldbachATG.MotherInequality
+import Rounds.Round140
 
 namespace GoldbachATG.Rounds.Round141
 
@@ -101,6 +102,7 @@ open GoldbachATG.KAxisStructure140
 open GoldbachATG.ExchangeLaw141
 open GoldbachATG.SharedLink
 open GoldbachATG.MotherInequality
+open GoldbachATG.Rounds.Round140
 
 set_option maxRecDepth 100000
 
