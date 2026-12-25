@@ -5193,4 +5193,58 @@ theorem progress139_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum139 status139
 #eval history139.length
 
+
+/-- Node 177 = EXPLICIT-CONSTANT k-AXIS STRUCTURE LAYER (Study
+    140). NO new method name / interface / shadow model / target
+    Iff / certificate family / target bound. The round answers
+    139's frontier DIRECTLY: an exact d-step k-axis conservation
+    law with explicit constant 1 (every n, including n >= 3), a
+    SHARP explicit-constant effective estimate, a finite
+    certificate, the exact Type-II bilinear split of two n-point
+    windows at distance d, and kernel-certified TRUE
+    COUNTEREXAMPLES showing low-order / uniform / g-window
+    estimates cannot determine the (n+1)-point enter/leave masses
+    or the d-step evolution.
+     * HEADLINE `k_axis_balance140` / `effective_estimate140` /
+       `finite_certificate140` / `estimate_sharp140` /
+       `sharp_shortfall140`.
+     * HEADLINE `chain_split_bilin140` / `chain_shift_split140` /
+       `bilin_zero140` / `bilin_le_chain140` / `bilin_le_shift140`.
+     * HEADLINE `low_order_estimate_fails140` /
+       `uniform_bilin_blind140` / `monotonicity_fails140`:
+       kernel-certified discriminating falsifications; 66 full
+       low-order vectors with 8 ambiguous and 14 discriminating
+       witnesses, 45 uniform vectors with 20 ambiguous and 37
+       blind (d,vector) pairs, 13 increases / 30 decreases.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/apTail136/apTailProd137/chainCorr137; no analytic
+    theorem imported; effective Baker constants remain
+    UNFORMALISED; NOT (T8)/ATG Thm 16.7; does NOT prove the
+    UNBOUNDED `0 < halfCount131 z k` (that IS the conjecture); the
+    remaining input is an EFFECTIVE paired (n+1)-point enter/leave
+    structure (equivalently the exact Type-II split) with explicit
+    constants, NOT a uniform certificate, NOT a g-window, NOT a
+    one-sided monotone estimate; NOT a proof of Result2; NOT an
+    impossibility theorem. chi FLAT at 71 (100*127/178 = 71 in Nat
+    division), reported as FLAT, NOT copied from a RISE template. -/
+def claims140 : List Claim := List.range 178
+def status140 : Claim -> Bool := fun c => status139 c || c == 177
+def frontierSize140 (s : Claim -> Bool) : Nat := (claims140.filter (fun c => !(s c))).length
+def provedCount140 (s : Claim -> Bool) : Nat := (claims140.filter (fun c => s c)).length
+def closureNum140 (s : Claim -> Bool) : Nat := 100 * provedCount140 s / claims140.length
+def history140 : List (Nat × Nat) := history139 ++ [(127, 71)]
+theorem progress140_frontier : frontierSize140 status140 = 51 := by decide
+theorem progress140_proved : provedCount140 status140 = 127 := by decide
+theorem progress140_closure : closureNum140 status140 = 71 := by decide
+theorem progress140_history : history140.length = 135 := by decide
+theorem progress140_partition : provedCount140 status140 + frontierSize140 status140 = claims140.length := by decide
+theorem progress140_flat_frontier : frontierSize139 status139 = frontierSize140 status140 := by decide
+theorem progress140_flat_closure : closureNum139 status139 = closureNum140 status140 := by decide
+theorem progress140_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress139_dmin
+#eval frontierSize140 status140
+#eval provedCount140 status140
+#eval closureNum140 status140
+#eval history140.length
+
 end GoldbachATG.Progress
