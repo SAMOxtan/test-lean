@@ -389,6 +389,17 @@ theorem bothOneMass_succ145 (z k n d t : Nat) (hn : 1 ≤ n) :
       rw [hw, hdist]
       omega
 
+/-- The d=0 mass is zero for EVERY fibre cutoff t: `bothOneMass145`
+    recurses on t, so the zero-d base needs its OWN induction on t
+    (compiler-diagnosed, run 51843683907). NOT an assumption. -/
+theorem bothOneMass_zero_d145 (z k n t : Nat) :
+    bothOneMass145 z k n 0 t = 0 := by
+  induction t with
+  | zero => rfl
+  | succ t ih =>
+      simp only [bothOneMass145, bothOneWord145]
+      simp at ih ⊢ <;> omega
+
 /-- **HEADLINE 145.D'' (DISCRETE FUBINI / DOUBLE COUNTING).** For
     `1 <= n`, exchanging the order of the two finite sums gives
     `bothOneMass145 = chainMass145`. Corpus shadow of
@@ -398,7 +409,9 @@ theorem bothOneMass_succ145 (z k n d t : Nat) (hn : 1 ≤ n) :
 theorem bothOne_eq_chainMass145 (z k n d t : Nat) (hn : 1 ≤ n) :
     bothOneMass145 z k n d t = chainMass145 z k n t d := by
   induction d with
-  | zero => simp [bothOneMass145, chainMass145]
+  | zero =>
+      simp [chainMass145]
+      exact bothOneMass_zero_d145 z k n t
   | succ d ih =>
       simp only [chainMass145]
       have h1 := bothOneMass_succ145 z k n d t hn
