@@ -274,13 +274,13 @@ theorem upMass_zero_n143 (z k d t : Nat) : upMass143 z k 0 d t = 0 := by
   induction t with
   | zero => rfl
   | succ t ih =>
-      simp [upMass143, trajBit_zero143, upCount_one143] at ih ⊢
+      simp [upMass143, trajBit_zero143, upCount_one143] at ih ⊢ <;> omega
 
 theorem downMass_zero_n143 (z k d t : Nat) : downMass142 z k 0 d t = 0 := by
   induction t with
   | zero => rfl
   | succ t ih =>
-      simp [downMass142, trajBit_zero143, downCount_one143] at ih ⊢
+      simp [downMass142, trajBit_zero143, downCount_one143] at ih ⊢ <;> omega
 
 /-- **143.C' (DECOUPLING WITNESS, n=0).** At n=0 the up mass vanishes
     while the (n+1)-point enter mass need NOT: `upMass143 ... 0 ... = 0`
@@ -402,19 +402,19 @@ def Frontier143 : Prop :=
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
   (Result2 ↔ ∃ N0, ∀ k, gapCount119 (N0 + k) = gapCount119 N0)
 
+/-- Named standalone witness for Frontier143 (no fragile
+    `.2` projection chains); every value was computed independently
+    in Python BEFORE being stated (dr143/check.py CERTIFICATE). -/
+theorem up_mass_witness143 :
+    upMass143 3 4 3 2 105 ≠ upMass143 3 7 3 2 105 := by
+  native_decide
+
 theorem frontier143_compiles : Frontier143 := by
   exact ⟨word_exchange143, summed_exchange143, upMass_eq_enterSum143,
          R_eq_upMass_additive143, enter_step_law143,
          up_mass_witness143, frontier142_compiles,
          gap_eq_exc119, result2_iff_certFull119,
          result2_iff_gap_plateau119⟩
-
-/-- Kernel-certified closed values. EVERY value was computed
-    independently in Python BEFORE being stated (dr143/check.py
-    CERTIFICATE, 0 failures on the retained candidates). -/
-theorem up_mass_witness143 :
-    upMass143 3 4 3 2 105 ≠ upMass143 3 7 3 2 105 := by
-  native_decide
 
 theorem local_certificate143 :
     upMass143 2 2 3 2 60 = 3 ∧
