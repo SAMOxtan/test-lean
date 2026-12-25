@@ -296,8 +296,7 @@ theorem adm_period_gen134 (z q c : Nat) :
   | succ z ih =>
       have hOsucc : oddProd123 (z + 1) = oddProd123 z * (2 * z + 3) := by
         rw [oddProd123_succ123]
-        congr 1
-        omega
+        congr 1 <;> omega
       have hrewrite :
           q + oddProd123 (z + 1) * c =
             q + oddProd123 z * ((2 * z + 3) * c) := by
@@ -318,7 +317,9 @@ theorem adm_period_gen134 (z q c : Nat) :
           q % (2 * z + 3) := by
         have hadd := Nat.add_mod q (oddProd123 (z + 1) * c) (2 * z + 3)
         rw [hadd, hm]
-        simp [Nat.mod_eq_of_lt (Nat.mod_lt q (by omega))]
+        have hlt : q % (2 * z + 3) < 2 * z + 3 :=
+          Nat.mod_lt q (by omega)
+        simp [Nat.mod_eq_of_lt hlt]
       change adm134 z (q + oddProd123 (z + 1) * c) *
           (if (q + oddProd123 (z + 1) * c) % (2 * z + 3) = 0 then 0 else 1) =
         adm134 z q * (if q % (2 * z + 3) = 0 then 0 else 1)
@@ -388,7 +389,7 @@ theorem adm_forced_zero134 (z k q : Nat) (hz : 2 ≤ z)
   · have hO := oddProd_ge_twice124 z hz
     have hP2 : crtPoint123 z k = 2 * oddProd123 z * (k+1) := by rfl
     have hmul1 : 2 * oddProd123 z ≤ 2 * oddProd123 z * (k+1) :=
-      Nat.mul_le_mul_left (2 * oddProd123 z) (by omega : 1 ≤ k+1)
+      by simpa using Nat.mul_le_mul_left (2 * oddProd123 z) (by omega : 1 ≤ k+1)
     have hPge : 4 * (2*z+1) ≤ crtPoint123 z k := by rw [hP2]; omega
     have hPgt : 2*j+3 < crtPoint123 z k - q := by omega
     by_cases hb2 : CoreAttack112.primeB (crtPoint123 z k - q) = true
@@ -439,12 +440,13 @@ theorem admMass_add134 (z a t s : Nat) :
   | zero => simp [admMass134]
   | succ s ih =>
       simp [admMass134]
-      have hidx : a + t + s + 1 = a + (t + (s + 1)) := by omega
+      rw [ih]
+      have hidx : a + (t + s) + 1 = (a + t) + s + 1 := by omega
       rw [hidx]
       omega
 
 theorem admMass_shift_period134 (z c u : Nat)
-    (hu : 1 ≤ u) (huO : u ≤ oddProd123 z) :
+    (_hu : 1 ≤ u) (_huO : u ≤ oddProd123 z) :
     adm134 z (oddProd123 z * c + u) = adm134 z u := by
   have h := adm_period_gen134 z u c
   have hidx : oddProd123 z * c + u = u + oddProd123 z * c := by omega
@@ -479,9 +481,9 @@ theorem admMass_period_exact134 (z c : Nat) :
   induction c with
   | zero => simp [admMass134]
   | succ c ih =>
-      rw [show oddProd123 z * (c+1) =
-          oddProd123 z * c + oddProd123 z by omega]
+      rw [Nat.mul_succ]
       rw [admMass_add134]
+      simp only [Nat.zero_add]
       rw [admMass_shift_eq134 z c (oddProd123 z) (by omega)]
       rw [ih]
       rw [Nat.succ_mul]
@@ -530,9 +532,9 @@ theorem admMass_decomp134 (z k a t : Nat) (hz : 2 ≤ z) :
       have hs := step129_le_one129 (a+t+1) (crtPoint123 z k)
       by_cases hstep : step129 (a+t+1) (crtPoint123 z k) = 1
       · have ha1 := hhit hstep
-        simp [ha1, hstep]
+        simp [ha1, hstep] <;> omega
       · have hs0 : step129 (a+t+1) (crtPoint123 z k) = 0 := by omega
-        simp [hs0]
+        simp [hs0] <;> omega
 
 /-- **HEADLINE 134.B'' (EXACT COVER LOCALISATION).** On the CRT
     half-window, the cover mass decomposes EXACTLY as
@@ -555,7 +557,7 @@ theorem crt_cover_localization134 (z k : Nat) (hz : 2 ≤ z) :
   have hP2 := crtPoint_halve129 z k
   have hO := oddProd_ge_twice124 z hz
   have hmul : oddProd123 z ≤ oddProd123 z * (k+1) :=
-    Nat.mul_le_mul_left (oddProd123 z) (by omega : 1 ≤ k+1)
+    by simpa using Nat.mul_le_mul_left (oddProd123 z) (by omega : 1 ≤ k+1)
   have hL : (2*z+1) + (oddProd123 z * (k+1) - (2*z+1)) =
       oddProd123 z * (k+1) := by omega
   have hbound : (2*z+1) + (oddProd123 z * (k+1) - (2*z+1)) ≤
@@ -588,22 +590,30 @@ theorem thr_le_oddProd134 (z : Nat) (hz : 3 ≤ z) :
           Nat.mul_le_mul_right (2*z+3) ih'
         have hB : thr133 (z+1) ≤ thr133 z * (2*z+3) := by
           dsimp [thr133]
+          have hlin : 2*(z+1)+3 = 2*z+5 := by omega
+          rw [hlin]
           have hb1 : 2*z+5 ≤ 2*(2*z+3) := by omega
           have hA1 : (2*z+5)*(2*z+5) ≤
               (2*(2*z+3))*(2*(2*z+3)) := Nat.mul_le_mul hb1 hb1
           have hb3 : 4 ≤ 2*z+3 := by omega
           have hA2 : (2*(2*z+3))*(2*(2*z+3)) ≤
               ((2*z+3)*(2*z+3))*(2*z+3) := by
+            have hEq1 : ((2*(2*z+3))*2)*(2*z+3) =
+                (2*(2*z+3))*(2*(2*z+3)) := by simp [Nat.mul_assoc]
+            have hlin2 : (2*(2*z+3))*2 = 4*(2*z+3) := by omega
+            have hEq : (2*(2*z+3))*(2*(2*z+3)) =
+                4*((2*z+3)*(2*z+3)) := by
+              rw [← hEq1, hlin2]
+              simp [Nat.mul_assoc]
+            rw [hEq]
+            have h4 := Nat.mul_le_mul_right ((2*z+3)*(2*z+3)) hb3
             calc
-              (2*(2*z+3))*(2*(2*z+3)) =
-                  4*((2*z+3)*(2*z+3)) := by
-                simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-              _ ≤ (2*z+3)*((2*z+3)*(2*z+3)) :=
-                Nat.mul_le_mul_right ((2*z+3)*(2*z+3)) hb3
+              4*((2*z+3)*(2*z+3)) ≤
+                  (2*z+3)*((2*z+3)*(2*z+3)) := h4
               _ = ((2*z+3)*(2*z+3))*(2*z+3) := by
-                simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-          exact le_trans hA1 hA2
-        exact le_trans hB hA
+                simp [Nat.mul_assoc]
+          omega
+        omega
       · have hz2 : z = 2 := by omega
         subst z
         native_decide
@@ -619,7 +629,7 @@ theorem crt_short_window_empty134 (z k : Nat) (hz3 : 3 ≤ z) :
   have hthr := thr_le_oddProd134 z hz3
   have hP2 : crtPoint123 z k = 2 * oddProd123 z * (k+1) := by rfl
   have hmul : oddProd123 z ≤ oddProd123 z * (k+1) :=
-    Nat.mul_le_mul_left (oddProd123 z) (by omega : 1 ≤ k+1)
+    by simpa using Nat.mul_le_mul_left (oddProd123 z) (by omega : 1 ≤ k+1)
   have hdouble : 2 * oddProd123 z * (k+1) =
       2 * (oddProd123 z * (k+1)) := by simp [Nat.mul_assoc]
   rw [hP2, hdouble]
@@ -634,7 +644,7 @@ theorem crt_short_window_empty134 (z k : Nat) (hz3 : 3 ≤ z) :
     conjecture: it says the NEXT round MUST change layer (which is
     what 134.A/134.B do), not that the conjecture is false. -/
 theorem crt_mechanism_finite_family134 (z k q : Nat) (hz : 2 ≤ z)
-    (hqlow : 2*z+2 ≤ q)
+    (_hqlow : 2*z+2 ≤ q)
     (hqref : crtPoint123 z k - thr133 z < q)
     (hqH : q ≤ oddProd123 z * (k+1)) :
     z ≤ 2 := by
