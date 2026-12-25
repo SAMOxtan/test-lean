@@ -4891,4 +4891,52 @@ theorem progress133_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum133 status133
 #eval history133.length
 
+
+/-- Node 171 = ADMISSIBILITY / JACOBSTHAL LAYER, EXACT COVER
+    LOCALISATION, AND THE PROVED NO-GO FOR THE 133 MECHANISM
+    (Study 134). NO new method name / interface / shadow model /
+    target Iff / certificate family / target bound. The round
+    changes the LAYER again and PROVES the 133 mechanism's
+    finite-family barrier rather than assuming it.
+     * HEADLINE `adm_period_gen134`: exact admissibility
+       periodicity mod oddProd123 z (corpus shadow of
+       a(k)+rP_n = a(k+r phi(P_n))).
+     * HEADLINE `adm_reflect134`: reflection preserves
+       admissibility (projector-level L=+-M mod P_n).
+     * HEADLINE `adm_forced_zero134`: every non-admissible
+       position is a CRT-forced zero.
+     * HEADLINE `admMass_period_exact134`: exact density
+       c*phi(O); `crt_cover_localization134`: exact cover
+       decomposition coverMass = forcedZero + (admMass-projMass).
+     * HEADLINES `crt_short_window_empty134`,
+       `crt_mechanism_finite_family134`: 133's short-window
+       mechanism is satisfiable ONLY for z<=2 -- a BARRIER OF
+       THE MECHANISM, NOT an impossibility theorem.
+    NO plateau hypothesis anywhere. HONEST: core-Lean Nat/Bool on
+    real primeB/oddProd123/crtPoint123; no analytic theorem
+    imported; NOT (T8)/ATG Thm 16.7; does NOT prove the UNBOUNDED
+    `0 < halfCount131 z k` (that IS the conjecture); remaining
+    input is a bilinear/Type-II estimate (parity-breaking sieve),
+    NOT short-interval primes per se; NOT a proof of Result2;
+    NOT an impossibility theorem. -/
+def claims134 : List Claim := List.range 172
+def status134 : Claim -> Bool := fun c => status133 c || c == 171
+def frontierSize134 (s : Claim -> Bool) : Nat := (claims134.filter (fun c => !(s c))).length
+def provedCount134 (s : Claim -> Bool) : Nat := (claims134.filter (fun c => s c)).length
+def closureNum134 (s : Claim -> Bool) : Nat := 100 * provedCount134 s / claims134.length
+def history134 : List (Nat × Nat) := history133 ++ [(121, 70)]
+theorem progress134_frontier : frontierSize134 status134 = 51 := by decide
+theorem progress134_proved : provedCount134 status134 = 121 := by decide
+theorem progress134_closure : closureNum134 status134 = 70 := by decide
+theorem progress134_history : history134.length = 129 := by decide
+theorem progress134_partition : provedCount134 status134 + frontierSize134 status134 = claims134.length := by decide
+theorem progress134_flat_frontier : frontierSize133 status133 = frontierSize134 status134 := by decide
+theorem progress134_flat_closure : closureNum133 status133 = closureNum134 status134 := by decide
+theorem progress134_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress133_dmin
+#eval frontierSize134 status134
+#eval provedCount134 status134
+#eval closureNum134 status134
+#eval history134.length
+
 end GoldbachATG.Progress

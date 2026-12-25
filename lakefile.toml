@@ -256,4 +256,6 @@ roots = [
   "Rounds.Round132",
   "GoldbachATG.DoubleProjectorCover133",
   "Rounds.Round133",
+  "GoldbachATG.AdmissibilityCover134",
+  "Rounds.Round134",
 ]
