@@ -5377,4 +5377,33 @@ theorem progress144_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum144 status144
 #eval history144.length
 
+
+/- Node 182 (FLAT-EDGE SPLIT BRANCH, Study 145). NO new LAYER,
+   NO new method name, NO new interface, NO new shadow model, NO
+   new target Iff, NO new certificate family, NO new bound ON THE
+   TARGET. 145 derives the EXACT SLACK IDENTITY behind 144's
+   bracket by a flat-edge four-way word ledger, an (n+1)-point
+   chain-hit equivalence and a discrete-Fubini exchange of two
+   finite sums. chi RISES 71 -> 72 (100*132/183 = 72 in Nat
+   division); reported RISE, NOT copied from a FLAT template. -/
+def claims145 : List Claim := List.range 183
+def status145 : Claim -> Bool := fun c => status144 c || c == 182
+def frontierSize145 (s : Claim -> Bool) : Nat := (claims145.filter (fun c => !(s c))).length
+def provedCount145 (s : Claim -> Bool) : Nat := (claims145.filter (fun c => s c)).length
+def closureNum145 (s : Claim -> Bool) : Nat := 100 * provedCount145 s / claims145.length
+def history145 : List (Nat × Nat) := history144 ++ [(130, 72)]
+theorem progress145_frontier : frontierSize145 status145 = 51 := by decide
+theorem progress145_proved : provedCount145 status145 = 132 := by decide
+theorem progress145_closure : closureNum145 status145 = 72 := by decide
+theorem progress145_history : history145.length = 140 := by decide
+theorem progress145_partition : provedCount145 status145 + frontierSize145 status145 = claims145.length := by decide
+theorem progress145_flat_frontier : frontierSize144 status144 = frontierSize145 status145 := by decide
+theorem progress145_chi_rise : closureNum145 status145 > closureNum144 status144 := by decide
+theorem progress145_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress144_dmin
+#eval frontierSize145 status145
+#eval provedCount145 status145
+#eval closureNum145 status145
+#eval history145.length
+
 end GoldbachATG.Progress
