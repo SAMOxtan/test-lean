@@ -5560,4 +5560,38 @@ theorem progress150_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum150 status150
 #eval history150.length
 
+
+/- Node 188 (NO-COUNTEREXAMPLE INTERPRETATION OF THE FRONTIER,
+   Study 151). NO new LAYER, NO new method name, NO new interface,
+   NO new shadow model, NO new target Iff, NO new certificate family,
+   NO new bound ON THE TARGET. 151 applies the proof-mining
+   no-counterexample / metastability shape to 149-150's open
+   existence input: a challenge FUNCTION is an input, Result2
+   supplies an explicit rate K = N0+1 INDEPENDENT of F, the EXACT
+   transfer into the loss148 upper-bound language holds at the
+   metastable level, and metastability CONSTRUCTIVELY extracts
+   ARBITRARILY LONG CONTIGUOUS RUNS of hits at arbitrarily large
+   indices. The converse is honestly delimited (Markov / classical
+   not_forall NOT imported). chi FLAT at 72
+   (100*138/189 = 72 in Nat division); reported FLAT. -/
+def claims151 : List Claim := List.range 189
+def status151 : Claim -> Bool := fun c => status150 c || c == 188
+def frontierSize151 (s : Claim -> Bool) : Nat := (claims151.filter (fun c => !(s c))).length
+def provedCount151 (s : Claim -> Bool) : Nat := (claims151.filter (fun c => s c)).length
+def closureNum151 (s : Claim -> Bool) : Nat := 100 * provedCount151 s / claims151.length
+def history151 : List (Nat × Nat) := history150 ++ [(135, 72)]
+theorem progress151_frontier : frontierSize151 status151 = 51 := by decide
+theorem progress151_proved : provedCount151 status151 = 138 := by decide
+theorem progress151_closure : closureNum151 status151 = 72 := by decide
+theorem progress151_history : history151.length = 146 := by decide
+theorem progress151_partition : provedCount151 status151 + frontierSize151 status151 = claims151.length := by decide
+theorem progress151_flat_frontier : frontierSize150 status150 = frontierSize151 status151 := by decide
+theorem progress151_chi_flat : closureNum150 status150 = closureNum151 status151 := by decide
+theorem progress151_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress150_dmin
+#eval frontierSize151 status151
+#eval provedCount151 status151
+#eval closureNum151 status151
+#eval history151.length
+
 end GoldbachATG.Progress
