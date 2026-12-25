@@ -218,9 +218,11 @@ theorem downMass_succ142 (z k n d t : Nat) :
           downCount142 (trajBit142 z (t + 1) k n) d +
             (if trajBit142 z (t + 1) k n d = 1 ∧
                 trajBit142 z (t + 1) k n (d + 1) = 0 then 1 else 0) := rfl
-      by_cases hb : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · simp [hb, hc] at ih ⊢ <;> omega
-      · simp [hb] at ih ⊢ <;> omega
+      by_cases hbq : CoreAttack112.primeB (t + 1) = true
+      · by_cases ho : (t + 1) % 2 = 1
+        · simp [hbq, ho, hc] at ih ⊢ <;> omega
+        · simp [hbq, ho] at ih ⊢ <;> omega
+      · simp [hbq] at ih ⊢ <;> omega
 
 /-- **POINTWISE BIT TRANSFER (n >= 1).** For n = m+1, on a single
     fibre the trajectory indicator `[s_d = 1 ∧ s_{d+1} = 0]`
@@ -277,11 +279,13 @@ theorem downPoint_eq_leave142 (z k n d t : Nat) (hn : 1 ≤ n) :
       | succ t ih =>
           simp only [downPoint142, leaveCorr137]
           have hp := point_leave_bit142 z (t + 1) k d m
-          simp [trajBit142] at hp
-          by_cases hb : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-          · simp [hb, trajBit142] at ih ⊢
-            omega
-          · simp [hb] at ih ⊢ <;> omega
+          simp [trajBit142]
+          by_cases hbq : CoreAttack112.primeB (t + 1) = true
+          · by_cases ho : (t + 1) % 2 = 1
+            · simp [hbq, ho] at ih ⊢
+              omega
+            · simp [hbq, ho] at ih ⊢ <;> omega
+          · simp [hbq] at ih ⊢ <;> omega
 
 /-- **142.D'' (EXCHANGE OF THE TWO FINITE SUMS).** For n >= 1 the
     fibre-mass of down transitions IS the d-step leave total:
@@ -291,7 +295,12 @@ theorem downPoint_eq_leave142 (z k n d t : Nat) (hn : 1 ≤ n) :
 theorem downMass_eq_leaveSum142 (z k n t d : Nat) (hn : 1 ≤ n) :
     downMass142 z k n d t = leaveSum140 z k n t d := by
   induction d with
-  | zero => simp [downMass142, downCount142, leaveSum140]
+  | zero =>
+      induction t with
+      | zero => rfl
+      | succ t ih =>
+          simp [downMass142, downCount142, leaveSum140] at ih ⊢
+          omega
   | succ d ih =>
       have hs := downMass_succ142 z k n d t
       have hl := leaveSum_succ140 z k n t d
@@ -307,16 +316,24 @@ theorem downMass_eq_leaveSum142 (z k n t d : Nat) (hn : 1 ≤ n) :
 theorem bilinLoss_le_downMass142 (z k n d t : Nat) :
     bilinLoss140 z k n d t ≤ downMass142 z k n d t := by
   induction t with
-  | zero => rfl
+  | zero => exact Nat.le_refl _
   | succ t ih =>
       simp only [bilinLoss140, downMass142]
       have hf : ∀ j, trajBit142 z (t + 1) k n j ≤ 1 := by
         intro j
         exact apTailProd_le_one137 z (t + 1) (k + j) n
       have hd := down_endpoint142 (trajBit142 z (t + 1) k n) hf d
-      by_cases hb : CoreAttack112.primeB (t + 1) = true ∧ (t + 1) % 2 = 1
-      · simp [hb, trajBit142] at hd ⊢ <;> omega
-      · simp [hb] at ih ⊢ <;> omega
+      have hd' :
+          (if apTailProd137 z (t + 1) k n = 1 ∧
+              apTailProd137 z (t + 1) (k + d) n = 0 then 1 else 0) ≤
+            downCount142 (trajBit142 z (t + 1) k n) d := by
+        simpa [trajBit142] using hd
+      by_cases hbq : CoreAttack112.primeB (t + 1) = true
+      · by_cases ho : (t + 1) % 2 = 1
+        · simp [hbq, ho] at ih ⊢
+          omega
+        · simp [hbq, ho] at ih ⊢ <;> omega
+      · simp [hbq] at ih ⊢ <;> omega
 
 /-- At n=0 the endpoint loss vanishes: `apTailProd137 _ _ _ 0 = 1`
     identically, so the "first window not fully prime" case is empty. -/

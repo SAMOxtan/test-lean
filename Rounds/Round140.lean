@@ -59,9 +59,11 @@ import GoldbachATG.MetastablePhase139
 import GoldbachATG.KAxisStructure140
 import GoldbachATG.SharedLink
 import GoldbachATG.MotherInequality
+import Rounds.Round139
 
 namespace GoldbachATG.Rounds.Round140
 
+open GoldbachATG.Rounds.Round139
 open GoldbachATG.Progress
 open GoldbachATG.CoreAttack112
 open GoldbachATG.CrossDomain
@@ -237,11 +239,13 @@ theorem round140_thm7 : Frontier140 ∧ Z538_GenericKernel ∧
 
 theorem round140_thm8 :
     chain139_real.length = 139 /\ forward139.length = 19 /\
+    chain140_real.length = 140 /\ forward140.length = 19 /\
     claims140.length = 178 /\ provedCount140 status140 = 127 /\
     frontierSize140 status140 = 51 /\ closureNum140 status140 = 71 /\
     history140.length = 135 /\
     provedCount140 status140 + frontierSize140 status140 = claims140.length := by
-  exact ⟨chain140_real_length, forward140_length, by decide,
+  exact ⟨chain139_real_length, forward139_length,
+         chain140_real_length, forward140_length, by decide,
          progress140_proved, progress140_frontier, progress140_closure,
          progress140_history, progress140_partition⟩
 
