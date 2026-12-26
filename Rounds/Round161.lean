@@ -60,17 +60,28 @@ theorem Z622_holds : Z622_PrecisionAmplification := by
   exact ⟨atgGap_succ161, twoPow_mul_le161, twoPow_mono161,
     atg_gap_dominates_49_cost161⟩
 
+def Z623_Certificates : Prop :=
+    twoPow148 15 = 32768 ∧
+    atgCost161 2 3 4 = 14 ∧
+    atgGap161 98 15 = 3211264 ∧
+    (7 * 9 ≤ twoPow148 (9 + 7)) ∧
+    (49 * atgCost161 5 7 3 = 1274) ∧
+    (atgGap161 98 3 = 784) ∧
+    (784 < 1274) ∧
+    (49 * atgCost161 5 7 3 ≤ atgGap161 98 (3 + 7 + 5 + 15)) ∧
+    (atgGap161 98 (3 + 7 + 5 + 15) = 105226698752)
+
 def Z623_TwoErrorAbsurdity : Prop :=
   (∀ c r u g A, 1 ≤ c → 98 ≤ g → 1 ≤ atgCost161 u c A →
     twoErrorLHS160 c r (atgGap161 g (A + c + u + 15)) ≤
       twoErrorRHS160 c (atgCost161 u c A) → False) ∧
   (¬ (49 * atgCost161 5 7 3 ≤ atgGap161 98 3) ∧
     (49 * atgCost161 5 7 3 ≤ atgGap161 98 (3 + 7 + 5 + 15))) ∧
-  certificates161
+  Z623_Certificates
 
 theorem Z623_holds : Z623_TwoErrorAbsurdity := by
   exact ⟨atg_two_error_absurd161, no_amplification_fails161,
-    certificates161⟩
+    by simpa [Z623_Certificates] using certificates161⟩
 
 theorem round161_thm1 :
     (∀ N, gapCount119 N = excCount115 N + 1) ∧

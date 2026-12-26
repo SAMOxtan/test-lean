@@ -240,12 +240,19 @@ theorem certificate_transfer162 (F G : Nat → Nat) (s a q : Nat)
     s=2 periodicity while the finite base at a=0 still holds. -/
 def spike162 (x : Nat) : Nat := if x = 4 then 10 else 0
 
+def periodFails162 : Prop := ¬ (spike162 (0 + 2 * 1 + 2) = spike162 (0 + 2 * 1))
+
 theorem broken_period_fails162 :
     (spike162 0 ≤ 0) ∧ (spike162 1 ≤ 0) ∧
-    ¬ (spike162 (0 + 2 * 2) ≤ 0) ∧
-    ¬ periodicOn162 spike162 (fun _ => 0) 2 0 := by
-  unfold periodicOn162 spike162
+    ¬ (spike162 (0 + 2 * 2) ≤ 0) ∧ periodFails162 := by
+  unfold periodFails162 spike162
   native_decide
+
+theorem broken_period_full162 :
+    ¬ periodicOn162 spike162 (fun _ => 0) 2 0 := by
+  intro h
+  have hh := h 1
+  simp [periodicOn162, spike162] at hh
 
 /-- **162.D' (barrier of monotone certificates, honest finite
     form).** On the ATG layers the stability inequality is FALSE at
@@ -276,7 +283,7 @@ theorem bridge_finite_instance162 (e U L : Nat) (Rpositive : Prop)
 
 theorem bounds_contra_certificate162 :
     let e := 4; let U := 5; let L := 6
-    ¬ (e ≤ U ∧ L ≤ e ∧ U < L) → False := by
+    ¬ (e ≤ U ∧ L ≤ e ∧ U < L) := by
   native_decide
 
 /-- Closed certificate values, computed independently in
@@ -296,6 +303,18 @@ theorem certificates162 :
 
 /- ===== 162.F FRONTIER LEDGER ===== -/
 
+def FrontierCertificates162 : Prop :=
+    (lastGood162 spike162 (fun _ => 0) 0 5 = 3) ∧
+    (atgGap161 98 15 = 3211264) ∧
+    (atgCost161 5 7 3 = 26) ∧
+    (49 * atgCost161 5 7 3 = 1274) ∧
+    (atgGap161 98 3 = 784) ∧
+    (784 < 1274) ∧
+    (stabCost162 1 2 3 = 5) ∧
+    (stabGap162 1 0 98 2 3 = 20346568704) ∧
+    (stabGap162 2 1 120 3 4 = 400639918080) ∧
+    (5 < 20346568704)
+
 def Frontier162 : Prop :=
   (∀ c r u g A, 1 ≤ c → 98 ≤ g → 1 ≤ atgCost161 u c A →
     stabCost162 c u A < stabGap162 c r g u A) ∧
@@ -310,13 +329,14 @@ def Frontier162 : Prop :=
   (∀ F G s a q, periodicOn162 F G s a → F a ≤ G a →
     F (a + s * q) ≤ G (a + s * q)) ∧
   (¬ periodicOn162 spike162 (fun _ => 0) 2 0) ∧
-  certificates162 ∧
+  FrontierCertificates162 ∧
   Frontier161
 
 theorem frontier162_compiles : Frontier162 := by
   exact ⟨atg_stability_fails_layer162, atg_certificate_covers_layers162,
     crossing_certificate162, certificate_transfer162,
-    (broken_period_fails162).2.2.2, certificates162,
+    broken_period_full162,
+    (by simpa [FrontierCertificates162] using certificates162),
     frontier161_compiles⟩
 
 end GoldbachATG.SpectralCrossing162

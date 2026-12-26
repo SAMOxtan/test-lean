@@ -65,11 +65,12 @@ def Z625_CrossingAndTransfer : Prop :=
   (∀ F G s a q, periodicOn162 F G s a → F a ≤ G a →
     F (a + s * q) ≤ G (a + s * q)) ∧
   (¬ periodicOn162 spike162 (fun _ => 0) 2 0) ∧
-  certificates162
+  FrontierCertificates162
 
 theorem Z625_holds : Z625_CrossingAndTransfer := by
   exact ⟨crossing_certificate162, certificate_transfer162,
-    (broken_period_fails162).2.2.2, certificates162⟩
+    broken_period_full162,
+    (by simpa [FrontierCertificates162] using certificates162)⟩
 
 theorem round162_thm1 :
     (∀ N, gapCount119 N = excCount115 N + 1) ∧
