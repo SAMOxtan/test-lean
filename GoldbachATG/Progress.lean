@@ -6108,4 +6108,27 @@ theorem progress168_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum168 status168
 #eval history168.length
 
+/- ===== Study 169: exact cost conservation, generic Mann machine, exact barrier =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims169 : List Claim := List.range 207
+def status169 : Claim -> Bool := fun c => status168 c || c == 206
+def frontierSize169 (s : Claim -> Bool) : Nat := (claims169.filter (fun c => !(s c))).length
+def provedCount169 (s : Claim -> Bool) : Nat := (claims169.filter (fun c => s c)).length
+def closureNum169 (s : Claim -> Bool) : Nat := 100 * provedCount169 s / claims169.length
+def history169 : List (Nat × Nat) := history168 ++ [(153, 75)]
+theorem progress169_frontier : frontierSize169 status169 = 51 := by decide
+theorem progress169_proved : provedCount169 status169 = 156 := by decide
+theorem progress169_closure : closureNum169 status169 = 75 := by decide
+theorem progress169_history : history169.length = 164 := by decide
+theorem progress169_partition : provedCount169 status169 + frontierSize169 status169 = claims169.length := by decide
+theorem progress169_frontier_flat : frontierSize168 status168 = frontierSize169 status169 := by decide
+theorem progress169_chi_flat : closureNum168 status168 = closureNum169 status169 := by decide
+theorem progress169_proved_rises : provedCount168 status168 < provedCount169 status169 := by decide
+theorem progress169_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress168_dmin
+#eval frontierSize169 status169
+#eval provedCount169 status169
+#eval closureNum169 status169
+#eval history169.length
+
 end GoldbachATG.Progress
