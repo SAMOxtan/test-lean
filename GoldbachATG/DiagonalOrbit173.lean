@@ -282,7 +282,9 @@ theorem cauchy_orbit_even173 (f : Nat → Nat) (m : Nat)
     rw [h1, h2]
     exact Nat.mul_comm _ _
   rw [orbit_pairing_even173 (fun a => f a * f (2 * m - a)) m hsym]
-  dsimp
+  change 2 * sumRange166 (fun a => f a * f (2 * m - a)) m +
+      f m * f (2 * m - m) =
+    2 * sumRange166 (fun a => f a * f (2 * m - a)) m + f m
   have hs : 2 * m - m = m := by omega
   rw [hs]
   have hb := h01 m
@@ -489,6 +491,7 @@ theorem diagOnly_neither_exact173 (m : Nat) (hm : 1 ≤ m) :
   have hUm : U170 (diagOnly173 m) m = 0 := by
     simp [U170, ind169, diagOnly173]
   rw [hUm]
+  omega
 
 /-- The STATEMENT (`Prop`) of the insufficiency theorem. -/
 def DiagonalInsufficiencyStatement173 : Prop :=
