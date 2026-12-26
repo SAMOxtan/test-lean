@@ -263,7 +263,7 @@ theorem cauchy_comm170 (f g : Nat → Nat) (N : Nat) :
     have hsub : N - (N - a) = a := by omega
     rw [hsub, Nat.mul_comm]
   rw [← hcong]
-  exact hr
+  exact hr.symm
 
 /-- **170.A.4 the unit delta** (Cîrnu: "has the unit (1,0,...,0)"). -/
 theorem cauchy_one_right170 (f : Nat → Nat) (N : Nat) :
@@ -299,6 +299,8 @@ theorem cauchy_lhs_expand170 (A : Nat → Bool) (N : Nat) :
   rw [sumRange166_add168 (P170 A) (fun a => P170 A (N - a)) (N + 1)]
   rw [sumRange166_reflect168 (P170 A) N]
   simp only [Nat.mul_one]
+  have heta : sumRange166 (fun a => P170 A a) (N + 1) =
+      sumRange166 (P170 A) (N + 1) := rfl
   omega
 
 /-- RHS expansion: `sum (1 + P_a P_{N-a}) = (N+1) + conv170`. -/
@@ -321,7 +323,7 @@ theorem cauchy_complement170 (A : Nat → Bool) (N : Nat) :
   have hx := P_le_one170 A a
   have hy := P_le_one170 A (N - a)
   have h := bool_complement_product170 (P170 A a) (P170 A (N - a)) hx hy
-  unfold U170
+  unfold U170 P170 at *
   omega
 
 /-- **HEADLINE 170.A (THE ALGEBRAIC TAUTOLOGY).** For EVERY 0/1
@@ -435,8 +437,16 @@ theorem neither_pos_iff_witness170 (A : Nat → Bool) (N : Nat) :
     have hu2 := U_le_one170 A (N - a)
     have hp1 := P_add_U170 A a
     have hp2 := P_add_U170 A (N - a)
-    have hu1p : U170 A a = 1 := by omega
-    have hu2p : U170 A (N - a) = 1 := by omega
+    have hu1p : U170 A a = 1 := by
+      by_cases h0 : U170 A a = 0
+      · rw [h0] at hpos
+        simp at hpos
+      · omega
+    have hu2p : U170 A (N - a) = 1 := by
+      by_cases h0 : U170 A (N - a) = 0
+      · rw [h0] at hpos
+        simp at hpos
+      · omega
     exact ⟨a, by omega, by omega, by omega⟩
   · intro h
     rcases h with ⟨a, ha, hp1, hp2⟩
@@ -444,7 +454,7 @@ theorem neither_pos_iff_witness170 (A : Nat → Bool) (N : Nat) :
     have hp2' := P_add_U170 A (N - a)
     have hu1 : U170 A a = 1 := by omega
     have hu2 : U170 A (N - a) = 1 := by omega
-    exact ⟨a, by omega, by omega⟩
+    exact ⟨a, by omega, by simp [hu1, hu2]⟩
 
 /-- **HEADLINE 170.D.3** the obstacle coefficient vanishes EXACTLY
     when the two-term coverage condition holds at every position.
