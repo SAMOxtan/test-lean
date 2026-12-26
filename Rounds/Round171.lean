@@ -70,7 +70,7 @@ theorem Z644_holds : Z644_CutVocabulary := by
     two_letter_determines_slack171, cut_level_barrier171, certificates171⟩
 
 def Z645_Separability : Prop :=
-  one_letter_blind171 ∧
+  BlindnessStatement171 ∧
   (∀ (A c : Nat → Bool) (N : Nat), cutFaithful171 A c N →
       conv170 A N = cutCross171 A c N) ∧
   (∀ (A c : Nat → Bool) (N : Nat), cutFaithful171 A c N →

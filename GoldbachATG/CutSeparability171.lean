@@ -329,6 +329,19 @@ theorem cut_level_barrier171 (A c : Nat → Bool) (N : Nat) :
     counterexample is MINIMAL: exhaustive search over all
     `2^(N+1)` indicator strings and all six tested cuts found no
     counterexample below N=2. -/
+/-- The STATEMENT (a `Prop`) of the minimal blindness certificate.
+    `one_letter_blind171` below is its PROOF. A theorem name is a
+    proof term, not a proposition, so the two ledger `Prop`s must
+    name this `def` rather than the theorem. -/
+def BlindnessStatement171 : Prop :=
+  cutObsL171 blindA171 blindCut171 2 = cutObsL171 blindB171 blindCut171 2 ∧
+  cutObsR171 blindA171 blindCut171 2 = cutObsR171 blindB171 blindCut171 2 ∧
+  prefix170 blindA171 2 = prefix170 blindB171 2 ∧
+  conv170 blindA171 2 ≠ conv170 blindB171 2 ∧
+  neither170 blindA171 2 ≠ neither170 blindB171 2 ∧
+  (cutCross171 blindA171 blindCut171 2, cutInner171 blindA171 blindCut171 2) ≠
+    (cutCross171 blindB171 blindCut171 2, cutInner171 blindB171 blindCut171 2)
+
 theorem one_letter_blind171 :
     cutObsL171 blindA171 blindCut171 2 = cutObsL171 blindB171 blindCut171 2 ∧
     cutObsR171 blindA171 blindCut171 2 = cutObsR171 blindB171 blindCut171 2 ∧
@@ -371,11 +384,12 @@ theorem faithful_barrier171 (A c : Nat → Bool) (N : Nat)
 theorem faithful_cover_criterion171 (A c : Nat → Bool) (N : Nat)
     (hf : cutFaithful171 A c N) :
     neither170 A N = 0 ↔ cutCross171 A c N + (N + 1) = 2 * prefix170 A N := by
-  have hf' := faithful_slack_formula171 A c N hf
+  have h0 := algebraic_tautology170 A N
+  have heq := faithful_conv_eq_cross171 A c N hf
   constructor
   · intro hz
     omega
-  · intro hc
+  · intro hcr
     omega
 
 /- ===== 171.D KERNEL CERTIFICATES (COMPUTED BEFORE STATEMENT) ===== -/
@@ -441,7 +455,7 @@ def Frontier171 : Prop :=
       2 * prefix170 A N ≤ (N + 1) + cutCross171 A c N) ∧
   (∀ (A c : Nat → Bool) (N : Nat), cutFaithful171 A c N →
       (neither170 A N = 0 ↔ cutCross171 A c N + (N + 1) = 2 * prefix170 A N)) ∧
-  one_letter_blind171 ∧
+  BlindnessStatement171 ∧
   FrontierCertificates171 ∧
   Frontier170 ∧
   Frontier169 ∧
