@@ -124,7 +124,8 @@ theorem sumRange166_single167 (g : Nat → Nat) (n k : Nat) (hnk : n < k) :
         rw [hz]
         simp
       · have hnk' : n < k := by omega
-        have hz : (if k = n then g k else 0) = 0 := by simp [hn]
+        have hz : (if k = n then g k else 0) = 0 := by
+          simp [show k ≠ n by omega]
         change sumRange166 (fun i => if i = n then g i else 0) k +
             (if k = n then g k else 0) = g n
         rw [hz, ih hnk']
@@ -134,11 +135,24 @@ theorem sumRange166_single167 (g : Nat → Nat) (n k : Nat) (hnk : n < k) :
 theorem sumRange166_le167 (g h : Nat → Nat) (k : Nat)
     (hle : ∀ i, i < k → g i ≤ h i) : sumRange166 g k ≤ sumRange166 h k := by
   induction k with
-  | zero => rfl
+  | zero => omega
   | succ k ih =>
       have ih' := ih (fun i hi => hle i (by omega))
+      have hk := hle k (by omega)
       change sumRange166 g k + g k ≤ sumRange166 h k + h k
       omega
+
+/-- **167.0.C (ONE INDEX <= PREFIX SUM).** A single term is at
+    most the prefix sum; from the single-point mask and pointwise
+    order. REAL induction only inside the two generic lemmas. -/
+theorem le_sumRange_of_index167 (g : Nat → Nat) (n k : Nat) (hnk : n < k) :
+    g n ≤ sumRange166 g k := by
+  rw [← sumRange166_single167 g n k hnk]
+  apply sumRange166_le167
+  intro i hi
+  by_cases hin : i = n
+  · simp [hin]
+  · simp [hin]
 
 /-- `piCount117` IS the prefix sum of `step117`; REAL induction. -/
 theorem piCount117_eq_sumRange167 (k : Nat) :
@@ -226,79 +240,108 @@ theorem layerSum_eq_cube_row167 (M m : Nat) (hm : m ≤ M) :
       sumRange166 (fun p => sumRange166 (fun q => pairCell167 M m p q)
         (2 * M + 1)) (2 * M + 1) := by
   unfold layerSum167
-  have hbig : 2 * m + 1 ≤ 2 * M + 1 := by omega
-  rw [sumRange166_add_prefix166 (layer167 (2 * m)) (2 * m + 1)
-    ((2 * M + 1) - (2 * m + 1))]
-  have hsplit : (2 * m + 1) + ((2 * M + 1) - (2 * m + 1)) = 2 * M + 1 := by omega
-  rw [hsplit]
+  let K := 2 * M + 1
+  have hsplit : (2 * m + 1) + (K - (2 * m + 1)) = K := by dsimp [K]; omega
+  have hE := sumRange166_add_prefix166 (layer167 (2 * m)) (2 * m + 1)
+    (K - (2 * m + 1))
+  rw [hsplit] at hE
   have htail :
       sumRange166 (fun i => layer167 (2 * m) ((2 * m + 1) + i))
-        ((2 * M + 1) - (2 * m + 1)) = 0 := by
+        (K - (2 * m + 1)) = 0 := by
     apply sumRange166_zero_of166
     intro i hi
-    have hgt : (2 * m + 1) + i > 2 * m := by omega
-    have hsub : 2 * m - ((2 * m + 1) + i) = 0 := by omega
     unfold layer167
+    have hsub : 2 * m - ((2 * m + 1) + i) = 0 := by omega
     have hpb : CoreAttack112.primeB 0 = false := by native_decide
     simp [hsub, hpb]
-  rw [htail]
-  have hfirst := sumRange166_add_prefix166
-    (fun p => sumRange166 (fun q => pairCell167 M m p q) (2 * M + 1))
-    (2 * m + 1) ((2 * M + 1) - (2 * m + 1))
-  rw [hsplit] at hfirst
-  rw [hfirst]
-  have htail2 :
-      sumRange166 (fun i => sumRange166 (fun q =>
-        pairCell167 M m ((2 * m + 1) + i) q) (2 * M + 1))
-        ((2 * M + 1) - (2 * m + 1)) = 0 := by
+  rw [htail] at hE
+  have hExt : sumRange166 (layer167 (2 * m)) K =
+      sumRange166 (layer167 (2 * m)) (2 * m + 1) := by omega
+  change sumRange166 (layer167 (2 * m)) (2 * m + 1) =
+    sumRange166 (fun p => sumRange166 (fun q => pairCell167 M m p q) K) K
+  rw [← hExt]
+  apply sumRange166_congr166
+  intro p hp
+  by_cases hpm : p ≤ 2 * m
+  · have hq : 2 * m - p < K := by dsimp [K]; omega
+    have hcell : pairCell167 M m p (2 * m - p) = layer167 (2 * m) p := by
+      unfold pairCell167 layer167
+      by_cases hc : CoreAttack112.primeB p = true ∧
+          CoreAttack112.primeB (2 * m - p) = true
+      · have hc1 : CoreAttack112.primeB p = true ∧
+            CoreAttack112.primeB (2 * m - p) = true ∧
+            p + (2 * m - p) = 2 * m ∧ m ≤ M := ⟨hc.1, hc.2, by omega, hm⟩
+        rw [if_pos hc1, if_pos hc]
+      · have hc1 : ¬ (CoreAttack112.primeB p = true ∧
+            CoreAttack112.primeB (2 * m - p) = true ∧
+            p + (2 * m - p) = 2 * m ∧ m ≤ M) := by
+          intro hx; exact hc ⟨hx.1, hx.2.1⟩
+        rw [if_neg hc1, if_neg hc]
+    have hinner :
+        sumRange166 (fun q => pairCell167 M m p q) K =
+          pairCell167 M m p (2 * m - p) := by
+      rw [← sumRange166_single167 (fun q => pairCell167 M m p q)
+        (2 * m - p) K hq]
+      apply sumRange166_congr166
+      intro q hqq
+      by_cases hqe : q = 2 * m - p
+      · simp [hqe]
+      · unfold pairCell167
+        have hneq : p + q ≠ 2 * m := by
+          intro he
+          have : q = 2 * m - p := by omega
+          exact hqe this
+        simp [hneq, hqe]
+    rw [hinner, hcell]
+  · have hzero : ∀ q, q < K → pairCell167 M m p q = 0 := by
+      intro q hqq
+      unfold pairCell167
+      by_cases hc : CoreAttack112.primeB p = true ∧
+          CoreAttack112.primeB q = true ∧ p + q = 2 * m ∧ m ≤ M
+      · have : p ≤ 2 * m := by omega
+        exact (hpm this).elim
+      · rw [if_neg hc]
+    have hinner : sumRange166 (fun q => pairCell167 M m p q) K = 0 := by
+      apply sumRange166_zero_of166
+      intro q hqq
+      exact hzero q hqq
+    rw [hinner]
+    unfold layer167
+    have hsub : 2 * m - p = 0 := by omega
+    have hpb : CoreAttack112.primeB 0 = false := by native_decide
+    simp [hsub, hpb]
+
+theorem pairByM_prefix167 (M : Nat) :
+    sumRange166 (fun m => sumRange166 (fun p =>
+      sumRange166 (fun q => pairCell167 M m p q) (2 * M + 1)) (2 * M + 1))
+      (2 * M + 1) =
+    sumRange166 (fun m => sumRange166 (fun p =>
+      sumRange166 (fun q => pairCell167 M m p q) (2 * M + 1)) (2 * M + 1))
+      (M + 1) := by
+  let G := fun m => sumRange166 (fun p =>
+    sumRange166 (fun q => pairCell167 M m p q) (2 * M + 1)) (2 * M + 1)
+  have heq : (M + 1) + M = 2 * M + 1 := by omega
+  have h := sumRange166_add_prefix166 G (M + 1) M
+  rw [heq] at h
+  change sumRange166 G (2 * M + 1) = sumRange166 G (M + 1)
+  rw [h]
+  have htail : sumRange166 (fun i => G ((M + 1) + i)) M = 0 := by
     apply sumRange166_zero_of166
     intro i hi
+    dsimp [G]
+    apply sumRange166_zero_of166
+    intro p hp
     apply sumRange166_zero_of166
     intro q hq
     unfold pairCell167
-    have hnq : ((2 * m + 1) + i) + q ≠ 2 * m := by omega
-    simp [hnq]
-  rw [htail2]
-  apply congrArg₂ (fun a b => a + b) ?_ (by omega)
-  · apply sumRange166_congr166
-    intro p hp
-    have hple : p ≤ 2 * m := by omega
-    by_cases hpm : p ≤ 2 * m
-    · have hq : 2 * m - p < 2 * M + 1 := by omega
-      have hcell : pairCell167 M m p (2 * m - p) = layer167 (2 * m) p := by
-        unfold pairCell167 layer167
-        have hpq : p + (2 * m - p) = 2 * m := by omega
-        have hsub : 2 * m - (2 * m - p) = p := by omega
-        by_cases hc : CoreAttack112.primeB p = true ∧
-            CoreAttack112.primeB (2 * m - p) = true ∧
-            p + (2 * m - p) = 2 * m ∧ m ≤ M
-        · rw [if_pos hc]
-          have hc2 : CoreAttack112.primeB p = true ∧
-              CoreAttack112.primeB (2 * m - p) = true := ⟨hc.1, hc.2.1⟩
-          simp [hsub, hc2]
-        · rw [if_neg hc]
-          have hc3 : ¬ (CoreAttack112.primeB p = true ∧
-              CoreAttack112.primeB (2 * m - p) = true) := by
-            intro hx
-            exact hc ⟨hx.1, hx.2, hpq, hm⟩
-          simp [hsub, hc3]
-      have hinner :
-          sumRange166 (fun q => pairCell167 M m p q) (2 * M + 1) =
-            pairCell167 M m p (2 * m - p) := by
-        rw [← sumRange166_single167 (fun q => pairCell167 M m p q)
-          (2 * m - p) (2 * M + 1) hq]
-        apply sumRange166_congr166
-        intro q hqq
-        by_cases hqe : q = 2 * m - p
-        · simp [hqe]
-        · unfold pairCell167
-          have hneq : p + q ≠ 2 * m := by
-            intro he
-            have : q = 2 * m - p := by omega
-            exact hqe this
-          simp [hneq, hqe]
-      rw [hinner, hcell]
-    · omega
+    by_cases hc : CoreAttack112.primeB p = true ∧
+        CoreAttack112.primeB q = true ∧
+        p + q = 2 * ((M + 1) + i) ∧ (M + 1) + i ≤ M
+    · have : (M + 1) + i ≤ M := hc.2.2.2
+      omega
+    · rw [if_neg hc]
+  rw [htail]
+  omega
 
 /-- **HEADLINE 167.A.2.** `evenRCSum166 M = pairByM167 M`: the
     cumulative ordered mass read by layers is the cube read by m.
@@ -307,6 +350,7 @@ theorem evenRCSum_eq_pairByM167 (M : Nat) :
     evenRCSum166 M = pairByM167 M := by
   rw [evenRCSum166_eq_sumRange167]
   unfold pairByM167
+  rw [pairByM_prefix167 M]
   apply sumRange166_congr166
   intro m hm
   have hmM : m ≤ M := by omega
@@ -365,14 +409,17 @@ theorem pairByPQ_eq_pairRect167 (M : Nat) :
       · have : m = n := by omega
         exact (hmn this).elim
       · simp [hm2]
-    have hsum : sumRange166 (fun m => pairCell167 M m p q) K = 1 := by
-      rw [← sumRange166_single167 (fun m => pairCell167 M m p q) n K hnK]
+    have hmask : sumRange166 (fun m => pairCell167 M m p q) K =
+        sumRange166 (fun i => if i = n then pairCell167 M n p q else 0) K := by
       apply sumRange166_congr166
       intro m hm
       by_cases hmn : m = n
       · simp [hmn]
       · rw [hzero m hm hmn]
         simp [hmn]
+    have hsum : sumRange166 (fun m => pairCell167 M m p q) K = 1 := by
+      rw [hmask, sumRange166_single167 (fun _ => pairCell167 M n p q) n K hnK]
+      exact hcell
     rw [hsum]
     unfold pairStep167
     rw [if_pos hc]
@@ -450,14 +497,7 @@ theorem diagonal_le_pairRect167 (M : Nat) :
   unfold pairRect167
   apply sumRange166_le167
   intro p hp
-  apply sumRange166_le167
-  intro q hq
-  unfold pairStep167
-  by_cases hc : CoreAttack112.primeB p = true ∧
-      CoreAttack112.primeB q = true ∧ p + q ≤ 2 * M ∧ (p + q) % 2 = 0
-  · rw [if_pos hc]
-    omega
-  · rw [if_neg hc]
+  exact le_sumRange_of_index167 (fun q => pairStep167 M p q) p (2 * M + 1) (by omega)
 
 /-- **HEADLINE 167.B.3 (INDEPENDENT SECOND PATH FOR 166's INEQUALITY).**
     166 proved `piCount117 (M+1) <= orbitSum166 M` via the diagonal
@@ -469,8 +509,9 @@ theorem diagonal_le_pairRect167 (M : Nat) :
 theorem orbitSum_ge_pi_second_path167 (M : Nat) :
     piCount117 (M + 1) ≤ orbitSum166 M := by
   have hR := diagonal_le_pairRect167 M
-  rw [← pair_region_identity167 M] at hR
   have hD := sum_decomp166 M
+  rw [← pair_region_identity167 M] at hD
+  have hP := evenDiagSum_eq_pi166 M
   omega
 
 /-- **167.B.4 (EXACT FORM OF THE MASS).** The exact correction to the
@@ -524,9 +565,6 @@ theorem excStep_eq_zero_layer167 (m : Nat) (hm : 1 ≤ m) :
   rw [heven, hge]
   simp only [Bool.true_and, decide_eq_true_eq]
   rw [← rC_eq_layerSum167 (2 * m)]
-  by_cases hz : CoreAttack112.rC (2 * m) = 0
-  · simp [hz]
-  · simp [hz]
 
 /-- **HEADLINE 167.C.4 (EXACT GAP/SUPPORT PARTITION IN LAYER LANGUAGE).**
     `excCount115 (2M)` is exactly the number of zero layers, and the
@@ -547,7 +585,7 @@ def FrontierCertificates167 : Prop :=
   pairByM167 10 = 24 ∧ pairByPQ167 20 = 78 ∧
   evenRCSum166 30 = 158 ∧
   layerSum167 2 = 0 ∧ layerSum167 4 = 1 ∧
-  layerSum167 20 = 6 ∧ layerSum167 60 = 12 ∧
+  layerSum167 20 = 4 ∧ layerSum167 60 = 12 ∧
   sumRange166 (fun p => pairStep167 30 p p) 61 = 10 ∧
   excCount115 60 = 1 ∧
   piCount117 31 = 10
