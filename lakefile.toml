@@ -335,4 +335,6 @@ roots = [
   "Rounds.Round171",
   "GoldbachATG.FiniteObservationDepth172",
   "Rounds.Round172",
+  "GoldbachATG.DiagonalOrbit173",
+  "Rounds.Round173",
 ]

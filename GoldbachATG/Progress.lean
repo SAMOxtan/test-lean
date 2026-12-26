@@ -6200,4 +6200,28 @@ theorem progress172_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum172 status172
 #eval history172.length
 
+/- ===== Study 173: the reflection involution, the diagonal parity
+   law, and the insufficiency of the one prime-sensitive bit =====
+   Constructive Nat/Bool/List bookkeeping, NOT a proof of the conjecture. -/
+def claims173 : List Claim := List.range 211
+def status173 : Claim -> Bool := fun c => status172 c || c == 210
+def frontierSize173 (s : Claim -> Bool) : Nat := (claims173.filter (fun c => !(s c))).length
+def provedCount173 (s : Claim -> Bool) : Nat := (claims173.filter (fun c => s c)).length
+def closureNum173 (s : Claim -> Bool) : Nat := 100 * provedCount173 s / claims173.length
+def history173 : List (Nat × Nat) := history172 ++ [(159, 75)]
+theorem progress173_frontier : frontierSize173 status173 = 51 := by decide
+theorem progress173_proved : provedCount173 status173 = 160 := by decide
+theorem progress173_closure : closureNum173 status173 = 75 := by decide
+theorem progress173_history : history173.length = 168 := by decide
+theorem progress173_partition : provedCount173 status173 + frontierSize173 status173 = claims173.length := by decide
+theorem progress173_frontier_flat : frontierSize172 status172 = frontierSize173 status173 := by decide
+theorem progress173_chi_flat : closureNum172 status172 = closureNum173 status173 := by decide
+theorem progress173_proved_rises : provedCount172 status172 < provedCount173 status173 := by decide
+theorem progress173_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress172_dmin
+#eval frontierSize173 status173
+#eval provedCount173 status173
+#eval closureNum173 status173
+#eval history173.length
+
 end GoldbachATG.Progress
