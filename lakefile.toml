@@ -323,4 +323,6 @@ roots = [
   "Rounds.Round165",
   "GoldbachATG.WitnessOrbit166",
   "Rounds.Round166",
+  "GoldbachATG.PairRegion167",
+  "Rounds.Round167",
 ]

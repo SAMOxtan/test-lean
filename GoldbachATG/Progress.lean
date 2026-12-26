@@ -6062,4 +6062,27 @@ theorem progress166_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum166 status166
 #eval history166.length
 
+/- ===== Study 167: exact prime-pair region, monotone mass, quantifier duality =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims167 : List Claim := List.range 205
+def status167 : Claim -> Bool := fun c => status166 c || c == 204
+def frontierSize167 (s : Claim -> Bool) : Nat := (claims167.filter (fun c => !(s c))).length
+def provedCount167 (s : Claim -> Bool) : Nat := (claims167.filter (fun c => s c)).length
+def closureNum167 (s : Claim -> Bool) : Nat := 100 * provedCount167 s / claims167.length
+def history167 : List (Nat × Nat) := history166 ++ [(151, 75)]
+theorem progress167_frontier : frontierSize167 status167 = 51 := by decide
+theorem progress167_proved : provedCount167 status167 = 154 := by decide
+theorem progress167_closure : closureNum167 status167 = 75 := by decide
+theorem progress167_history : history167.length = 162 := by decide
+theorem progress167_partition : provedCount167 status167 + frontierSize167 status167 = claims167.length := by decide
+theorem progress167_frontier_flat : frontierSize166 status166 = frontierSize167 status167 := by decide
+theorem progress167_chi_flat : closureNum166 status166 = closureNum167 status167 := by decide
+theorem progress167_proved_rises : provedCount166 status166 < provedCount167 status167 := by decide
+theorem progress167_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress166_dmin
+#eval frontierSize167 status167
+#eval provedCount167 status167
+#eval closureNum167 status167
+#eval history167.length
+
 end GoldbachATG.Progress
