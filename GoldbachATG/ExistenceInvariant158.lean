@@ -204,7 +204,9 @@ theorem afFold2_le_prod158 (a2 N b : Nat) :
             · simp only [if_neg hle]
               omega
       · simp only [if_neg hC]
-        omega
+        have hrest : afFold2_158 a2 N b ≤ (b + 1) * a2 := by
+          omega
+        simpa using hrest
 
 theorem afBound2_le_prod158 (a1 a2 N : Nat) :
     afBound2_158 a1 a2 N ≤ a1 * a2 := afFold2_le_prod158 a2 N a1
@@ -463,10 +465,13 @@ theorem invariant_closes_gauge158 (z k p S : Nat) (hp : 2 ≤ p)
       hp hS hH hHS (by
         have hc := hit_plus_miss156 z k S
         omega)
-  refine ⟨hm, ?_⟩
+  have hc := hit_plus_miss156 z k S
+  have hm' : missWindow156 z k S = 0 := by
+    omega
+  refine ⟨hm', ?_⟩
   by_cases hS0 : S = 0
   · exact Or.inr hS0
-  · have hz := (miss_eq_zero_iff156 z k S).mp hm 0 (by omega)
+  · have hz := (miss_eq_zero_iff156 z k S).mp hm' 0 (by omega)
     exact Or.inl hz
 
 /-- **157.D'** The frontier is EXACTLY the eventual vanishing of the
