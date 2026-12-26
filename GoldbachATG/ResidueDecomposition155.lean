@@ -170,7 +170,6 @@ theorem fibreSum_zero_d155 (z k R i : Nat) :
   | zero => rfl
   | succ i ih =>
       rw [fibreSum_succ155, ih, sparseHitWindow_zero154]
-      rfl
 
 /- ===== 155.B THE INGREDIENTS (exact additive splittings) ===== -/
 
@@ -231,7 +230,7 @@ theorem fibre_first_rest155 (z k R d i : Nat) :
       rw [fibreSum_succ155, fibreSum_zero155, fibreSum_zero155]
       simp
   | succ i ih =>
-      rw [fibreSum_succ155, fibreSum_succ155, ih]
+      rw [fibreSum_succ155, ih, fibreSum_succ155 z (k + 1) R d i]
       have hs : k + (i + 1) = (k + 1) + i := by omega
       rw [hs]
       omega
@@ -285,7 +284,7 @@ theorem exchange_deficit155 (z m k0 A : Nat) (hz : 2 ≤ z) :
   have hdecomp := fibre_decomposition_rest155 z K R d hR1
   have hsplit : hitWindow150 z K W =
       hitWindow150 z K (R * d) + hitWindow150 z (K + R * d) s := by
-    rw [hs, hitWindow_add154]
+    rw [← hs, hitWindow_add154]
   unfold certWin149 restMass155 exchangeTail155
   rw [hcPaid, hsplit, hdecomp, hs_eq]
   rw [sparseHitWindow_eq_tower154 z m k0 d, ← hcHigh]
