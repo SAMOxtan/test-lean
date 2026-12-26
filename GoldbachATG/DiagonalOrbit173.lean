@@ -289,11 +289,9 @@ theorem cauchy_orbit_even173 (f : Nat → Nat) (m : Nat)
   rw [hs]
   have hb := h01 m
   by_cases h0 : f m = 0
-  · rw [h0]
-    simp
+  · simp [h0]
   · have h1 : f m = 1 := by omega
-    rw [h1]
-    simp
+    simp [h1]
 
 theorem cauchy_orbit_odd173 (f : Nat → Nat) (m : Nat) :
     cauchy170 f f (2 * m + 1) =
