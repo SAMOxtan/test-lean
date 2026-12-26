@@ -5924,8 +5924,6 @@ theorem progress160_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum160 status160
 #eval history160.length
 
-end GoldbachATG.Progress
-
 /- ===== Study 161: ATG amplification on the corpus precision axis =====
    INTEGERISED SKELETON, NOT ATG's complex-tensor theorems and NOT
    a proof of the conjecture. -/
@@ -5948,3 +5946,5 @@ theorem progress161_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount161 status161
 #eval closureNum161 status161
 #eval history161.length
+
+end GoldbachATG.Progress
