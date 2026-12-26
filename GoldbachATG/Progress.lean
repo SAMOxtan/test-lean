@@ -6154,4 +6154,27 @@ theorem progress170_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum170 status170
 #eval history170.length
 
+/- ===== Study 171: the cut separability theorem =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims171 : List Claim := List.range 209
+def status171 : Claim -> Bool := fun c => status170 c || c == 208
+def frontierSize171 (s : Claim -> Bool) : Nat := (claims171.filter (fun c => !(s c))).length
+def provedCount171 (s : Claim -> Bool) : Nat := (claims171.filter (fun c => s c)).length
+def closureNum171 (s : Claim -> Bool) : Nat := 100 * provedCount171 s / claims171.length
+def history171 : List (Nat × Nat) := history170 ++ [(157, 75)]
+theorem progress171_frontier : frontierSize171 status171 = 51 := by decide
+theorem progress171_proved : provedCount171 status171 = 158 := by decide
+theorem progress171_closure : closureNum171 status171 = 75 := by decide
+theorem progress171_history : history171.length = 166 := by decide
+theorem progress171_partition : provedCount171 status171 + frontierSize171 status171 = claims171.length := by decide
+theorem progress171_frontier_flat : frontierSize170 status170 = frontierSize171 status171 := by decide
+theorem progress171_chi_flat : closureNum170 status170 = closureNum171 status171 := by decide
+theorem progress171_proved_rises : provedCount170 status170 < provedCount171 status171 := by decide
+theorem progress171_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress170_dmin
+#eval frontierSize171 status171
+#eval provedCount171 status171
+#eval closureNum171 status171
+#eval history171.length
+
 end GoldbachATG.Progress
