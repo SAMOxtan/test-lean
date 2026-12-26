@@ -330,7 +330,9 @@ theorem box_defect168 (N : Nat) (hz : CoreAttack112.rC N = 0) :
   · by_cases h2 : CoreAttack112.primeB (N - p) = true
     · exact (hnp ⟨h1, h2⟩).elim
     · simp [h1, h2]
-  · simp [h1]
+  · by_cases h2 : CoreAttack112.primeB (N - p) = true
+    · simp [h1, h2]
+    · simp [h1, h2]
 
 /-- **HEADLINE 168.C (BOX COVER CREATES A SOLUTION).** A positive box
     surplus produces a CONCRETE prime-pair witness, hence `rC N > 0`.
@@ -392,9 +394,9 @@ theorem excStep_le_flatStep168 (M : Nat) :
   · simp [hb]
     have hz : CoreAttack112.rC M = 0 := by
       simp [excBool115] at hb
-      exact hb.2.2
+      exact hb.2
     have hd := box_defect168 M hz
-    unfold boxSurplus168 boxEnergy168 boxCap168
+    unfold boxSurplus168 boxCap168
     omega
   · simp [hb]
 
@@ -426,7 +428,7 @@ theorem boxCover_excCount_zero168 (g : Nat) (hc : BoxCover168 g) :
     have hpos := box_cover168 M (hc M (by omega))
     have hz : CoreAttack112.rC M = 0 := by
       simp [excBool115] at hb
-      exact hb.2.2
+      exact hb.2
     omega
   · simp [hb]
 
@@ -455,8 +457,9 @@ theorem boxCover_prefix168 (g M : Nat) (hc : BoxCover168 g) (hMg : M ≤ g) :
     realised by a single step of the box functional. -/
 theorem boxSurplus_succ_le168 (N : Nat) :
     boxSurplus168 (N + 1) ≤ boxSurplus168 N + 1 := by
-  unfold boxSurplus168 boxEnergy168 boxCap168
-  have hs : piCount117 (N + 2) ≤ piCount117 (N + 1) + 1 := by
+  unfold boxSurplus168 boxCap168
+  have he : boxEnergy168 (N + 1) ≤ boxEnergy168 N + 2 := by
+    unfold boxEnergy168
     rw [piCount117_succ117 (N + 1)]
     have h := step117_le_one168 (N + 1)
     omega
@@ -553,7 +556,7 @@ theorem boxSup_amplification168 (B N : Nat)
       omega
     have hs := sumRange166_le167 (fun b => windowX168 b N)
       (fun _ => N + 1) (B + 1) hle
-    unfold boxSup168 at hs
+    unfold boxSup168 at hs h
     have hc := sumRange166_const_succ168 (B + 1) (N + 1)
     have hN : N + 2 = (N + 1) + 1 := by omega
     rw [hN, hc] at h
