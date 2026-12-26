@@ -135,7 +135,7 @@ theorem sumRange166_single167 (g : Nat → Nat) (n k : Nat) (hnk : n < k) :
 theorem sumRange166_le167 (g h : Nat → Nat) (k : Nat)
     (hle : ∀ i, i < k → g i ≤ h i) : sumRange166 g k ≤ sumRange166 h k := by
   induction k with
-  | zero => omega
+  | zero => simp [sumRange166]
   | succ k ih =>
       have ih' := ih (fun i hi => hle i (by omega))
       have hk := hle k (by omega)
@@ -510,7 +510,7 @@ theorem orbitSum_ge_pi_second_path167 (M : Nat) :
     piCount117 (M + 1) ≤ orbitSum166 M := by
   have hR := diagonal_le_pairRect167 M
   have hD := sum_decomp166 M
-  rw [← pair_region_identity167 M] at hD
+  rw [pair_region_identity167 M] at hD
   have hP := evenDiagSum_eq_pi166 M
   omega
 
