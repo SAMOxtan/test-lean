@@ -25,6 +25,18 @@ import GoldbachATG.ATGPricing160
 
 namespace GoldbachATG.ATGPricingFlow161
 
+open GoldbachATG.Progress
+open GoldbachATG.InterfaceAmplification148
+open GoldbachATG.Result2Unwinding149
+open GoldbachATG.LossExcessDichotomy150
+open GoldbachATG.UniversalGauge157
+open GoldbachATG.GaugeConservation156
+open GoldbachATG.ExistenceInvariant158
+open GoldbachATG.InvariantLocalization159
+open GoldbachATG.ATGPricing160
+
+set_option maxRecDepth 100000
+
 /- ===== 161.A THE PRECISION-AXIS PRICING OBJECTS ===== -/
 
 /-- ATG's tensor-power gap at finite precision A: g * 2^A. -/
@@ -63,7 +75,7 @@ theorem twoPow_mono161 (A B : Nat) (h : A ≤ B) :
   | zero =>
       have hA : A = 0 := by omega
       subst A
-      rfl
+      exact le_refl _
   | succ B ih =>
       by_cases hA : A ≤ B
       · rw [twoPow_succ148]
@@ -72,7 +84,7 @@ theorem twoPow_mono161 (A B : Nat) (h : A ≤ B) :
         omega
       · have hA' : A = B + 1 := by omega
         subst A
-        rfl
+        exact le_refl _
 
 /-- **161.C HEADLINE (power beats the linear coefficient).**
     `c * B <= 2^(B+c)` for ALL c,B, by a REAL induction on c.
