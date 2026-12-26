@@ -5693,4 +5693,38 @@ theorem progress154_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum154 status154
 #eval history154.length
 
+
+/- Node 192 (THE TOWER IS A PROJECTION ONTO ONE RESIDUE
+   CLASS, Study 155). NO new layer, method name, interface
+   theorem about the conjecture, shadow model, target Iff,
+   certificate family or bound ON THE TARGET. Exact ADDITIVE
+   decomposition of hitWindow150 z k (R*d) into R residue
+   classes; the i=0 fibre IS the layer-(z+m) window, so the
+   EXACT DEFICIT of 154's exchange law is the other R-1 fibres
+   plus an explicit tail, and 154's headline is a corollary.
+   The finite shadow is DENSE (0 zero-atoms among 600), so
+   discriminating controls must be polynomially false. Lost
+   fibres >= 3^m - 1; NO lower bound on their MASS is claimed.
+   chi FLAT at 73 (100*142/193 = 73 in Nat division); reported
+   FLAT, measured by decide. -/
+def claims155 : List Claim := List.range 193
+def status155 : Claim -> Bool := fun c => status154 c || c == 192
+def frontierSize155 (s : Claim -> Bool) : Nat := (claims155.filter (fun c => !(s c))).length
+def provedCount155 (s : Claim -> Bool) : Nat := (claims155.filter (fun c => s c)).length
+def closureNum155 (s : Claim -> Bool) : Nat := 100 * provedCount155 s / claims155.length
+def history155 : List (Nat × Nat) := history154 ++ [(139, 73)]
+theorem progress155_frontier : frontierSize155 status155 = 51 := by decide
+theorem progress155_proved : provedCount155 status155 = 142 := by decide
+theorem progress155_closure : closureNum155 status155 = 73 := by decide
+theorem progress155_history : history155.length = 150 := by decide
+theorem progress155_partition : provedCount155 status155 + frontierSize155 status155 = claims155.length := by decide
+theorem progress155_flat_frontier : frontierSize154 status154 = frontierSize155 status155 := by decide
+theorem progress155_chi_flat : closureNum154 status154 = closureNum155 status155 := by decide
+theorem progress155_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress154_dmin
+#eval frontierSize155 status155
+#eval provedCount155 status155
+#eval closureNum155 status155
+#eval history155.length
+
 end GoldbachATG.Progress
