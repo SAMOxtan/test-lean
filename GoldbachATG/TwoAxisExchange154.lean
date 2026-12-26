@@ -160,14 +160,9 @@ theorem hitWindow_add154 (z k d e : Nat) :
 theorem hitWindow_head154 (z k d : Nat) :
     hitWindow150 z k (d + 1) =
       (if 0 < halfCount131 z k then 1 else 0) + hitWindow150 z (k + 1) d := by
-  induction d with
-  | zero => simp [hitWindow150]
-  | succ d ih =>
-      simp only [hitWindow150]
-      rw [ih]
-      have hs : (k + 1) + d = k + (d + 1) := by omega
-      rw [hs]
-      omega
+  rw [show d + 1 = 1 + d by omega]
+  rw [hitWindow_add154]
+  simp [hitWindow150]
 
 /-- **154.A'''** Monotonicity in the window length; explicit witness
     from `Nat.le.dest`, NO compactness. -/
