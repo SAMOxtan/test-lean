@@ -6177,4 +6177,27 @@ theorem progress171_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum171 status171
 #eval history171.length
 
+/- ===== Study 172: the finite-observation depth barrier =====
+   Constructive Nat/Bool/List bookkeeping, NOT a proof of the conjecture. -/
+def claims172 : List Claim := List.range 210
+def status172 : Claim -> Bool := fun c => status171 c || c == 209
+def frontierSize172 (s : Claim -> Bool) : Nat := (claims172.filter (fun c => !(s c))).length
+def provedCount172 (s : Claim -> Bool) : Nat := (claims172.filter (fun c => s c)).length
+def closureNum172 (s : Claim -> Bool) : Nat := 100 * provedCount172 s / claims172.length
+def history172 : List (Nat × Nat) := history171 ++ [(158, 75)]
+theorem progress172_frontier : frontierSize172 status172 = 51 := by decide
+theorem progress172_proved : provedCount172 status172 = 159 := by decide
+theorem progress172_closure : closureNum172 status172 = 75 := by decide
+theorem progress172_history : history172.length = 167 := by decide
+theorem progress172_partition : provedCount172 status172 + frontierSize172 status172 = claims172.length := by decide
+theorem progress172_frontier_flat : frontierSize171 status171 = frontierSize172 status172 := by decide
+theorem progress172_chi_flat : closureNum171 status171 = closureNum172 status172 := by decide
+theorem progress172_proved_rises : provedCount171 status171 < provedCount172 status172 := by decide
+theorem progress172_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress171_dmin
+#eval frontierSize172 status172
+#eval provedCount172 status172
+#eval closureNum172 status172
+#eval history172.length
+
 end GoldbachATG.Progress

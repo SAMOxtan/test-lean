@@ -333,4 +333,6 @@ roots = [
   "Rounds.Round170",
   "GoldbachATG.CutSeparability171",
   "Rounds.Round171",
+  "GoldbachATG.FiniteObservationDepth172",
+  "Rounds.Round172",
 ]
