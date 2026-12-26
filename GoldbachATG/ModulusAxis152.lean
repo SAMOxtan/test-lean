@@ -239,7 +239,8 @@ theorem modulusStep_pos152 (z : Nat) : 0 < modulusStep152 z := by
   simp [modulusStep152]
 
 theorem modulusStep_ge_three152 (z : Nat) : 3 ≤ modulusStep152 z := by
-  simp [modulusStep152]
+  unfold modulusStep152
+  omega
 
 theorem oddProd_succ_factor152 (z : Nat) :
     oddProd123 (z + 1) = oddProd123 z * modulusStep152 z := by
@@ -290,13 +291,15 @@ theorem crtPoint_dvd_oddProd152 (z k : Nat) :
 theorem sampledIndex_succ152 (z k : Nat) :
     sampledIndex152 z k + 1 = modulusStep152 z * (k + 1) := by
   unfold sampledIndex152
-  have hp : 0 < modulusStep152 z := modulusStep_pos152 z
+  have hpos : 0 < modulusStep152 z * (k + 1) :=
+    Nat.mul_pos (modulusStep_pos152 z) (by omega)
   omega
 
 theorem sampledIndex_step152 (z k : Nat) :
     sampledIndex152 z (k + 1) = sampledIndex152 z k + modulusStep152 z := by
   unfold sampledIndex152
-  have hp : 0 < modulusStep152 z := modulusStep_pos152 z
+  have hpos : 0 < modulusStep152 z * (k + 1) :=
+    Nat.mul_pos (modulusStep_pos152 z) (by omega)
   rw [show k + 1 + 1 = (k + 1) + 1 by omega]
   rw [Nat.mul_add, Nat.mul_one]
   omega
@@ -311,6 +314,8 @@ theorem crtPoint_cross_layer152 (z k : Nat) :
   unfold crtPoint123 sampledIndex152 modulusStep152
   rw [oddProd123_succ123]
   have hp : 0 < 2 * (z + 1) + 1 := by omega
+  have hpos : 0 < (2 * (z + 1) + 1) * (k + 1) :=
+    Nat.mul_pos hp (by omega)
   have hsub : (2 * (z + 1) + 1) * (k + 1) - 1 + 1 =
       (2 * (z + 1) + 1) * (k + 1) := by omega
   rw [hsub]
@@ -323,6 +328,8 @@ theorem H_cross_layer152 (z k : Nat) :
   unfold sampledIndex152 modulusStep152
   rw [oddProd123_succ123]
   have hp : 0 < 2 * (z + 1) + 1 := by omega
+  have hpos : 0 < (2 * (z + 1) + 1) * (k + 1) :=
+    Nat.mul_pos hp (by omega)
   have hsub : (2 * (z + 1) + 1) * (k + 1) - 1 + 1 =
       (2 * (z + 1) + 1) * (k + 1) := by omega
   rw [hsub]
@@ -385,10 +392,16 @@ theorem covering_gap152 (z : Nat) (hz : 1 ≤ z) (k : Nat) :
     crtPoint123 z k % oddProd123 (z + 1) ≠ 1 := by
   intro hmod
   have hOz3 : 3 ≤ oddProd123 z := oddProd_ge_three152 z hz
-  have hdvd : oddProd123 z ∣ crtPoint123 z k := crtPoint_dvd_oddProd152 z k
-  have hdvdM : oddProd123 z ∣ oddProd123 (z + 1) := oddProd_dvd_succ152 z
-  have hx := (Nat.dvd_iff_mod_eq_zero).mp hdvd
-  have hM := (Nat.dvd_iff_mod_eq_zero).mp hdvdM
+  rcases crtPoint_dvd_oddProd152 z k with ⟨a, ha⟩
+  rw [ha, ← oddProd_succ_factor152 z] at hmod
+  have hm : (oddProd123 z * a) % (oddProd123 z * modulusStep152 z) =
+      oddProd123 z * (a % modulusStep152 z) := by
+    rw [Nat.mul_mod_mul_left]
+  rw [hm] at hmod
+  have hle : oddProd123 z ≤ 1 := by
+    apply Nat.le_of_dvd (by omega)
+    rw [← hmod]
+    exact Nat.dvd_mul_right (oddProd123 z) (a % modulusStep152 z)
   omega
 
 /-- The missed class is explicit and lies inside the period. -/
