@@ -329,10 +329,10 @@ theorem cut_level_barrier171 (A c : Nat → Bool) (N : Nat) :
     counterexample is MINIMAL: exhaustive search over all
     `2^(N+1)` indicator strings and all six tested cuts found no
     counterexample below N=2. -/
-/-- The STATEMENT (a `Prop`) of the minimal blindness certificate.
-    `one_letter_blind171` below is its PROOF. A theorem name is a
-    proof term, not a proposition, so the two ledger `Prop`s must
-    name this `def` rather than the theorem. -/
+-- The STATEMENT (a `Prop`) of the minimal blindness certificate.
+-- `one_letter_blind171` below is its PROOF. A theorem name is a
+-- proof term, not a proposition, so the two ledger `Prop`s must
+-- name this `def` rather than the theorem.
 def BlindnessStatement171 : Prop :=
   cutObsL171 blindA171 blindCut171 2 = cutObsL171 blindB171 blindCut171 2 ∧
   cutObsR171 blindA171 blindCut171 2 = cutObsR171 blindB171 blindCut171 2 ∧
