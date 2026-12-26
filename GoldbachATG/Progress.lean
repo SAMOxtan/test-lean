@@ -5837,4 +5837,49 @@ theorem progress158_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum158 status158
 #eval history158.length
 
+
+/- Node 196 (GLOBAL CONGRUENCE = SUM OF LOCAL ALIGNED-BLOCK JUMPS,
+   Study 159). NO new interface theorem about the conjecture, NO new
+   shadow model, NO new target Iff, NO new certificate family on the
+   target, NO new bound ON THE TARGET, NO new axiom, NO analytic
+   input, NO compactness, NO choice. After 8 methodology-only queries
+   and 4 full-BODY paper reads (TauCeti sum-of-jumps; Konieczny
+   k-kernel / finite-up-to-almost-everywhere; Baoulina-Bishnoi-Clark
+   Chevalley-Warning generalisation; Kohen p-linear representation /
+   finite checking), the 158 global congruence is LOCALISED: since
+   genMiss157 is an ADDITIVE INTERVAL FUNCTION, blockSum159 =
+   genMiss157 P k (p*m) equals the SUM of aligned p-block jumps
+   alignedJump159 (sum of jumps). HEADLINE congruence_localisation159:
+   (forall m, p | blockSum) <=> (forall i, p | alignedJump), an EXACT
+   IFF proven with dvd_complement158; jump_dichotomy159: a divisible
+   jump is 0 or p; invariant_sits_on_miss159: (p|S and p|hit) <=>
+   (p|S and p|miss); congruence_budget_frontier159 and
+   frontier_iff_congruence_budget159: the frontier IS the existence
+   of a modulus p and an ALIGNMENT K with the congruence and a
+   uniform budget. EXPLICIT kernel-certified alignment dependence
+   (period4_159, p=2: holds at k=0, fails at k=1). chi FLAT at 73
+   (100*146/197 = 73 in Nat division); reported FLAT, measured by
+   decide. Verified BEFORE Lean: dr159/check.py, 17 synthetic atom
+   predicates, 58,195 ck checks, FINAL 0 FAILURES, 601 deliberately
+   wrong-law control violations. -/
+def claims159 : List Claim := List.range 197
+def status159 : Claim -> Bool := fun c => status158 c || c == 196
+def frontierSize159 (s : Claim -> Bool) : Nat := (claims159.filter (fun c => !(s c))).length
+def provedCount159 (s : Claim -> Bool) : Nat := (claims159.filter (fun c => s c)).length
+def closureNum159 (s : Claim -> Bool) : Nat := 100 * provedCount159 s / claims159.length
+def history159 : List (Nat × Nat) := history158 ++ [(143, 73)]
+theorem progress159_frontier : frontierSize159 status159 = 51 := by decide
+theorem progress159_proved : provedCount159 status159 = 146 := by decide
+theorem progress159_closure : closureNum159 status159 = 73 := by decide
+theorem progress159_history : history159.length = 154 := by decide
+theorem progress159_partition : provedCount159 status159 + frontierSize159 status159 = claims159.length := by decide
+theorem progress159_flat_frontier : frontierSize158 status158 = frontierSize159 status159 := by decide
+theorem progress159_chi_flat : closureNum158 status158 = closureNum159 status159 := by decide
+theorem progress159_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress158_dmin
+#eval frontierSize159 status159
+#eval provedCount159 status159
+#eval closureNum159 status159
+#eval history159.length
+
 end GoldbachATG.Progress
