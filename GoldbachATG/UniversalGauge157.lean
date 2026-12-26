@@ -69,8 +69,8 @@
   19,590 deficit/monotonicity/degeneracy checks (NONZERO-miss sample
   row), 47 frontier/boundedness checks, 4,741 conservativity checks,
   2,682 corpus-instantiation checks, 694 deliberately-wrong-law
-  control violations, 22 closed certificate values; 92,864 `ck`
-  checks, FINAL 0 FAILURES. The verification script ran clean on the
+  control violations, 23 closed certificate values; 92,370 `ck`
+  calls (measured by direct instrumentation), FINAL 0 FAILURES. The verification script ran clean on the
   FIRST attempt; that fact is reported, not hidden, and the FOUR
   defects of the 156 scripts (inherited and already fixed) are NOT
   re-counted as new ones.
@@ -311,6 +311,7 @@ theorem gen_miss_add157 (P : Nat → Bool) (k d e : Nat) :
       rw [genMiss_succ157, genMiss_succ157, ih]
       have hs : k + (d + e) = (k + d) + e := by omega
       rw [hs]
+      omega
 
 theorem gen_sparse_miss157 (P : Nat → Bool) (k R d : Nat) :
     genSparse157 P k R d + genMissSparse157 P k R d = d := by
