@@ -8,8 +8,9 @@
   explicit rate from Result2, the EXACT metastable transfer into the
   loss148 upper-bound language, and the CONSTRUCTIVE extraction of
   arbitrarily long contiguous runs with an explicit rate. The
-  converse is honestly delimited, NOT claimed. chi FLAT at 72
-  (100*138/189 = 72 Nat division); reported FLAT.
+  converse is honestly delimited, NOT claimed. chi RISES
+  72 -> 73 (100*138/189 = 73 Nat division); reported
+  RISE, NOT copied from the recent FLAT template.
 -/
 import GoldbachATG.LossExcessDichotomy150
 import GoldbachATG.NoCounterexample151
@@ -172,7 +173,7 @@ theorem round151_thm6 :
     chain150_real.length = 150 /\ forward150.length = 19 /\
     chain151_real.length = 151 /\ forward151.length = 19 /\
     claims151.length = 189 /\ provedCount151 status151 = 138 /\
-    frontierSize151 status151 = 51 /\ closureNum151 status151 = 72 /\
+    frontierSize151 status151 = 51 /\ closureNum151 status151 = 73 /\
     history151.length = 146 /\
     provedCount151 status151 + frontierSize151 status151 = claims151.length := by
   exact ⟨chain150_real_length, forward150_length,
