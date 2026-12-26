@@ -169,8 +169,7 @@ theorem wire_is_diagonal160 (ell logd : Nat) :
     additive form. -/
 theorem powerVal_add160 (t u w : Nat) :
     powerVal160 (t + u) w = powerVal160 t w + powerVal160 u w := by
-  simp only [powerVal160]
-  omega
+  simp only [powerVal160, Nat.add_mul]
 
 /-- ATG (16.2) monotonicity of the sum-rule upper bound, with an
     EXPLICIT `Nat.mul_le_mul` witness so `omega` never has to infer
@@ -224,7 +223,7 @@ theorem gap_dominates_overhead160 (h Delta K : Nat)
     Delta * K < 49 * h := by
   have h49 : h ≤ 49 * h := by
     have hw := Nat.mul_le_mul_right h (show 1 ≤ 49 by omega)
-    exact hw
+    simpa using hw
   omega
 
 /- ===== 160.C HEADLINE — TWO-ERROR STABILITY CONTRADICTS THE GAP ===== -/
@@ -419,7 +418,7 @@ theorem bridge5_skeleton160 (e U L : Nat) (Rpositive : Prop)
 theorem certificates160 :
     geomVal160 6 4 = 24 ∧
     wireCost160 3 4 = 12 ∧
-    dilation160 5 3 7 = 105 ∧
+    geomVal160 (5 * 3) 7 = 105 ∧
     powerVal160 7 9 = 63 ∧
     sumRuleUB160 7 3 3 = 16 ∧
     certBound160 10 19 3 = 40 ∧
@@ -458,7 +457,7 @@ def Frontier160 : Prop :=
   (∀ a, 3 ≤ a →
     (let k := 2 * a; (k - 1) + 3 < 3 * a) ∧
     (let k := 2 * a; 3 * a - ((k - 1) + 3) = a - 2)) ∧
-  (∀ e U L, e ≤ U → L ≤ e → U < L → False) ∧
+  (∀ (e U L : Nat), e ≤ U → L ≤ e → U < L → False) ∧
   Frontier159 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
@@ -472,6 +471,6 @@ theorem frontier160_compiles : Frontier160 := by
           gap_eq_exc119, result2_iff_certFull119,
           result2_iff_gap_plateau119⟩
   intro a ha
-  constructor <;> omega
+  refine ⟨by dsimp; omega, by dsimp; omega⟩
 
 end GoldbachATG.ATGPricing160

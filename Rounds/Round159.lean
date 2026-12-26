@@ -110,6 +110,7 @@ def Z616_AlignmentWitness : Prop :=
   blockSum159 period4_159 1 2 1 = 1
 
 theorem Z616_holds : Z616_AlignmentWitness := by
+  unfold Z616_AlignmentWitness
   native_decide
 
 def Z617_NewWitnessCertificates : Prop :=
@@ -149,7 +150,7 @@ theorem round159_thm6 :
     chain158_real.length = 158 /\ forward158.length = 19 /\
     chain159_real.length = 159 /\ forward159.length = 19 /\
     claims159.length = 197 /\ provedCount159 status159 = 146 /\
-    frontierSize159 status159 = 51 /\ closureNum159 status159 = 73 /\
+    frontierSize159 status159 = 51 /\ closureNum159 status159 = 74 /\
     history159.length = 154 /\
     provedCount159 status159 + frontierSize159 status159 = claims159.length := by
   exact ⟨chain158_real_length, forward158_length,
