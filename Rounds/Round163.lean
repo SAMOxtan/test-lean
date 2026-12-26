@@ -60,11 +60,12 @@ def Z629_CorrectedBridge : Prop :=
   (∀ N e U L, CorrectedBridge163 N e U L ↔ 0 < rC N) ∧
   (∀ N e U L (h : CorrectedBridge163 N e U L), 0 < rC N) ∧
   (∀ N e U L (h : CorrectedBridge163 N e U L), ¬ ¬ (0 < rC N)) ∧
-  certificates163
+  FrontierCertificates163
 
 theorem Z629_holds : Z629_CorrectedBridge := by
   exact ⟨corrected_bridge_iff163, corrected_bridge_machine163,
-    corrected_bridge_dne163, certificates163⟩
+    corrected_bridge_dne163,
+    (by simpa [FrontierCertificates163] using certificates163)⟩
 
 theorem round163_thm1 :
     (∀ N, gapCount119 N = excCount115 N + 1) ∧

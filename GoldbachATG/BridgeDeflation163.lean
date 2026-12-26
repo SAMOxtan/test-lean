@@ -217,6 +217,12 @@ theorem certificates163 :
 
 /- ===== 163.F FRONTIER LEDGER ===== -/
 
+def FrontierCertificates163 : Prop :=
+    rC 0 = 0 ∧ rC 2 = 0 ∧ rC 4 = 1 ∧ rC 6 = 1 ∧ rC 8 = 2 ∧
+    rC 10 = 3 ∧ rC 12 = 2 ∧ rC 14 = 3 ∧ rC 16 = 4 ∧ rC 20 = 4 ∧
+    rC 30 = 6 ∧ rC 98 = 6 ∧ rC 100 = 12 ∧
+    (¬ (0 < rC 0)) ∧ (0 < rC 4) ∧ (0 < rC 98)
+
 def Frontier163 : Prop :=
   (∀ e U L (R : Prop), (¬ impossibleBounds163 e U L → R) ↔ R) ∧
   (∀ e U L, (¬ impossibleBounds163 e U L → True) ∧
@@ -225,12 +231,14 @@ def Frontier163 : Prop :=
     ¬ (∀ N, (¬ (e N ≤ U N ∧ L N ≤ e N ∧ U N < L N)) ↔ 0 < rC N)) ∧
   (∀ N e U L, CorrectedBridge163 N e U L ↔ 0 < rC N) ∧
   (∀ N e U L (h : CorrectedBridge163 N e U L), 0 < rC N) ∧
-  certificates163 ∧
+  FrontierCertificates163 ∧
   Frontier162
 
 theorem frontier163_compiles : Frontier163 := by
   exact ⟨bridge5_premise_iff163, bridge_data_countermodel163,
     bridge5_criterion_impossible163, corrected_bridge_iff163,
-    corrected_bridge_machine163, certificates163, frontier162_compiles⟩
+    corrected_bridge_machine163,
+    (by simpa [FrontierCertificates163] using certificates163),
+    frontier162_compiles⟩
 
 end GoldbachATG.BridgeDeflation163
