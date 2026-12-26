@@ -6248,4 +6248,26 @@ theorem progress174_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum174 status174
 #eval history174.length
 
+/- ===== Study 175: the ATG two-error amplification engine =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims175 : List Claim := List.range 213
+def status175 : Claim -> Bool := fun c => status174 c || c == 212
+def frontierSize175 (s : Claim -> Bool) : Nat := (claims175.filter (fun c => !(s c))).length
+def provedCount175 (s : Claim -> Bool) : Nat := (claims175.filter (fun c => s c)).length
+def closureNum175 (s : Claim -> Bool) : Nat := 100 * provedCount175 s / claims175.length
+def history175 : List (Nat × Nat) := history174 ++ [(161, 76)]
+theorem progress175_frontier : frontierSize175 status175 = 51 := by decide
+theorem progress175_proved : provedCount175 status175 = 162 := by decide
+theorem progress175_closure : closureNum175 status175 = 76 := by decide
+theorem progress175_history : history175.length = 170 := by decide
+theorem progress175_partition : provedCount175 status175 + frontierSize175 status175 = claims175.length := by decide
+theorem progress175_frontier_flat : frontierSize174 status174 = frontierSize175 status175 := by decide
+theorem progress175_chi_rises : closureNum174 status174 < closureNum175 status175 := by decide
+theorem progress175_proved_rises : provedCount174 status174 < provedCount175 status175 := by decide
+theorem progress175_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress174_dmin
+#eval frontierSize175 status175
+#eval provedCount175 status175
+#eval closureNum175 status175
+
 end GoldbachATG.Progress
