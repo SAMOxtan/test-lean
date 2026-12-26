@@ -5661,4 +5661,36 @@ theorem progress153_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum153 status153
 #eval history153.length
 
+
+/- Node 191 (THE TWO AMPLIFICATION AXES DO NOT COMMUTE
+   AS SETS, Study 154). NO new layer, method name, interface
+   theorem about the conjecture, shadow model, target Iff,
+   certificate family or bound ON THE TARGET. The A-precision
+   window at layer z+m IS EXACTLY an R-spaced sparse sub-window
+   of layer z (R = scaleProd153 z m >= 3^m); exact exchange law
+   with price A + R; numerical commutation measured in ALL 24
+   cases while certificate SUPPORTS are disjoint; EMPTY INVERSE
+   LIMIT of the information filtration with explicit rate k+1.
+   chi FLAT at 73 (100*141/192 = 73 in Nat division); reported
+   FLAT, measured by decide. -/
+def claims154 : List Claim := List.range 192
+def status154 : Claim -> Bool := fun c => status153 c || c == 191
+def frontierSize154 (s : Claim -> Bool) : Nat := (claims154.filter (fun c => !(s c))).length
+def provedCount154 (s : Claim -> Bool) : Nat := (claims154.filter (fun c => s c)).length
+def closureNum154 (s : Claim -> Bool) : Nat := 100 * provedCount154 s / claims154.length
+def history154 : List (Nat × Nat) := history153 ++ [(138, 73)]
+theorem progress154_frontier : frontierSize154 status154 = 51 := by decide
+theorem progress154_proved : provedCount154 status154 = 141 := by decide
+theorem progress154_closure : closureNum154 status154 = 73 := by decide
+theorem progress154_history : history154.length = 149 := by decide
+theorem progress154_partition : provedCount154 status154 + frontierSize154 status154 = claims154.length := by decide
+theorem progress154_flat_frontier : frontierSize153 status153 = frontierSize154 status154 := by decide
+theorem progress154_chi_flat : closureNum153 status153 = closureNum154 status154 := by decide
+theorem progress154_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress153_dmin
+#eval frontierSize154 status154
+#eval provedCount154 status154
+#eval closureNum154 status154
+#eval history154.length
+
 end GoldbachATG.Progress
