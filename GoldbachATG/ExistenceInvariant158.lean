@@ -75,6 +75,7 @@
   is reported in dr158/fine_reading.md, NOT hidden.
 -/
 import GoldbachATG.GaugeConservation156
+import GoldbachATG.UniversalGauge157
 import GoldbachATG.ResidueDecomposition155
 import GoldbachATG.TwoAxisExchange154
 import GoldbachATG.Renormalization153
@@ -155,7 +156,8 @@ def afFold2_158 (a2 N : Nat) : Nat → Nat
       let y := b + 1
       let v := if 1 ≤ N - y ∧ N - y ≤ a2 then y * (N - y) else 0
       let rest := afFold2_158 a2 N b
-      if v = 0 then rest else if rest = 0 then v else min v rest
+      if v = 0 then rest else if rest = 0 then v
+      else if v ≤ rest then v else rest
 
 /-- The 2-D Alon-Furedi / Ball-Serra / Bishnoi lower bound. -/
 def afBound2_158 (a1 a2 N : Nat) : Nat := afFold2_158 a2 N a1
@@ -167,7 +169,8 @@ theorem afFold2_succ158 (a2 N b : Nat) :
       (let y := b + 1
        let v := if 1 ≤ N - y ∧ N - y ≤ a2 then y * (N - y) else 0
        let rest := afFold2_158 a2 N b
-       if v = 0 then rest else if rest = 0 then v else min v rest) := rfl
+       if v = 0 then rest else if rest = 0 then v
+       else if v ≤ rest then v else rest) := rfl
 
 /-- **157.A (UPPER BOUND).** The combinatorial lower bound never
     exceeds the grid size `a1*a2`; explicit `Nat.mul_le_mul`
@@ -179,28 +182,28 @@ theorem afFold2_le_prod158 (a2 N b : Nat) :
   | succ b ih =>
       rw [afFold2_succ158]
       dsimp only
-      by_cases hv : (1 ≤ N - (b + 1) ∧ N - (b + 1) ≤ a2)
-      · rw [if_pos hv]
-        by_cases hr : afFold2_158 a2 N b = 0
-        · rw [if_pos hr]
-          have hmul := Nat.mul_le_mul (show b + 1 ≤ b + 1 by omega)
-            (show N - (b + 1) ≤ a2 by omega)
-          have hstep : (b + 1) * a2 = b * a2 + a2 := by
-            rw [Nat.add_mul, Nat.one_mul]
+      have hstep : (b + 1) * a2 = b * a2 + a2 := by
+        rw [Nat.add_mul, Nat.one_mul]
+      by_cases hC : 1 ≤ N - (b + 1) ∧ N - (b + 1) ≤ a2
+      · simp only [if_pos hC]
+        by_cases hV0 : (b + 1) * (N - (b + 1)) = 0
+        · simp only [if_pos hV0]
           omega
-        · rw [if_neg hr]
-          by_cases hle : (b + 1) * (N - (b + 1)) ≤ afFold2_158 a2 N b
-          · rw [if_pos hle]
-            omega
-          · rw [if_neg hle]
+        · simp only [if_neg hV0]
+          have hVle : (b + 1) * (N - (b + 1)) ≤ (b + 1) * a2 := by
             have hmul := Nat.mul_le_mul (show b + 1 ≤ b + 1 by omega)
               (show N - (b + 1) ≤ a2 by omega)
-            have hstep : (b + 1) * a2 = b * a2 + a2 := by
-              rw [Nat.add_mul, Nat.one_mul]
-            omega
-      · rw [if_neg hv]
-        have hstep : (b + 1) * a2 = b * a2 + a2 := by
-          rw [Nat.add_mul, Nat.one_mul]
+            exact hmul
+          by_cases hR0 : afFold2_158 a2 N b = 0
+          · simp only [if_pos hR0]
+            exact hVle
+          · simp only [if_neg hR0]
+            by_cases hle : (b + 1) * (N - (b + 1)) ≤ afFold2_158 a2 N b
+            · simp only [if_pos hle]
+              exact hVle
+            · simp only [if_neg hle]
+              omega
+      · simp only [if_neg hC]
         omega
 
 theorem afBound2_le_prod158 (a1 a2 N : Nat) :
@@ -219,35 +222,27 @@ theorem afFold2_pos158 (a2 N b : Nat) (hN : 2 ≤ N) (ha2 : 1 ≤ a2)
   | succ b ih =>
       rw [afFold2_succ158]
       dsimp only
-      by_cases hv : 1 ≤ N - (b + 1) ∧ N - (b + 1) ≤ a2
-      · simp only [if_pos hv]
+      by_cases hC : 1 ≤ N - (b + 1) ∧ N - (b + 1) ≤ a2
+      · simp only [if_pos hC]
         have hpos : 0 < (b + 1) * (N - (b + 1)) := by
           have hmul := Nat.mul_pos (show 0 < b + 1 by omega)
             (show 0 < N - (b + 1) by omega)
           exact hmul
-        by_cases hv0 : (b + 1) * (N - (b + 1)) = 0
+        by_cases hV0 : (b + 1) * (N - (b + 1)) = 0
         · omega
-        · simp only [if_neg hv0]
-          by_cases hr : afFold2_158 a2 N b = 0
-          · simp only [if_pos hr]
+        · simp only [if_neg hV0]
+          by_cases hR0 : afFold2_158 a2 N b = 0
+          · simp only [if_pos hR0]
             exact hpos
-          · simp only [if_neg hr]
+          · simp only [if_neg hR0]
             by_cases hle : (b + 1) * (N - (b + 1)) ≤ afFold2_158 a2 N b
-            · rw [Nat.min_eq_left hle]
+            · simp only [if_pos hle]
               exact hpos
-            · rw [Nat.min_eq_right (show afFold2_158 a2 N b ≤
-                  (b + 1) * (N - (b + 1)) by omega)]
-              exact Nat.pos_of_ne_zero hr
-      · simp only [if_neg hv, if_pos rfl]
+            · simp only [if_neg hle]
+              exact Nat.pos_of_ne_zero hR0
+      · simp only [if_neg hC]
         by_cases hb0 : b = 0
         · subst b
-          have hv' : 1 ≤ N - 1 ∧ N - 1 ≤ a2 := by omega
-          rw [afFold2_succ158]
-          dsimp only
-          simp only [if_pos hv', if_neg (by omega : (1 : Nat) * (N - 1) ≠ 0),
-                    if_pos (by simp [afFold2_158])]
-          have hpos := Nat.mul_pos (show 0 < (1 : Nat) by omega)
-            (show 0 < N - 1 by omega)
           omega
         · have hbpos : 1 ≤ b := by omega
           have hbudge : N ≤ b + a2 := by omega
@@ -315,10 +310,13 @@ theorem divisibility_dichotomy158 (p S H : Nat) (hp : 2 ≤ p)
       omega
   have hq : q = r + (q - r) := by omega
   have hstep : p * q = p * r + p * (q - r) := by
-    rw [hq, Nat.mul_add]
+    calc
+      p * q = p * (r + (q - r)) := congrArg (fun n : Nat => p * n) hq
+      _ = p * r + p * (q - r) := by rw [Nat.mul_add]
   have hm : p * q - p * r = p * (q - r) := by omega
   by_cases hqr : q = r
   · left
+    have hpq : p * q = p * r := congrArg (fun n : Nat => p * n) hqr
     omega
   · right
     have hone : 1 ≤ q - r := by omega
@@ -354,7 +352,9 @@ theorem dvd_complement158 (p S H : Nat) (hp : 2 ≤ p)
   refine ⟨q - r, ?_⟩
   have hq : q = r + (q - r) := by omega
   have hstep : p * q = p * r + p * (q - r) := by
-    rw [hq, Nat.mul_add]
+    calc
+      p * q = p * (r + (q - r)) := congrArg (fun n : Nat => p * n) hq
+      _ = p * r + p * (q - r) := by rw [Nat.mul_add]
   omega
 
 /- ===== 157.C HEADLINE — THE APPARATUS IS INSUFFICIENT (EXPLICIT COUNTERMODEL) ===== -/
@@ -457,8 +457,8 @@ theorem invariant_closes_gauge158 (z k p S : Nat) (hp : 2 ≤ p)
     (hH : p ∣ hitWindow150 z k S)
     (hHS : hitWindow150 z k S ≤ S)
     (hbudget : missWindow156 z k S < p) :
-    missWindow156 z k S = 0 ∧
-      0 < halfCount131 z k ∨ S = 0 := by
+    (missWindow156 z k S = 0) ∧
+      (0 < halfCount131 z k ∨ S = 0) := by
   have hm := budget_force_existence158 p S (hitWindow150 z k S)
       hp hS hH hHS (by
         have hc := hit_plus_miss156 z k S
