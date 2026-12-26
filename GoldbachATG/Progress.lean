@@ -5993,4 +5993,27 @@ theorem progress163_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum163 status163
 #eval history163.length
 
+/- ===== Study 164: exact reflection double count on the odd half =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims164 : List Claim := List.range 202
+def status164 : Claim -> Bool := fun c => status163 c || c == 201
+def frontierSize164 (s : Claim -> Bool) : Nat := (claims164.filter (fun c => !(s c))).length
+def provedCount164 (s : Claim -> Bool) : Nat := (claims164.filter (fun c => s c)).length
+def closureNum164 (s : Claim -> Bool) : Nat := 100 * provedCount164 s / claims164.length
+def history164 : List (Nat × Nat) := history163 ++ [(148, 74)]
+theorem progress164_frontier : frontierSize164 status164 = 51 := by decide
+theorem progress164_proved : provedCount164 status164 = 151 := by decide
+theorem progress164_closure : closureNum164 status164 = 74 := by decide
+theorem progress164_history : history164.length = 159 := by decide
+theorem progress164_partition : provedCount164 status164 + frontierSize164 status164 = claims164.length := by decide
+theorem progress164_frontier_flat : frontierSize163 status163 = frontierSize164 status164 := by decide
+theorem progress164_chi_flat : closureNum163 status163 = closureNum164 status164 := by decide
+theorem progress164_proved_rises : provedCount163 status163 < provedCount164 status164 := by decide
+theorem progress164_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress163_dmin
+#eval frontierSize164 status164
+#eval provedCount164 status164
+#eval closureNum164 status164
+#eval history164.length
+
 end GoldbachATG.Progress
