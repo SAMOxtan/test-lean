@@ -79,7 +79,7 @@ theorem Z634_holds : Z634_BoundedWitness := by
     orbitRep_pos_iff_exists166, certFull_witness_form166⟩
 
 def Z635_FubiniMass : Prop :=
-  (∀ f n, sumRange166 (fun i => sumRange166 (f i) n) n =
+  (∀ (f : Nat → Nat → Nat) (n : Nat), sumRange166 (fun i => sumRange166 (f i) n) n =
       sumRange166 (fun j => sumRange166 (fun i => f i j) n) n) ∧
   (∀ M, orbitSum166 M = byP166 M) ∧
   (∀ M, evenRCSum166 M + evenDiagSum166 M = 2 * orbitSum166 M) ∧
