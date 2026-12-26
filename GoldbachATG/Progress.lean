@@ -5762,4 +5762,41 @@ theorem progress156_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum156 status156
 #eval history156.length
 
+
+/- Node 194 (THE METHOD'S LOGICAL STRENGTH IS EXACTLY ADDITIVITY,
+   Study 157). NO new layer, method name, interface theorem about
+   the conjecture, shadow model, target Iff about Result2,
+   certificate family or bound ON THE TARGET. A UNIVERSAL GAUGE
+   ALGEBRA over ARBITRARY decidable atom predicates reproduces the
+   entire 148-156 structural hierarchy; the REPRESENTATION theorem
+   shows the corpus is ONE instance, so the whole apparatus is a
+   pure consequence of additivity. The frontier is EXACTLY
+   boundedness of the failure set, and BOTH outcomes are realisable
+   by decidable atom functions satisfying the SAME finite demands
+   (CONSERVATIVITY / SEPARATION: finite demands do not close the
+   system). NOT an impossibility theorem about the conjecture.
+   Verified on arbitrary synthetic atom sequences in Python and
+   kernel-certified with NONZERO misses. chi FLAT at 73
+   (100*144/195 = 73 in Nat division); reported FLAT, measured
+   by decide. -/
+def claims157 : List Claim := List.range 195
+def status157 : Claim -> Bool := fun c => status156 c || c == 194
+def frontierSize157 (s : Claim -> Bool) : Nat := (claims157.filter (fun c => !(s c))).length
+def provedCount157 (s : Claim -> Bool) : Nat := (claims157.filter (fun c => s c)).length
+def closureNum157 (s : Claim -> Bool) : Nat := 100 * provedCount157 s / claims157.length
+def history157 : List (Nat × Nat) := history156 ++ [(141, 73)]
+theorem progress157_frontier : frontierSize157 status157 = 51 := by decide
+theorem progress157_proved : provedCount157 status157 = 144 := by decide
+theorem progress157_closure : closureNum157 status157 = 73 := by decide
+theorem progress157_history : history157.length = 152 := by decide
+theorem progress157_partition : provedCount157 status157 + frontierSize157 status157 = claims157.length := by decide
+theorem progress157_flat_frontier : frontierSize156 status156 = frontierSize157 status157 := by decide
+theorem progress157_chi_flat : closureNum156 status156 = closureNum157 status157 := by decide
+theorem progress157_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress156_dmin
+#eval frontierSize157 status157
+#eval provedCount157 status157
+#eval closureNum157 status157
+#eval history157.length
+
 end GoldbachATG.Progress
