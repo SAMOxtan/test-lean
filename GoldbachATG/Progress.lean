@@ -5867,14 +5867,14 @@ def status159 : Claim -> Bool := fun c => status158 c || c == 196
 def frontierSize159 (s : Claim -> Bool) : Nat := (claims159.filter (fun c => !(s c))).length
 def provedCount159 (s : Claim -> Bool) : Nat := (claims159.filter (fun c => s c)).length
 def closureNum159 (s : Claim -> Bool) : Nat := 100 * provedCount159 s / claims159.length
-def history159 : List (Nat × Nat) := history158 ++ [(143, 73)]
+def history159 : List (Nat × Nat) := history158 ++ [(143, 74)]
 theorem progress159_frontier : frontierSize159 status159 = 51 := by decide
 theorem progress159_proved : provedCount159 status159 = 146 := by decide
-theorem progress159_closure : closureNum159 status159 = 73 := by decide
+theorem progress159_closure : closureNum159 status159 = 74 := by decide
 theorem progress159_history : history159.length = 154 := by decide
 theorem progress159_partition : provedCount159 status159 + frontierSize159 status159 = claims159.length := by decide
 theorem progress159_flat_frontier : frontierSize158 status158 = frontierSize159 status159 := by decide
-theorem progress159_chi_flat : closureNum158 status158 = closureNum159 status159 := by decide
+theorem progress159_chi_rise : closureNum158 status158 < closureNum159 status159 := by decide
 theorem progress159_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress158_dmin
 #eval frontierSize159 status159

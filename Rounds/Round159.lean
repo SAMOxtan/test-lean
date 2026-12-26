@@ -163,9 +163,10 @@ theorem round159_thm7 :
          result2_iff_gap_plateau119⟩
 
 theorem round159_thm8 :
-    closureNum158 status158 = closureNum159 status159 ∧
+    closureNum158 status158 < closureNum159 status159 ∧
+    closureNum159 status159 = 74 ∧
     frontierSize158 status158 = frontierSize159 status159 := by
-  exact ⟨progress159_chi_flat, progress159_flat_frontier⟩
+  exact ⟨progress159_chi_rise, progress159_closure, progress159_flat_frontier⟩
 
 theorem round159_localisation : Z614_AlignedJumpAlgebra := Z614_holds
 theorem round159_reduction : Z615_InvariantPlacementAndFrontier := Z615_holds
