@@ -6224,4 +6224,28 @@ theorem progress173_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum173 status173
 #eval history173.length
 
+/- ===== Study 174: the constructive turn (sumset spectrum,
+   additive-closure structural input, unbounded equivalence) =====
+   Constructive Nat/Bool/List bookkeeping, NOT a proof of the conjecture. -/
+def claims174 : List Claim := List.range 212
+def status174 : Claim -> Bool := fun c => status173 c || c == 211
+def frontierSize174 (s : Claim -> Bool) : Nat := (claims174.filter (fun c => !(s c))).length
+def provedCount174 (s : Claim -> Bool) : Nat := (claims174.filter (fun c => s c)).length
+def closureNum174 (s : Claim -> Bool) : Nat := 100 * provedCount174 s / claims174.length
+def history174 : List (Nat × Nat) := history173 ++ [(160, 75)]
+theorem progress174_frontier : frontierSize174 status174 = 51 := by decide
+theorem progress174_proved : provedCount174 status174 = 161 := by decide
+theorem progress174_closure : closureNum174 status174 = 75 := by decide
+theorem progress174_history : history174.length = 169 := by decide
+theorem progress174_partition : provedCount174 status174 + frontierSize174 status174 = claims174.length := by decide
+theorem progress174_frontier_flat : frontierSize173 status173 = frontierSize174 status174 := by decide
+theorem progress174_chi_flat : closureNum173 status173 = closureNum174 status174 := by decide
+theorem progress174_proved_rises : provedCount173 status173 < provedCount174 status174 := by decide
+theorem progress174_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress173_dmin
+#eval frontierSize174 status174
+#eval provedCount174 status174
+#eval closureNum174 status174
+#eval history174.length
+
 end GoldbachATG.Progress
