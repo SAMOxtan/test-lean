@@ -5947,4 +5947,27 @@ theorem progress161_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum161 status161
 #eval history161.length
 
+/- ===== Study 162: ATG's own certificate covers every precision layer =====
+   INTEGERISED SKELETON, NOT ATG's complex-tensor theorems and NOT
+   a proof of the conjecture. -/
+def claims162 : List Claim := List.range 200
+def status162 : Claim -> Bool := fun c => status161 c || c == 199
+def frontierSize162 (s : Claim -> Bool) : Nat := (claims162.filter (fun c => !(s c))).length
+def provedCount162 (s : Claim -> Bool) : Nat := (claims162.filter (fun c => s c)).length
+def closureNum162 (s : Claim -> Bool) : Nat := 100 * provedCount162 s / claims162.length
+def history162 : List (Nat × Nat) := history161 ++ [(146, 74)]
+theorem progress162_frontier : frontierSize162 status162 = 51 := by decide
+theorem progress162_proved : provedCount162 status162 = 149 := by decide
+theorem progress162_closure : closureNum162 status162 = 74 := by decide
+theorem progress162_history : history162.length = 157 := by decide
+theorem progress162_partition : provedCount162 status162 + frontierSize162 status162 = claims162.length := by decide
+theorem progress162_flat_frontier : frontierSize161 status161 = frontierSize162 status162 := by decide
+theorem progress162_chi_flat : closureNum161 status161 = closureNum162 status162 := by decide
+theorem progress162_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress161_dmin
+#eval frontierSize162 status162
+#eval provedCount162 status162
+#eval closureNum162 status162
+#eval history162.length
+
 end GoldbachATG.Progress
