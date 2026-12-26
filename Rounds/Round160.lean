@@ -63,7 +63,7 @@ def Z618_ATGPricingAlgebra : Prop :=
 
 theorem Z618_holds : Z618_ATGPricingAlgebra := by
   exact ⟨dilation160, wire_is_diagonal160, powerVal_add160,
-         sumRuleUB_mono160, sumRule_overhead160, pow160_add, pow160_pos⟩
+         sumRuleUB_mono160, sumRule_overhead160, pow159_add, pow159_pos⟩
 
 def Z619_GapAndTwoErrors : Prop :=
   (∀ t w h Delta K u, u ≤ t * w - 50 * h → Delta * K ≤ h →
@@ -84,7 +84,7 @@ def Z619_GapAndTwoErrors : Prop :=
 theorem Z619_holds : Z619_GapAndTwoErrors := by
   exact ⟨gap_amplification160, gap_dominates_overhead160,
          two_error_contradiction160, degenerate_error_consistent160,
-         power_beats_poly160, pow160_ge_linear, frontier160_compiles,
+         power_beats_poly160, pow159_ge_linear, frontier160_compiles,
          gap_eq_exc119, result2_iff_certFull119,
          result2_iff_gap_plateau119⟩
 
@@ -103,8 +103,8 @@ def Z620_CutMissesObstructionAndBridgeSkeleton : Prop :=
      wY - pU = a - 2)) ∧
   (∀ a, 3 ≤ a → a - 2 < (a + 1) - 2) ∧
   (∀ a, twoPow148 (2 * a) = twoPow148 (2 * a)) ∧
-  (∀ e U L, e ≤ U → L ≤ e → U < L → False) ∧
-  (∀ e U L (Rpositive : Prop), e ≤ U → L ≤ e → U < L →
+  (∀ (e U L : Nat), e ≤ U → L ≤ e → U < L → False) ∧
+  (∀ (e U L : Nat) (Rpositive : Prop), e ≤ U → L ≤ e → U < L →
     (¬ (e ≤ U ∧ L ≤ e ∧ U < L) → Rpositive) → Rpositive) ∧
   (∀ Jplus H Blow, eNumerator160 Jplus H Blow = Jplus - H - Blow)
 
@@ -115,7 +115,7 @@ theorem Z620_holds : Z620_CutMissesObstructionAndBridgeSkeleton := by
 
 def Z621_NewWitnessCertificates : Prop :=
   (geomVal160 6 4 = 24) ∧ (wireCost160 3 4 = 12) ∧
-  (dilation160 5 3 7 = 105) ∧ (powerVal160 7 9 = 63) ∧
+  (geomVal160 (5 * 3) 7 = 105) ∧ (powerVal160 7 9 = 63) ∧
   (sumRuleUB160 7 3 3 = 16) ∧ (certBound160 10 19 3 = 40) ∧
   (pow160 2 5 = 32) ∧ (pow160 2 (2 + 3) = 32) ∧
   (eNumerator160 9 3 2 = 4) ∧
