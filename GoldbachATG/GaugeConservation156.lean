@@ -197,8 +197,8 @@ theorem hit_plus_miss156 (z k d : Nat) :
   | succ d ih =>
       rw [hitWindow_succ155 z k d, missWindow_succ156 z k d]
       by_cases hp : 0 < halfCount131 z (k + d)
-      · rw [if_pos hp]; omega
-      · rw [if_neg hp]; omega
+      · simp only [if_pos hp]; omega
+      · simp only [if_neg hp]; omega
 
 theorem miss_le_d156 (z k d : Nat) : missWindow156 z k d ≤ d := by
   have h := hit_plus_miss156 z k d
@@ -255,8 +255,8 @@ theorem sparse_plus_miss156 (z k R d : Nat) :
   | succ d ih =>
       rw [sparseHitWindow_succ154 z k R d, missSparse_succ156 z k R d]
       by_cases hp : 0 < halfCount131 z (k + R * d)
-      · rw [if_pos hp]; omega
-      · rw [if_neg hp]; omega
+      · simp only [if_pos hp]; omega
+      · simp only [if_neg hp]; omega
 
 theorem missSparse_eq_zero_iff156 (z k R d : Nat) :
     missSparse156 z k R d = 0 ↔
@@ -415,7 +415,6 @@ theorem exchange_deficit_as_gauge156 (z m k0 A : Nat) :
   have hbridge : R - 1 + 1 = R := by omega
   rw [hbridge] at hfirst
   rw [hfirst]
-  omega
 
 /-- **156.C'' (154's EXCHANGE INEQUALITY IS GAUGE MONOTONICITY).** -/
 theorem exchange_is_gauge_mono156 (z m k0 A : Nat) :
@@ -460,15 +459,9 @@ theorem tiling156 (R d j : Nat) (hR : 1 ≤ R) (hj : j < R * d) :
     · exact htd
     · have hle : d ≤ j / R := by omega
       have hmul := Nat.mul_le_mul_left R hle
-      have hdiv : R * (j / R) + j % R = j := by
-        have h := Nat.div_add_mod j R
-        rw [Nat.mul_comm (j / R) R] at h
-        exact h
+      have hdiv : R * (j / R) + j % R = j := Nat.div_add_mod j R
       omega
-  · have hdiv : R * (j / R) + j % R = j := by
-      have h := Nat.div_add_mod j R
-      rw [Nat.mul_comm (j / R) R] at h
-      exact h
+  · have hdiv : R * (j / R) + j % R = j := Nat.div_add_mod j R
     omega
 
 /-- **156.D' (UNIQUENESS OF THE TILING).** -/
@@ -569,7 +562,7 @@ theorem frontier_iff_gauge156 (z : Nat) :
     simp [missWindow156] at hm
     by_cases hp : 0 < halfCount131 z k
     · exact hp
-    · rw [if_neg hp] at hm
+    · have hpos : 0 < halfCount131 z k := by omega
       omega
 
 /-- **156.E'** A single-window density hypothesis gives vanishing of
@@ -587,7 +580,7 @@ theorem gauge_all_windows156 (z K d : Nat)
       by_cases hp : 0 < halfCount131 z (K + d)
       · rw [if_pos hp]
         omega
-      · rw [if_neg hp] at hm
+      · have hpos : 0 < halfCount131 z (K + d) := by omega
         omega
 
 theorem missFibreSum_eq_zero156 (z k R d i : Nat)
@@ -634,12 +627,20 @@ theorem dense_degeneracy156 (z k W R d s : Nat) (hR1 : 1 ≤ R)
   have hs0 : missSparse156 z k R d = 0 := by
     apply (missSparse_eq_zero_iff156 z k R d).mpr
     intro u hu
+    have hle : u + 1 ≤ d := by omega
+    have hmul := Nat.mul_le_mul_left R hle
+    have hstep : R * (u + 1) = R * u + R := by
+      rw [Nat.mul_add, Nat.mul_one]
     exact hDense (R * u) (by omega)
   have hsp := sparse_plus_miss156 z k R d
   have h3 : sparseHitWindow154 z k R d = d := by omega
   have hrest : ∀ j, j < R - 1 → ∀ u, u < d →
       0 < halfCount131 z ((k + 1) + j + R * u) := by
     intro j hj u hu
+    have hle : u + 1 ≤ d := by omega
+    have hmul := Nat.mul_le_mul_left R hle
+    have hstep : R * (u + 1) = R * u + R := by
+      rw [Nat.mul_add, Nat.mul_one]
     have hidx : (k + 1) + j + R * u = k + (1 + j + R * u) := by omega
     rw [hidx]
     exact hDense (1 + j + R * u) (by omega)
@@ -647,8 +648,11 @@ theorem dense_degeneracy156 (z k W R d s : Nat) (hR1 : 1 ≤ R)
   have hdual := fibre_plus_missFibre156 z (k + 1) R d (R - 1)
   have h4 : fibreSum155 z (k + 1) R d (R - 1) = (R - 1) * d := by omega
   have hRd : R * d = d + (R - 1) * d := by
-    rw [show R = (R - 1) + 1 by omega]
-    rw [Nat.add_mul, Nat.one_mul, Nat.add_comm]
+    have hRs : R = (R - 1) + 1 := by omega
+    calc
+      R * d = ((R - 1) + 1) * d := congrArg (fun n : Nat => n * d) hRs
+      _ = (R - 1) * d + d := by rw [Nat.add_mul, Nat.one_mul]
+      _ = d + (R - 1) * d := by rw [Nat.add_comm]
   refine ⟨hm0, h1, h2, h3, h4, ?_⟩
   omega
 
