@@ -105,6 +105,10 @@ open GoldbachATG.KAxisStructure140
 open GoldbachATG.ExcursionInjection144
 open GoldbachATG.ChainLengthRenewal147
 open GoldbachATG.InterfaceAmplification148
+open GoldbachATG.DiagonalEven165
+open GoldbachATG.FiniteObservationDepth172
+open GoldbachATG.CutSeparability171
+open GoldbachATG.CauchyTautology170
 open GoldbachATG.AdditiveBasis174
 open GoldbachATG.SharedLink
 open GoldbachATG.MotherInequality
@@ -238,16 +242,28 @@ def FrontierCertificates175 : Prop :=
     0 < CoreAttack112.rC (crtPoint123 0 2)) ∧
   crtPoint123 0 2 = 6 ∧
   CoreAttack112.rC 6 + diag113 6 = 2 * orbitRep113 6 ∧
-  CoreAttack112.rC 6 = 3 ∧
+  CoreAttack112.rC 6 = 1 ∧
   diag113 6 = 1 ∧
-  orbitRep113 6 = 2
+  orbitRep113 6 = 1
 
 /-- **175.D.2** All closed values INDEPENDENTLY computed in
     `dr175/check.py` BEFORE being stated (2,015 checks, 0
     failures, 27 families, 350 measured fake-prime divergences,
     96/96 first-term squeeze, 39/96 refuted strong squeeze,
-    24/24 new bridge, 120/120 Zagier identity, 3 recorded
-    defects). NOTE: the certificate is a FINITE measured fact,
+    24/24 REPLICA new bridge, 120/120 REPLICA Zagier identity,
+    FOUR recorded checker defects). A FOURTH checker defect was
+    caught by the KERNEL's `native_decide` in the FIRST CI run:
+    the Python replica of `rC`/`orbitRep113` counted ordered pairs
+    (`2*sum + diag`) instead of the corpus's
+    `countPairs112 N (N+1)` scan over `p < N+1`, so the first
+    certificate draft claimed `rC 6 = 3`, `orbitRep113 6 = 2`
+    and was correctly judged FALSE. The replica's Zagier check
+    (120/120) and new-bridge check (24/24) are SELF-CONSISTENT
+    facts about the REPLICA, NOT about the corpus's
+    `rC`/`orbitRep113`; NO corpus claim is drawn from them. The
+    corpus-level join is `crt_shadow_forces_true_target175`,
+    proved from `m123_pos_gives_rC125`.
+    NOTE: the certificate is a FINITE measured fact,
     NOT the unbounded theorem; the unbounded theorem is
     `crt_shadow_forces_true_target175`. -/
 theorem certificates175 : FrontierCertificates175 := by
