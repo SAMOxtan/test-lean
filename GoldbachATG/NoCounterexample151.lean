@@ -438,7 +438,7 @@ theorem single_witness_of_metastable151 (z : Nat)
     ∃ K, 0 < halfCount131 z K := by
   rcases h (fun K => K) with ⟨K, hK⟩
   refine ⟨K, ?_⟩
-  exact hK K (by omega) (by omega)
+  exact hK K (by omega) (by simp)
 
 /-- Eventual positivity also gives arbitrarily long contiguous runs
     (one-way, honest; the converse is NOT claimed). -/
