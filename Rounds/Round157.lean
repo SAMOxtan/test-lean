@@ -136,7 +136,13 @@ def Z608_ConservativityAndDegeneracy : Prop :=
     genSparse157 P k R d = d ∧
     genFibre157 P (k + 1) R d (R - 1) = (R - 1) * d ∧
     W = d + (R - 1) * d + s) ∧
-  gen_conservativity157 ∧
+  ((∃ P : Nat → Bool, allTrueUntil157 P 100 ∧ genFrontier157 P) ∧
+   (∃ P : Nat → Bool, allTrueUntil157 P 100 ∧ ¬ genFrontier157 P) ∧
+   (∀ B, ∃ P : Nat → Bool, allTrueUntil157 P B ∧
+     ¬ genFrontier157 P ∧
+     (∀ k d, k + d ≤ B → genMiss157 P k d = 0)) ∧
+   (∃ P : Nat → Bool, genFrontier157 P) ∧
+   (∃ P : Nat → Bool, ¬ genFrontier157 P)) ∧
   (∀ z m, 3 ^ m ≤ scaleProd153 z m ∧
     scaleProd153 z m < scaleProd153 z (m + 1)) ∧
   (∀ z m, eventualHalfCount150 z → eventualHalfCount150 (z + m))
