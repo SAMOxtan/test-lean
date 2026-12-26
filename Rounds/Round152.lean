@@ -29,6 +29,7 @@ open GoldbachATG.ExactAccounting119
 open GoldbachATG.BonferroniCeiling123
 open GoldbachATG.ReflectionDuality130
 open GoldbachATG.RankContraction131
+open GoldbachATG.ExcursionInjection144
 open GoldbachATG.APFibre136
 open GoldbachATG.CorrelationHierarchy137
 open GoldbachATG.ChainLengthRenewal147

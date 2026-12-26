@@ -5629,4 +5629,36 @@ theorem progress152_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum152 status152
 #eval history152.length
 
+
+/- Node 190 (THE MODULUS TOWER IS A CONTRACTING
+   RENORMALIZATION SEMIGROUP, Study 153). NO new layer, method
+   name, interface theorem about the conjecture, shadow model,
+   target Iff, certificate family or bound ON THE TARGET. Studies
+   the GLOBAL structure of the tower: exact composition law,
+   spacing >= 3^m and strictly increasing (density collapse: more
+   layers give LESS information), exact renormalization of the
+   frontier variable, and the DIRECTION REVERSAL (pointwise hits
+   do NOT go up, eventual positivity DOES with the same rate).
+   chi FLAT at 73 (100*140/191 = 73 in Nat division); reported
+   FLAT, measured by decide. -/
+def claims153 : List Claim := List.range 191
+def status153 : Claim -> Bool := fun c => status152 c || c == 190
+def frontierSize153 (s : Claim -> Bool) : Nat := (claims153.filter (fun c => !(s c))).length
+def provedCount153 (s : Claim -> Bool) : Nat := (claims153.filter (fun c => s c)).length
+def closureNum153 (s : Claim -> Bool) : Nat := 100 * provedCount153 s / claims153.length
+def history153 : List (Nat × Nat) := history152 ++ [(137, 73)]
+theorem progress153_frontier : frontierSize153 status153 = 51 := by decide
+theorem progress153_proved : provedCount153 status153 = 140 := by decide
+theorem progress153_closure : closureNum153 status153 = 73 := by decide
+theorem progress153_history : history153.length = 148 := by decide
+theorem progress153_partition : provedCount153 status153 + frontierSize153 status153 = claims153.length := by decide
+theorem progress153_flat_frontier : frontierSize152 status152 = frontierSize153 status153 := by decide
+theorem progress153_chi_flat : closureNum152 status152 = closureNum153 status153 := by decide
+theorem progress153_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress152_dmin
+#eval frontierSize153 status153
+#eval provedCount153 status153
+#eval closureNum153 status153
+#eval history153.length
+
 end GoldbachATG.Progress
