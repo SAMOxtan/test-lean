@@ -6131,4 +6131,27 @@ theorem progress169_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum169 status169
 #eval history169.length
 
+/- ===== Study 170: the algebraic tautology theorem =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims170 : List Claim := List.range 208
+def status170 : Claim -> Bool := fun c => status169 c || c == 207
+def frontierSize170 (s : Claim -> Bool) : Nat := (claims170.filter (fun c => !(s c))).length
+def provedCount170 (s : Claim -> Bool) : Nat := (claims170.filter (fun c => s c)).length
+def closureNum170 (s : Claim -> Bool) : Nat := 100 * provedCount170 s / claims170.length
+def history170 : List (Nat × Nat) := history169 ++ [(156, 75)]
+theorem progress170_frontier : frontierSize170 status170 = 51 := by decide
+theorem progress170_proved : provedCount170 status170 = 157 := by decide
+theorem progress170_closure : closureNum170 status170 = 75 := by decide
+theorem progress170_history : history170.length = 165 := by decide
+theorem progress170_partition : provedCount170 status170 + frontierSize170 status170 = claims170.length := by decide
+theorem progress170_frontier_flat : frontierSize169 status169 = frontierSize170 status170 := by decide
+theorem progress170_chi_flat : closureNum169 status169 = closureNum170 status170 := by decide
+theorem progress170_proved_rises : provedCount169 status169 < provedCount170 status170 := by decide
+theorem progress170_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress169_dmin
+#eval frontierSize170 status170
+#eval provedCount170 status170
+#eval closureNum170 status170
+#eval history170.length
+
 end GoldbachATG.Progress
