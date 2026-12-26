@@ -5970,4 +5970,27 @@ theorem progress162_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum162 status162
 #eval history162.length
 
+/- ===== Study 163: bridge-5 skeleton deflation / exact missing lemma =====
+   Constructive Nat/Prop bookkeeping, NOT a proof of the conjecture. -/
+def claims163 : List Claim := List.range 201
+def status163 : Claim -> Bool := fun c => status162 c || c == 200
+def frontierSize163 (s : Claim -> Bool) : Nat := (claims163.filter (fun c => !(s c))).length
+def provedCount163 (s : Claim -> Bool) : Nat := (claims163.filter (fun c => s c)).length
+def closureNum163 (s : Claim -> Bool) : Nat := 100 * provedCount163 s / claims163.length
+def history163 : List (Nat × Nat) := history162 ++ [(147, 74)]
+theorem progress163_frontier : frontierSize163 status163 = 51 := by decide
+theorem progress163_proved : provedCount163 status163 = 150 := by decide
+theorem progress163_closure : closureNum163 status163 = 74 := by decide
+theorem progress163_history : history163.length = 158 := by decide
+theorem progress163_partition : provedCount163 status163 + frontierSize163 status163 = claims163.length := by decide
+theorem progress163_frontier_flat : frontierSize162 status162 = frontierSize163 status163 := by decide
+theorem progress163_chi_flat : closureNum162 status162 = closureNum163 status163 := by decide
+theorem progress163_proved_rises : provedCount162 status162 < provedCount163 status163 := by decide
+theorem progress163_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress162_dmin
+#eval frontierSize163 status163
+#eval provedCount163 status163
+#eval closureNum163 status163
+#eval history163.length
+
 end GoldbachATG.Progress
