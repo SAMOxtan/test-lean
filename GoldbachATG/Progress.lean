@@ -6039,4 +6039,27 @@ theorem progress165_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum165 status165
 #eval history165.length
 
+/- ===== Study 166: bounded witnesses, Fubini order swap, mass/gap separation =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims166 : List Claim := List.range 204
+def status166 : Claim -> Bool := fun c => status165 c || c == 203
+def frontierSize166 (s : Claim -> Bool) : Nat := (claims166.filter (fun c => !(s c))).length
+def provedCount166 (s : Claim -> Bool) : Nat := (claims166.filter (fun c => s c)).length
+def closureNum166 (s : Claim -> Bool) : Nat := 100 * provedCount166 s / claims166.length
+def history166 : List (Nat × Nat) := history165 ++ [(150, 75)]
+theorem progress166_frontier : frontierSize166 status166 = 51 := by decide
+theorem progress166_proved : provedCount166 status166 = 153 := by decide
+theorem progress166_closure : closureNum166 status166 = 75 := by decide
+theorem progress166_history : history166.length = 161 := by decide
+theorem progress166_partition : provedCount166 status166 + frontierSize166 status166 = claims166.length := by decide
+theorem progress166_frontier_flat : frontierSize165 status165 = frontierSize166 status166 := by decide
+theorem progress166_chi_rises : closureNum165 status165 < closureNum166 status166 := by decide
+theorem progress166_proved_rises : provedCount165 status165 < provedCount166 status166 := by decide
+theorem progress166_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress165_dmin
+#eval frontierSize166 status166
+#eval provedCount166 status166
+#eval closureNum166 status166
+#eval history166.length
+
 end GoldbachATG.Progress
