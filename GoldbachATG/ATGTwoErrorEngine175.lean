@@ -105,6 +105,7 @@ open GoldbachATG.KAxisStructure140
 open GoldbachATG.ExcursionInjection144
 open GoldbachATG.ChainLengthRenewal147
 open GoldbachATG.InterfaceAmplification148
+open GoldbachATG.DiagonalOrbit173
 open GoldbachATG.DiagonalEven165
 open GoldbachATG.FiniteObservationDepth172
 open GoldbachATG.CutSeparability171
