@@ -246,7 +246,7 @@ theorem halfCount_tower153 (z m t : Nat) (ht : 1 ≤ t) :
   have hpos : 0 < scaleProd153 z m * t :=
     Nat.mul_pos (scaleProd_pos153 z m) (by omega)
   rw [show t - 1 + 1 = t by omega]
-  rw [show scaleProd153 z m * t - 1 + 1 = scaleProd153 z m * t by omega]
+  rw [scaleIndex_succ153 z m t ht]
   simp [Nat.mul_assoc]
 
 /- ===== 153.C DIRECTION REVERSAL ===== -/
