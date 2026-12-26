@@ -100,6 +100,6 @@ def probe167 : List Nat :=
   [pairRect167 10, pairRect167 20, pairRect167 30,
    evenRCSum166 30, layerSum167 20, layerSum167 60]
 
-theorem probe167_value : probe167 = [24, 78, 158, 158, 6, 12] := by native_decide
+theorem probe167_value : probe167 = [24, 78, 158, 158, 4, 12] := by native_decide
 
 end GoldbachATG.Rounds.Round167

@@ -6085,4 +6085,27 @@ theorem progress167_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum167 status167
 #eval history167.length
 
+/- ===== Study 168: ATG-Mann-Lorentz uniform box machine, reduction =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture. -/
+def claims168 : List Claim := List.range 206
+def status168 : Claim -> Bool := fun c => status167 c || c == 205
+def frontierSize168 (s : Claim -> Bool) : Nat := (claims168.filter (fun c => !(s c))).length
+def provedCount168 (s : Claim -> Bool) : Nat := (claims168.filter (fun c => s c)).length
+def closureNum168 (s : Claim -> Bool) : Nat := 100 * provedCount168 s / claims168.length
+def history168 : List (Nat × Nat) := history167 ++ [(152, 75)]
+theorem progress168_frontier : frontierSize168 status168 = 51 := by decide
+theorem progress168_proved : provedCount168 status168 = 155 := by decide
+theorem progress168_closure : closureNum168 status168 = 75 := by decide
+theorem progress168_history : history168.length = 163 := by decide
+theorem progress168_partition : provedCount168 status168 + frontierSize168 status168 = claims168.length := by decide
+theorem progress168_frontier_flat : frontierSize167 status167 = frontierSize168 status168 := by decide
+theorem progress168_chi_flat : closureNum167 status167 = closureNum168 status168 := by decide
+theorem progress168_proved_rises : provedCount167 status167 < provedCount168 status168 := by decide
+theorem progress168_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress167_dmin
+#eval frontierSize168 status168
+#eval provedCount168 status168
+#eval closureNum168 status168
+#eval history168.length
+
 end GoldbachATG.Progress
