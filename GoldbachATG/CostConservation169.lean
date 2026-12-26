@@ -229,7 +229,10 @@ theorem sumRange166_pos_iff_exists169 (g : Nat → Nat) (k : Nat) :
 /-- 169.0.D finite order-reversal invariance of the prefix count. -/
 theorem prefix169_reflect169 (A : Nat → Bool) (m : Nat) :
     prefix169 (fun i => A (m - i)) m = prefix169 A m := by
-  simpa [prefix169, ind169] using sumRange166_reflect168 (ind169 A) m
+  unfold prefix169
+  change sumRange166 (fun p => ind169 A (m - p)) (m + 1) =
+    sumRange166 (ind169 A) (m + 1)
+  exact sumRange166_reflect168 (ind169 A) m
 
 /-- **169.0.E THE POINTWISE INCLUSION-EXCLUSION INEQUALITY.** For any
     two 0/1 indicators, `u+v <= 1 + (u AND v)`. `cases hA : A a`
@@ -297,7 +300,7 @@ theorem cost_identity_generic169 (A B : Nat → Bool) (m : Nat) :
 theorem prefix_prime_eq_piCount169 (N : Nat) :
     prefix169 primeSet169 N = piCount117 (N + 1) := by
   unfold prefix169 ind169 primeSet169
-  rw [← piCount117_eq_sumRange167]
+  rw [piCount117_eq_sumRange167]
   apply sumRange166_congr166
   intro p hp
   unfold step117
@@ -490,9 +493,18 @@ theorem cost_conservation_mass169 (N : Nat) :
       have h := exact_cost_identity169 M
       have he : boxEnergy168 M = 2 * piCount117 (M + 1) := rfl
       omega)
-  simp only [sumRange166_add168] at hsum
-  rw [sumRange166_const_mul169] at hsum
-  unfold containerMass169 rcMass169 piMass169 neitherMass169
+  have hA : sumRange166 (fun M => (M + 1) + CoreAttack112.rC M) (N + 1)
+      = containerMass169 N + rcMass169 N := by
+    unfold containerMass169 rcMass169
+    exact sumRange166_add168 (fun M => M + 1)
+      (fun M => CoreAttack112.rC M) (N + 1)
+  have hB : sumRange166 (fun M => 2 * piCount117 (M + 1) + neither169 M) (N + 1)
+      = 2 * piMass169 N + neitherMass169 N := by
+    unfold piMass169 neitherMass169
+    rw [sumRange166_add168 (fun M => 2 * piCount117 (M + 1)) neither169 (N + 1)]
+    rw [sumRange166_const_mul169 2 (fun M => piCount117 (M + 1)) (N + 1)]
+  rw [hA] at hsum
+  rw [hB] at hsum
   omega
 
 /-- **HEADLINE 169.E (THE EXACT AMPLIFICATION BARRIER).** The
