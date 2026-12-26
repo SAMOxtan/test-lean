@@ -353,6 +353,157 @@ theorem localisation_witness159 :
     (allDivUpTo159 period4_159 1 2 8 = allJumpsDivUpTo159 period4_159 1 2 8) := by
   native_decide
 
+/- ===== 159.H FURTHER DERIVATION — THE BUDGET COLLAPSES THE DICHOTOMY ===== -/
+
+/-- **159.H (1) HEADLINE.** The uniform budget forces EVERY aligned
+    jump to vanish: the congruence gives `p | jump_i`, the block
+    dichotomy gives `jump_i = 0 or p`, and `jump_i = p` would make
+    `blockSum (i+1) >= p`, contradicting the budget. Verified in
+    `dr159/derivation_check.py`, 1,906 checks, 0 failures. -/
+theorem budget_forces_zero_jumps159 (P : Nat → Bool) (k p : Nat)
+    (hp : 2 ≤ p)
+    (hdiv : ∀ m, p ∣ blockSum159 P k p m)
+    (hbud : ∀ m, blockSum159 P k p m < p) :
+    ∀ i, alignedJump159 P k p i = 0 := by
+  intro i
+  have hL := (congruence_localisation159 P k p hp).mp hdiv i
+  have hd := jump_dichotomy159 P k p i (by omega) hL
+  rcases hd with h | h
+  · exact h
+  · have h1 := blockSum_eq_jumpSum159 P k p (i + 1)
+    have h2 := blockSum_eq_jumpSum159 P k p i
+    have h3 := jumpSum_succ159 P k p i
+    have hb := hbud (i + 1)
+    omega
+
+/-- **159.H (aux).** If all jumps vanish so does every cumulative
+    jump sum; exact structural induction. -/
+theorem jumpSum_zero_of_jumps159 (P : Nat → Bool) (k p m : Nat)
+    (hZ : ∀ i, alignedJump159 P k p i = 0) :
+    jumpSum159 P k p m = 0 := by
+  induction m with
+  | zero => rfl
+  | succ m ih =>
+      rw [jumpSum_succ159, hZ m, ih]
+
+/-- **159.H (2).** All aligned jumps vanish IFF P is all true from
+    k onward: aligned p-blocks partition [k, infinity), and the
+    constructive window argument uses `gen_miss_zero_iff157`. -/
+theorem jumps_zero_iff_all_true159 (P : Nat → Bool) (k p : Nat)
+    (hp : 1 ≤ p) :
+    (∀ i, alignedJump159 P k p i = 0) ↔
+      (∀ j, k ≤ j → P j = true) := by
+  constructor
+  · intro hZ j hj
+    let t := j - k
+    have hkt : k + t = j := by
+      dsimp [t]
+      omega
+    have htp : t < p * (t + 1) := by
+      have hmul := Nat.mul_le_mul_right (t + 1) hp
+      have hmul' : t + 1 ≤ p * (t + 1) := by simpa using hmul
+      omega
+    have hB : blockSum159 P k p (t + 1) = 0 := by
+      rw [blockSum_eq_jumpSum159,
+        jumpSum_zero_of_jumps159 P k p (t + 1) hZ]
+    have hz : genMiss157 P k (p * (t + 1)) = 0 := by
+      simpa [blockSum159] using hB
+    have hall := (gen_miss_zero_iff157 P k (p * (t + 1))).mp hz
+    have ht := hall t htp
+    simpa [hkt] using ht
+  · intro hA i
+    unfold alignedJump159
+    apply (gen_miss_zero_iff157 P (k + p * i) p).mpr
+    intro j hj
+    exact hA (k + p * i + j) (by omega)
+
+/-- **159.H (3) HEADLINE.** The frontier reduces to a PURELY LOCAL
+    per-block statement with NO global sum condition. An EQUIVALENCE,
+    not a proof of the frontier. -/
+theorem frontier_iff_jumps_zero159 (P : Nat → Bool) :
+    genFrontier157 P ↔
+      ∃ p, 2 ≤ p ∧ ∃ K, ∀ i, alignedJump159 P K p i = 0 := by
+  constructor
+  · intro hF
+    rcases (gen_frontier_iff_bounded157 P).mp hF with ⟨B, hB⟩
+    refine ⟨2, by omega, B, ?_⟩
+    intro i
+    unfold alignedJump159
+    apply (gen_miss_zero_iff157 P (B + 2 * i) 2).mpr
+    intro j hj
+    exact hB (B + 2 * i + j) (by omega)
+  · intro h
+    rcases h with ⟨p, hp, K, hZ⟩
+    apply (gen_frontier_iff_bounded157 P).mpr
+    refine ⟨K, ?_⟩
+    exact (jumps_zero_iff_all_true159 P K p (by omega)).mp hZ
+
+/-- **159.H (4) HEADLINE — SELF-CORRECTION OF 159.5.**
+    At the INFINITE limit the modulus p is a GAUGE, not arithmetic
+    content: if P is all true from K onward then for EVERY p >= 1
+    and EVERY alignment k >= K all aligned jumps vanish. Hence the
+    existential in `frontier_iff_jumps_zero159` holds for EVERY p;
+    only the alignment K carries the content. At a FINITE horizon p
+    does matter (`alignment_dependence159`, and the Python
+    `finite_horizon_p_dependence` row [True,False,False,False] for
+    p=2,3,4,5 at k=0), so this is NOT a contradiction but an exact
+    finite/infinite distinction. -/
+theorem modulus_irrelevance_all159 (P : Nat → Bool) (K : Nat)
+    (hA : ∀ j, K ≤ j → P j = true) :
+    ∀ p, 1 ≤ p → ∀ k, K ≤ k → ∀ i,
+      alignedJump159 P k p i = 0 := by
+  intro p hp k hk i
+  apply (jumps_zero_iff_all_true159 P k p hp).mpr
+  intro j hj
+  exact hA j (by omega)
+
+/-- **159.H (5).** The congruence+budget condition of 159.E is
+    EQUIVALENT to the purely local vanishing of all jumps; so 158's
+    bridge invariant has NO extra global content. -/
+theorem congruence_budget_iff_jumps_zero159 (P : Nat → Bool) (k p : Nat)
+    (hp : 2 ≤ p) :
+    ((∀ m, p ∣ blockSum159 P k p m) ∧
+      (∀ m, blockSum159 P k p m < p)) ↔
+      (∀ i, alignedJump159 P k p i = 0) := by
+  constructor
+  · intro h
+    exact budget_forces_zero_jumps159 P k p hp h.1 h.2
+  · intro hZ
+    constructor
+    · intro m
+      have hB : blockSum159 P k p m = 0 := by
+        rw [blockSum_eq_jumpSum159,
+          jumpSum_zero_of_jumps159 P k p m hZ]
+      rw [hB]
+      exact ⟨0, by simp⟩
+    · intro m
+      have hB : blockSum159 P k p m = 0 := by
+        rw [blockSum_eq_jumpSum159,
+          jumpSum_zero_of_jumps159 P k p m hZ]
+      omega
+
+def Derivation159 : Prop :=
+  (∀ P k p, 2 ≤ p → (∀ m, p ∣ blockSum159 P k p m) →
+    (∀ m, blockSum159 P k p m < p) →
+    ∀ i, alignedJump159 P k p i = 0) ∧
+  (∀ P k p, 1 ≤ p →
+    ((∀ i, alignedJump159 P k p i = 0) ↔
+      (∀ j, k ≤ j → P j = true))) ∧
+  (∀ P, genFrontier157 P ↔
+    ∃ p, 2 ≤ p ∧ ∃ K, ∀ i, alignedJump159 P K p i = 0) ∧
+  (∀ P K, (∀ j, K ≤ j → P j = true) →
+    ∀ p, 1 ≤ p → ∀ k, K ≤ k → ∀ i,
+      alignedJump159 P k p i = 0) ∧
+  (∀ P k p, 2 ≤ p →
+    (((∀ m, p ∣ blockSum159 P k p m) ∧
+      (∀ m, blockSum159 P k p m < p)) ↔
+      (∀ i, alignedJump159 P k p i = 0)))
+
+theorem derivation159_compiles : Derivation159 := by
+  exact ⟨budget_forces_zero_jumps159, jumps_zero_iff_all_true159,
+         frontier_iff_jumps_zero159, modulus_irrelevance_all159,
+         congruence_budget_iff_jumps_zero159⟩
+
 /- ===== 159.G KERNEL CERTIFICATES AND A NEW WITNESS FAMILY ===== -/
 
 /-- Values computed INDEPENDENTLY in Python BEFORE being stated
@@ -419,6 +570,7 @@ def Frontier159 : Prop :=
     ∃ p, 2 ≤ p ∧ ∃ K,
       (∀ m, p ∣ blockSum159 P K p m) ∧
       (∀ m, blockSum159 P K p m < p)) ∧
+  Derivation159 ∧
   Frontier158 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
@@ -428,7 +580,8 @@ theorem frontier159_compiles : Frontier159 := by
   refine ⟨blockSum_eq_jumpSum159, alignedJump_le_p159,
           congruence_localisation159, jump_dichotomy159,
           invariant_sits_on_miss159, congruence_budget_frontier159,
-          frontier_iff_congruence_budget159, frontier158_compiles,
+          frontier_iff_congruence_budget159, derivation159_compiles,
+          frontier158_compiles,
           gap_eq_exc119, result2_iff_certFull119,
           result2_iff_gap_plateau119⟩
 

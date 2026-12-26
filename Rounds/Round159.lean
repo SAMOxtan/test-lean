@@ -82,6 +82,7 @@ def Z615_InvariantPlacementAndFrontier : Prop :=
     ∃ p, 2 ≤ p ∧ ∃ K,
       (∀ m, p ∣ blockSum159 P K p m) ∧
       (∀ m, blockSum159 P K p m < p)) ∧
+  Derivation159 ∧
   Frontier159 ∧
   (∀ N, gapCount119 N = excCount115 N + 1) ∧
   (Result2 ↔ ∃ N0, 2 ≤ N0 ∧ CertFull119 N0) ∧
@@ -89,7 +90,8 @@ def Z615_InvariantPlacementAndFrontier : Prop :=
 
 theorem Z615_holds : Z615_InvariantPlacementAndFrontier := by
   exact ⟨invariant_sits_on_miss159, congruence_budget_frontier159,
-         frontier_iff_congruence_budget159, frontier159_compiles,
+         frontier_iff_congruence_budget159, derivation159_compiles,
+         frontier159_compiles,
          gap_eq_exc119, result2_iff_certFull119,
          result2_iff_gap_plateau119⟩
 
