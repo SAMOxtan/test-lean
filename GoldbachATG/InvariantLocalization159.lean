@@ -191,7 +191,8 @@ theorem jump_dichotomy159 (P : Nat → Bool) (k p i : Nat)
   rcases hdiv with ⟨q, hq⟩
   by_cases hq0 : q = 0
   · left
-    omega
+    rw [hq]
+    simp [hq0]
   · right
     have hq1 : 1 ≤ q := by omega
     have hmul := Nat.mul_le_mul_left p hq1
@@ -266,7 +267,8 @@ theorem congruence_budget_frontier159 (P : Nat → Bool) (k p : Nat)
     rcases hdiv (t + 1) with ⟨q, hq⟩
     have hb := hbud (t + 1)
     by_cases hq0 : q = 0
-    · omega
+    · rw [hq]
+      simp [hq0]
     · have hq1 : 1 ≤ q := by omega
       have hmul := Nat.mul_le_mul_left p hq1
       have hmul' : p ≤ p * q := by simpa using hmul

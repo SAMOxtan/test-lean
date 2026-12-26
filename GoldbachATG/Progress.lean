@@ -5882,4 +5882,46 @@ theorem progress159_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum159 status159
 #eval history159.length
 
+
+/- Node 197 (THE CORE IS ATG: Study 160). NO new interface theorem
+   about the conjecture, NO new shadow model, NO new target Iff,
+   NO new certificate family, NO new bound ON THE TARGET, NO new
+   axiom, NO analytic input. REFLECTION: 148-159 kept translating
+   the problem into Nat/Bool COUNTS, conservation, CRT tilings,
+   gauge deficits, congruence localisation and aligned-block JUMPS
+   -- the TRADITIONAL "partition into two sets and take a rank"
+   move that ATG Cor 1.2 says "can miss this obstruction entirely".
+   Study 160 returns to ATG's OWN pricing grammar (full-BODY read
+   of atg_fulltext.txt / official preprint PDF / companion papers):
+   H(D_I(d)) = Delta(I) log d (half-perimeter), wire cost, dilation
+   homogeneity, P(V^power k)=kP(V), (16.2) sum rule, (1.1)/(8.1)
+   two-error stability, Cor 1.2 lower bound per copy, Lemma 16.2
+   gap amplification with t=ceil(J^B), and the bridge-5 e(T_N)
+   contradiction skeleton. Kernel-certified: gap_amplification160,
+   two_error_contradiction160, power_beats_poly160,
+   cut_misses_obstruction160, two_bounds_contradiction160.
+   chi FLAT at 74 (100*147/198 = 74 in Nat division; measured by
+   decide, NOT copied from the 159 RISE template). This is a FINITE
+   INTEGERISED SKELETON, NOT ATG's complex-tensor theorems and NOT
+   a proof of the conjecture. -/
+def claims160 : List Claim := List.range 198
+def status160 : Claim -> Bool := fun c => status159 c || c == 197
+def frontierSize160 (s : Claim -> Bool) : Nat := (claims160.filter (fun c => !(s c))).length
+def provedCount160 (s : Claim -> Bool) : Nat := (claims160.filter (fun c => s c)).length
+def closureNum160 (s : Claim -> Bool) : Nat := 100 * provedCount160 s / claims160.length
+def history160 : List (Nat × Nat) := history159 ++ [(144, 74)]
+theorem progress160_frontier : frontierSize160 status160 = 51 := by decide
+theorem progress160_proved : provedCount160 status160 = 147 := by decide
+theorem progress160_closure : closureNum160 status160 = 74 := by decide
+theorem progress160_history : history160.length = 155 := by decide
+theorem progress160_partition : provedCount160 status160 + frontierSize160 status160 = claims160.length := by decide
+theorem progress160_flat_frontier : frontierSize159 status159 = frontierSize160 status160 := by decide
+theorem progress160_chi_flat : closureNum159 status159 = closureNum160 status160 := by decide
+theorem progress160_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress159_dmin
+#eval frontierSize160 status160
+#eval provedCount160 status160
+#eval closureNum160 status160
+#eval history160.length
+
 end GoldbachATG.Progress
