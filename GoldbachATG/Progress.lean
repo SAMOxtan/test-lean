@@ -5925,3 +5925,26 @@ theorem progress160_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval history160.length
 
 end GoldbachATG.Progress
+
+/- ===== Study 161: ATG amplification on the corpus precision axis =====
+   INTEGERISED SKELETON, NOT ATG's complex-tensor theorems and NOT
+   a proof of the conjecture. -/
+def claims161 : List Claim := List.range 199
+def status161 : Claim -> Bool := fun c => status160 c || c == 198
+def frontierSize161 (s : Claim -> Bool) : Nat := (claims161.filter (fun c => !(s c))).length
+def provedCount161 (s : Claim -> Bool) : Nat := (claims161.filter (fun c => s c)).length
+def closureNum161 (s : Claim -> Bool) : Nat := 100 * provedCount161 s / claims161.length
+def history161 : List (Nat × Nat) := history160 ++ [(145, 74)]
+theorem progress161_frontier : frontierSize161 status161 = 51 := by decide
+theorem progress161_proved : provedCount161 status161 = 148 := by decide
+theorem progress161_closure : closureNum161 status161 = 74 := by decide
+theorem progress161_history : history161.length = 156 := by decide
+theorem progress161_partition : provedCount161 status161 + frontierSize161 status161 = claims161.length := by decide
+theorem progress161_flat_frontier : frontierSize160 status160 = frontierSize161 status161 := by decide
+theorem progress161_chi_flat : closureNum160 status160 = closureNum161 status161 := by decide
+theorem progress161_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress160_dmin
+#eval frontierSize161 status161
+#eval provedCount161 status161
+#eval closureNum161 status161
+#eval history161.length
