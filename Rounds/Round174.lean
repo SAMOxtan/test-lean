@@ -54,7 +54,7 @@ theorem forward174_length : forward174.length = 19 := by native_decide
 def Z647_AdditiveBasis : Prop :=
   (∀ (A : Nat → Bool), P170 A 0 = 0 →
     (AddClosed174 A ↔ ∀ N, (neither170 A N = 0 ↔ P170 A N = 1))) ∧
-  (∀ m, 2 ≤ m → primeB (2 * m) = false) ∧
+  (∀ m, 2 ≤ m → CoreAttack112.primeB (2 * m) = false) ∧
   (∀ m, 2 ≤ m → 0 < neither170 primeSet169 (2 * m)) ∧
   (∀ m, 2 ≤ m → 2 ≤ neither170 primeSet169 (2 * m)) ∧
   (∀ (A : Nat → Bool) (N a : Nat),

@@ -274,14 +274,14 @@ theorem addClosed_iff_cover_eq_member174 : AddClosedEquivalenceStatement174 := b
 /- ===== 174.B CONSTRUCTIVE DIVISOR SCAN: UNBOUNDED PRIME THEOREMS ===== -/
 
 /-- **★ HEADLINE 174.B.1 (CONSTRUCTIVE EVEN COMPOSITE).** For EVERY
-    `m >= 2`, `primeB (2*m) = false`. Proof: `allNoDivFrom2_spec`
+    `m >= 2`, `CoreAttack112.primeB (2*m) = false`. Proof: `allNoDivFrom2_spec`
     applied at the divisor `d = 2` witnesses that the divisor scan
     must be false, since `(2*m) % 2 = 0` and `2 < 2*m`. NO primality
     axiom, NO analytic input, NO infinitude of primes, NO bound on
     the target — a purely constructive computation on the corpus's
     REAL divisor scan. -/
 theorem primeB_even_composite174 (m : Nat) (hm : 2 ≤ m) :
-    primeB (2 * m) = false := by
+    CoreAttack112.primeB (2 * m) = false := by
   have hfalse : allNoDivFrom2 (2 * m) (2 * m - 2) = false := by
     by_cases hA : allNoDivFrom2 (2 * m) (2 * m - 2) = true
     · have hs := (allNoDivFrom2_spec (2 * m) (2 * m - 2)).1 hA
@@ -293,7 +293,7 @@ theorem primeB_even_composite174 (m : Nat) (hm : 2 ≤ m) :
     · cases hB : allNoDivFrom2 (2 * m) (2 * m - 2) with
       | false => rfl
       | true => exact (hA hB).elim
-  unfold primeB
+  unfold CoreAttack112.primeB
   rw [hfalse]
   simp [show 2 ≤ 2 * m by omega]
 
@@ -305,8 +305,10 @@ theorem prime_even_no_cover174 (m : Nat) (hm : 2 ≤ m) :
     0 < neither170 primeSet169 (2 * m) := by
   rw [neither_pos_iff_witness170]
   refine ⟨0, by omega, ?_, ?_⟩
-  · simp [P170, ind169, primeSet169, primeB]
-  · simpa [P170, ind169, primeSet169, primeB_even_composite174 m hm]
+  · have h0 : CoreAttack112.primeB 0 = false := by native_decide
+    simp [P170, ind169, primeSet169, h0]
+  · have hp := primeB_even_composite174 m hm
+    simp [P170, ind169, primeSet169, hp]
 
 /-- **174.B.3 (UNBOUNDED LOWER BOUND TWO).** For EVERY `m >= 2`,
     `neither170 primeSet169 (2*m) >= 2` (the two ENDPOINT terms
@@ -322,9 +324,11 @@ theorem prime_even_neither_ge_two174 (m : Nat) (hm : 2 ≤ m) :
   have hsplit := sumRange166_add_prefix166 g 1 (m - 1)
   have hlen : 1 + (m - 1) = m := by omega
   rw [hlen] at hsplit
-  have h0 : primeB 0 = false := by native_decide
+  have h0 : CoreAttack112.primeB 0 = false := by native_decide
   have hfirst : sumRange166 g 1 = 1 := by
-    simp [g, U170, ind169, primeSet169, h0, primeB_even_composite174 m hm]
+    change g 0 = 1
+    have hp := primeB_even_composite174 m hm
+    simp [g, U170, ind169, primeSet169, h0, hp]
   have hS : 1 ≤ sumRange166 g m := by
     rw [hsplit, hfirst]
     omega
@@ -348,6 +352,7 @@ theorem primeSet_not_addClosed174 : ¬ AddClosed174 primeSet169 := by
   have h1 : P170 primeSet169 1 = 0 := by native_decide
   have h2 : P170 primeSet169 2 = 1 := by native_decide
   have hz := h 1 1 h1 h1
+  change P170 primeSet169 2 = 0 at hz
   omega
 
 /- ===== ★ HEADLINE 174.D — CONSTRUCTIVE WITNESS CALCULUS ===== -/
@@ -390,13 +395,12 @@ theorem prime_even_witness_pair174 (m : Nat) (hm : 2 ≤ m) :
     witness174 primeSet169 (2 * m) 0 ∧
       witness174 primeSet169 (2 * m) (2 * m) := by
   have h0 : U170 primeSet169 0 = 1 := by native_decide
+  have hp := primeB_even_composite174 m hm
   constructor
   · refine ⟨by omega, h0, ?_⟩
-    have heq : 2 * m - 0 = 2 * m := by omega
-    rw [heq]
-    simpa [U170, ind169, primeSet169, primeB_even_composite174 m hm]
+    simp [U170, ind169, primeSet169, hp]
   · refine ⟨by omega, ?_, ?_⟩
-    · simpa [U170, ind169, primeSet169, primeB_even_composite174 m hm]
+    · simp [U170, ind169, primeSet169, hp]
     · have heq : 2 * m - 2 * m = 0 := by omega
       simpa [heq] using h0
 
@@ -458,10 +462,10 @@ theorem singleton_compl_finite_basis174 :
 /- ===== 174.F MEASURED CERTIFICATES (computed BEFORE statement) ===== -/
 
 def FrontierCertificates174 : Prop :=
-  primeB (2 * 2) = false ∧
-  primeB 2 = true ∧
-  primeB 4 = false ∧
-  primeB 13 = true ∧
+  CoreAttack112.primeB (2 * 2) = false ∧
+  CoreAttack112.primeB 2 = true ∧
+  CoreAttack112.primeB 4 = false ∧
+  CoreAttack112.primeB 13 = true ∧
   P170 primeSet169 0 = 0 ∧
   P170 primeSet169 1 = 0 ∧
   P170 primeSet169 2 = 1 ∧
@@ -479,7 +483,7 @@ def FrontierCertificates174 : Prop :=
      false, false, false, false, false, false, false, false, false, false,
      false] ∧
   (List.range 20).all (fun m =>
-    decide (2 ≤ m → primeB (2 * m) = false)) = true
+    decide (2 ≤ m → CoreAttack112.primeB (2 * m) = false)) = true
 
 /-- **174.F.2** All closed values computed INDEPENDENTLY in
     `dr174/check.py` BEFORE being stated (291,296 checks, 0 failures,
@@ -497,7 +501,7 @@ theorem certificates174 : FrontierCertificates174 := by
 def FiniteBasisStatement174 : Prop :=
   (∀ (A : Nat → Bool), P170 A 0 = 0 →
     (AddClosed174 A ↔ ∀ N, (neither170 A N = 0 ↔ P170 A N = 1))) ∧
-  (∀ m, 2 ≤ m → primeB (2 * m) = false) ∧
+  (∀ m, 2 ≤ m → CoreAttack112.primeB (2 * m) = false) ∧
   (∀ m, 2 ≤ m → 0 < neither170 primeSet169 (2 * m)) ∧
   (∀ m, 2 ≤ m → 2 ≤ neither170 primeSet169 (2 * m)) ∧
   (∀ (A : Nat → Bool) (N a : Nat),
