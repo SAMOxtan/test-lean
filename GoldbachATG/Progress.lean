@@ -5596,4 +5596,37 @@ theorem progress151_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum151 status151
 #eval history151.length
 
+
+/- Node 189 (THE MODULUS AXIS IS A SAMPLING OF THE k-AXIS,
+   Study 152). NO new LAYER, NO new method name, NO new interface
+   theorem about the conjecture, NO new shadow model, NO new
+   certificate family, NO new bound ON THE TARGET. The z-axis,
+   never before used as an axis, is EXACTLY the equal-spacing
+   sampling of the k-axis with spacing 2*(z+1)+1; a strictly
+   DOWNWARD inheritance (NOT amplification) is proved, the
+   finite-period covering gap is an unconditional existence
+   conclusion, and the three axes (A amplify / k window /
+   z contract) are unified with explicit rates. chi FLAT at 73
+   (100*139/190 = 73 in Nat division); reported FLAT, NOT
+   copied without measurement. -/
+def claims152 : List Claim := List.range 190
+def status152 : Claim -> Bool := fun c => status151 c || c == 189
+def frontierSize152 (s : Claim -> Bool) : Nat := (claims152.filter (fun c => !(s c))).length
+def provedCount152 (s : Claim -> Bool) : Nat := (claims152.filter (fun c => s c)).length
+def closureNum152 (s : Claim -> Bool) : Nat := 100 * provedCount152 s / claims152.length
+def history152 : List (Nat × Nat) := history151 ++ [(136, 73)]
+theorem progress152_frontier : frontierSize152 status152 = 51 := by decide
+theorem progress152_proved : provedCount152 status152 = 139 := by decide
+theorem progress152_closure : closureNum152 status152 = 73 := by decide
+theorem progress152_history : history152.length = 147 := by decide
+theorem progress152_partition : provedCount152 status152 + frontierSize152 status152 = claims152.length := by decide
+theorem progress152_flat_frontier : frontierSize151 status151 = frontierSize152 status152 := by decide
+theorem progress152_chi_flat : closureNum151 status151 = closureNum152 status152 := by decide
+theorem progress152_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress151_dmin
+#eval frontierSize152 status152
+#eval provedCount152 status152
+#eval closureNum152 status152
+#eval history152.length
+
 end GoldbachATG.Progress
