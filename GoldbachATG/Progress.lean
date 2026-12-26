@@ -5799,4 +5799,42 @@ theorem progress157_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum157 status157
 #eval history157.length
 
+
+/- Node 195 (EXISTENCE = EXCLUSION TOOLS + TOO-SMALL BUDGET +
+   GLOBAL COUNTING INVARIANT, Study 158). NO new interface theorem
+   about the conjecture, NO new shadow model, NO new target Iff,
+   NO new certificate family, NO new bound ON THE TARGET, NO new
+   axiom. After 8 full-BODY paper readings (Alon-Furedi 1993,
+   Ball-Serra, Bishnoi et al., Chevalley-Warning/Mathlib, Sperner,
+   Olson/Davenport, Moser-Tardos, Kohlenbach Gazette), the gap left
+   by 157's CONSERVATIVITY / SEPARATION theorem is RELOCATED: what
+   closes the frontier is NOT another finite demand but a GLOBAL
+   COUNTING INVARIANT of divisibility type. Imports the finite
+   combinatorial lower-bound FUNCTION afBound2_158 (m(a;N)) and
+   cubeLower158 (= 2^(n-m), exact Cor-1 value), proves the
+   DIVISIBILITY DICHOTOMY in pure Nat (p|S, p|H => S-H = 0 or >= p),
+   gives an EXPLICIT finite countermodel showing conservation +
+   CRT tiling + additivity are insufficient, and proves the exact
+   bridge. chi FLAT at 73 (100*145/196 = 73 in Nat division);
+   reported FLAT, measured by decide. -/
+def claims158 : List Claim := List.range 196
+def status158 : Claim -> Bool := fun c => status157 c || c == 195
+def frontierSize158 (s : Claim -> Bool) : Nat := (claims158.filter (fun c => !(s c))).length
+def provedCount158 (s : Claim -> Bool) : Nat := (claims158.filter (fun c => s c)).length
+def closureNum158 (s : Claim -> Bool) : Nat := 100 * provedCount158 s / claims158.length
+def history158 : List (Nat × Nat) := history157 ++ [(142, 73)]
+theorem progress158_frontier : frontierSize158 status158 = 51 := by decide
+theorem progress158_proved : provedCount158 status158 = 145 := by decide
+theorem progress158_closure : closureNum158 status158 = 73 := by decide
+theorem progress158_history : history158.length = 153 := by decide
+theorem progress158_partition : provedCount158 status158 + frontierSize158 status158 = claims158.length := by decide
+theorem progress158_flat_frontier : frontierSize157 status157 = frontierSize158 status158 := by decide
+theorem progress158_chi_flat : closureNum157 status157 = closureNum158 status158 := by decide
+theorem progress158_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress157_dmin
+#eval frontierSize158 status158
+#eval provedCount158 status158
+#eval closureNum158 status158
+#eval history158.length
+
 end GoldbachATG.Progress
