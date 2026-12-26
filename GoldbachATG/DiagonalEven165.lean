@@ -221,6 +221,7 @@ theorem orbitRep_gap165 (N : Nat) :
     rw [hdiag]
     have hidx : N - N / 2 = N / 2 + 1 := by omega
     rw [hidx]
+    omega
 
 /- ===== 165.D THE EXACT DECOMPOSITION (ALL N) ===== -/
 
@@ -232,20 +233,25 @@ theorem orbitRep_gap165 (N : Nat) :
     Nat identity on the corpus's own ordered counter, on BOTH halves. -/
 theorem rC_orbit_decomp165 (N : Nat) :
     CoreAttack112.rC N + diag113 N = 2 * orbitRep113 N := by
-  unfold CoreAttack112.rC orbitRep113
-  have hsplit := count_split_reflect165 N (N / 2 + 1) (N - N / 2) (by omega)
-  have hab : (N / 2 + 1) + (N - N / 2) = N + 1 := by omega
-  rw [hab] at hsplit
-  have hdown : downFrom165 N (N - (N / 2 + 1)) (N - N / 2) =
-      CoreAttack112.countPairs112 N (N - N / 2) := by
-    have h := downFrom_split165 N (N - (N / 2 + 1)) (N - N / 2) (by omega)
-    have hz : (N - (N / 2 + 1)) + 1 - (N - N / 2) = 0 := by omega
-    have ho : (N - (N / 2 + 1)) + 1 = N - N / 2 := by omega
-    rw [hz, ho] at h
-    simpa using h
-  rw [hdown] at hsplit
-  have hgap := orbitRep_gap165 N
-  omega
+  by_cases hN : 2 ≤ N
+  · unfold CoreAttack112.rC orbitRep113
+    have hsplit := count_split_reflect165 N (N / 2 + 1) (N - N / 2) (by omega)
+    have hab : (N / 2 + 1) + (N - N / 2) = N + 1 := by omega
+    rw [hab] at hsplit
+    have hdown : downFrom165 N (N - (N / 2 + 1)) (N - N / 2) =
+        CoreAttack112.countPairs112 N (N - N / 2) := by
+      have h := downFrom_split165 N (N - (N / 2 + 1)) (N - N / 2) (by omega)
+      have hz : (N - (N / 2 + 1)) + 1 - (N - N / 2) = 0 := by omega
+      have ho : (N - (N / 2 + 1)) + 1 = N - N / 2 := by omega
+      rw [hz, ho] at h
+      have hz0 : CoreAttack112.countPairs112 N 0 = 0 := rfl
+      rw [hz0] at h
+      omega
+    rw [hdown] at hsplit
+    have hgap := orbitRep_gap165 N
+    omega
+  · have hsmall : N = 0 ∨ N = 1 := by omega
+    rcases hsmall with rfl | rfl <;> native_decide
 
 /-- **HEADLINE 165.D' (PARITY OF THE ORDERED COUNT).** `rC N` is odd
     IFF `diag113 N = 1`, i.e. IFF `N` is even and `N/2` is prime.
@@ -303,7 +309,7 @@ theorem odd_orbitRep_is_step164 (N : Nat) (hodd : N % 2 = 1)
   have hd : diag113 N = 0 := by
     unfold diag113
     simp [hodd]
-  unfold oddSlope164
+  unfold oddSlope164 at h164
   omega
 
 /- ===== 165.F THE RESIDUAL IS LOCATED, NOT REMOVED ===== -/
