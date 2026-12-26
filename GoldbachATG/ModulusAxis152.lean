@@ -393,15 +393,18 @@ theorem covering_gap152 (z : Nat) (hz : 1 ≤ z) (k : Nat) :
   intro hmod
   have hOz3 : 3 ≤ oddProd123 z := oddProd_ge_three152 z hz
   rcases crtPoint_dvd_oddProd152 z k with ⟨a, ha⟩
-  rw [ha, ← oddProd_succ_factor152 z] at hmod
-  have hm : (oddProd123 z * a) % (oddProd123 z * modulusStep152 z) =
-      oddProd123 z * (a % modulusStep152 z) := by
-    rw [Nat.mul_mod_mul_left]
-  rw [hm] at hmod
-  have hle : oddProd123 z ≤ 1 := by
-    apply Nat.le_of_dvd (by omega)
-    rw [← hmod]
-    exact Nat.dvd_mul_right (oddProd123 z) (a % modulusStep152 z)
+  rcases oddProd_dvd_succ152 z with ⟨c, hc⟩
+  have hdecomp := Nat.mod_add_div (crtPoint123 z k) (oddProd123 (z + 1))
+  rw [hmod, hc, ha] at hdecomp
+  have hlin :
+      1 + oddProd123 z * (c * ((oddProd123 z * a) / (oddProd123 z * c))) =
+        oddProd123 z * a := by
+    simpa [Nat.mul_assoc] using hdecomp
+  have hdvd1 : oddProd123 z ∣ 1 := by
+    refine ⟨a - c * ((oddProd123 z * a) / (oddProd123 z * c)), ?_⟩
+    rw [Nat.mul_sub_left_distrib]
+    omega
+  have hle : oddProd123 z ≤ 1 := Nat.le_of_dvd (by omega) hdvd1
   omega
 
 /-- The missed class is explicit and lies inside the period. -/
