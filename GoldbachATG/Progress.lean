@@ -5727,4 +5727,39 @@ theorem progress155_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval closureNum155 status155
 #eval history155.length
 
+
+/- Node 193 (THE WHOLE METHOD IS ONE ADDITIVE GAUGE, Study 156).
+   NO new layer, method name, interface theorem about the
+   conjecture, shadow model, target Iff, certificate family or
+   bound ON THE TARGET. The MISS functional missWindow156 is the
+   exact complement of hitWindow150; the entire 148-155 hierarchy
+   is its ADDITIVITY over interval partitions. Exact CRT tiling
+   by R translates, one-tile / blind-class theorem, the EXACT
+   DEFICIT of 154's exchange law as gauge additivity (NO FREE
+   LUNCH), conditional degeneracy on dense windows (an
+   assumption in the TYPE), and the frontier as eventual
+   vanishing of the gauge. Verified on ARBITRARY synthetic atom
+   sequences since the corpus shadow is DENSE. chi FLAT at 73
+   (100*143/194 = 73 in Nat division); reported FLAT, measured
+   by decide. -/
+def claims156 : List Claim := List.range 194
+def status156 : Claim -> Bool := fun c => status155 c || c == 193
+def frontierSize156 (s : Claim -> Bool) : Nat := (claims156.filter (fun c => !(s c))).length
+def provedCount156 (s : Claim -> Bool) : Nat := (claims156.filter (fun c => s c)).length
+def closureNum156 (s : Claim -> Bool) : Nat := 100 * provedCount156 s / claims156.length
+def history156 : List (Nat × Nat) := history155 ++ [(140, 73)]
+theorem progress156_frontier : frontierSize156 status156 = 51 := by decide
+theorem progress156_proved : provedCount156 status156 = 143 := by decide
+theorem progress156_closure : closureNum156 status156 = 73 := by decide
+theorem progress156_history : history156.length = 151 := by decide
+theorem progress156_partition : provedCount156 status156 + frontierSize156 status156 = claims156.length := by decide
+theorem progress156_flat_frontier : frontierSize155 status155 = frontierSize156 status156 := by decide
+theorem progress156_chi_flat : closureNum155 status155 = closureNum156 status156 := by decide
+theorem progress156_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress155_dmin
+#eval frontierSize156 status156
+#eval provedCount156 status156
+#eval closureNum156 status156
+#eval history156.length
+
 end GoldbachATG.Progress
