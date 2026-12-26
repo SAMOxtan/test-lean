@@ -326,9 +326,9 @@ theorem prime_even_neither_ge_two174 (m : Nat) (hm : 2 ≤ m) :
   rw [hlen] at hsplit
   have h0 : CoreAttack112.primeB 0 = false := by native_decide
   have hfirst : sumRange166 g 1 = 1 := by
-    change g 0 = 1
+    change sumRange166 g 0 + g 0 = 1
     have hp := primeB_even_composite174 m hm
-    simp [g, U170, ind169, primeSet169, h0, hp]
+    simp [sumRange166, g, U170, ind169, primeSet169, h0, hp]
   have hS : 1 ≤ sumRange166 g m := by
     rw [hsplit, hfirst]
     omega
