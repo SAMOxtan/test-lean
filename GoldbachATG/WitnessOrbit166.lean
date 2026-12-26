@@ -244,7 +244,6 @@ theorem fubini166 (f : Nat → Nat → Nat) (n : Nat) :
         change sumRange166 (fun i => sumRange166 (f i) n + f i n) n +
             sumRange166 (f n) (n + 1) = _
         rw [sumRange166_add_fun166]
-        omega
       have hR :
           sumRange166 (fun j => sumRange166 (fun i => f i j) (n + 1)) (n + 1) =
             (sumRange166 (fun j => sumRange166 (fun i => f i j) n) n +
@@ -253,7 +252,6 @@ theorem fubini166 (f : Nat → Nat → Nat) (n : Nat) :
         change sumRange166 (fun j => sumRange166 (fun i => f i j) n + f n j) n +
             sumRange166 (fun i => f i n) (n + 1) = _
         rw [sumRange166_add_fun166]
-        omega
       rw [hL, hR]
       change (sumRange166 (fun i => sumRange166 (f i) n) n +
                sumRange166 (fun i => f i n) n) +
@@ -508,10 +506,8 @@ theorem evenDiagSum_eq_pi166 (M : Nat) :
   induction M with
   | zero => native_decide
   | succ M ih =>
-      rw [diag_even_step166 (M + 1)]
-      change evenDiagSum166 M + step117 (M + 1) = piCount117 (M + 2)
-      rw [ih, piCount117_succ117 (M + 1)]
-      omega
+      change evenDiagSum166 M + diag113 (2 * (M + 1)) = piCount117 (M + 2)
+      rw [diag_even_step166 (M + 1), ih, piCount117_succ117 (M + 1)]
 
 /-- **HEADLINE 166.C.3 (TOTAL MASS >= PRIME COUNT).** Exact, from the
     diagonal layer; NO density theorem, NO analytic input. -/
@@ -546,7 +542,7 @@ theorem certEvenCount_double166 (M : Nat) :
   | succ M ih =>
       have hodd : certEvenStep119 (2 * M + 1) = 0 := by
         unfold certEvenStep119
-        simp [show (2 * M + 1) % 2 ≠ 0 by omega]
+        simp
       have h1 : certEvenCount119 (2 * (M + 1)) =
           certEvenCount119 (2 * M) + certEvenStep119 (2 * (M + 1)) := by
         have e1 : 2 * (M + 1) = (2 * M + 1) + 1 := by omega
@@ -570,9 +566,9 @@ theorem certEvenStep_le_orbitRep166 (m : Nat) :
   unfold certEvenStep119
   by_cases hc : (2 * m) % 2 = 0 ∧ 0 < CoreAttack112.rC (2 * m)
   · have ho : 0 < orbitRep113 (2 * m) := h.1 hc.2
-    simp [hc]
+    rw [if_pos hc]
     omega
-  · simp [hc]
+  · rw [if_neg hc]
 
 /-- **HEADLINE 166.C.6 (SUPPORT <= MASS, EXACTLY).** The number of
     certified even positions is at most the total orbit mass. The
@@ -624,9 +620,9 @@ theorem certificates166 : FrontierCertificates166 := by
 /- ===== 166.E FRONTIER LEDGER ===== -/
 
 def Frontier166 : Prop :=
-  (∀ g a b, sumRange166 g (a + b) =
+  (∀ (g : Nat → Nat) (a b : Nat), sumRange166 g (a + b) =
       sumRange166 g a + sumRange166 (fun i => g (a + i)) b) ∧
-  (∀ f n, sumRange166 (fun i => sumRange166 (f i) n) n =
+  (∀ (f : Nat → Nat → Nat) (n : Nat), sumRange166 (fun i => sumRange166 (f i) n) n =
       sumRange166 (fun j => sumRange166 (fun i => f i j) n) n) ∧
   (∀ N k, 1 ≤ CoreAttack112.countPairs112 N k ↔
       ∃ p, p < k ∧ CoreAttack112.primeB p = true ∧
