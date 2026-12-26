@@ -75,7 +75,7 @@ theorem twoPow_mono161 (A B : Nat) (h : A ≤ B) :
   | zero =>
       have hA : A = 0 := by omega
       subst A
-      exact le_refl _
+      omega
   | succ B ih =>
       by_cases hA : A ≤ B
       · rw [twoPow_succ148]
@@ -84,7 +84,7 @@ theorem twoPow_mono161 (A B : Nat) (h : A ≤ B) :
         omega
       · have hA' : A = B + 1 := by omega
         subst A
-        exact le_refl _
+        omega
 
 /-- **161.C HEADLINE (power beats the linear coefficient).**
     `c * B <= 2^(B+c)` for ALL c,B, by a REAL induction on c.
@@ -121,7 +121,7 @@ theorem atg_gap_dominates_49_cost161 (g u c A : Nat) (hg : 98 ≤ g) :
   have hidx : (A + u + 15) + c = A + c + u + 15 := by omega
   rw [hidx] at hmul
   have hcA : c * A ≤ c * (A + u + 15) := Nat.mul_le_mul_left c (by omega)
-  have hcA' : c * A ≤ twoPow148 (A + c + u + 15) := le_trans hcA hmul
+  have hcA' : c * A ≤ twoPow148 (A + c + u + 15) := by omega
   have hgeB := twoPow_ge_self150 (A + c + u + 15)
   have hu : u ≤ twoPow148 (A + c + u + 15) := by omega
   have hcost : atgCost161 u c A ≤
@@ -152,7 +152,7 @@ theorem atg_two_error_absurd161 (c r u g A : Nat)
   have hgap := atg_gap_dominates_49_cost161 g u c A hg
   exact two_error_contradiction160 c r (atgCost161 u c A)
     (atgGap161 g (A + c + u + 15)) (atgCost161 u c A)
-    hstab hgap (le_refl _) hh hc
+    hstab hgap (by omega) hh hc
 
 /- ===== 161.F KERNEL-CERTIFIED FALSIFICATION CONTROL ===== -/
 
