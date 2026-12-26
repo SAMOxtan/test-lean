@@ -569,6 +569,7 @@ theorem certEvenStep_le_orbitRep166 (m : Nat) :
     rw [if_pos hc]
     omega
   · rw [if_neg hc]
+    omega
 
 /-- **HEADLINE 166.C.6 (SUPPORT <= MASS, EXACTLY).** The number of
     certified even positions is at most the total orbit mass. The
