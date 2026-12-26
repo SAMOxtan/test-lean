@@ -396,8 +396,10 @@ theorem excStep_le_flatStep168 (M : Nat) :
       simp [excBool115] at hb
       exact hb.2
     have hd := box_defect168 M hz
-    unfold boxSurplus168 boxCap168
-    omega
+    have hzero : boxSurplus168 M = 0 := by
+      unfold boxSurplus168 boxCap168
+      omega
+    simp [hzero]
   · simp [hb]
 
 /-- **HEADLINE 168.D (FIRST UNCONDITIONAL STRUCTURAL CONSTRAINT ON
