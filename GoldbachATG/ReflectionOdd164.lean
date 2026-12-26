@@ -230,6 +230,7 @@ theorem oddPairCount_closed164 (N k : Nat) (hodd : N % 2 = 1)
       · by_cases h2 : k = 2
         · subst k
           have hspec := (CoreAttack112.primeB_spec (N - 2)).1 hP
+          have hge2 : 2 ≤ N - 2 := hspec.1
           have hge : 3 ≤ N - 2 := by omega
           have hn1 : ¬ (N - 2 < 2) := by omega
           have hn2 : ¬ (N - 2 < 3) := by omega
@@ -237,6 +238,7 @@ theorem oddPairCount_closed164 (N k : Nat) (hodd : N % 2 = 1)
         · by_cases hN2 : k = N - 2
           · subst k
             have hspec := (CoreAttack112.primeB_spec (N - 2)).1 hP
+            have hge2 : 2 ≤ N - 2 := hspec.1
             have hge : 3 ≤ N - 2 := by omega
             have hltA : 2 < N - 2 := by omega
             have hltB : 2 < N - 2 + 1 := by omega
