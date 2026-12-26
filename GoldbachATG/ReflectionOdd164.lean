@@ -226,14 +226,39 @@ theorem oddPairCount_closed164 (N k : Nat) (hodd : N % 2 = 1)
                   CoreAttack112.primeB (N - 2) = true then 1 else 0) +
              oddPairCount164 N k = oddClosed164 N (k + 1)
       rw [ih]
-      by_cases hP : CoreAttack112.primeB (N - 2) = true <;>
-      by_cases h2 : k = 2 <;>
-      by_cases hN2 : k = N - 2 <;>
-      by_cases hlt2 : 2 < k <;>
-      by_cases hltN : N - 2 < k <;>
-      by_cases hlt2s : 2 < k + 1 <;>
-      by_cases hltNs : N - 2 < k + 1 <;>
-      simp [oddClosed164, hP, h2, hN2, hlt2, hltN, hlt2s, hltNs] <;> omega
+      by_cases hP : CoreAttack112.primeB (N - 2) = true
+      · by_cases h2 : k = 2
+        · subst k
+          have hspec := (CoreAttack112.primeB_spec (N - 2)).1 hP
+          have hge : 3 ≤ N - 2 := by omega
+          have hn1 : ¬ (N - 2 < 2) := by omega
+          have hn2 : ¬ (N - 2 < 3) := by omega
+          simp [oddClosed164, hP, hn1, hn2]
+        · by_cases hN2 : k = N - 2
+          · subst k
+            have hspec := (CoreAttack112.primeB_spec (N - 2)).1 hP
+            have hge : 3 ≤ N - 2 := by omega
+            have hltA : 2 < N - 2 := by omega
+            have hltB : 2 < N - 2 + 1 := by omega
+            have hltC : N - 2 < N - 2 + 1 := by omega
+            have hnotC : ¬ (N - 2 < N - 2) := by omega
+            simp [oddClosed164, hP, hltA, hltB, hltC, hnotC]
+          · by_cases hlt2 : 2 < k
+            · by_cases hltN : N - 2 < k
+              · have hlt2s : 2 < k + 1 := by omega
+                have hltNs : N - 2 < k + 1 := by omega
+                simp [oddClosed164, hP, h2, hN2, hlt2, hltN, hlt2s, hltNs]
+              · have hlt2s : 2 < k + 1 := by omega
+                have hnNs : ¬ (N - 2 < k + 1) := by omega
+                simp [oddClosed164, hP, h2, hN2, hlt2, hltN, hlt2s, hnNs]
+            · by_cases hltN : N - 2 < k
+              · have hn2s : ¬ (2 < k + 1) := by omega
+                have hltNs : N - 2 < k + 1 := by omega
+                simp [oddClosed164, hP, h2, hN2, hlt2, hltN, hn2s, hltNs]
+              · have hn2s : ¬ (2 < k + 1) := by omega
+                have hnNs : ¬ (N - 2 < k + 1) := by omega
+                simp [oddClosed164, hP, h2, hN2, hlt2, hltN, hn2s, hnNs]
+      · simp [oddClosed164, hP]
 
 /-- **HEADLINE 164.B (EXACT COUNT).** For ODD `N >= 3`,
     `rC N = 2 * oddPrimeStep164 N`. UNCONDITIONAL, effective, and
@@ -299,8 +324,8 @@ theorem odd_bridge_premise_decided164 (N : Nat) (hodd : N % 2 = 1)
     Kohlenbach-Neri-Wei's uniform bound extraction BODY. -/
 theorem odd_uniform_shape164 (N : Nat) :
     CoreAttack112.primeB (N - 2) =
-      decide (2 ≤ N - 2) &&
-        CoreAttack112.allNoDivFrom2 (N - 2) ((N - 2) - 2) := by
+      (decide (2 ≤ N - 2) &&
+        CoreAttack112.allNoDivFrom2 (N - 2) ((N - 2) - 2)) := by
   rfl
 
 /-- Exact effective rate: the decision cost is LINEAR, `N - 4`. -/
@@ -360,7 +385,7 @@ theorem certFull_even_only164 (N0 : Nat) :
     have hc := h k
     unfold certEvenStep119 evenStep119 at hc
     simp [heven] at hc
-    exact hc
+    omega
   · intro h k
     unfold certEvenStep119 evenStep119
     by_cases he : (N0 + k + 1) % 2 = 0
@@ -400,6 +425,7 @@ def FrontierCertificates164 : Prop :=
     falsification controls). NOT a bound on the target, NOT an
     asymptotic claim. -/
 theorem certificates164 : FrontierCertificates164 := by
+  unfold FrontierCertificates164
   native_decide
 
 /- ===== 164.G FRONTIER LEDGER ===== -/
@@ -416,8 +442,8 @@ def Frontier164 : Prop :=
       (CorrectedBridge163 N e U L ↔
         CoreAttack112.primeB (N - 2) = true)) ∧
   (∀ N, CoreAttack112.primeB (N - 2) =
-      decide (2 ≤ N - 2) &&
-        CoreAttack112.allNoDivFrom2 (N - 2) ((N - 2) - 2)) ∧
+      (decide (2 ≤ N - 2) &&
+        CoreAttack112.allNoDivFrom2 (N - 2) ((N - 2) - 2))) ∧
   (∀ N, 4 ≤ N → oddDecisionCost164 N = N - 4) ∧
   (CoreAttack112.primeB (5 - 2) = true ∧
     CoreAttack112.primeB (11 - 2) = false) ∧
@@ -425,7 +451,7 @@ def Frontier164 : Prop :=
   (∀ N0, CertFull119 N0 ↔
       ∀ k, (N0 + k + 1) % 2 = 0 →
         0 < CoreAttack112.rC (N0 + k + 1)) ∧
-  (∀ h : Result2, ∃ N0, 2 ≤ N0 ∧
+  (∀ _h : Result2, ∃ N0, 2 ≤ N0 ∧
       ∀ k, (N0 + k + 1) % 2 = 0 →
         0 < CoreAttack112.rC (N0 + k + 1)) ∧
   FrontierCertificates164 ∧
