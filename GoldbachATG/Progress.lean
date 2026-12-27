@@ -6294,4 +6294,28 @@ theorem progress176_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount176 status176
 #eval closureNum176 status176
 
+/- ===== Study 177: exact arithmetic unfolding at the tower base =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture.
+   chi is FLAT at 76 (100*164/215 = 76), measured by decide, NOT
+   copied from the 175/176 templates. -/
+def claims177 : List Claim := List.range 215
+def status177 : Claim -> Bool := fun c => status176 c || c == 214
+def frontierSize177 (s : Claim -> Bool) : Nat := (claims177.filter (fun c => !(s c))).length
+def provedCount177 (s : Claim -> Bool) : Nat := (claims177.filter (fun c => s c)).length
+def closureNum177 (s : Claim -> Bool) : Nat := 100 * provedCount177 s / claims177.length
+def history177 : List (Nat × Nat) := history176 ++ [(163, 76)]
+theorem progress177_frontier : frontierSize177 status177 = 51 := by decide
+theorem progress177_proved : provedCount177 status177 = 164 := by decide
+theorem progress177_closure : closureNum177 status177 = 76 := by decide
+theorem progress177_history : history177.length = 172 := by decide
+theorem progress177_partition : provedCount177 status177 + frontierSize177 status177 = claims177.length := by decide
+theorem progress177_frontier_flat : frontierSize176 status176 = frontierSize177 status177 := by decide
+theorem progress177_chi_flat : closureNum176 status176 = closureNum177 status177 := by decide
+theorem progress177_proved_rises : provedCount176 status176 < provedCount177 status177 := by decide
+theorem progress177_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress176_dmin
+#eval frontierSize177 status177
+#eval provedCount177 status177
+#eval closureNum177 status177
+
 end GoldbachATG.Progress
