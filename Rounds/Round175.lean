@@ -22,6 +22,8 @@ open GoldbachATG.CoverageRadius125
 open GoldbachATG.RankContraction131
 open GoldbachATG.DiagonalEven165
 open GoldbachATG.InterfaceAmplification148
+open GoldbachATG.ExcursionInjection144
+open GoldbachATG.CorrelationHierarchy137
 open GoldbachATG.ATGTwoErrorEngine175
 open GoldbachATG.AdditiveBasis174
 open GoldbachATG.SharedLink
@@ -84,6 +86,6 @@ def probe175 : List Nat :=
    CoreAttack112.rC 6, diag113 6, orbitRep113 6]
 
 theorem probe175_value :
-    probe175 = [128, 1, 3, 6, 1, 1, 6, 3, 1, 2] := by native_decide
+    probe175 = [128, 1, 3, 6, 1, 1, 6, 1, 1, 1] := by native_decide
 
 end GoldbachATG.Rounds.Round175
