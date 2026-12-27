@@ -201,7 +201,6 @@ theorem twoPow_mono177 {A B : Nat} (h : A ≤ B) :
   | refl => omega
   | step h ih =>
       rw [twoPow_succ148]
-      have hp := twoPow_pos148 _
       omega
 
 /-- **177.B.** Every `m >= k+2` has a UNIQUE constructive dyadic
@@ -328,7 +327,7 @@ theorem result2_gives_dyadic_platform177 (hR : Result2) :
     exact ⟨twoPow148 A + j + 1, by omega⟩
   have hr := hN0 (crtPoint123 0 (twoPow148 A + j)) he hgt
   rw [r_pointwise113] at hr
-  omega
+  simpa [Nat.zero_add] using hr
 
 /-- **177.D BACKWARD, explicit rate `N0 = 2*(k + 2^A0)`.** -/
 theorem dyadic_platform_gives_result2_177 (h : DyadicPlatform177) :
