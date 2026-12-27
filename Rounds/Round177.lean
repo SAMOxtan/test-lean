@@ -77,7 +77,7 @@ theorem Z650_holds : Z650_DyadicUnfolding := by
   exact ⟨chainCorr_eq_m123_177, dyadicCoord_covers177,
     even_is_crt0_177, twoErrorGain_eq_blockMass177,
     squeeze_block_rC177, result2_iff_dyadic_platform177,
-    (fun k A h => squeeze_gives_atleast_one177 k h A),
+    squeeze_gives_atleast_one177,
     ⟨chainCorr_eq_m123_177, dyadicCoord_spec177,
       dyadic_block_seamless177, twoErrorGain_eq_blockMass177,
       squeeze_block_rC177, result2_iff_dyadic_platform177,
