@@ -341,4 +341,6 @@ roots = [
   "Rounds.Round174",
   "GoldbachATG.ATGTwoErrorEngine175",
   "Rounds.Round175",
+  "GoldbachATG.ATGSqueezePropagation176",
+  "Rounds.Round176",
 ]

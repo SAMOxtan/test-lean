@@ -6270,4 +6270,28 @@ theorem progress175_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount175 status175
 #eval closureNum175 status175
 
+/- ===== Study 176: ATG two-error squeeze -> constructive propagation =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture.
+   chi is FLAT at 76 (100*163/214 = 76), measured by decide, NOT
+   copied from the 175 "RISE" template. -/
+def claims176 : List Claim := List.range 214
+def status176 : Claim -> Bool := fun c => status175 c || c == 213
+def frontierSize176 (s : Claim -> Bool) : Nat := (claims176.filter (fun c => !(s c))).length
+def provedCount176 (s : Claim -> Bool) : Nat := (claims176.filter (fun c => s c)).length
+def closureNum176 (s : Claim -> Bool) : Nat := 100 * provedCount176 s / claims176.length
+def history176 : List (Nat × Nat) := history175 ++ [(162, 76)]
+theorem progress176_frontier : frontierSize176 status176 = 51 := by decide
+theorem progress176_proved : provedCount176 status176 = 163 := by decide
+theorem progress176_closure : closureNum176 status176 = 76 := by decide
+theorem progress176_history : history176.length = 171 := by decide
+theorem progress176_partition : provedCount176 status176 + frontierSize176 status176 = claims176.length := by decide
+theorem progress176_frontier_flat : frontierSize175 status175 = frontierSize176 status176 := by decide
+theorem progress176_chi_flat : closureNum175 status175 = closureNum176 status176 := by decide
+theorem progress176_proved_rises : provedCount175 status175 < provedCount176 status176 := by decide
+theorem progress176_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress175_dmin
+#eval frontierSize176 status176
+#eval provedCount176 status176
+#eval closureNum176 status176
+
 end GoldbachATG.Progress
