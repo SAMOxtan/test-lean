@@ -370,4 +370,6 @@ roots = [
   "Rounds.Round189",
   "GoldbachATG.TraceConservation190",
   "Rounds.Round190",
+  "GoldbachATG.ResidueClassRigidity191",
+  "Rounds.Round191",
 ]

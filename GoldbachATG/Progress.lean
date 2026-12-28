@@ -6637,4 +6637,30 @@ theorem progress190_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount190 status190
 #eval closureNum190 status190
 
+
+/- ===== Study 191: RESIDUE-CLASS RIGIDITY AND THE MOD-4 SPLIT =====
+   dr192's 203 zeros upgraded to a rigidity THEOREM; real primeB has
+   no such rigidity; every representation splits into CROSS-CLASS
+   (N%4=0) and SAME-CLASS (N%4=2); 188.B's Euclid points and 189.B's
+   CRT tower occupy OPPOSITE halves; POSITIVE constructive reduction
+   residue_split_gives_result2_191. chi measured by decide. -/
+def claims191 : List Claim := List.range 229
+def status191 : Claim -> Bool := fun c => status190 c || c == 228
+def frontierSize191 (s : Claim -> Bool) : Nat := (claims191.filter (fun c => !(s c))).length
+def provedCount191 (s : Claim -> Bool) : Nat := (claims191.filter (fun c => s c)).length
+def closureNum191 (s : Claim -> Bool) : Nat := 100 * provedCount191 s / claims191.length
+def history191 : List (Nat × Nat) := history190 ++ [(177, 77)]
+theorem progress191_frontier : frontierSize191 status191 = 51 := by decide
+theorem progress191_proved : provedCount191 status191 = 178 := by decide
+theorem progress191_closure : closureNum191 status191 = 77 := by decide
+theorem progress191_history : history191.length = 186 := by decide
+theorem progress191_partition : provedCount191 status191 + frontierSize191 status191 = claims191.length := by decide
+theorem progress191_chi_flat : closureNum190 status190 = closureNum191 status191 := by decide
+theorem progress191_proved_rises : provedCount190 status190 < provedCount191 status191 := by decide
+theorem progress191_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress190_dmin
+#eval frontierSize191 status191
+#eval provedCount191 status191
+#eval closureNum191 status191
+
 end GoldbachATG.Progress
