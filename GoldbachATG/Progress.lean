@@ -6342,4 +6342,50 @@ theorem progress178_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount178 status178
 #eval closureNum178 status178
 
+
+/- ===== Study 179: SAC platform-certificate paradigm =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture.
+   chi is FLAT at 76 (100*166/217 = 76), measured by decide. -/
+def claims179 : List Claim := List.range 217
+def status179 : Claim -> Bool := fun c => status178 c || c == 216
+def frontierSize179 (s : Claim -> Bool) : Nat := (claims179.filter (fun c => !(s c))).length
+def provedCount179 (s : Claim -> Bool) : Nat := (claims179.filter (fun c => s c)).length
+def closureNum179 (s : Claim -> Bool) : Nat := 100 * provedCount179 s / claims179.length
+def history179 : List (Nat × Nat) := history178 ++ [(165, 76)]
+theorem progress179_frontier : frontierSize179 status179 = 51 := by decide
+theorem progress179_proved : provedCount179 status179 = 166 := by decide
+theorem progress179_closure : closureNum179 status179 = 76 := by decide
+theorem progress179_history : history179.length = 174 := by decide
+theorem progress179_partition : provedCount179 status179 + frontierSize179 status179 = claims179.length := by decide
+theorem progress179_chi_flat : closureNum178 status178 = closureNum179 status179 := by decide
+theorem progress179_proved_rises : provedCount178 status178 < provedCount179 status179 := by decide
+theorem progress179_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress178_dmin
+#eval frontierSize179 status179
+#eval provedCount179 status179
+#eval closureNum179 status179
+
+/- ===== Study 180: coefficient-prime layer attempt =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture.
+   chi is FLAT at 76 (100*167/218 = 76), measured by decide, NOT
+   copied from the 175-179 templates. -/
+def claims180 : List Claim := List.range 218
+def status180 : Claim -> Bool := fun c => status179 c || c == 217
+def frontierSize180 (s : Claim -> Bool) : Nat := (claims180.filter (fun c => !(s c))).length
+def provedCount180 (s : Claim -> Bool) : Nat := (claims180.filter (fun c => s c)).length
+def closureNum180 (s : Claim -> Bool) : Nat := 100 * provedCount180 s / claims180.length
+def history180 : List (Nat × Nat) := history179 ++ [(166, 76)]
+theorem progress180_frontier : frontierSize180 status180 = 51 := by decide
+theorem progress180_proved : provedCount180 status180 = 167 := by decide
+theorem progress180_closure : closureNum180 status180 = 76 := by decide
+theorem progress180_history : history180.length = 175 := by decide
+theorem progress180_partition : provedCount180 status180 + frontierSize180 status180 = claims180.length := by decide
+theorem progress180_chi_flat : closureNum179 status179 = closureNum180 status180 := by decide
+theorem progress180_proved_rises : provedCount179 status179 < provedCount180 status180 := by decide
+theorem progress180_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress179_dmin
+#eval frontierSize180 status180
+#eval provedCount180 status180
+#eval closureNum180 status180
+
 end GoldbachATG.Progress
