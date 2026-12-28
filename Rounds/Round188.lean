@@ -45,6 +45,7 @@ open GoldbachATG.Progress
 open GoldbachATG.CoreAttack112
 open GoldbachATG.Ledge113
 open GoldbachATG.AdditiveBasis174
+open GoldbachATG.CostConservation169
 open GoldbachATG.LossExcessDichotomy150
 open GoldbachATG.Result2BaseClosure178
 open GoldbachATG.SACPlatformCertificate179
