@@ -277,6 +277,7 @@ theorem scaling_separation184 (C : Nat) :
     have h2C : 2 * C = C + C := by omega
     have hbridge : C * (2 * C) = 2 * (C * C) := by
       rw [h2C, Nat.mul_add]
+      omega
     have hA : A = (C + C + C) + 1 := by dsimp [A]; omega
     rw [hA]
     -- Verbatim repair for run 52245511505: omega's LAST nonlinear atom was
