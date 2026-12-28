@@ -6435,4 +6435,28 @@ theorem progress182_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount182 status182
 #eval closureNum182 status182
 
+
+/- ===== Study 183: CROSS-FIBRE COUPLING, kernel-decided =====
+   The coupling CANNOT certify the residual positivity (explicit
+   witness flip1_183), and conversely. chi FLAT at 76
+   (100*170/221 = 76), measured by decide. -/
+def claims183 : List Claim := List.range 221
+def status183 : Claim -> Bool := fun c => status182 c || c == 220
+def frontierSize183 (s : Claim -> Bool) : Nat := (claims183.filter (fun c => !(s c))).length
+def provedCount183 (s : Claim -> Bool) : Nat := (claims183.filter (fun c => s c)).length
+def closureNum183 (s : Claim -> Bool) : Nat := 100 * provedCount183 s / claims183.length
+def history183 : List (Nat × Nat) := history182 ++ [(169, 76)]
+theorem progress183_frontier : frontierSize183 status183 = 51 := by decide
+theorem progress183_proved : provedCount183 status183 = 170 := by decide
+theorem progress183_closure : closureNum183 status183 = 76 := by decide
+theorem progress183_history : history183.length = 178 := by decide
+theorem progress183_partition : provedCount183 status183 + frontierSize183 status183 = claims183.length := by decide
+theorem progress183_chi_flat : closureNum182 status182 = closureNum183 status183 := by decide
+theorem progress183_proved_rises : provedCount182 status182 < provedCount183 status183 := by decide
+theorem progress183_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress182_dmin
+#eval frontierSize183 status183
+#eval provedCount183 status183
+#eval closureNum183 status183
+
 end GoldbachATG.Progress
