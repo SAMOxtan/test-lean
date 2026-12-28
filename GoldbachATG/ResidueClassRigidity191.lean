@@ -189,7 +189,6 @@ theorem rigidGo_single_class191 (P : Nat → Bool) (r N z : Nat)
           rw [hz] at hqc
           omega
       · rw [if_neg hc]
-        rfl
 
 /-- The half-axis form: on `N = 2*(k+1)` whose mod-4 class is NOT
     `2*r`, the base-layer residual of 183 is exactly zero. -/
@@ -350,13 +349,13 @@ theorem crt_tower_needs_large_cross_partner191 (n k q : Nat)
   have hqodd : q % 2 = 1 := by
     rcases hcross with ⟨h1, _⟩ | ⟨h3, _⟩ <;> omega
   have hqlarge : 2 * n + 1 < q := by
-    by_contra hle
-    have hqle : q ≤ 2 * n + 1 := by omega
-    have hq2' : 2 ≤ q := ((CoreAttack112.primeB_spec q).1 hpq).1
-    have hf := crt_tower_small_partners_fail189 n q k hn (by omega) hqle
-      hqodd hk
-    rw [hf] at hpc
-    contradiction
+    by_cases hlt : 2 * n + 1 < q
+    · exact hlt
+    · have hqle : q ≤ 2 * n + 1 := by omega
+      have hf := crt_tower_small_partners_fail189 n q k hn (by omega) hqle
+        hqodd hk
+      rw [hf] at hpc
+      contradiction
   exact ⟨hqlarge, hcross⟩
 
 /- ===== 191.5 POSITIVE CONSTRUCTIVE REDUCTION ===== -/
