@@ -6508,4 +6508,31 @@ theorem progress185_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount185 status185
 #eval closureNum185 status185
 
+
+/- ===== Study 186: DIMENSIONAL REDUCTION TO THE DIAGONAL =====
+   Read more SAC (SAC IV 11/12/13, SAC III 43, SAC II 15), prove in
+   Lean. 186.A dominates every off-diagonal observation by the
+   diagonal; 186.G makes PointThin185 exactly a diagonal upper bound;
+   186.E REFUTES 185.E's classification (PointThin is false from
+   K=17, inside 185's own window); 186.I gives the correct
+   LOWER-bound frontier. chi measured by decide, never by hand. -/
+def claims186 : List Claim := List.range 224
+def status186 : Claim -> Bool := fun c => status185 c || c == 223
+def frontierSize186 (s : Claim -> Bool) : Nat := (claims186.filter (fun c => !(s c))).length
+def provedCount186 (s : Claim -> Bool) : Nat := (claims186.filter (fun c => s c)).length
+def closureNum186 (s : Claim -> Bool) : Nat := 100 * provedCount186 s / claims186.length
+def history186 : List (Nat × Nat) := history185 ++ [(172, 77)]
+theorem progress186_frontier : frontierSize186 status186 = 51 := by decide
+theorem progress186_proved : provedCount186 status186 = 173 := by decide
+theorem progress186_closure : closureNum186 status186 = 77 := by decide
+theorem progress186_history : history186.length = 181 := by decide
+theorem progress186_partition : provedCount186 status186 + frontierSize186 status186 = claims186.length := by decide
+theorem progress186_chi_flat : closureNum185 status185 = closureNum186 status186 := by decide
+theorem progress186_proved_rises : provedCount185 status185 < provedCount186 status186 := by decide
+theorem progress186_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress185_dmin
+#eval frontierSize186 status186
+#eval provedCount186 status186
+#eval closureNum186 status186
+
 end GoldbachATG.Progress

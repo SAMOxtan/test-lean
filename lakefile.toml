@@ -360,4 +360,6 @@ roots = [
   "Rounds.Round184",
   "GoldbachATG.ArithmeticInequality185",
   "Rounds.Round185",
+  "GoldbachATG.DiagonalReduction186",
+  "Rounds.Round186",
 ]
