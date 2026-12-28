@@ -61,7 +61,7 @@ def Z181_ProductFormula : Prop :=
     (O136 z * (scaleIndex153 z m (k + 1) + 1) - q) % d) ∧
   (∃ k, bump181 k = 1) ∧
   (∀ T, 1 ≤ T → movingMass181 bump181 T = 0) ∧
-  (periodic3_181 ≢ (fun _ => 0)) ∧
+  periodic3_181 0 = 1 ∧
   ProductStatement181 ∧ ProductCertificates181 ∧
   CoefficientCertificates180 ∧ SACCertificates179 ∧ Frontier181
 
