@@ -272,9 +272,16 @@ theorem thin185_pointwise185 (P : Nat → Bool) (K : Nat) (h : Thin185 P K) :
     ∀ j i, j < K → i < K → overlap185 P j i ≤ 3 := by
   intro j i hj hi
   have hm : (j, i) ∈ thinPairs185 K := by simp [thinPairs185, hj, hi]
-  unfold Thin185 at h
+  -- Verbatim repair for run 52260514091 (":278:20 simp made no progress",
+  -- ":282:6 simp made no progress"): induction on the EXPRESSION
+  -- `thinPairs185 K` does not rewrite occurrences of that expression in
+  -- `hm`. Bind it to a local `l` and `change` both hypotheses, so the
+  -- induction really rewrites the membership into [] / p::l form.
+  let l := thinPairs185 K
+  change l.foldr (fun p acc => overlap185 P p.1 p.2 ≤ 3 ∧ acc) True at h
+  change (j, i) ∈ l at hm
   revert h
-  induction (thinPairs185 K) with
+  induction l with
   | nil => intro h; simp at hm
   | cons p l ih =>
       intro h
@@ -373,8 +380,15 @@ abbrev Cor35Certificates185 : Prop :=
 theorem cor35_false_universe_fails185 : Cor35Certificates185 := by
   native_decide
 
-/-- The true-prime thinness input, certified at two measured tables. -/
-abbrev ThinMeasured185 : Prop := Thin185 primePred182 7 ∧ Thin185 primePred182 16
+/-- Measured witnesses of the true-prime thinness input (flat concrete
+    Nat equalities, so `native_decide` can judge them; nesting the
+    foldr-Prop `Thin185` here has no Decidable instance -- verbatim
+    diagnostic of run 52260514091 at :379:55). -/
+abbrev ThinMeasured185 : Prop :=
+  overlap185 primePred182 10 16 = 3 ∧
+  overlap185 primePred182 4 7 = 2 ∧
+  overlap185 primePred182 2 5 = 0 ∧
+  overlap185 primePred182 8 10 = 1
 
 theorem thin_prime_measured185 : ThinMeasured185 := by native_decide
 
@@ -398,8 +412,8 @@ theorem recurrence_with_budget185 (C : Nat) :
 /-- UNCHANGED frontier (178.F + 179.B). The remaining input is now
     EXACTLY `Thin185 primePred182 K` for all sufficiently large K: a
     finite, kernel-decidable statement about shared divisor witnesses,
-    whose measured maximum is 3 (first attained at (10,16)). Proved here
-    at K=7 and K=16, NOT proved for all K. -/
+    whose measured maximum is 3 (first attained at (10,16)). Witnessed
+    at (10,16), (4,7), (2,5), (8,10), NOT proved for all K. -/
 def Frontier185 : Prop := Result2 ↔ E148Matrix178
 
 theorem frontier185 : Frontier185 := result2_iff_e148_matrix178
