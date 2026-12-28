@@ -6612,4 +6612,29 @@ theorem progress189_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount189 status189
 #eval closureNum189 status189
 
+
+/- ===== Study 190: JOIN THE TRACE TO THE CONSERVATION LAW =====
+   165's rC_orbit_decomp165 and 169's exact_cost_identity169 are
+   joined for the FIRST time (190.A); neither_parity190 is a new
+   parity law on the complement mass; crt_tower_diag_zero190 locates
+   189.B's CRT tower on the complement branch. chi measured by decide. -/
+def claims190 : List Claim := List.range 228
+def status190 : Claim -> Bool := fun c => status189 c || c == 227
+def frontierSize190 (s : Claim -> Bool) : Nat := (claims190.filter (fun c => !(s c))).length
+def provedCount190 (s : Claim -> Bool) : Nat := (claims190.filter (fun c => s c)).length
+def closureNum190 (s : Claim -> Bool) : Nat := 100 * provedCount190 s / claims190.length
+def history190 : List (Nat × Nat) := history189 ++ [(176, 77)]
+theorem progress190_frontier : frontierSize190 status190 = 51 := by decide
+theorem progress190_proved : provedCount190 status190 = 177 := by decide
+theorem progress190_closure : closureNum190 status190 = 77 := by decide
+theorem progress190_history : history190.length = 185 := by decide
+theorem progress190_partition : provedCount190 status190 + frontierSize190 status190 = claims190.length := by decide
+theorem progress190_chi_flat : closureNum189 status189 = closureNum190 status190 := by decide
+theorem progress190_proved_rises : provedCount189 status189 < provedCount190 status190 := by decide
+theorem progress190_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress189_dmin
+#eval frontierSize190 status190
+#eval provedCount190 status190
+#eval closureNum190 status190
+
 end GoldbachATG.Progress
