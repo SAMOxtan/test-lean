@@ -6483,4 +6483,29 @@ theorem progress184_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount184 status184
 #eval closureNum184 status184
 
+
+/- ===== Study 185: THE SHAPE IS FREE, THE VALUE CARRIES THE PRIME =====
+   AR Prop 3.4 / Cor 3.5 / "stopping before the branch average" and ATG
+   (16.4) "a denominator common to several entries is counted only once"
+   are made Nat theorems. chi is measured by decide, never hand-computed
+   (the Study 184 fix-1 lesson). -/
+def claims185 : List Claim := List.range 223
+def status185 : Claim -> Bool := fun c => status184 c || c == 222
+def frontierSize185 (s : Claim -> Bool) : Nat := (claims185.filter (fun c => !(s c))).length
+def provedCount185 (s : Claim -> Bool) : Nat := (claims185.filter (fun c => s c)).length
+def closureNum185 (s : Claim -> Bool) : Nat := 100 * provedCount185 s / claims185.length
+def history185 : List (Nat × Nat) := history184 ++ [(171, 77)]
+theorem progress185_frontier : frontierSize185 status185 = 51 := by decide
+theorem progress185_proved : provedCount185 status185 = 172 := by decide
+theorem progress185_closure : closureNum185 status185 = 77 := by decide
+theorem progress185_history : history185.length = 180 := by decide
+theorem progress185_partition : provedCount185 status185 + frontierSize185 status185 = claims185.length := by decide
+theorem progress185_chi_flat : closureNum184 status184 = closureNum185 status185 := by decide
+theorem progress185_proved_rises : provedCount184 status184 < provedCount185 status185 := by decide
+theorem progress185_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress184_dmin
+#eval frontierSize185 status185
+#eval provedCount185 status185
+#eval closureNum185 status185
+
 end GoldbachATG.Progress
