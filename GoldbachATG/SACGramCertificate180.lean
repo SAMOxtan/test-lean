@@ -162,7 +162,7 @@ def coverClass180 (d K q : Nat) : Nat :=
 
 /-- The local (Selmer-type) condition after the change of
     coefficients at d: j lies in the explicit class. -/
-def covered180 (d K q j : Nat) : Prop :=
+abbrev covered180 (d K q j : Nat) : Prop :=
   (2 * j) % d = coverClass180 d K q
 
 theorem gramAtom_le_one180 (k q : Nat) : gramAtom180 k q ≤ 1 := by
@@ -307,8 +307,9 @@ theorem cover_class_exact180 (d K q j : Nat) (hd : 1 ≤ d)
   have htrunc : 2 * (K + 1 + j) - q = (2 * (K + 1) - q) + 2 * j := by
     omega
   rw [htrunc, Nat.add_mod]
-  set a := (2 * (K + 1) - q) % d
-  set b := (2 * j) % d
+  let a := (2 * (K + 1) - q) % d
+  let b := (2 * j) % d
+  change b = coverClass180 d K q ↔ (a + b) % d = 0
   have ha : a < d := by dsimp [a]; exact Nat.mod_lt _ hd
   have hb : b < d := by dsimp [b]; exact Nat.mod_lt _ hd
   have hc : coverClass180 d K q = (d - a) % d := by
@@ -492,9 +493,12 @@ def CoefficientStatement180 : Prop :=
       ∃ q, q ≤ k + 1 ∧ 1 ≤ q ∧
         gramAtom180 (k + twoPow148 A + j) q = 1) ∧
   CoefficientCertificates180 ∧
-  digit_layer_not_prime_periodic180 ∧
-  odd_leg_not_twoadic_certificate180 ∧
-  union_bound_vacuous_witness180
+  (∃ (k A j q : Nat), q ≤ k + 1 ∧ j < twoPow148 A ∧
+    leg144 q = 1 ∧
+    apTail136 0 q (k + j) ≠ apTail136 0 q (k + twoPow148 A + j)) ∧
+  oddLegsNotTwoadic180 = true ∧
+  (coverClass180 3 10 3 < 3 ∧ coverClass180 5 10 3 < 5 ∧
+    covered180 3 10 3 1 ∧ ¬ covered180 3 10 3 0)
 
 theorem coefficient_statement180 : CoefficientStatement180 := by
   exact ⟨digit_layer_congruence180, gramAtom_le_one180,
