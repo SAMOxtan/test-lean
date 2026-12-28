@@ -132,7 +132,15 @@ theorem diag_input_not_necessary188 :
   intro h
   have h12 : 0 < CoreAttack112.rC 12 := by native_decide
   have hd := h 12 h12
-  native_decide at hd
+  -- Verbatim repair for run 52298144133 at :135:2
+  -- "Tactic `native_decide` evaluated that the proposition False is
+  -- false" and at :135:16 "unexpected token 'at'; expected command":
+  -- core Lean 4.37.1 has NO `native_decide at h` syntax; the tactic
+  -- was applied to the goal `False` and then `at hd` was parsed as a
+  -- command. Bind the kernel-decided concrete value and close with
+  -- omega instead.
+  have hd0 : diag113 12 = 0 := by native_decide
+  omega
 
 /- ===== 188.2 THE UNWIRED ROUTE: EUCLID + INVOLUTION PARITY ===== -/
 
