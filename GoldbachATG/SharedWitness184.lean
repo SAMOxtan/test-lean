@@ -274,9 +274,17 @@ theorem scaling_separation184 (C : Nat) :
     -- distribute with Nat.mul_add/Nat.add_mul: every quadratic monomial
     -- becomes a SUM of the SINGLE atom C*C, which omega can compare.
     have h3C : 3 * C = C + C + C := by omega
+    have h2C : 2 * C = C + C := by omega
+    have hbridge : C * (2 * C) = 2 * (C * C) := by
+      rw [h2C, Nat.mul_add]
     have hA : A = (C + C + C) + 1 := by dsimp [A]; omega
     rw [hA]
-    simp [Nat.mul_add, Nat.add_mul]
+    -- Verbatim repair for run 52245511505: omega's LAST nonlinear atom was
+    -- C*(2*C), giving the spurious constraint 2*(C*C) - C*(2*C) >= 1.
+    -- h2C as a simp lemma unfolds 2*C, and hbridge is the explicit linear
+    -- bridge if any copy of C*(2*C) survives; either way omega sees only
+    -- the atoms C*C and C.
+    simp [h2C, Nat.mul_add, Nat.add_mul]
     omega
   omega
 
