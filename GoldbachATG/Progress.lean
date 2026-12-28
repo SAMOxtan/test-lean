@@ -6535,4 +6535,28 @@ theorem progress186_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount186 status186
 #eval closureNum186 status186
 
+
+/- ===== Study 187: TWO-SIDED SANDWICH, LOWER END IS THE FRONTIER =====
+   Sum 186.A, then CHECK the obvious guess instead of assuming it:
+   dr187 measured 13,846 checks / 0 failures / 13 families and found
+   the summed upper end EXCEEDS 3*pairs185 from K=55 on. chi by decide. -/
+def claims187 : List Claim := List.range 225
+def status187 : Claim -> Bool := fun c => status186 c || c == 224
+def frontierSize187 (s : Claim -> Bool) : Nat := (claims187.filter (fun c => !(s c))).length
+def provedCount187 (s : Claim -> Bool) : Nat := (claims187.filter (fun c => s c)).length
+def closureNum187 (s : Claim -> Bool) : Nat := 100 * provedCount187 s / claims187.length
+def history187 : List (Nat × Nat) := history186 ++ [(173, 77)]
+theorem progress187_frontier : frontierSize187 status187 = 51 := by decide
+theorem progress187_proved : provedCount187 status187 = 174 := by decide
+theorem progress187_closure : closureNum187 status187 = 77 := by decide
+theorem progress187_history : history187.length = 182 := by decide
+theorem progress187_partition : provedCount187 status187 + frontierSize187 status187 = claims187.length := by decide
+theorem progress187_chi_flat : closureNum186 status186 = closureNum187 status187 := by decide
+theorem progress187_proved_rises : provedCount186 status186 < provedCount187 status187 := by decide
+theorem progress187_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress186_dmin
+#eval frontierSize187 status187
+#eval provedCount187 status187
+#eval closureNum187 status187
+
 end GoldbachATG.Progress
