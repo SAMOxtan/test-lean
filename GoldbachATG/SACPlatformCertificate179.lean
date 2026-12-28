@@ -188,6 +188,7 @@ theorem e148_telescope179 (k A : Nat) :
 theorem plateau_implies_zero_growth179 (k A : Nat)
     (h : e148 0 k (A + 1) = e148 0 k A) : growth179 k A = 0 := by
   rw [e148_split178] at h
+  change twoErrorGain176 0 k A = 0
   omega
 
 theorem e148_plateau_iff179 (k A : Nat) :
@@ -214,7 +215,8 @@ theorem growth_zero_iff_saturated179 (k A : Nat) :
     (growth179 k A = 0) ↔ (lossGain176 0 k A = budget179 k A) := by
   have h := two_error_conservation176 0 k A
   rw [budget_align179] at h
-  simp [growth179] at h
+  change twoErrorGain176 0 k A = 0 ↔
+    lossGain176 0 k A = budget179 k A
   omega
 
 /-- **★ 179.D HEADLINE — EXTRA CLASSES ARE HARMLESS.** The decision
@@ -267,8 +269,8 @@ theorem base_layer_certificate179 (k : Nat) :
     have h0 := h 0
     have hp : 0 < e148 0 k 0 := (e148_pos_iff_loss_deficit150 0 k 0).2 (by
       have ha := budget_align179 k 0
-      rw [← ha]
-      simpa [budget179, twoPow148] using h0)
+      rw [ha]
+      exact h0)
     simpa [e148_base_is_halfCount179] using hp
   · intro hp
     intro A
@@ -285,7 +287,7 @@ theorem base_layer_certificate179 (k : Nat) :
 
 /-- The base-layer lower bound (explicit, constructive). -/
 theorem e148_ge_base179 (k A : Nat) : e148 0 k 0 ≤ e148 0 k A := by
-  rw [e148_telescope179]
+  rw [e148_telescope179 k A]
   omega
 
 /- ===== 179.5 HEADLINE 179.C : MATRIX-LEVEL CERTIFICATE ===== -/
