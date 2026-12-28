@@ -261,10 +261,8 @@ theorem finite_support_undetected181 :
       induction L with
       | nil => simp
       | cons a l ih =>
-          simp only [List.foldl_cons]
-          rw [ih]
           have hne : T + a ≠ 0 := by omega
-          simp [bump181, hne]
+          simpa [bump181, hne] using ih
     exact hfold (List.range (T / 2))
 
 /-- A NON-finitely-supported atom: the period-3 sequence. -/
@@ -277,7 +275,7 @@ def periodic3_181 (k : Nat) : Nat := if k % 3 = 0 then 1 else 0
     Prop 7.3-style separation in the discrete world. All six values
     computed by `dr181/check.py` BEFORE this statement. -/
 theorem periodic3_low_mass181 :
-    periodic3_181 ≢ (fun _ => 0) ∧
+    periodic3_181 0 = 1 ∧
     movingMass181 periodic3_181 4 = 0 ∧
     movingMass181 periodic3_181 8 = 1 ∧
     movingMass181 periodic3_181 16 = 2 ∧
@@ -291,7 +289,7 @@ theorem periodic3_low_mass181 :
 /- ===== 181.4 MEASURED CERTIFICATES AND FRONTIER ===== -/
 
 /-- Values computed by `dr181/check.py` BEFORE these statements
-    (16,910,635 checks, 11 families, 2 checker defects found and
+    (16,910,635 checks, 15 families, 1 checker defect found and
     corrected). -/
 def ProductCertificates181 : Prop :=
   oddProd123 0 = 1 ∧ oddProd123 1 = 3 ∧ oddProd123 2 = 15 ∧
@@ -318,7 +316,7 @@ def ProductStatement181 : Prop :=
     abstractAtom181 P (O136 z * (scaleIndex153 z m (k + 1) + 1) - q)) ∧
   (∃ k, bump181 k = 1) ∧
   (∀ T, 1 ≤ T → movingMass181 bump181 T = 0) ∧
-  (periodic3_181 ≢ (fun _ => 0)) ∧
+  periodic3_181 0 = 1 ∧
   ProductCertificates181
 
 theorem product_statement181 : ProductStatement181 := by
