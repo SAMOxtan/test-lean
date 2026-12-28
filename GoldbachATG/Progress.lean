@@ -6587,4 +6587,29 @@ theorem progress188_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount188 status188
 #eval closureNum188 status188
 
+
+/- ===== Study 189: SMALLEST PARTNER, CRT TOWER, QUANTIFIER DIRECTION =====
+   188.B's Euclid route + 123.E's CRT-composite theorem are FIRST wired:
+   crt_tower_small_partners_fail189 proves small partners fail on an
+   explicit unbounded family, so the "eventually bounded partner"
+   candidate (189.A's premise) is FALSE. chi measured by decide. -/
+def claims189 : List Claim := List.range 226
+def status189 : Claim -> Bool := fun c => status188 c || c == 225
+def frontierSize189 (s : Claim -> Bool) : Nat := (claims189.filter (fun c => !(s c))).length
+def provedCount189 (s : Claim -> Bool) : Nat := (claims189.filter (fun c => s c)).length
+def closureNum189 (s : Claim -> Bool) : Nat := 100 * provedCount189 s / claims189.length
+def history189 : List (Nat × Nat) := history188 ++ [(175, 77)]
+theorem progress189_frontier : frontierSize189 status189 = 51 := by decide
+theorem progress189_proved : provedCount189 status189 = 175 := by decide
+theorem progress189_closure : closureNum189 status189 = 77 := by decide
+theorem progress189_history : history189.length = 183 := by decide
+theorem progress189_partition : provedCount189 status189 + frontierSize189 status189 = claims189.length := by decide
+theorem progress189_chi_flat : closureNum188 status188 = closureNum189 status189 := by decide
+theorem progress189_proved_rises : provedCount188 status188 < provedCount189 status189 := by decide
+theorem progress189_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress188_dmin
+#eval frontierSize189 status189
+#eval provedCount189 status189
+#eval closureNum189 status189
+
 end GoldbachATG.Progress

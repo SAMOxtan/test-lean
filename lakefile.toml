@@ -366,4 +366,6 @@ roots = [
   "Rounds.Round187",
   "GoldbachATG.InvolutionReassessment188",
   "Rounds.Round188",
+  "GoldbachATG.MinPartnerFrontier189",
+  "Rounds.Round189",
 ]
