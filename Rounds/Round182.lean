@@ -57,10 +57,10 @@ def Z182_IndependentScale : Prop :=
     baseCoord182 (oddProd123 m * (k + 1)) q % d) ∧
   (∀ t, ¬ (indepCoord182 1 0 1 = baseCoord182 t 1 ∧
            indepCoord182 1 0 3 = baseCoord182 t 3)) ∧
-  indep_single_index_refuted182 ∧
-  indep_coordinate_certificates182 ∧
-  indep_transport_is_prime_sensitive182 ∧
-  mass_certificates182 ∧
+  RefutationStatement182 ∧
+  CoordinateCertificates182 ∧
+  SensitivityStatement182 ∧
+  MassCertificates182 ∧
   IndependentStatement182 ∧ MeasurementLedger182 ∧
   ProductCertificates181 ∧ CoefficientCertificates180 ∧
   SACCertificates179 ∧ Frontier182

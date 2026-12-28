@@ -183,19 +183,23 @@ theorem indep_single_index_impossible182 (t : Nat) :
   omega
 
 /-- Bounded kernel version, fully decided by `native_decide`. -/
-theorem indep_single_index_refuted182 :
-    ¬ (∃ t : Nat, t < 100 ∧
-        indepCoord182 1 0 1 = baseCoord182 t 1 ∧
-        indepCoord182 1 0 3 = baseCoord182 t 3) := by
+def RefutationStatement182 : Prop :=
+  ¬ (∃ t : Nat, t < 100 ∧
+      indepCoord182 1 0 1 = baseCoord182 t 1 ∧
+      indepCoord182 1 0 3 = baseCoord182 t 3)
+
+theorem indep_single_index_refuted182 : RefutationStatement182 := by
   native_decide
 
 /-- Explicit coordinate certificates, computed in dr182/check.py. -/
-theorem indep_coordinate_certificates182 :
-    indepCoord182 1 0 1 = 11 ∧ indepCoord182 1 0 3 = 21 ∧
-    indepCoord182 1 0 5 = 31 ∧ indepCoord182 1 0 7 = 41 ∧
-    indepCoord182 1 0 9 = 51 ∧
-    baseCoord182 6 1 = 11 ∧ baseCoord182 6 3 = 9 ∧
-    commonCoord182 1 0 1 = 5 ∧ baseCoord182 3 1 = 5 := by
+def CoordinateCertificates182 : Prop :=
+  indepCoord182 1 0 1 = 11 ∧ indepCoord182 1 0 3 = 21 ∧
+  indepCoord182 1 0 5 = 31 ∧ indepCoord182 1 0 7 = 41 ∧
+  indepCoord182 1 0 9 = 51 ∧
+  baseCoord182 6 1 = 11 ∧ baseCoord182 6 3 = 9 ∧
+  commonCoord182 1 0 1 = 5 ∧ baseCoord182 3 1 = 5
+
+theorem indep_coordinate_certificates182 : CoordinateCertificates182 := by
   native_decide
 
 /- ===== 182.4 PRIME SENSITIVITY, WITH THE COMMON-TOWER CONTROL ===== -/
@@ -207,11 +211,13 @@ theorem indep_coordinate_certificates182 :
     difference is NOT predicate noise on the control. Kernel-certified
     by `native_decide`; the instance was FOUND by the 72,900-measurement
     search `F3_transport_measured` in dr182/check.py. -/
-theorem indep_transport_is_prime_sensitive182 :
-    (indepAtom182 primePred182 1 0 3, indepAtom182 primePred182 0 0 3) = (0, 1) ∧
-    (indepAtom182 flip5_182 1 0 3, indepAtom182 flip5_182 0 0 3) = (0, 0) ∧
-    (commonAtom182 primePred182 1 0 3, commonAtom182 primePred182 0 0 3) = (1, 0) ∧
-    (commonAtom182 flip5_182 1 0 3, commonAtom182 flip5_182 0 0 3) = (1, 0) := by
+def SensitivityStatement182 : Prop :=
+  (indepAtom182 primePred182 1 0 3, indepAtom182 primePred182 0 0 3) = (0, 1) ∧
+  (indepAtom182 flip5_182 1 0 3, indepAtom182 flip5_182 0 0 3) = (0, 0) ∧
+  (commonAtom182 primePred182 1 0 3, commonAtom182 primePred182 0 0 3) = (1, 0) ∧
+  (commonAtom182 flip5_182 1 0 3, commonAtom182 flip5_182 0 0 3) = (1, 0)
+
+theorem indep_transport_is_prime_sensitive182 : SensitivityStatement182 := by
   native_decide
 
 /-- **★ 182.D (MEASURED REVERSE SURPRISE).** Aggregate masses do NOT
@@ -231,11 +237,13 @@ def mass182 (atom : (Nat → Bool) → Nat → Nat → Nat → Nat)
     (P : Nat → Bool) (m K Q : Nat) : Nat :=
   (List.range K).foldl (fun s k => s + atomSum182 P atom m k Q) 0
 
-theorem mass_certificates182 :
-    mass182 (fun P m k q => indepAtom182 P m k q) primePred182 1 8 6 = 12 ∧
-    mass182 (fun P m k q => indepAtom182 P m k q) flip5_182 1 8 6 = 12 ∧
-    mass182 (fun P m k q => commonAtom182 P m k q) primePred182 1 8 6 = 15 ∧
-    mass182 (fun P m k q => commonAtom182 P m k q) flip5_182 1 8 6 = 14 := by
+def MassCertificates182 : Prop :=
+  mass182 (fun P m k q => indepAtom182 P m k q) primePred182 1 8 6 = 12 ∧
+  mass182 (fun P m k q => indepAtom182 P m k q) flip5_182 1 8 6 = 12 ∧
+  mass182 (fun P m k q => commonAtom182 P m k q) primePred182 1 8 6 = 15 ∧
+  mass182 (fun P m k q => commonAtom182 P m k q) flip5_182 1 8 6 = 14
+
+theorem mass_certificates182 : MassCertificates182 := by
   native_decide
 
 /- ===== 182.5 MEASUREMENT LEDGER AND FRONTIER ===== -/
@@ -243,9 +251,9 @@ theorem mass_certificates182 :
 /-- All values measured in dr182/check.py BEFORE any Lean statement:
     173,483 checks, 0 failures, 10 families. -/
 def MeasurementLedger182 : Prop :=
-  indep_single_index_refuted182 ∧
-  indep_coordinate_certificates182 ∧
-  mass_certificates182 ∧
+  RefutationStatement182 ∧
+  CoordinateCertificates182 ∧
+  MassCertificates182 ∧
   (O136 0 = 2 ∧ O136 1 = 6 ∧ O136 2 = 30 ∧
    oddProd123 1 = 3 ∧ oddProd123 2 = 15)
 
@@ -258,8 +266,8 @@ def IndependentStatement182 : Prop :=
   (∀ m k q, commonCoord182 m k q = baseCoord182 (oddProd123 m * (k + 1)) q) ∧
   (∀ t, ¬ (indepCoord182 1 0 1 = baseCoord182 t 1 ∧
            indepCoord182 1 0 3 = baseCoord182 t 3)) ∧
-  indep_transport_is_prime_sensitive182 ∧
-  mass_certificates182 ∧ MeasurementLedger182
+  SensitivityStatement182 ∧
+  MassCertificates182 ∧ MeasurementLedger182
 
 theorem independent_statement182 : IndependentStatement182 := by
   exact ⟨common_single_index182, indep_single_index_impossible182,
