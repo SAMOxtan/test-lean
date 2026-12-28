@@ -37,6 +37,9 @@ open GoldbachATG.RankContraction131
 open GoldbachATG.LossExcessDichotomy150
 open GoldbachATG.Result2BaseClosure178
 open GoldbachATG.IndependentScale182
+open GoldbachATG.SACPlatformCertificate179
+open GoldbachATG.SACGramCertificate180
+open GoldbachATG.SACProductFormula181
 open GoldbachATG.CrossFibreCoupling183
 open GoldbachATG.SharedWitness184
 open GoldbachATG.ArithmeticInequality185
