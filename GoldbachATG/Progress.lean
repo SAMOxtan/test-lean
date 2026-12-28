@@ -6412,4 +6412,27 @@ theorem progress181_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount181 status181
 #eval closureNum181 status181
 
+
+/- ===== Study 182: per-coefficient INDEPENDENT scaling =====
+   Breaks the oddProd123 multiplicative semigroup, kernel-certified.
+   chi FLAT at 76 (100*169/220 = 76), measured by decide. -/
+def claims182 : List Claim := List.range 220
+def status182 : Claim -> Bool := fun c => status181 c || c == 219
+def frontierSize182 (s : Claim -> Bool) : Nat := (claims182.filter (fun c => !(s c))).length
+def provedCount182 (s : Claim -> Bool) : Nat := (claims182.filter (fun c => s c)).length
+def closureNum182 (s : Claim -> Bool) : Nat := 100 * provedCount182 s / claims182.length
+def history182 : List (Nat × Nat) := history181 ++ [(168, 76)]
+theorem progress182_frontier : frontierSize182 status182 = 51 := by decide
+theorem progress182_proved : provedCount182 status182 = 169 := by decide
+theorem progress182_closure : closureNum182 status182 = 76 := by decide
+theorem progress182_history : history182.length = 177 := by decide
+theorem progress182_partition : provedCount182 status182 + frontierSize182 status182 = claims182.length := by decide
+theorem progress182_chi_flat : closureNum181 status181 = closureNum182 status182 := by decide
+theorem progress182_proved_rises : provedCount181 status181 < provedCount182 status182 := by decide
+theorem progress182_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress181_dmin
+#eval frontierSize182 status182
+#eval provedCount182 status182
+#eval closureNum182 status182
+
 end GoldbachATG.Progress
