@@ -6559,4 +6559,32 @@ theorem progress187_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount187 status187
 #eval closureNum187 status187
 
+
+/- ===== Study 188: REASSESS THE MAP, NOT THE TERRITORY =====
+   Questioned whether "Result2 is a pure LOWER-bound target" is
+   untransformable and whether the papers' subtleties were grasped.
+   Kernel certifies: 165.E's diag input is STRICTLY SUFFICIENT not
+   equivalent (N=12); Euclid + involution parity gives constructively
+   infinitely many genuine positive points by an UNWIRED route;
+   the gap is a QUANTIFIER DIRECTION (pure logic), not a type.
+   chi measured by decide, never by hand. -/
+def claims188 : List Claim := List.range 226
+def status188 : Claim -> Bool := fun c => status187 c || c == 225
+def frontierSize188 (s : Claim -> Bool) : Nat := (claims188.filter (fun c => !(s c))).length
+def provedCount188 (s : Claim -> Bool) : Nat := (claims188.filter (fun c => s c)).length
+def closureNum188 (s : Claim -> Bool) : Nat := 100 * provedCount188 s / claims188.length
+def history188 : List (Nat × Nat) := history187 ++ [(174, 77)]
+theorem progress188_frontier : frontierSize188 status188 = 51 := by decide
+theorem progress188_proved : provedCount188 status188 = 175 := by decide
+theorem progress188_closure : closureNum188 status188 = 77 := by decide
+theorem progress188_history : history188.length = 183 := by decide
+theorem progress188_partition : provedCount188 status188 + frontierSize188 status188 = claims188.length := by decide
+theorem progress188_chi_flat : closureNum187 status187 = closureNum188 status188 := by decide
+theorem progress188_proved_rises : provedCount187 status187 < provedCount188 status188 := by decide
+theorem progress188_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress187_dmin
+#eval frontierSize188 status188
+#eval provedCount188 status188
+#eval closureNum188 status188
+
 end GoldbachATG.Progress
