@@ -30,6 +30,7 @@ open GoldbachATG.BonferroniCeiling123
 open GoldbachATG.RankContraction131
 open GoldbachATG.APFibre136
 open GoldbachATG.CorrelationHierarchy137
+open GoldbachATG.ExcursionInjection144
 open GoldbachATG.ChainLengthRenewal147
 open GoldbachATG.InterfaceAmplification148
 open GoldbachATG.LossExcessDichotomy150
