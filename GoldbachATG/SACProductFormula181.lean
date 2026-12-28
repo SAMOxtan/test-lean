@@ -261,8 +261,13 @@ theorem finite_support_undetected181 :
       induction L with
       | nil => simp
       | cons a l ih =>
-          have hne : T + a ≠ 0 := by omega
-          simpa [bump181, hne] using ih
+          have hTa : bump181 (T + a) = 0 := by
+            by_cases h : T + a = 0
+            · have : False := by omega
+              contradiction
+            · simp [bump181, h]
+          simp only [List.foldl_cons, hTa, Nat.add_zero]
+          exact ih
     exact hfold (List.range (T / 2))
 
 /-- A NON-finitely-supported atom: the period-3 sequence. -/
