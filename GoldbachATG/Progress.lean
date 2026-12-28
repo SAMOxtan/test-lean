@@ -6318,4 +6318,28 @@ theorem progress177_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount177 status177
 #eval closureNum177 status177
 
+/- ===== Study 178: forward/backward analysis closed at z=0 =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture.
+   chi is FLAT at 76 (100*165/216 = 76), measured by decide, NOT
+   copied from the 175/176/177 templates. -/
+def claims178 : List Claim := List.range 216
+def status178 : Claim -> Bool := fun c => status177 c || c == 215
+def frontierSize178 (s : Claim -> Bool) : Nat := (claims178.filter (fun c => !(s c))).length
+def provedCount178 (s : Claim -> Bool) : Nat := (claims178.filter (fun c => s c)).length
+def closureNum178 (s : Claim -> Bool) : Nat := 100 * provedCount178 s / claims178.length
+def history178 : List (Nat × Nat) := history177 ++ [(164, 76)]
+theorem progress178_frontier : frontierSize178 status178 = 51 := by decide
+theorem progress178_proved : provedCount178 status178 = 165 := by decide
+theorem progress178_closure : closureNum178 status178 = 76 := by decide
+theorem progress178_history : history178.length = 173 := by decide
+theorem progress178_partition : provedCount178 status178 + frontierSize178 status178 = claims178.length := by decide
+theorem progress178_frontier_flat : frontierSize177 status177 = frontierSize178 status178 := by decide
+theorem progress178_chi_flat : closureNum177 status177 = closureNum178 status178 := by decide
+theorem progress178_proved_rises : provedCount177 status177 < provedCount178 status178 := by decide
+theorem progress178_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress177_dmin
+#eval frontierSize178 status178
+#eval provedCount178 status178
+#eval closureNum178 status178
+
 end GoldbachATG.Progress
