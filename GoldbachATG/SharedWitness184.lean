@@ -136,7 +136,7 @@ def cache184 (P : Nat → Bool) (Q : Nat) : List Bool :=
   (List.range Q).map (fun j => P (j + 1))
 
 def lookup184 (c : List Bool) (q : Nat) : Bool :=
-  if q = 0 then false else (c.get? (q - 1)).getD false
+  if q = 0 then false else (c[q - 1]?).getD false
 
 /-- **★ 184.A (first half).** The cached value IS `P q`, for every
     q inside the cache. Real list induction, no kernel shortcut. -/
@@ -145,13 +145,9 @@ theorem lookup_cache184 (P : Nat → Bool) (Q q : Nat)
     lookup184 (cache184 P Q) q = P q := by
   unfold lookup184 cache184
   rw [if_neg (by omega : q ≠ 0)]
-  have h : (List.range Q).map (fun j => P (j + 1)) |>.get? (q - 1) =
-      some (P q) := by
-    rw [List.get?_map]
-    rw [List.get?_range]
-    simp [show q - 1 < Q by omega, show q - 1 + 1 = q by omega]
-  rw [h]
-  rfl
+  have hlt : q - 1 < Q := by omega
+  have hadd : q - 1 + 1 = q := by omega
+  simp [hlt, hadd]
 
 /-- Nat-recursive accumulator reading ONLY from the shared cache.
     Its shape is IDENTICAL to `residualAt183`, so the correctness proof
@@ -228,7 +224,8 @@ theorem naiveCost_closed184 (K : Nat) : naiveCost184 K = K * (K + 1) := by
   | zero => simp
   | succ K ih =>
       rw [List.range_succ, List.foldl_append, ih]
-      simp
+      simp only [List.foldl_cons, List.foldl_nil]
+      simp [Nat.mul_add, Nat.add_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
       omega
 
 /-- **★ 184.B.** The "C is independent of the length of the list"
@@ -241,6 +238,7 @@ theorem shared_beats_naive184 (K : Nat) (hK : 3 ≤ K) :
   unfold sharedCost184
   have hsq : 3 * K ≤ K * K := by
     simpa [Nat.mul_comm] using Nat.mul_le_mul_left K hK
+  have hc : K * (K + 1) = K * K + K := by simp [Nat.mul_add]
   omega
 
 /-- MEASURED finite-size corners, FOUND by dr184/check.py (F3):
@@ -266,8 +264,13 @@ theorem W_b_squared_linear184 : 2 * (1 * 1) ≤ 2 * 1 := by decide
     space, no compactness and no analytic input. -/
 theorem scaling_separation184 (C : Nat) :
     ∃ A, 1 ≤ A ∧ C * (1 + 2 * A) < A * A := by
-  refine ⟨3 * C + 1, by omega, ?_⟩
-  simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+  let A := 3 * C + 1
+  refine ⟨A, by omega, ?_⟩
+  have hpos : 0 < 3 * (C * C) + 3 * C + 1 := by omega
+  have hdiff : C * (1 + 2 * A) + (3 * (C * C) + 3 * C + 1) = A * A := by
+    dsimp [A]
+    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+    omega
   omega
 
 abbrev ScalingCertificate184 : Prop :=
@@ -287,9 +290,15 @@ theorem triangular184 (K : Nat) : 2 * triSum184 K = K * (K + 1) := by
   induction K with
   | zero => simp
   | succ K ih =>
-      rw [List.range_succ, List.foldl_append, ih]
-      simp
-      omega
+      rw [List.range_succ, List.foldl_append]
+      simp only [List.foldl_cons, List.foldl_nil]
+      calc
+        2 * ((List.range K).foldl (fun s i => s + (i + 1)) 0 + (K + 1))
+            = 2 * (List.range K).foldl (fun s i => s + (i + 1)) 0 + 2 * (K + 1) := by omega
+        _ = K * (K + 1) + 2 * (K + 1) := by rw [ih]
+        _ = (K + 1) * (K + 1 + 1) := by
+            simp [Nat.mul_add, Nat.add_mul, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+            omega
 
 def budget184 (C K : Nat) : Nat := C * (1 + 3 * triSum184 K)
 
@@ -297,6 +306,10 @@ theorem budget_doubled184 (C K : Nat) :
     2 * budget184 C K = C * (2 + 3 * (K * (K + 1))) := by
   unfold budget184
   rw [← triangular184 K]
+  have hEq : C * (2 + 3 * (2 * triSum184 K)) =
+      2 * (C * (1 + 3 * triSum184 K)) := by
+    simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+    omega
   omega
 
 abbrev BudgetCertificates184 : Prop :=
