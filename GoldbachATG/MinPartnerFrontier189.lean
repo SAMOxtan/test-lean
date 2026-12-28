@@ -110,6 +110,7 @@ open GoldbachATG.AdditiveBasis174
 open GoldbachATG.PrimeDensity117
 open GoldbachATG.BonferroniCeiling123
 open GoldbachATG.DiagonalEven165
+open GoldbachATG.Ledge113
 open GoldbachATG.IndependentScale182
 open GoldbachATG.CrossFibreCoupling183
 open GoldbachATG.ArithmeticInequality185
@@ -164,7 +165,8 @@ theorem partnerGo_spec189 (N r : Nat) (h : 0 < partnerGo189 N r) :
         exact ⟨h2, h3, h4, by omega⟩
       · rw [if_neg hc]
         rw [if_neg hc] at h
-        exact ih h
+        rcases ih h with ⟨hi1, hi2, hi3, hi4⟩
+        exact ⟨hi1, hi2, hi3, by omega⟩
 
 /- ===== 189.2 INJECT A PARTNER INTO THE REAL RESIDUAL ===== -/
 
@@ -292,6 +294,7 @@ theorem crt_tower_partner_unbounded189 (Q : Nat) :
   let k := Q + 1
   refine ⟨crtPoint123 n k, ?_, ?_, ?_⟩
   · dsimp [crtPoint123, n, k]
+    rw [show Q + 1 + 1 = Q + 2 by omega]
     have hp1 : 1 ≤ oddProd123 (Q + 1) := by
       have := oddProd123_pos189 (Q + 1); omega
     have hge : Q + 2 ≤ 2 * oddProd123 (Q + 1) * (Q + 2) := by

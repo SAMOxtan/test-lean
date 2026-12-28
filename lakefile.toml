@@ -372,4 +372,6 @@ roots = [
   "Rounds.Round190",
   "GoldbachATG.ResidueClassRigidity191",
   "Rounds.Round191",
+  "GoldbachATG.CrossClassEuclid192",
+  "Rounds.Round192",
 ]

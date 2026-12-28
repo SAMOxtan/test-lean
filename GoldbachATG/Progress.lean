@@ -6663,4 +6663,30 @@ theorem progress191_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount191 status191
 #eval closureNum191 status191
 
+
+/- ===== Study 192: CONSTRUCTIVE 3 mod 4 PRIMES, CROSS-CLASS HALF =====
+   dr194's exact obligation discharged: threeModFour_prime_factor192
+   (strong induction factor stripping), threeModFour_prime_above192
+   (unbounded 3 mod 4 primes on the REAL divisor scan),
+   crossClass_infinite_positive192 (first constructive infinite
+   positive family ON the untouched N%4=0 half). chi by decide. -/
+def claims192 : List Claim := List.range 230
+def status192 : Claim -> Bool := fun c => status191 c || c == 229
+def frontierSize192 (s : Claim -> Bool) : Nat := (claims192.filter (fun c => !(s c))).length
+def provedCount192 (s : Claim -> Bool) : Nat := (claims192.filter (fun c => s c)).length
+def closureNum192 (s : Claim -> Bool) : Nat := 100 * provedCount192 s / claims192.length
+def history192 : List (Nat × Nat) := history191 ++ [(178, 77)]
+theorem progress192_frontier : frontierSize192 status192 = 51 := by decide
+theorem progress192_proved : provedCount192 status192 = 179 := by decide
+theorem progress192_closure : closureNum192 status192 = 77 := by decide
+theorem progress192_history : history192.length = 187 := by decide
+theorem progress192_partition : provedCount192 status192 + frontierSize192 status192 = claims192.length := by decide
+theorem progress192_chi_flat : closureNum191 status191 = closureNum192 status192 := by decide
+theorem progress192_proved_rises : provedCount191 status191 < provedCount192 status192 := by decide
+theorem progress192_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress191_dmin
+#eval frontierSize192 status192
+#eval provedCount192 status192
+#eval closureNum192 status192
+
 end GoldbachATG.Progress
