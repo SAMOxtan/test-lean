@@ -231,7 +231,13 @@ theorem pointThin_iff_diag_bound186 (P : Nat → Bool) (K : Nat) :
   · intro h j hj
     exact h j j hj hj
   · intro h j i hj hi
-    exact le_trans (overlap185_le_diag_left186 P j i) (h j hj)
+    -- Verbatim repair for run 52270131778 at :234:10
+    -- "Unknown identifier `le_trans`": core Lean 4.37.1 (no Mathlib)
+    -- has no bare `le_trans` in scope. omega closes the two inequalities
+    -- directly, with opaque atoms for both sides.
+    have h1 := overlap185_le_diag_left186 P j i
+    have h2 := h j hj
+    omega
 
 /-- **★ 186.D.** For the TRUE prime predicate, thinness forces an upper
     bound on the actual Result2 frontier variable (185.A + 183.A).
@@ -279,7 +285,13 @@ theorem pointThin_refuted186 : ¬ PointThin185 primePred182 17 := by
 theorem cor35_holds_but_thin_fails186 :
     Cor35_185 primePred182 17 ∧ ¬ PointThin185 primePred182 17 := by
   constructor
-  · native_decide
+  · -- Verbatim repair for run 52270131778 at :282:4
+    -- "failed to synthesize Decidable (Cor35_185 primePred182 17)":
+    -- Cor35_185 is a `def ... : Prop`, not a reducible conjunction, so
+    -- Decidable synthesis cannot unfold it (the 185 fix-1 lesson).
+    -- unfold it first, leaving a flat concrete Nat comparison.
+    change sumOverlaps185 primePred182 17 ≤ 3 * pairs185 17
+    native_decide
   · exact pointThin_refuted186
 
 /-- The 185.D premise is vacuous at A=17 for the true-prime predicate:
