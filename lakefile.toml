@@ -376,4 +376,6 @@ roots = [
   "Rounds.Round192",
   "GoldbachATG.EuclidResidueLimit193",
   "Rounds.Round193",
+  "GoldbachATG.CoefficientProgression194",
+  "Rounds.Round194",
 ]

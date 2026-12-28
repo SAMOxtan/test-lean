@@ -6715,4 +6715,32 @@ theorem progress193_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount193 status193
 #eval closureNum193 status193
 
+
+/- ===== Study 194: ATG (16.4) CORPUS VERSION, FULL COEFFICIENT LAYER,
+   FIRST SUPPLY -> 180.E CERTIFICATE WIRING =====
+   dyadic_window_escapes_coefficient194, odd_q_two_never_covers194,
+   four_coefficient_escape194, euclid_supply_not_covered194 (all d,
+   exact single exception d=p), supply_gives_certificate_shape194
+   (explicit dyadic slot from dyadicCoord177), and
+   supply_certificate_infinite194 (forall-exists, 188.F honest).
+   chi by decide. -/
+def claims194 : List Claim := List.range 232
+def status194 : Claim -> Bool := fun c => status193 c || c == 231
+def frontierSize194 (s : Claim -> Bool) : Nat := (claims194.filter (fun c => !(s c))).length
+def provedCount194 (s : Claim -> Bool) : Nat := (claims194.filter (fun c => s c)).length
+def closureNum194 (s : Claim -> Bool) : Nat := 100 * provedCount194 s / claims194.length
+def history194 : List (Nat × Nat) := history193 ++ [(180, 77)]
+theorem progress194_frontier : frontierSize194 status194 = 51 := by decide
+theorem progress194_proved : provedCount194 status194 = 181 := by decide
+theorem progress194_closure : closureNum194 status194 = 77 := by decide
+theorem progress194_history : history194.length = 189 := by decide
+theorem progress194_partition : provedCount194 status194 + frontierSize194 status194 = claims194.length := by decide
+theorem progress194_chi_flat : closureNum193 status193 = closureNum194 status194 := by decide
+theorem progress194_proved_rises : provedCount193 status193 < provedCount194 status194 := by decide
+theorem progress194_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress193_dmin
+#eval frontierSize194 status194
+#eval provedCount194 status194
+#eval closureNum194 status194
+
 end GoldbachATG.Progress
