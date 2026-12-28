@@ -293,7 +293,7 @@ theorem periodic3_low_mass181 :
 /- ===== 181.4 MEASURED CERTIFICATES AND FRONTIER ===== -/
 
 /-- Values computed by `dr181/check.py` BEFORE these statements
-    (16,910,635 checks, 15 families, 1 checker defect found and
+    (16,910,635 checks, 16 families, 1 checker defect found and
     corrected). -/
 def ProductCertificates181 : Prop :=
   oddProd123 0 = 1 ∧ oddProd123 1 = 3 ∧ oddProd123 2 = 15 ∧
