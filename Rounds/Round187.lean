@@ -19,6 +19,9 @@ import GoldbachATG.ArithmeticInequality185
 import GoldbachATG.SharedWitness184
 import GoldbachATG.CrossFibreCoupling183
 import GoldbachATG.IndependentScale182
+import GoldbachATG.SACProductFormula181
+import GoldbachATG.SACGramCertificate180
+import GoldbachATG.SACPlatformCertificate179
 import GoldbachATG.Result2BaseClosure178
 import GoldbachATG.LossExcessDichotomy150
 import GoldbachATG.RankContraction131
