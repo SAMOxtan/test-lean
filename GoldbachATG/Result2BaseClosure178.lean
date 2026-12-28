@@ -246,7 +246,7 @@ theorem result2_gives_eventual_halfCount_zero_178 (hR : Result2) :
     rw [halfCount_zero_spec178]
     exact hm
   · have hsub : N - p = 2 * K := by rw [hN]; omega
-    have hf := primeB_even_false117 K hK2
+    have hf := GoldbachATG.PrimeDensity117.primeB_even_false117 K hK2
     rw [hsub] at hqB
     rw [hf] at hqB
     simp at hqB
@@ -269,8 +269,8 @@ theorem result2_iff_eventual_halfCount_zero178 :
 theorem result2_iff_uniform_loss_deficit_zero178 :
     Result2 ↔ uniformLossDeficit150 0 :=
   result2_iff_eventual_halfCount_zero178.trans
-    ⟨uniform_loss_deficit_of_eventual_halfCount150,
-     eventual_halfCount_of_uniform_loss_deficit150⟩
+    ⟨fun h => uniform_loss_deficit_of_eventual_halfCount150 0 h,
+     fun h => eventual_halfCount_of_uniform_loss_deficit150 0 h⟩
 
 /-- `uniformLossDeficit150 0` is exactly the full positivity of the
     148 amplifier matrix with a UNIFORM K. -/
@@ -302,7 +302,6 @@ theorem result2_iff_e148_matrix178 : Result2 ↔ E148Matrix178 :=
     multiples of 6. -/
 theorem crt1_exact178 (K : Nat) : crtPoint123 1 K = 6 * (K + 1) := by
   simp [crtPoint123, oddProd123]
-  omega
 
 /-- **★ 178.G.** There IS an even number >= 6 that no upper-layer
     CRT column `z=1` ever speaks about. Hence
