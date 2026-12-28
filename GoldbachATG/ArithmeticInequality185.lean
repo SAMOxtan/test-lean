@@ -187,7 +187,7 @@ theorem overlapGo_le185 (P : Nat → Bool) (j i z : Nat) :
   | zero => simp [overlapGo185]
   | succ z ih =>
       simp [overlapGo185]
-      omega
+      split <;> omega
 
 theorem overlap_upper185 (P : Nat → Bool) (j i : Nat) :
     overlap185 P j i ≤ j + 1 := by
@@ -261,14 +261,29 @@ def thinPairs185 (K : Nat) : List (Nat × Nat) :=
 
 /-- The measured 'thinness' input: every labelled pair overlap is at most
     the measured constant 3 (dr185/check.py F2: the true-prime maximum on
-    K <= 25 is exactly 3, first attained at (10,16)). -/
-def Thin185 (P : Nat → Bool) (K : Nat) : Prop :=
-  ∀ p ∈ thinPairs185 K, overlap185 P p.1 p.2 ≤ 3
+    K <= 25 is exactly 3, first attained at (10,16)). Written as a FINITE
+    foldr-conjunction and as an `abbrev` (reducible): an infinite
+    `forall p : Nat x Nat` nested in a `def` has no Decidable instance
+    (verbatim diagnostic of run 52258219161). -/
+abbrev Thin185 (P : Nat → Bool) (K : Nat) : Prop :=
+  (thinPairs185 K).foldr (fun p acc => overlap185 P p.1 p.2 ≤ 3 ∧ acc) True
 
 theorem thin185_pointwise185 (P : Nat → Bool) (K : Nat) (h : Thin185 P K) :
     ∀ j i, j < K → i < K → overlap185 P j i ≤ 3 := by
   intro j i hj hi
-  exact h (j, i) (by simp [thinPairs185, hj, hi])
+  have hm : (j, i) ∈ thinPairs185 K := by simp [thinPairs185, hj, hi]
+  unfold Thin185 at h
+  revert h
+  induction (thinPairs185 K) with
+  | nil => intro h; simp at hm
+  | cons p l ih =>
+      intro h
+      simp only [List.foldr_cons] at h
+      simp only [List.mem_cons] at hm
+      rcases hm with hp | hp
+      · subst hp
+        exact h.1
+      · exact ih h.2 hp
 
 theorem innerGo_le185 (P : Nat → Bool) (K j r : Nat)
     (hj : j < K) (hr : r ≤ K - 1 - j)
@@ -350,8 +365,10 @@ theorem thin_not_tautology185 : ValueSensitive185 := by native_decide
 abbrev Cor35Certificates185 : Prop :=
   pairs185 7 = 21 ∧ sumOverlaps185 primePred182 7 = 7 ∧
   sumOverlaps185 (fun _ => true) 7 = 34 ∧
-  Cor35_185 primePred182 7 ∧ Cor35_185 (fun _ => true) 7 ∧
-  ¬ Cor35_185 (fun _ => true) 16 ∧ Cor35_185 primePred182 16
+  sumOverlaps185 primePred182 7 ≤ 3 * pairs185 7 ∧
+  sumOverlaps185 (fun _ => true) 7 ≤ 3 * pairs185 7 ∧
+  sumOverlaps185 (fun _ => true) 16 > 3 * pairs185 16 ∧
+  sumOverlaps185 primePred182 16 ≤ 3 * pairs185 16
 
 theorem cor35_false_universe_fails185 : Cor35Certificates185 := by
   native_decide
