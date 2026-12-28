@@ -312,14 +312,13 @@ theorem cover_class_exact180 (d K q j : Nat) (hd : 1 ≤ d)
   change b = coverClass180 d K q ↔ (a + b) % d = 0
   have ha : a < d := by dsimp [a]; exact Nat.mod_lt _ hd
   have hb : b < d := by dsimp [b]; exact Nat.mod_lt _ hd
-  have hc : coverClass180 d K q = (d - a) % d := by
-    simp [coverClass180, a]
+  have hc : coverClass180 d K q = (d - a) % d := by rfl
   rw [hc]
   constructor
   · intro heq
     rw [heq]
     by_cases ha0 : a = 0
-    · subst a
+    · rw [ha0]
       simp
     · have hdm : d - a < d := by omega
       rw [Nat.mod_eq_of_lt hdm]
@@ -331,8 +330,7 @@ theorem cover_class_exact180 (d K q j : Nat) (hd : 1 ≤ d)
       rw [hm] at hz
       have ha0 : a = 0 := by omega
       have hb0 : b = 0 := by omega
-      subst a
-      subst b
+      rw [ha0, hb0]
       simp
     · have hge : d ≤ a + b := by omega
       have hrest : a + b - d < d := by omega
@@ -342,8 +340,8 @@ theorem cover_class_exact180 (d K q j : Nat) (hd : 1 ≤ d)
       rw [hm] at hz
       have habd : a + b = d := by omega
       by_cases ha0 : a = 0
-      · subst a
-        simp at habd ⊢
+      · rw [ha0] at habd ⊢
+        rw [Nat.sub_zero, Nat.mod_self]
         omega
       · have hdm : d - a < d := by omega
         rw [Nat.mod_eq_of_lt hdm]
