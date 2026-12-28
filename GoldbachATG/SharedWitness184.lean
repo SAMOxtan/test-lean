@@ -268,11 +268,15 @@ theorem scaling_separation184 (C : Nat) :
   refine ⟨A, by omega, ?_⟩
   have hpos : 0 < 3 * (C * C) + 3 * C + 1 := by omega
   have hdiff : C * (1 + 2 * A) + (3 * (C * C) + 3 * C + 1) = A * A := by
-    dsimp [A]
-    -- Expand the literal 3 as 1+1+1 so that distributing mul_add/add_mul
-    -- turns every quadratic term into a SUM of the single atom C*C;
-    -- omega then sees a linear identity. (Verbatim fix for run 52241986377.)
-    simp [show (3 : Nat) = 1 + 1 + 1 by decide, Nat.mul_add, Nat.add_mul]
+    -- Verbatim repair for runs 52241986377 and 52243479879: omega abstracts
+    -- (3*C)*(3*C) and C*(2*(3*C)) as atoms unrelated to C*C. So FIRST
+    -- linearise the factor 3*C into C+C+C (an omega-linear identity), THEN
+    -- distribute with Nat.mul_add/Nat.add_mul: every quadratic monomial
+    -- becomes a SUM of the SINGLE atom C*C, which omega can compare.
+    have h3C : 3 * C = C + C + C := by omega
+    have hA : A = (C + C + C) + 1 := by dsimp [A]; omega
+    rw [hA]
+    simp [Nat.mul_add, Nat.add_mul]
     omega
   omega
 
