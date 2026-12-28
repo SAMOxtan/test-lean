@@ -142,7 +142,8 @@ theorem residualAt183_eq_m123 (N z : Nat) :
             primePred182 (N - (z + 1)) = true then 1 else 0) =
         m123 (z + 1) N
       rw [m123_succ123, ih]
-      simp [primePred182]
+      simp only [primePred182]
+      rfl
 
 theorem residual183_eq_halfCount183 (k : Nat) :
     residual183 primePred182 k = halfCount131 0 k := by
