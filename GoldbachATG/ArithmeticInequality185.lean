@@ -84,7 +84,7 @@
       acting together in the corpus. 184.C gave the rate alone.
   *** 185.E `frontier185` and the honest boundary ***: `Result2 <->
       E148Matrix178` is UNCHANGED. The remaining input is now EXACTLY
-      `Thin185 primePred182 K` for all sufficiently large K: a finite,
+      `PointThin185 primePred182 K` for all sufficiently large K: a finite,
       kernel-decidable statement about shared divisor witnesses whose
       measured maximum is 3 (first attained at (4,7)). Proved here at
       K=7 and K=16 (`thin_prime_measured185`), NOT proved for all K. No
@@ -253,44 +253,16 @@ def budget185 (K : Nat) : Nat := budget184 1 K
 def Cor35_185 (P : Nat → Bool) (K : Nat) : Prop :=
   sumOverlaps185 P K ≤ 3 * pairs185 K
 
-/-- Finite list of the labelled pairs (j,i) inside a length-K table.
-    Using a List quantifier (not `forall j i : Nat`) keeps `Thin185`
-    kernel-decidable -- the exact lesson of Study 182 fix 2. -/
-def thinPairs185 (K : Nat) : List (Nat × Nat) :=
-  (List.range K).flatMap (fun j => (List.range K).map (fun i => (j, i)))
-
-/-- The measured 'thinness' input: every labelled pair overlap is at most
-    the measured constant 3 (dr185/check.py F2: the true-prime maximum on
-    K <= 25 is exactly 3, first attained at (10,16)). Written as a FINITE
-    foldr-conjunction and as an `abbrev` (reducible): an infinite
-    `forall p : Nat x Nat` nested in a `def` has no Decidable instance
-    (verbatim diagnostic of run 52258219161). -/
-abbrev Thin185 (P : Nat → Bool) (K : Nat) : Prop :=
-  (thinPairs185 K).foldr (fun p acc => overlap185 P p.1 p.2 ≤ 3 ∧ acc) True
-
-theorem thin185_pointwise185 (P : Nat → Bool) (K : Nat) (h : Thin185 P K) :
-    ∀ j i, j < K → i < K → overlap185 P j i ≤ 3 := by
-  intro j i hj hi
-  have hm : (j, i) ∈ thinPairs185 K := by simp [thinPairs185, hj, hi]
-  -- Verbatim repair for run 52260514091 (":278:20 simp made no progress",
-  -- ":282:6 simp made no progress"): induction on the EXPRESSION
-  -- `thinPairs185 K` does not rewrite occurrences of that expression in
-  -- `hm`. Bind it to a local `l` and `change` both hypotheses, so the
-  -- induction really rewrites the membership into [] / p::l form.
-  let l := thinPairs185 K
-  change l.foldr (fun p acc => overlap185 P p.1 p.2 ≤ 3 ∧ acc) True at h
-  change (j, i) ∈ l at hm
-  revert h
-  induction l with
-  | nil => intro h; simp at hm
-  | cons p l ih =>
-      intro h
-      simp only [List.foldr_cons] at h
-      simp only [List.mem_cons] at hm
-      rcases hm with hp | hp
-      · subst hp
-        exact h.1
-      · exact ih h.2 hp
+/-- The measured "thinness" input, used as a HYPOTHESIS (no Decidable
+    synthesis is ever required of an infinite `forall` that appears only
+    as a premise): every labelled pair overlap is at most the measured
+    constant 3 (dr185/check.py F2: the true-prime maximum on K <= 25 is
+    exactly 3, first attained at (10,16)). Verbatim repair for runs
+    52260514091 and 52262318201: a `List.foldr` Prop plus an induction
+    over a `let`-bound list produced "`simp` made no progress" twice;
+    the hypothesis is now stated directly and no such induction exists. -/
+def PointThin185 (P : Nat → Bool) (K : Nat) : Prop :=
+  ∀ j i, j < K → i < K → overlap185 P j i ≤ 3
 
 theorem innerGo_le185 (P : Nat → Bool) (K j r : Nat)
     (hj : j < K) (hr : r ≤ K - 1 - j)
@@ -326,15 +298,15 @@ theorem outerGo_le185 (P : Nat → Bool) (K j : Nat)
 /-- **★ 185.B (SHAPE FREE, HEADLINE).** For EVERY table length K, the
     Cor 3.5 inequality holds with the SAME constant 3, and the budget
     `pairs185 K` depends only on K -- never on the predicate or the
-    labels -- provided the prime-sensitive thinness input holds.
+    labels -- provided the prime-sensitive pointwise thinness input holds.
     This is Prop 3.4's 'C ... independent of the length of the list and
     of all the moving labels' made a Nat induction. -/
-theorem shape_free185 (P : Nat → Bool) (K : Nat) (h : Thin185 P K) :
+theorem shape_free185 (P : Nat → Bool) (K : Nat) (h : PointThin185 P K) :
     sumOverlaps185 P K ≤ 3 * pairs185 K := by
   unfold sumOverlaps185 pairs185
-  exact outerGo_le185 P K K (by omega) (thin185_pointwise185 P K h)
+  exact outerGo_le185 P K K (by omega) h
 
-theorem thin_gives_cor35_185 (P : Nat → Bool) (K : Nat) (h : Thin185 P K) :
+theorem thin_gives_cor35_185 (P : Nat → Bool) (K : Nat) (h : PointThin185 P K) :
     Cor35_185 P K := shape_free185 P K h
 
 /-- The 184 Cor 3.5 budget is measured against the pair count at the
@@ -403,14 +375,14 @@ theorem thin_prime_measured185 : ThinMeasured185 := by native_decide
     corpus; 184.C gave the rate alone. -/
 theorem recurrence_with_budget185 (C : Nat) :
     ∃ A, 1 ≤ A ∧ C * (1 + 2 * A) < A * A ∧
-      (∀ P, Thin185 P A → Cor35_185 P A) := by
+      (∀ P, PointThin185 P A → Cor35_185 P A) := by
   obtain ⟨A, hA1, hA2⟩ := scaling_separation184 C
   exact ⟨A, hA1, hA2, fun P h => thin_gives_cor35_185 P A h⟩
 
 /- ===== 185.5 HONEST FRONTIER ===== -/
 
 /-- UNCHANGED frontier (178.F + 179.B). The remaining input is now
-    EXACTLY `Thin185 primePred182 K` for all sufficiently large K: a
+    EXACTLY `PointThin185 primePred182 K` for all sufficiently large K: a
     finite, kernel-decidable statement about shared divisor witnesses,
     whose measured maximum is 3 (first attained at (10,16)). Witnessed
     at (10,16), (4,7), (2,5), (8,10), NOT proved for all K. -/
@@ -420,10 +392,10 @@ theorem frontier185 : Frontier185 := result2_iff_e148_matrix178
 
 def Statement185 : Prop :=
   (∀ P j, overlap185 P j j = residual183 P j) ∧
-  (∀ P K, Thin185 P K → sumOverlaps185 P K ≤ 3 * pairs185 K) ∧
-  (∀ P K, Thin185 P K → Cor35_185 P K) ∧
+  (∀ P K, PointThin185 P K → sumOverlaps185 P K ≤ 3 * pairs185 K) ∧
+  (∀ P K, PointThin185 P K → Cor35_185 P K) ∧
   (∀ C, ∃ A, 1 ≤ A ∧ C * (1 + 2 * A) < A * A ∧
-    (∀ P, Thin185 P A → Cor35_185 P A)) ∧
+    (∀ P, PointThin185 P A → Cor35_185 P A)) ∧
   ValueSensitive185 ∧ Cor35Certificates185 ∧
   ThinMeasured185 ∧ BudgetCertificates185 ∧ Frontier185
 

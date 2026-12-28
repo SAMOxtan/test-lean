@@ -61,10 +61,10 @@ theorem forward185_length : forward185.length = 19 := by native_decide
 
 def Z185_ArithmeticInequality : Prop :=
   (∀ P j, overlap185 P j j = residual183 P j) ∧
-  (∀ P K, Thin185 P K → sumOverlaps185 P K ≤ 3 * pairs185 K) ∧
-  (∀ P K, Thin185 P K → Cor35_185 P K) ∧
+  (∀ P K, PointThin185 P K → sumOverlaps185 P K ≤ 3 * pairs185 K) ∧
+  (∀ P K, PointThin185 P K → Cor35_185 P K) ∧
   (∀ C, ∃ A, 1 ≤ A ∧ C * (1 + 2 * A) < A * A ∧
-    (∀ P, Thin185 P A → Cor35_185 P A)) ∧
+    (∀ P, PointThin185 P A → Cor35_185 P A)) ∧
   ValueSensitive185 ∧ Cor35Certificates185 ∧
   ThinMeasured185 ∧ BudgetCertificates185 ∧
   Statement185 ∧ ScalingCertificate184 ∧
