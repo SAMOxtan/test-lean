@@ -269,7 +269,10 @@ theorem scaling_separation184 (C : Nat) :
   have hpos : 0 < 3 * (C * C) + 3 * C + 1 := by omega
   have hdiff : C * (1 + 2 * A) + (3 * (C * C) + 3 * C + 1) = A * A := by
     dsimp [A]
-    simp only [Nat.mul_add, Nat.add_mul, Nat.mul_one, Nat.one_mul]
+    -- Expand the literal 3 as 1+1+1 so that distributing mul_add/add_mul
+    -- turns every quadratic term into a SUM of the single atom C*C;
+    -- omega then sees a linear identity. (Verbatim fix for run 52241986377.)
+    simp [show (3 : Nat) = 1 + 1 + 1 by decide, Nat.mul_add, Nat.add_mul]
     omega
   omega
 
@@ -308,8 +311,7 @@ theorem budget_doubled184 (C K : Nat) :
   rw [← triangular184 K]
   have hEq : C * (2 + 3 * (2 * triSum184 K)) =
       2 * (C * (1 + 3 * triSum184 K)) := by
-    simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-    omega
+    simp [Nat.mul_add, Nat.mul_comm, Nat.mul_left_comm]
   omega
 
 abbrev BudgetCertificates184 : Prop :=
