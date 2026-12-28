@@ -308,7 +308,14 @@ theorem crt_tower_diag_zero190 (n k : Nat) (hn : 1 ≤ n) (hk : 1 ≤ k) :
     simp only [Nat.mul_assoc]
   rw [h2m, diag_even_step166]
   have hpb := crt_tower_half_composite190 n k hn hk
-  simp [step117, hpb]
+  have hpbf : CoreAttack112.primeB m = false := by
+    dsimp [m]
+    by_cases h : CoreAttack112.primeB (oddProd123 n * (k + 1)) = true
+    · exact False.elim (hpb h)
+    · cases hb : CoreAttack112.primeB (oddProd123 n * (k + 1)) with
+      | false => rfl
+      | true => exact False.elim (h hb)
+  simp [step117, hpbf]
 
 /-- **★ 190.F.** At those tower points the three exact laws give
     `rC N = 2*orbitRep113 N`, so 188.B's fixed-point positives (N=2p,

@@ -6689,4 +6689,30 @@ theorem progress192_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount192 status192
 #eval closureNum192 status192
 
+
+/- ===== Study 193: THE EXACT EUCLID RESIDUE LIMIT =====
+   A SECOND independent constructive unbounded prime class
+   (2 mod 3), the exact mod-12 reach {5,7,11} (1 missing),
+   the FIRST supply/exclusion wiring to 180.C's coefficient layer,
+   and the k-axis parity dichotomy 188.B even / 192.C odd.
+   chi by decide. -/
+def claims193 : List Claim := List.range 231
+def status193 : Claim -> Bool := fun c => status192 c || c == 230
+def frontierSize193 (s : Claim -> Bool) : Nat := (claims193.filter (fun c => !(s c))).length
+def provedCount193 (s : Claim -> Bool) : Nat := (claims193.filter (fun c => s c)).length
+def closureNum193 (s : Claim -> Bool) : Nat := 100 * provedCount193 s / claims193.length
+def history193 : List (Nat × Nat) := history192 ++ [(179, 77)]
+theorem progress193_frontier : frontierSize193 status193 = 51 := by decide
+theorem progress193_proved : provedCount193 status193 = 180 := by decide
+theorem progress193_closure : closureNum193 status193 = 77 := by decide
+theorem progress193_history : history193.length = 188 := by decide
+theorem progress193_partition : provedCount193 status193 + frontierSize193 status193 = claims193.length := by decide
+theorem progress193_chi_flat : closureNum192 status192 = closureNum193 status193 := by decide
+theorem progress193_proved_rises : provedCount192 status192 < provedCount193 status193 := by decide
+theorem progress193_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress192_dmin
+#eval frontierSize193 status193
+#eval provedCount193 status193
+#eval closureNum193 status193
+
 end GoldbachATG.Progress
