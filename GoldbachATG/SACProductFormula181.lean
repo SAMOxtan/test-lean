@@ -262,10 +262,11 @@ theorem finite_support_undetected181 :
       | nil => simp
       | cons a l ih =>
           have hTa : bump181 (T + a) = 0 := by
+            unfold bump181
             by_cases h : T + a = 0
             · have : False := by omega
               contradiction
-            · simp [bump181, h]
+            · simp [h]
           simp only [List.foldl_cons, hTa, Nat.add_zero]
           exact ih
     exact hfold (List.range (T / 2))
