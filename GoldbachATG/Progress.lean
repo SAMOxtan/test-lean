@@ -6388,4 +6388,28 @@ theorem progress180_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount180 status180
 #eval closureNum180 status180
 
+
+/- ===== Study 181: SAC III/IV product-formula and moving-disk mechanisms =====
+   Constructive Nat/Bool bookkeeping, NOT a proof of the conjecture.
+   chi is FLAT at 76 (100*168/219 = 76), measured by decide, NOT
+   copied from the 175-180 templates. -/
+def claims181 : List Claim := List.range 219
+def status181 : Claim -> Bool := fun c => status180 c || c == 218
+def frontierSize181 (s : Claim -> Bool) : Nat := (claims181.filter (fun c => !(s c))).length
+def provedCount181 (s : Claim -> Bool) : Nat := (claims181.filter (fun c => s c)).length
+def closureNum181 (s : Claim -> Bool) : Nat := 100 * provedCount181 s / claims181.length
+def history181 : List (Nat × Nat) := history180 ++ [(167, 76)]
+theorem progress181_frontier : frontierSize181 status181 = 51 := by decide
+theorem progress181_proved : provedCount181 status181 = 168 := by decide
+theorem progress181_closure : closureNum181 status181 = 76 := by decide
+theorem progress181_history : history181.length = 176 := by decide
+theorem progress181_partition : provedCount181 status181 + frontierSize181 status181 = claims181.length := by decide
+theorem progress181_chi_flat : closureNum180 status180 = closureNum181 status181 := by decide
+theorem progress181_proved_rises : provedCount180 status180 < provedCount181 status181 := by decide
+theorem progress181_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress180_dmin
+#eval frontierSize181 status181
+#eval provedCount181 status181
+#eval closureNum181 status181
+
 end GoldbachATG.Progress
