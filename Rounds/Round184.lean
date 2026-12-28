@@ -8,7 +8,7 @@
   same mechanism on the precision axis via 178.C (184.D). 184.E records
   the honest capability boundary: the cost theorem does NOT give
   positivity. NOT a proof of Result2, NOT an impossibility theorem.
-  P RISES to 171; chi FLAT at 76 (100*171/222 = 76), measured by decide.
+  P RISES to 171; chi RISES 76 -> 77 (100*171/222 = 77), kernel decide.
 -/
 import GoldbachATG.SharedWitness184
 import GoldbachATG.CrossFibreCoupling183
@@ -89,7 +89,7 @@ theorem round184_thm2 :
     chain184_real.length = 184 /\
     forward184.length = 19 /\
     claims184.length = 222 /\ provedCount184 status184 = 171 /\
-    frontierSize184 status184 = 51 /\ closureNum184 status184 = 76 /\
+    frontierSize184 status184 = 51 /\ closureNum184 status184 = 77 /\
     history184.length = 179 /\
     provedCount184 status184 + frontierSize184 status184 = claims184.length := by
   exact ⟨chain184_real_length, forward184_length, by decide,

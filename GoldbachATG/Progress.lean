@@ -6462,8 +6462,8 @@ theorem progress183_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 
 /- ===== Study 184: SHARED WITNESS, read-while-writing-while-proving =====
    AR 3.3 "subtracted only once at this prime" becomes a constructive
-   Nat theorem: one divisor cache serves every window. chi FLAT at 76
-   (100*171/222 = 76), measured by decide. -/
+   Nat theorem: one divisor cache serves every window. chi RISES 76 -> 77
+   (100*171/222 = 77), measured by decide. -/
 def claims184 : List Claim := List.range 222
 def status184 : Claim -> Bool := fun c => status183 c || c == 221
 def frontierSize184 (s : Claim -> Bool) : Nat := (claims184.filter (fun c => !(s c))).length
@@ -6472,10 +6472,10 @@ def closureNum184 (s : Claim -> Bool) : Nat := 100 * provedCount184 s / claims18
 def history184 : List (Nat × Nat) := history183 ++ [(170, 76)]
 theorem progress184_frontier : frontierSize184 status184 = 51 := by decide
 theorem progress184_proved : provedCount184 status184 = 171 := by decide
-theorem progress184_closure : closureNum184 status184 = 76 := by decide
+theorem progress184_closure : closureNum184 status184 = 77 := by decide
 theorem progress184_history : history184.length = 179 := by decide
 theorem progress184_partition : provedCount184 status184 + frontierSize184 status184 = claims184.length := by decide
-theorem progress184_chi_flat : closureNum183 status183 = closureNum184 status184 := by decide
+theorem progress184_chi_rises : closureNum183 status183 < closureNum184 status184 := by decide
 theorem progress184_proved_rises : provedCount183 status183 < provedCount184 status184 := by decide
 theorem progress184_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress183_dmin
