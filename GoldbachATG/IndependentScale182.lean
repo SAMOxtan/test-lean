@@ -183,7 +183,7 @@ theorem indep_single_index_impossible182 (t : Nat) :
   omega
 
 /-- Bounded kernel version, fully decided by `native_decide`. -/
-def RefutationStatement182 : Prop :=
+abbrev RefutationStatement182 : Prop :=
   ¬ (∃ t : Nat, t < 100 ∧
       indepCoord182 1 0 1 = baseCoord182 t 1 ∧
       indepCoord182 1 0 3 = baseCoord182 t 3)
@@ -192,7 +192,7 @@ theorem indep_single_index_refuted182 : RefutationStatement182 := by
   native_decide
 
 /-- Explicit coordinate certificates, computed in dr182/check.py. -/
-def CoordinateCertificates182 : Prop :=
+abbrev CoordinateCertificates182 : Prop :=
   indepCoord182 1 0 1 = 11 ∧ indepCoord182 1 0 3 = 21 ∧
   indepCoord182 1 0 5 = 31 ∧ indepCoord182 1 0 7 = 41 ∧
   indepCoord182 1 0 9 = 51 ∧
@@ -211,7 +211,7 @@ theorem indep_coordinate_certificates182 : CoordinateCertificates182 := by
     difference is NOT predicate noise on the control. Kernel-certified
     by `native_decide`; the instance was FOUND by the 72,900-measurement
     search `F3_transport_measured` in dr182/check.py. -/
-def SensitivityStatement182 : Prop :=
+abbrev SensitivityStatement182 : Prop :=
   (indepAtom182 primePred182 1 0 3, indepAtom182 primePred182 0 0 3) = (0, 1) ∧
   (indepAtom182 flip5_182 1 0 3, indepAtom182 flip5_182 0 0 3) = (0, 0) ∧
   (commonAtom182 primePred182 1 0 3, commonAtom182 primePred182 0 0 3) = (1, 0) ∧
@@ -237,7 +237,7 @@ def mass182 (atom : (Nat → Bool) → Nat → Nat → Nat → Nat)
     (P : Nat → Bool) (m K Q : Nat) : Nat :=
   (List.range K).foldl (fun s k => s + atomSum182 P atom m k Q) 0
 
-def MassCertificates182 : Prop :=
+abbrev MassCertificates182 : Prop :=
   mass182 (fun P m k q => indepAtom182 P m k q) primePred182 1 8 6 = 12 ∧
   mass182 (fun P m k q => indepAtom182 P m k q) flip5_182 1 8 6 = 12 ∧
   mass182 (fun P m k q => commonAtom182 P m k q) primePred182 1 8 6 = 15 ∧
