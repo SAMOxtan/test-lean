@@ -17,7 +17,7 @@
   165's parity law demands a PAIRED witness; 189.E kernel-decides
   independence at N=98 (all q<=13 fail, halfCount131 0 48 = 3,
   minPartner189 98 = 19). NOT a proof of Result2, NOT an impossibility
-  theorem. P RISES to 175; chi FLAT at 77 (100*175/226 = 77), by decide.
+  theorem. P RISES to 176; chi FLAT at 77 (100*176/227 = 77), by decide.
 -/
 import GoldbachATG.MinPartnerFrontier189
 import GoldbachATG.InvolutionReassessment188
@@ -99,9 +99,9 @@ theorem round189_thm1 : Frontier189 := frontier189
 theorem round189_thm2 :
     chain189_real.length = 189 /\
     forward189.length = 19 /\
-    claims189.length = 226 /\ provedCount189 status189 = 175 /\
+    claims189.length = 227 /\ provedCount189 status189 = 176 /\
     frontierSize189 status189 = 51 /\ closureNum189 status189 = 77 /\
-    history189.length = 183 /\
+    history189.length = 184 /\
     provedCount189 status189 + frontierSize189 status189 = claims189.length := by
   exact ⟨chain189_real_length, forward189_length, by decide,
     progress189_proved, progress189_frontier, progress189_closure,
