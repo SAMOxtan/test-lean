@@ -404,6 +404,7 @@ def SparseCertificates224 : Prop :=
   ¬ (12 * 24 ≤ oddGap204 primePred182 31 0 24)
 
 theorem sparse_certificates224 : SparseCertificates224 := by
+  unfold SparseCertificates224
   native_decide
 
 /- ===== 224.8 STATEMENT AGGREGATE ===== -/

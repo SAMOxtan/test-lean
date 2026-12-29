@@ -192,7 +192,7 @@ theorem slack_mono223 (P : Nat → Bool) (Q K c N : Nat) :
 theorem deficit_ge_term223 (P : Nat → Bool) (Q K lam N : Nat) :
     oddGap204 P Q K N - lam * N ≤ DeficitUpTo223 P Q K lam N := by
   cases N with
-  | zero => simp [DeficitUpTo223]
+  | zero => simp [DeficitUpTo223, oddGap204]
   | succ N =>
       rw [deficit_succ223]
       exact Nat.le_max_right _ _
@@ -200,7 +200,7 @@ theorem deficit_ge_term223 (P : Nat → Bool) (Q K lam N : Nat) :
 theorem slack_ge_term223 (P : Nat → Bool) (Q K c N : Nat) :
     c * N - oddGap204 P Q K N ≤ SlackUpTo223 P Q K c N := by
   cases N with
-  | zero => simp [SlackUpTo223]
+  | zero => simp [SlackUpTo223, oddGap204]
   | succ N =>
       rw [slack_succ223]
       exact Nat.le_max_right _ _
@@ -224,7 +224,6 @@ theorem stability_iff_bounded_deficit223 (P : Nat → Bool)
         rw [deficit_succ223]
         exact (Nat.max_le).2 ⟨ih, by have hs := h (N + 1); omega⟩
   · intro h n
-    unfold DensityStability209
     have hd := h n
     have ht := deficit_ge_term223 P Q K lam n
     omega
@@ -246,7 +245,6 @@ theorem certificate_iff_zero_slack223 (P : Nat → Bool) (Q K c : Nat) :
         rw [hterm]
         simp
   · intro h n
-    unfold CertificateSide209
     have hs := h n
     have ht := slack_ge_term223 P Q K c n
     omega
@@ -325,6 +323,7 @@ theorem bounded_deficit_shift223 (P : Nat → Bool) (Q K lam : Nat) :
         rw [hnorm] at hcoc
         have hd : oddGap204 P Q K 1 ≤ oddCount204 Q := by
           rw [oddGap_succ223]
+          have hz : oddGap204 P Q K 0 = 0 := by rfl
           omega
         rw [Nat.mul_succ]
         omega
@@ -464,6 +463,7 @@ def ProfileCertificates223 : Prop :=
   DeficitUpTo223 (splicePred223 primePred182 AllFalse223 37) 13 0 3 21 = 33
 
 theorem profile_certificates223 : ProfileCertificates223 := by
+  unfold ProfileCertificates223
   native_decide
 
 /- ===== 223.11 STATEMENT AGGREGATE ===== -/
