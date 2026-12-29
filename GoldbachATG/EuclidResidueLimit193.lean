@@ -153,7 +153,7 @@ theorem twoModThree_prime_factor193 :
       ∃ p, CoreAttack112.primeB p = true ∧ p % 3 = 2 ∧ p ∣ m := by
   intro m
   induction m using Nat.strongRecOn with
-  | h m ih =>
+  | ind m ih =>
       intro hm2 hmod
       let d := minDiv117 m
       have hprops := minDiv117_props117 m hm2
@@ -245,21 +245,21 @@ theorem twoModThree_prime_above193 (n : Nat) :
   rcases twoModThree_prime_factor193 m hm2 hmmod with ⟨p, hp, hp3, hpm⟩
   have hp2 : 2 ≤ p := ((CoreAttack112.primeB_spec p).1 hp).1
   have hpn : n < p := by
-    by_contra hle
-    have hple : p ≤ n + 1 := by omega
-    rcases dvd_fac117 (n + 1) p hp2 hple with ⟨w, hw⟩
-    rcases hpm with ⟨b, hb⟩
-    dsimp [m, F] at hb
-    dsimp [F] at hw
-    rw [hw] at hb
-    have hb' : p * (3 * w) - 1 = p * b := by
-      rw [← hb]
-      simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-    have hrel : p * (3 * w - b) = 1 := by
-      rw [Nat.mul_sub_left_distrib]
+    by_cases hnp : n < p
+    · exact hnp
+    · have hple : p ≤ n + 1 := by omega
+      rcases dvd_fac117 (n + 1) p hp2 hple with ⟨w, hw⟩
+      rcases hpm with ⟨b, hb⟩
+      dsimp [m, F] at hb
+      rw [hw] at hb
+      have hb' : p * (3 * w) - 1 = p * b := by
+        rw [← hb]
+        simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      have hrel : p * (3 * w - b) = 1 := by
+        rw [Nat.mul_sub_left_distrib]
+        omega
+      have hple1 : p ≤ 1 := Nat.le_of_dvd (by omega) ⟨3 * w - b, hrel.symm⟩
       omega
-    have hple1 : p ≤ 1 := Nat.le_of_dvd (by omega) ⟨3 * w - b, hrel.symm⟩
-    omega
   exact ⟨p, hpn, hp, hp3⟩
 
 /- ===== 193.3 THE EXACT mod-12 REACH OF THE EUCLID CONSTRUCTION ===== -/
@@ -345,7 +345,7 @@ theorem coefficient_layer_supply_exclusion193 (K j p : Nat)
   intro hc
   have hdvd := (cover_class_exact180 3 K 5 j (by omega) (by omega)).1 hc
   rw [heq] at hdvd
-  rcases (Nat.dvd_iff_mod_eq_zero).2 hdvd with ⟨a, ha⟩
+  have hmod : p % 3 = 0 := (Nat.dvd_iff_mod_eq_zero).1 hdvd
   omega
 
 /-- **★ 193.E'.** Combining 193.B's unbounded supply with 193.E: for
