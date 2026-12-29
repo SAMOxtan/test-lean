@@ -232,6 +232,9 @@ theorem colGapAt_eq204 (P : Nat → Bool) (Q k : Nat) :
       · simp [h]
         rw [ih, ← colAtom_eq_atom198 P (Q + 1) k]
         have ha := atom_le_one204 P k (Q + 1)
+        have hca : colAtom198 P (Q + 1) k ≤ 1 := by
+          rw [colAtom_eq_atom198]
+          exact ha
         have hr := row_le_odd204 P k Q
         omega
       · simp [h]
@@ -246,16 +249,15 @@ theorem blockMass_succ204 (P : Nat → Bool) (q K n : Nat) :
   rw [blockMass_add200]
   simp [blockMass200]
 
-/-- `colGapAt204` is exactly the one-position increment of
-    `colGapSum204` expressed through `holes200`. -/
+/-- One-position increment of `colGapSum204` is EXACTLY `colGapAt204`.
+    (The previous formulation equated the shortfall increment to its
+    COMPLEMENT, the row mass; the independent replication in dr218 found
+    12 violations and the kernel reported `omega could not prove`. This
+    is the true statement; no other declaration consumed the old one.) -/
 theorem colGapAt_eq_holes_step204 (P : Nat → Bool) (Q K n : Nat) :
-    colGapAt204 P Q (K + n) =
-      (oddCount204 Q) -
-        (colGapSum204 P Q K (n + 1) - colGapSum204 P Q K n) := by
+    colGapSum204 P Q K (n + 1) - colGapSum204 P Q K n =
+      colGapAt204 P Q (K + n) := by
   dsimp only [colGapSum204]
-  have h := colGapAt_eq204 P Q (K + n)
-  have hodd := oddCount204 Q
-  have hr := row_le_odd204 P (K + n) Q
   omega
 
 /-- **★ 204.C (THE BRIDGE).** `oddGap204 = colGapSum204` EXACTLY:
@@ -349,12 +351,21 @@ theorem colGapSum_ge_one204 (P : Nat → Bool) (Q K n q : Nat)
         have hbridge := colAtom_eq_atom198 P q (K + n)
         rw [← hbridge] at ha
         have hc := colAtom198 P q (K + n)
-        have hcomp : (1 - hc) + hc = 1 := by omega
+        have hcomp : (1 - hc) + hc = 1 := by
+          have hcle : hc ≤ 1 := by simpa [hc] using ha
+          omega
         omega
       rw [hunit] at hs
       dsimp only [colGapSum204]
       have hih := ih
       have hge := colGapAt_ge_one204 P Q (K + n) q hqQ hodd
+      have heq0 : colAtom198 P q (K + n + 0) = colAtom198 P q (K + n) := by simp
+      have hcle : colAtom198 P q (K + n) ≤ 1 := by
+        rw [colAtom_eq_atom198]
+        exact atom_le_one204 P (K + n) q
+      have hcomp2 : (1 - colAtom198 P q (K + n)) +
+          colAtom198 P q (K + n + 0) = 1 := by
+        omega
       omega
 
 /-- **★ 204.F (CONSTRUCTIVE UNBOUNDEDNESS OF oddGap).** By 201.G
