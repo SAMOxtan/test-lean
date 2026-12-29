@@ -388,4 +388,6 @@ roots = [
   "Rounds.Round198",
   "GoldbachATG.PrerequisiteClosure199",
   "Rounds.Round199",
+  "GoldbachATG.SymmetricAssemblage200",
+  "Rounds.Round200",
 ]

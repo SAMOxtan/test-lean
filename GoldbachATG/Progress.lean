@@ -6874,4 +6874,30 @@ theorem progress199_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount199 status199
 #eval closureNum199 status199
 
+
+/- ===== Study 200: SYMMETRIC ASSEMBLAGE (ATG/SAC mechanism CONSTRUCTED) =====
+   blockMass200 / holes200, exact symmetrisation, shortfall subtracted
+   only once, dyadic self-similarity with no log m term, reverse
+   structure from the negation of the target, constructive refutation
+   of the fixed point M at COLUMN level (sym_no_hole_false200).
+   chi by decide. -/
+def claims200 : List Claim := List.range 238
+def status200 : Claim -> Bool := fun c => status199 c || c == 237
+def frontierSize200 (s : Claim -> Bool) : Nat := (claims200.filter (fun c => !(s c))).length
+def provedCount200 (s : Claim -> Bool) : Nat := (claims200.filter (fun c => s c)).length
+def closureNum200 (s : Claim -> Bool) : Nat := 100 * provedCount200 s / claims200.length
+def history200 : List (Nat × Nat) := history199 ++ [(186, 78)]
+theorem progress200_frontier : frontierSize200 status200 = 51 := by decide
+theorem progress200_proved : provedCount200 status200 = 187 := by decide
+theorem progress200_closure : closureNum200 status200 = 78 := by decide
+theorem progress200_history : history200.length = 195 := by decide
+theorem progress200_partition : provedCount200 status200 + frontierSize200 status200 = claims200.length := by decide
+theorem progress200_chi_flat : closureNum199 status199 = closureNum200 status200 := by decide
+theorem progress200_proved_rises : provedCount199 status199 < provedCount200 status200 := by decide
+theorem progress200_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress199_dmin
+#eval frontierSize200 status200
+#eval provedCount200 status200
+#eval closureNum200 status200
+
 end GoldbachATG.Progress
