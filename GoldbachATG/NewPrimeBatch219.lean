@@ -312,7 +312,7 @@ theorem front_batch_injective219 (n m m' : Nat) (hn : 2 ≤ n)
     rw [ht]
     simpa using Nat.mul_le_mul_left d ht1
   have hdnew' : 2 * n + 1 < d := by simpa [d, A] using hdnew
-  have hdle' : d ≤ 2 * n + 1 := le_trans hdle_gap hgaple
+  have hdle' : d ≤ 2 * n + 1 := Nat.le_trans hdle_gap hgaple
   omega
 
 /- ===== 219.5 219.D: THE FACTORIAL-SCALE EUCLID GAP IS A THEOREM ===== -/

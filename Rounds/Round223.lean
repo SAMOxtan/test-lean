@@ -32,7 +32,7 @@
   Nat sequence, not decidable by amplification coordinate, beta ratio,
   plateau density, offset, cap, or any finite prefix.
 
-  dr238: 2686 items / 0 failures / 2666 families of independent Python
+  dr238: 3246 items / 0 failures / 3202 families of independent Python
   measurement of cocycle, recursion, stability/certificate equivalences,
   race, linear growth, offset transport, Lipschitz bound,
   predicate specificity and tower rows.
