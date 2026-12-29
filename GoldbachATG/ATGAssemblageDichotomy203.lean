@@ -190,12 +190,12 @@ theorem gap_window_step203 (P : Nat → Bool) (Q K n k : Nat)
     columns q<=Q, the corpus's full-hit benchmark (dr207/dr210:
     W=16 for Q=31); `Q` is the number of potential columns in the
     partition. Keeping W separate avoids division by 2 in omega. -/
-def ATGCertificateSide203 (P : Nat → Bool) (Q K n W c : Nat) : Prop :=
+abbrev ATGCertificateSide203 (P : Nat → Bool) (Q K n W c : Nat) : Prop :=
   jointMass203 P Q K n ≤ (W - c) * n
 
 /-- ATG's stability (STRONG LOWER) side from (1.1): hit mass
     >= Q*n - s with s an O(1) loss. -/
-def ATGStabilitySide203 (P : Nat → Bool) (Q K n s : Nat) : Prop :=
+abbrev ATGStabilitySide203 (P : Nat → Bool) (Q K n s : Nat) : Prop :=
   Q * n - s ≤ jointMass203 P Q K n
 
 /-- **★ 203.D (THE DICHOTOMY, KERNEL-CERTIFIED).** By the trivial

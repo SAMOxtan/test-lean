@@ -22,6 +22,7 @@ import Rounds.Round200
 namespace GoldbachATG.Rounds.Round201
 
 open GoldbachATG.Progress
+open GoldbachATG.InterfaceAmplification148
 open GoldbachATG.TruncatedCorrection201
 open GoldbachATG.SymmetricAssemblage200
 open GoldbachATG.PrerequisiteClosure199
