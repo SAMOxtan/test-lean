@@ -314,6 +314,7 @@ theorem residualAt_mono197 (P : Nat → Bool) (N a b : Nat)
           omega
       · have he : a = b + 1 := by omega
         subst a
+        rw [residualAt183]
         omega
 
 /-- Under an eventual period, the FIRST `k+1` fibres of the AP-tail
@@ -456,7 +457,7 @@ theorem step_alone_counterexample_finite197 :
   · intro hf
     have h1 := hf 1 (by omega)
     unfold evenIndicator197 at h1
-    native_decide at h1
+    simp at h1
 
 theorem evenIndicator_FE197 : FEHit197 evenIndicator197 := by
   intro B
