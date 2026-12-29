@@ -251,9 +251,11 @@ theorem bounded_certificate_upgrades197 (h : Nat → Nat) (K M : Nat)
     exact Nat.mod_lt _ hM
   have hdec : (k - K) % M + M * ((k - K) / M) = k - K :=
     Nat.mod_add_div (k - K) M
+  have hdec' : (k - K) % M + ((k - K) / M) * M = k - K := by
+    rw [Nat.mul_comm M ((k - K) / M)] at hdec
+    exact hdec
   have hk_eq : K + j + t * M = k := by
     dsimp [j, t]
-    rw [Nat.mul_comm M ((k - K) / M)]
     omega
   have hbase : 0 < h (K + j) := hf j hjlt
   have hite : h (K + j) ≤ h (K + j + t * M) :=
@@ -299,7 +301,7 @@ theorem residualAt_mono197 (P : Nat → Bool) (N a b : Nat)
   | zero =>
       have he : a = 0 := by omega
       subst a
-      rfl
+      exact le_rfl
   | succ b ih =>
       rw [residualAt183]
       by_cases ha : a ≤ b
@@ -312,7 +314,7 @@ theorem residualAt_mono197 (P : Nat → Bool) (N a b : Nat)
           omega
       · have he : a = b + 1 := by omega
         subst a
-        rfl
+        exact le_rfl
 
 /-- Under an eventual period, the FIRST `k+1` fibres of the AP-tail
     scan at k+M equal those at k: the AP argument moves by 2M, i.e.
@@ -324,7 +326,8 @@ theorem residualAt_periodic_prefix197 (P : Nat → Bool) (K M k z : Nat)
   induction z with
   | zero => rfl
   | succ z ih =>
-      rw [residualAt183, residualAt183, ih]
+      have hzle : z ≤ k + 1 := by omega
+      rw [residualAt183, residualAt183, ih hzle]
       have hz1 : z + 1 ≤ k + 1 := by omega
       have hq : 2 * (k + 1) + 2 * M - (z + 1) =
           (2 * (k + 1) - (z + 1)) + 2 * M := by omega
@@ -441,7 +444,15 @@ theorem step_alone_counterexample_finite197 :
     evenIndicator197 2 = 1 ∧ evenIndicator197 3 = 0 ∧
     (∀ k, k < 40 → evenIndicator197 k ≤ evenIndicator197 (k + 2)) ∧
     ¬ FiniteBlock197 evenIndicator197 0 2 := by
-  native_decide
+  refine ⟨by native_decide, by native_decide, by native_decide,
+    by native_decide, ?_, by native_decide⟩
+  intro k hk
+  have heq : evenIndicator197 (k + 2) = evenIndicator197 k := by
+    unfold evenIndicator197
+    rw [Nat.add_mod]
+    simp
+  rw [heq]
+  exact le_rfl
 
 theorem evenIndicator_FE197 : FEHit197 evenIndicator197 := by
   intro B

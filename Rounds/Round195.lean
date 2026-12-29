@@ -110,7 +110,7 @@ def Z195_SingleLayerDissolution : Prop :=
   Frontier195 ∧
   Pow3GapCertificates195 ∧
   Statement195 ∧ Statement194 ∧ Statement193 ∧
-  SingleLayerHit195 ↔ SingleLayerHit195
+  (SingleLayerHit195 ↔ SingleLayerHit195)
 
 theorem Z195_holds : Z195_SingleLayerDissolution := by
   exact ⟨precision_axis_exact195,
