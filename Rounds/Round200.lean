@@ -28,6 +28,8 @@ open GoldbachATG.SymmetricAssemblage200
 open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.ColumnCertificate198
 open GoldbachATG.UniformSizeBarrier197
+open GoldbachATG.IndependentScale182
+open GoldbachATG.SACGramCertificate180
 open GoldbachATG.Rounds.Round199
 open GoldbachATG.SharedLink
 open GoldbachATG.MotherInequality
