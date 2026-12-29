@@ -252,12 +252,12 @@ theorem result2_of_corpus_atg11_209
     exact atg_contradiction209 P Q K lam cap c hlc hds hcert
   exact (uniformColumns_iff_result2_199).1 (hiface hno)
 
-/-- ★ 209.G (HONESTY / NON-VACUITY WINDOW). For the constructive bridge
-    on the real scan and λ ≥ 1, the borrowed hypothesis is NOT killed by
-    204.G: 209.C excludes only λ = 0. Concretely, the corpus's own free
-    density stability has λ = W, and the honest chain 209.I requires
-    1 ≤ λ < c, i.e. ATG's stability loss density strictly below the
-    bad-hypothesis gap density. Neither endpoint is supplied by the corpus. -/
+/- ★ 209.G (HONESTY / NON-VACUITY WINDOW). For the constructive bridge
+   on the real scan and λ ≥ 1, the borrowed hypothesis is NOT killed by
+   204.G: 209.C excludes only λ = 0. Concretely, the corpus's own free
+   density stability has λ = W, and the honest chain 209.I requires
+   1 ≤ λ < c, i.e. ATG's stability loss density strictly below the
+   bad-hypothesis gap density. Neither endpoint is supplied by the corpus. -/
 /-- Monotonicity of the admissible-column count, by induction on the
     upper bound (the recursive definition avoids Nat division in omega). -/
 theorem oddCount_mono209 (a b : Nat) (h : a ≤ b) :

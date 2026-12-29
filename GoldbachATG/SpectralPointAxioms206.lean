@@ -149,21 +149,37 @@ theorem width_step206 (d A : Nat) :
       2 * spectralWidth206 d A + carry206 d A := by
   unfold spectralWidth206 carry206
   have hmpos : 0 < d + 1 := by omega
-  have h1 : (twoPow148 A / (d + 1)) * (d + 1) + twoPow148 A % (d + 1) = twoPow148 A :=
-    Nat.div_add_mod (twoPow148 A) (d + 1)
-  have h2 : ((2 * (twoPow148 A % (d + 1))) / (d + 1)) * (d + 1) +
-      (2 * (twoPow148 A % (d + 1))) % (d + 1) = 2 * (twoPow148 A % (d + 1)) :=
+  have h1 : (d + 1) * (twoPow148 A / (d + 1)) + twoPow148 A % (d + 1) =
+      twoPow148 A := Nat.div_add_mod (twoPow148 A) (d + 1)
+  have h2 : (d + 1) * ((2 * (twoPow148 A % (d + 1))) / (d + 1)) +
+      (2 * (twoPow148 A % (d + 1))) % (d + 1) =
+      2 * (twoPow148 A % (d + 1)) :=
     Nat.div_add_mod (2 * (twoPow148 A % (d + 1))) (d + 1)
-  have h4 : (twoPow148 (A + 1) / (d + 1)) * (d + 1) + twoPow148 (A + 1) % (d + 1) =
-      twoPow148 (A + 1) := Nat.div_add_mod (twoPow148 (A + 1)) (d + 1)
-  have hpow : twoPow148 (A + 1) = twoPow148 A + twoPow148 A :=
-    twoPow_succ148 A
-  have hr : twoPow148 A % (d + 1) < (d + 1) := Nat.mod_lt (twoPow148 A) hmpos
   have hs : (2 * (twoPow148 A % (d + 1))) % (d + 1) < (d + 1) :=
     Nat.mod_lt (2 * (twoPow148 A % (d + 1))) hmpos
-  have hr4 : twoPow148 (A + 1) % (d + 1) < (d + 1) :=
-    Nat.mod_lt (twoPow148 (A + 1)) hmpos
-  omega
+  have hpow : twoPow148 (A + 1) = twoPow148 A + twoPow148 A :=
+    twoPow_succ148 A
+  -- Explicit semiring identities so omega only ever sees LINEAR atoms.
+  have hmulA :
+      (d + 1) * (2 * (twoPow148 A / (d + 1)) +
+          (2 * (twoPow148 A % (d + 1))) / (d + 1)) =
+        2 * ((d + 1) * (twoPow148 A / (d + 1))) +
+          (d + 1) * ((2 * (twoPow148 A % (d + 1))) / (d + 1)) := by
+    simp [Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  have hmulB :
+      (2 * (twoPow148 A / (d + 1)) +
+          (2 * (twoPow148 A % (d + 1))) / (d + 1) + 1) * (d + 1) =
+        (d + 1) * (2 * (twoPow148 A / (d + 1)) +
+          (2 * (twoPow148 A % (d + 1))) / (d + 1)) + (d + 1) := by
+    simp [Nat.add_mul, Nat.mul_add, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  have hmulC :
+      (2 * (twoPow148 A / (d + 1)) +
+          (2 * (twoPow148 A % (d + 1))) / (d + 1)) * (d + 1) =
+        (d + 1) * (2 * (twoPow148 A / (d + 1)) +
+          (2 * (twoPow148 A % (d + 1))) / (d + 1)) := Nat.mul_comm _ _
+  apply Nat.div_eq_of_lt_le
+  · omega
+  · omega
 
 /-- **★ 206.B (0/1 CARRY).** The dilation carry is 0 or 1:
     205.E's staircase, now on the spectral-width coordinate. -/
@@ -171,11 +187,7 @@ theorem carry_le_one206 (d A : Nat) : carry206 d A ≤ 1 := by
   unfold carry206
   have hmpos : 0 < d + 1 := by omega
   have hr : twoPow148 A % (d + 1) < (d + 1) := Nat.mod_lt (twoPow148 A) hmpos
-  have h2 : ((2 * (twoPow148 A % (d + 1))) / (d + 1)) * (d + 1) +
-      (2 * (twoPow148 A % (d + 1))) % (d + 1) = 2 * (twoPow148 A % (d + 1)) :=
-    Nat.div_add_mod (2 * (twoPow148 A % (d + 1))) (d + 1)
-  have hs : (2 * (twoPow148 A % (d + 1))) % (d + 1) < (d + 1) :=
-    Nat.mod_lt (2 * (twoPow148 A % (d + 1))) hmpos
+  rw [Nat.div_le_iff_le_mul hmpos (x := 2 * (twoPow148 A % (d + 1))) (y := 1)]
   omega
 
 /-- **206.C.1.** `diam <= delta` shadow: the width never exceeds the
@@ -191,7 +203,7 @@ theorem twoPow_mono206 : ∀ A B, A ≤ B → twoPow148 A ≤ twoPow148 B := by
   induction B generalizing A with
   | zero =>
       have hA : A = 0 := by omega
-      subst A; rfl
+      subst A; omega
   | succ B ih =>
       by_cases hAB : A ≤ B
       · have ih' := ih A hAB
@@ -200,6 +212,7 @@ theorem twoPow_mono206 : ∀ A B, A ≤ B → twoPow148 A ≤ twoPow148 B := by
       · have hA : A = B + 1 := by omega
         subst A
         rw [twoPow_succ148]
+        omega
 
 /-- **206.C.2.** The width of the projection is monotone in the
     window: the discrete direction integral does not decrease. -/
