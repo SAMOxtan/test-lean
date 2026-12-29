@@ -78,6 +78,6 @@ theorem round218_thm2 (A : Nat) (hA : 1 ≤ A) :
     (∀ m, 1 ≤ m → 2 * A * m = FrontForm218 A m + 1) := by
   exact ⟨front_two_identity218 A hA,
     fun r hr hd => front_two_escape218 A r hA hr hd,
-    front_master_identity218 A⟩
+    fun m hm => front_master_identity218 A m hA hm⟩
 
 end GoldbachATG.Rounds.Round218
