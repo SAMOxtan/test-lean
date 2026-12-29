@@ -232,6 +232,7 @@ theorem colGapAt_eq204 (P : Nat → Bool) (Q k : Nat) :
       · simp [h]
         rw [ih, ← colAtom_eq_atom198 P (Q + 1) k]
         have ha := atom_le_one204 P k (Q + 1)
+        have hr := row_le_odd204 P k Q
         omega
       · simp [h]
         have ha := atom_even_zero204 P k (Q + 1) h
@@ -253,6 +254,8 @@ theorem colGapAt_eq_holes_step204 (P : Nat → Bool) (Q K n : Nat) :
         (colGapSum204 P Q K (n + 1) - colGapSum204 P Q K n) := by
   dsimp only [colGapSum204]
   have h := colGapAt_eq204 P Q (K + n)
+  have hodd := oddCount204 Q
+  have hr := row_le_odd204 P (K + n) Q
   omega
 
 /-- **★ 204.C (THE BRIDGE).** `oddGap204 = colGapSum204` EXACTLY:
@@ -345,10 +348,12 @@ theorem colGapSum_ge_one204 (P : Nat → Bool) (Q K n q : Nat)
         have ha := atom_le_one204 P (K + n) q
         have hbridge := colAtom_eq_atom198 P q (K + n)
         rw [← hbridge] at ha
+        have hc := colAtom198 P q (K + n)
+        have hcomp : (1 - hc) + hc = 1 := by omega
         omega
       rw [hunit] at hs
       dsimp only [colGapSum204]
-      rw [ih]
+      have hih := ih
       have hge := colGapAt_ge_one204 P Q (K + n) q hqQ hodd
       omega
 
