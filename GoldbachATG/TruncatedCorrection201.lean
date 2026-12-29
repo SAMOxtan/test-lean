@@ -132,7 +132,6 @@ theorem truncCount_telescope201 (t k : Nat) :
       simp [truncCount201, binom201]
   | succ k ih =>
       dsimp only [truncCount201, binom201]
-      rw [ih]
       omega
 
 /-- **201.B.** Pascal monotonicity in the number of tensor factors. -/
@@ -172,6 +171,7 @@ theorem twoPow_ge_self201 (A : Nat) : A ≤ twoPow148 A := by
   | zero => simp [twoPow148]
   | succ A ih =>
       rw [twoPow_succ148]
+      have hpos := twoPow_pos148 A
       omega
 
 /-- **★ 201.E.** Join the truncation machinery to 200.B/C: the
@@ -198,7 +198,7 @@ theorem hole_of_zero_reading201 (P : Nat → Bool) (q k : Nat)
     holes200 P q k 1 = 1 := by
   unfold holes200
   simp only [blockMass200]
-  rw [hz]
+  rw [Nat.add_zero, hz]
   omega
 
 /-- **★ 201.F (CONSTRUCTIVE, REAL DIVISOR SCAN).** For every odd
@@ -220,6 +220,10 @@ theorem many_zeros201 (q : Nat) (hq3 : 3 ≤ q) (hodd : q % 2 = 1) :
       have hsplit := holes_add200 primePred182 q 0 n (k + 2 - n)
       have hadd : n + (k + 2 - n) = k + 2 := by omega
       rw [hadd] at hsplit
+      have hsplit' : holes200 primePred182 q 0 (k + 2) =
+          holes200 primePred182 q 0 n +
+            holes200 primePred182 q n (k + 2 - n) := by
+        simpa using hsplit
       have hmid : 1 ≤ holes200 primePred182 q n (k + 2 - n) := by
         have h1 := holes_add200 primePred182 q n (k - n) 1
         have hlen : (k - n) + 1 ≤ k + 2 - n := by omega
