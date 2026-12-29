@@ -24,6 +24,7 @@ open GoldbachATG.ATG11Bridge209
 open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.WBenchmarkDichotomy204
 open GoldbachATG.ColumnCertificate198
+open GoldbachATG.IndependentScale182
 
 def chain210 : List String :=
   ["CorpusAxioms", "atg_1_1_stability209", "Bridge209",

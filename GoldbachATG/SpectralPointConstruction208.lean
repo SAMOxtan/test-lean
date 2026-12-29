@@ -196,37 +196,38 @@ theorem soft_upper208 (L : Nat → Nat) (hL : LogLike208 L)
     (Δ a b : Nat) :
     Δ * L (a + b) ≤ Nat.max (Δ * L a) (Δ * L b) + Δ := by
   rcases hL with ⟨hmono, h0, h1, h2, hmul⟩
-  have hab : a + b ≤ 2 * Nat.max a b := by omega
+  have hab : a + b ≤ 2 * Nat.max a b := by
+    have ha' := Nat.le_max_left a b
+    have hb' := Nat.le_max_right a b
+    omega
   have h1' : L (a + b) ≤ L (2 * Nat.max a b) := hmono _ _ hab
   have h2' : L (2 * Nat.max a b) ≤ L (Nat.max a b) + L 2 := hmul _
   have h3' : L (Nat.max a b) = Nat.max (L a) (L b) := by
     by_cases h : a ≤ b
-    · have hmb : Nat.max a b = b := by omega
+    · have hmb : Nat.max a b = b := Nat.max_eq_right h
       have hmonoab := hmono a b h
-      have hmL : Nat.max (L a) (L b) = L b := by omega
+      have hmL : Nat.max (L a) (L b) = L b := Nat.max_eq_right hmonoab
       rw [hmb, hmL]
     · have hba : b ≤ a := by omega
-      have hma : Nat.max a b = a := by omega
+      have hma : Nat.max a b = a := Nat.max_eq_left hba
       have hmonoba := hmono b a hba
-      have hmL : Nat.max (L a) (L b) = L a := by omega
+      have hmL : Nat.max (L a) (L b) = L a := Nat.max_eq_left hmonoba
       rw [hma, hmL]
   have h4' : Δ * L (a + b) ≤ Δ * (Nat.max (L a) (L b) + 1) := by
     rw [h2] at h2'
     rw [h3'] at h2'
-    have := Nat.mul_le_mul_left Δ (le_trans h1' h2')
+    have := Nat.mul_le_mul_left Δ (Nat.le_trans h1' h2')
     exact this
   have hmax : Δ * Nat.max (L a) (L b) = Nat.max (Δ * L a) (Δ * L b) := by
     by_cases h : L a ≤ L b
-    · have hm : Nat.max (L a) (L b) = L b := by omega
-      have hm2 : Nat.max (Δ * L a) (Δ * L b) = Δ * L b := by
-        have hh := Nat.mul_le_mul_left Δ h
-        omega
+    · have hm : Nat.max (L a) (L b) = L b := Nat.max_eq_right h
+      have hm2 : Nat.max (Δ * L a) (Δ * L b) = Δ * L b :=
+        Nat.max_eq_right (Nat.mul_le_mul_left Δ h)
       rw [hm, hm2]
     · have h' : L b ≤ L a := by omega
-      have hm : Nat.max (L a) (L b) = L a := by omega
-      have hm2 : Nat.max (Δ * L a) (Δ * L b) = Δ * L a := by
-        have hh := Nat.mul_le_mul_left Δ h'
-        omega
+      have hm : Nat.max (L a) (L b) = L a := Nat.max_eq_left h'
+      have hm2 : Nat.max (Δ * L a) (Δ * L b) = Δ * L a :=
+        Nat.max_eq_left (Nat.mul_le_mul_left Δ h')
       rw [hm, hm2]
   have hdist : Δ * (Nat.max (L a) (L b) + 1) =
       Δ * Nat.max (L a) (L b) + Δ := by
@@ -250,7 +251,7 @@ theorem soft_sandwich208 (L : Nat → Nat) (hL : LogLike208 L)
   have hmb := hmono b (a + b) hbb
   have hmul_a := Nat.mul_le_mul_left Δ hma
   have hmul_b := Nat.mul_le_mul_left Δ hmb
-  omega
+  exact Nat.max_le hmul_a hmul_b
 
 /- ===== 208.3 RESTRICTION MONOTONICITY, NONZERO LOWER BOUND ===== -/
 
@@ -259,7 +260,9 @@ theorem soft_sandwich208 (L : Nat → Nat) (hL : LogLike208 L)
 theorem F_mono208 (P : Nat → Bool) (Q K : Nat) :
     ∀ n m, n ≤ m → F208 P Q K n ≤ F208 P Q K m := by
   intro n m h
-  have hex : ∃ t, m = n + t := by omega
+  have hex : ∃ t, m = n + t := by
+    refine ⟨m - n, ?_⟩
+    omega
   rcases hex with ⟨t, rfl⟩
   rw [F_direct_sum208]
   omega
