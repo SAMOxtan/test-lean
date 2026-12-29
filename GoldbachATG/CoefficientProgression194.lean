@@ -329,8 +329,8 @@ theorem supply_gives_certificate_shape194 (p : Nat)
   have heq : 2 * (0 + 1 + k') - 5 = p := by
     dsimp [k']
     omega
-  have hg : gramAtom180 k' 5 = 1 :=
-    supply_gives_gramAtom194 0 k' p hp (by omega)
+  have hg : gramAtom180 k' 5 = 1 := by
+    simpa using (supply_gives_gramAtom194 0 k' p hp (by omega))
   refine ⟨A, j, hs.1, by omega, ?_⟩
   rw [← hkj]
   exact hg
