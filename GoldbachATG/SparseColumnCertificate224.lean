@@ -229,6 +229,16 @@ theorem compositeColCount_step_six224 (j : Nat) :
   have h3 := compositeColCount_mono_step224 (6 * j + 5)
   have h4 := compositeColCount_mono_step224 (6 * j + 6)
   have h5 := compositeColCount_mono_step224 (6 * j + 7)
+  have he4 : (6 * j + 3) + 1 = 6 * j + 4 := by omega
+  have he5 : (6 * j + 4) + 1 = 6 * j + 5 := by omega
+  have he6 : (6 * j + 5) + 1 = 6 * j + 6 := by omega
+  have he7 : (6 * j + 6) + 1 = 6 * j + 7 := by omega
+  have he8 : (6 * j + 7) + 1 = 6 * j + 8 := by omega
+  rw [he4] at h1
+  rw [he5] at h2
+  rw [he6] at h3
+  rw [he7] at h4
+  rw [he8] at h5
   omega
 
 /-- **224.B, part 3.** The dead-column count at 6T+3 is at least T. -/
@@ -306,8 +316,12 @@ theorem certificate_from_sparsity224 (Q K : Nat) :
       rw [oddGap_succ223]
       have hr := row_le_oddPrimeCount224 (K + n) Q
       have hs := oddPrimeCount_le_oddCount224 Q
-      unfold SparseRate224
+      unfold SparseRate224 at *
       rw [Nat.mul_succ]
+      have hsr : oddCount204 Q - oddPrimeCount224 Q +
+          oddPrimeCount224 Q = oddCount204 Q := by omega
+      have hrr : oddCount204 Q - row197 primePred182 (K + n) Q +
+          row197 primePred182 (K + n) Q = oddCount204 Q := by omega
       omega
 
 theorem certificate_side_sparsity224 (Q K : Nat) :
