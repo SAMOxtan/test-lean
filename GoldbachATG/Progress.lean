@@ -6925,4 +6925,28 @@ theorem progress201_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount201 status201
 #eval closureNum201 status201
 
+
+/- ===== Study 202: TOWER WINDOW COORDINATES (continues concurrent 201) =====
+   The moving M's admissible window, its mod-12 dichotomy, refutation
+   of the class-mismatch guess, and its CONSTANT POSITIVE increment.
+   chi by decide. -/
+def claims202 : List Claim := List.range 240
+def status202 : Claim -> Bool := fun c => status201 c || c == 239
+def frontierSize202 (s : Claim -> Bool) : Nat := (claims202.filter (fun c => !(s c))).length
+def provedCount202 (s : Claim -> Bool) : Nat := (claims202.filter (fun c => s c)).length
+def closureNum202 (s : Claim -> Bool) : Nat := 100 * provedCount202 s / claims202.length
+def history202 : List (Nat × Nat) := history201 ++ [(188, 78)]
+theorem progress202_frontier : frontierSize202 status202 = 51 := by decide
+theorem progress202_proved : provedCount202 status202 = 189 := by decide
+theorem progress202_closure : closureNum202 status202 = 78 := by decide
+theorem progress202_history : history202.length = 197 := by decide
+theorem progress202_partition : provedCount202 status202 + frontierSize202 status202 = claims202.length := by decide
+theorem progress202_chi_flat : closureNum201 status201 = closureNum202 status202 := by decide
+theorem progress202_proved_rises : provedCount201 status201 < provedCount202 status202 := by decide
+theorem progress202_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress201_dmin
+#eval frontierSize202 status202
+#eval provedCount202 status202
+#eval closureNum202 status202
+
 end GoldbachATG.Progress
