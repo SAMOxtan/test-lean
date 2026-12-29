@@ -90,9 +90,26 @@ open GoldbachATG.CoreAttack112
 /-- F_A(m) = 2*A*m - 1, the front predecessor on tower class A. -/
 def FrontForm218 (A m : Nat) : Nat := 2 * A * m - 1
 
-theorem front_form_succ218 (A m : Nat) (hA : 1 ≤ A) :
+/-- ★ 218.0 (NEW KERNEL LEMMA). The linear form is at least 2 on
+    its natural domain A >= 1, m >= 1. Needed because omega treats
+    `2*A*m` as an opaque atom (CI wave 18 verbatim diagnostic:
+    "omega could not prove the goal"). -/
+theorem front_form_ge_two218 (A m : Nat) (hA : 1 ≤ A) (hm : 1 ≤ m) :
+    2 ≤ 2 * A * m := by
+  have hAm := Nat.mul_le_mul hA hm
+  have h2 := Nat.mul_le_mul_left 2 (show 1 ≤ A * m from by simpa using hAm)
+  simpa [Nat.mul_assoc] using h2
+
+/-- The step identity is FALSE at m = 0 (Nat subtraction is truncated:
+    F(0) = 0, F(1) = 2*A-1). It therefore carries the premise
+    1 <= m, exactly like front_master_identity218. -/
+theorem front_form_succ218 (A m : Nat) (hA : 1 ≤ A) (hm : 1 ≤ m) :
     FrontForm218 A (m + 1) = FrontForm218 A m + 2 * A := by
   unfold FrontForm218
+  have hge := front_form_ge_two218 A m hA hm
+  have hexp : 2 * A * (m + 1) = 2 * A * m + 2 * A := by
+    simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+  rw [hexp]
   omega
 
 /-- **The exact Bezout identity** that drives this study. -/
@@ -105,6 +122,7 @@ theorem front_two_identity218 (A : Nat) (hA : 1 ≤ A) :
 theorem front_master_identity218 (A m : Nat) (hA : 1 ≤ A) (hm : 1 ≤ m) :
     2 * A * m = FrontForm218 A m + 1 := by
   unfold FrontForm218
+  have hge := front_form_ge_two218 A m hA hm
   omega
 
 /- ===== 218.2 ★ 218.A: THE CHAIN IS DEAD AT m=2 ===== -/
@@ -168,7 +186,7 @@ theorem front_consecutive_no_common218 (A m r : Nat) (hA : 1 ≤ A)
     (hd2 : r ∣ FrontForm218 A (m + 1)) : False := by
   have hm1 : FrontForm218 A m % r = 0 := (Nat.dvd_iff_mod_eq_zero).1 hd1
   have hm2 : FrontForm218 A (m + 1) % r = 0 := (Nat.dvd_iff_mod_eq_zero).1 hd2
-  rw [front_form_succ218 A m hA] at hm2
+  rw [front_form_succ218 A m hA hm] at hm2
   rw [Nat.add_mod, hm1] at hm2
   simp at hm2
   have hlin : (2 * A * m) % r = 0 := by
@@ -217,7 +235,7 @@ theorem front_axis_certificates218 : FrontAxisCertificates218 := by
 /- ===== 218.7 STATEMENT AGGREGATE ===== -/
 
 def Statement218 : Prop :=
-  (∀ A m, 1 ≤ A → FrontForm218 A (m + 1) = FrontForm218 A m + 2 * A) ∧
+  (∀ A m, 1 ≤ A → 1 ≤ m → FrontForm218 A (m + 1) = FrontForm218 A m + 2 * A) ∧
   (∀ A, 1 ≤ A → FrontForm218 A 2 = 2 * FrontForm218 A 1 + 1) ∧
   (∀ A m, 1 ≤ A → 1 ≤ m → 2 * A * m = FrontForm218 A m + 1) ∧
   (∀ A r, 1 ≤ A → 2 ≤ r → r ∣ FrontForm218 A 1 →
