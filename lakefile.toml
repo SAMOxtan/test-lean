@@ -400,4 +400,6 @@ roots = [
   "Rounds.Round204",
   "GoldbachATG.SpectralBalanceStructure205",
   "Rounds.Round205",
+  "GoldbachATG.SpectralPointAxioms206",
+  "Rounds.Round206",
 ]

@@ -7022,4 +7022,29 @@ theorem progress205_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount205 status205
 #eval closureNum205 status205
 
+
+/- ===== Study 206: SPECTRAL POINT AXIOMS =====
+   Continuous close reading of the Nov-24 Euclidean geometry paper,
+   simultaneous adelic comparison, and abs Lemma 9.6's PROOF.
+   spectralWidth206 / carry206; discrete scale law; axiom ledger.
+   chi by decide. -/
+def claims206 : List Claim := List.range 244
+def status206 : Claim -> Bool := fun c => status205 c || c == 243
+def frontierSize206 (s : Claim -> Bool) : Nat := (claims206.filter (fun c => !(s c))).length
+def provedCount206 (s : Claim -> Bool) : Nat := (claims206.filter (fun c => s c)).length
+def closureNum206 (s : Claim -> Bool) : Nat := 100 * provedCount206 s / claims206.length
+def history206 : List (Nat × Nat) := history205 ++ [(192, 78)]
+theorem progress206_frontier : frontierSize206 status206 = 51 := by decide
+theorem progress206_proved : provedCount206 status206 = 193 := by decide
+theorem progress206_closure : closureNum206 status206 = 78 := by decide
+theorem progress206_history : history206.length = 201 := by decide
+theorem progress206_partition : provedCount206 status206 + frontierSize206 status206 = claims206.length := by decide
+theorem progress206_chi_flat : closureNum205 status205 = closureNum206 status206 := by decide
+theorem progress206_proved_rises : provedCount205 status205 < provedCount206 status206 := by decide
+theorem progress206_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress205_dmin
+#eval frontierSize206 status206
+#eval provedCount206 status206
+#eval closureNum206 status206
+
 end GoldbachATG.Progress
