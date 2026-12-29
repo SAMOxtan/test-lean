@@ -123,17 +123,22 @@ open GoldbachATG.MotherInequality
 /-- (6*x) mod 12 is 0 or 6, according to the parity of x. -/
 theorem six_mul_mod_twelve202 (x : Nat) :
     (6 * x) % 12 = 0 ∨ (6 * x) % 12 = 6 := by
-  have h := Nat.mod_add_div x 2
   by_cases h0 : x % 2 = 0
   · left
-    have hx : x = 2 * (x / 2) := by omega
+    have hx : x = 2 * (x / 2) := by
+      have h := Nat.mod_add_div x 2
+      omega
     rw [hx]
-    simpa [Nat.mul_assoc] using (Nat.mul_mod_left 12 (x / 2))
+    apply (Nat.dvd_iff_mod_eq_zero).1
+    refine ⟨x / 2, ?_⟩
+    omega
   · right
     have hlt := Nat.mod_lt x (by omega : 0 < 2)
-    have hx : x = 2 * (x / 2) + 1 := by omega
-    rw [hx, Nat.mul_add]
-    rw [show 6 * (2 * (x / 2)) = 12 * (x / 2) by simp [Nat.mul_assoc]]
+    have hx : x = 2 * (x / 2) + 1 := by
+      have h := Nat.mod_add_div x 2
+      omega
+    have heq : 6 * x = 12 * (x / 2) + 6 := by omega
+    rw [heq]
     simp [Nat.add_mod]
 
 /-- **★ 202.A.1.** Every CRT tower point with n >= 1 is divisible
@@ -143,6 +148,8 @@ theorem six_mul_mod_twelve202 (x : Nat) :
 theorem tower_mod_six202 (n k : Nat) (hn : 1 ≤ n) :
     crtPoint123 n k % 6 = 0 := by
   rcases oddProd_factor123 n 3 (by omega) (by omega) with ⟨c, hc⟩
+  apply (Nat.dvd_iff_mod_eq_zero).1
+  refine ⟨c * (k + 1), ?_⟩
   unfold crtPoint123
   rw [hc]
   simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
@@ -237,6 +244,8 @@ theorem towerWindow_step202 (n k : Nat) (hn : 1 ≤ n) :
   have hbase := towerWindow_lower202 n hn
   have hle : 2 * n + 1 ≤ oddProd123 n * (k + 1) := by
     have hm := Nat.mul_le_mul_right (k + 1) hbase
+    have hk1 : 1 ≤ k + 1 := by omega
+    have hm1 := Nat.mul_le_mul_left (2 * n + 1) hk1
     omega
   unfold towerWindow202
   rw [show k + 1 + 1 = (k + 1) + 1 by omega]

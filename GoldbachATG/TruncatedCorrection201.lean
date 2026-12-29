@@ -199,7 +199,6 @@ theorem hole_of_zero_reading201 (P : Nat → Bool) (q k : Nat)
   unfold holes200
   simp only [blockMass200]
   rw [Nat.add_zero, hz]
-  omega
 
 /-- **★ 201.F (CONSTRUCTIVE, REAL DIVISOR SCAN).** For every odd
     q >= 3 and every M there is a block, starting at K = 0, with at
