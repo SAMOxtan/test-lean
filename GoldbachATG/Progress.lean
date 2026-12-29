@@ -7070,4 +7070,27 @@ theorem progress207_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount207 status207
 #eval closureNum207 status207
 
+
+/- ===== Study 208: CONSTRUCTING F =====
+   F's characteristic ledger -> papers read back for inspiration ->
+   F208 / H208 / log2Floor208 / SupF208 constructed. chi by decide. -/
+def claims208 : List Claim := List.range 246
+def status208 : Claim -> Bool := fun c => status207 c || c == 245
+def frontierSize208 (s : Claim -> Bool) : Nat := (claims208.filter (fun c => !(s c))).length
+def provedCount208 (s : Claim -> Bool) : Nat := (claims208.filter (fun c => s c)).length
+def closureNum208 (s : Claim -> Bool) : Nat := 100 * provedCount208 s / claims208.length
+def history208 : List (Nat × Nat) := history207 ++ [(194, 79)]
+theorem progress208_frontier : frontierSize208 status208 = 51 := by decide
+theorem progress208_proved : provedCount208 status208 = 195 := by decide
+theorem progress208_closure : closureNum208 status208 = 79 := by decide
+theorem progress208_history : history208.length = 203 := by decide
+theorem progress208_partition : provedCount208 status208 + frontierSize208 status208 = claims208.length := by decide
+theorem progress208_chi_flat : closureNum207 status207 = closureNum208 status208 := by decide
+theorem progress208_proved_rises : provedCount207 status207 < provedCount208 status208 := by decide
+theorem progress208_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress207_dmin
+#eval frontierSize208 status208
+#eval provedCount208 status208
+#eval closureNum208 status208
+
 end GoldbachATG.Progress

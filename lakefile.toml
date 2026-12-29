@@ -404,4 +404,6 @@ roots = [
   "Rounds.Round206",
   "GoldbachATG.DistinguishedPositionStructure207",
   "Rounds.Round207",
+  "GoldbachATG.SpectralPointConstruction208",
+  "Rounds.Round208",
 ]
