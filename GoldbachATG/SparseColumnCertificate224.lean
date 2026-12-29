@@ -179,9 +179,15 @@ theorem sparse_rate_eq_composite224 (Q : Nat) :
 /-- Monotone step of the dead-column counter. -/
 theorem compositeColCount_mono_step224 (q : Nat) :
     compositeColCount224 q ≤ compositeColCount224 (q + 1) := by
-  change compositeColCount224 q ≤ compositeColCount224 q +
-    (if (q + 1) % 2 = 1 ∧ CoreAttack112.primeB (q + 1) = false then 1 else 0)
-  omega
+  by_cases h : (q + 1) % 2 = 1 ∧ CoreAttack112.primeB (q + 1) = false
+  · change compositeColCount224 q ≤ compositeColCount224 q +
+      (if (q + 1) % 2 = 1 ∧ CoreAttack112.primeB (q + 1) = false then 1 else 0)
+    rw [if_pos h]
+    omega
+  · change compositeColCount224 q ≤ compositeColCount224 q +
+      (if (q + 1) % 2 = 1 ∧ CoreAttack112.primeB (q + 1) = false then 1 else 0)
+    rw [if_neg h]
+    omega
 
 /-- **224.B, part 1.** 6j+3 = 3*(2j+1) is composite for j >= 1.
     Proved by the corpus's OWN constructive composite witness

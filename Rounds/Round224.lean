@@ -53,6 +53,7 @@ open GoldbachATG.SparseColumnCertificate224
 open GoldbachATG.DeficitProfile223
 open GoldbachATG.ATG11Bridge209
 open GoldbachATG.WBenchmarkDichotomy204
+open GoldbachATG.IndependentScale182
 
 def chain224 : List String :=
   ["224.C row <= prime columns", "224.D unconditional certificate at c(Q)",

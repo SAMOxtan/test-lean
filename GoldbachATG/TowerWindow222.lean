@@ -88,6 +88,7 @@ open GoldbachATG.UniformSizeBarrier197
 open GoldbachATG.CoreAttack112
 open GoldbachATG.IndependentScale182
 open GoldbachATG.MinPartnerFrontier189
+open GoldbachATG.BonferroniCeiling123
 
 /- ===== 222.1 THE CORRECTED PAIRING OBJECTS ===== -/
 

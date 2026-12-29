@@ -52,6 +52,8 @@ open GoldbachATG.TowerWindow222
 open GoldbachATG.ModularFlatRepair221
 open GoldbachATG.ATG11Bridge209
 open GoldbachATG.WBenchmarkDichotomy204
+open GoldbachATG.BonferroniCeiling123
+open GoldbachATG.IndependentScale182
 
 def chain222 : List String :=
   ["216.B tower_gap216", "222.A window atom zeros",
