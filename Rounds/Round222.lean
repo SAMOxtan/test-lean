@@ -51,6 +51,7 @@ namespace GoldbachATG.Rounds.Round222
 open GoldbachATG.TowerWindow222
 open GoldbachATG.ModularFlatRepair221
 open GoldbachATG.ATG11Bridge209
+open GoldbachATG.WBenchmarkDichotomy204
 
 def chain222 : List String :=
   ["216.B tower_gap216", "222.A window atom zeros",

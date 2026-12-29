@@ -126,8 +126,10 @@ theorem tower_atom_zero222 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
       simp [Nat.mul_assoc]
     have hcomp := tower_gap216 n m q hn hm hq2 hq
     have htrue : CoreAttack112.primeB (2 * oddProd123 n * m - q) = true := by
-      rw [← hterm, hA]
-      exact h.2.2
+      have hh := h.2.2
+      rw [hA] at hh
+      rw [hterm] at hh
+      exact hh
     rw [hcomp] at htrue
     cases htrue
   · simp [h]
