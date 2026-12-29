@@ -182,7 +182,19 @@ theorem twoModThree_prime_factor193 :
       · exact ⟨d, hprime, hd3mod, ⟨q, hq⟩⟩
       · have hd1mod : d % 3 = 1 := by
           by_cases h0 : d % 3 = 0
-          · have hd3eq : d = 3 := by omega
+          · -- `d % 3 = 0` plus `2 <= d` does NOT imply `d = 3`
+            -- (d = 6, 9, ... are possible for omega). Use the REAL
+            -- primality specification of `primeB d = true`: no
+            -- divisor e with 2 <= e < d may divide d. Hence d <= 3,
+            -- and with d % 3 = 0 we get d = 3, contradicting hdne3.
+            have hspec := (CoreAttack112.primeB_spec d).1 hprime
+            have hd_le3 : d ≤ 3 := by
+              by_cases hle : d ≤ 3
+              · exact hle
+              · have h3lt : 3 < d := by omega
+                have hne := hspec.2 3 (by omega) h3lt
+                exact False.elim (hne h0)
+            have hd3eq : d = 3 := by omega
             exact False.elim (hdne3 hd3eq)
           · omega
         have hqmod : q % 3 = 2 := by
