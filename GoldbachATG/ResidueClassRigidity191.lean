@@ -352,7 +352,13 @@ theorem crt_tower_needs_large_cross_partner191 (n k q : Nat)
     by_cases hlt : 2 * n + 1 < q
     · exact hlt
     · have hqle : q ≤ 2 * n + 1 := by omega
-      have hf := crt_tower_small_partners_fail189 n q k hn (by omega) hqle
+      have hq2' : 2 ≤ q := ((CoreAttack112.primeB_spec q).1 hpq).1
+      have hq3 : 3 ≤ q := by
+        by_cases he : q = 2
+        · rw [he] at hqodd
+          simp at hqodd
+        · omega
+      have hf := crt_tower_small_partners_fail189 n q k hn hq3 hqle
         hqodd hk
       rw [hf] at hpc
       contradiction
