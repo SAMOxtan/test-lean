@@ -46,7 +46,7 @@ def Z200_SymmetricAssemblage : Prop :=
   Statement200 ∧
   (∀ k q, colAtom198 primePred182 q k = gramAtom180 k q) ∧
   (UniformColumns198 ↔ GoldbachATG.Result2) ∧
-  Statement199
+  AllPrerequisites199
 
 theorem Z200_holds : Z200_SymmetricAssemblage := by
   exact ⟨statement200, colAtom_primePred_eq_gramAtom200,
