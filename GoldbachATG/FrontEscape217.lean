@@ -151,8 +151,8 @@ theorem unique_escape_front217 (n m p : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
       have hpeq : p = 2 * oddProd123 n * m := by
         dsimp [N] at hq0 hpN
         omega
+      rw [← hpe] at hp
       rw [hpeq] at hp
-      simp [Nat.mul_assoc] at hp
       rw [hf] at hp
       cases hp
     · have hq2 : 2 ≤ q := by omega
@@ -338,7 +338,8 @@ theorem front_chain_certificates217 : FrontChainCertificates217 := by
 /- ===== 217.7 STATEMENT AGGREGATE ===== -/
 
 def Statement217 : Prop :=
-  (∀ n m, 1 ≤ m → CoreAttack112.primeB (2 * oddProd123 n * m) = false) ∧
+  (∀ n m, 1 ≤ m → 2 ≤ oddProd123 n * m →
+     CoreAttack112.primeB (2 * oddProd123 n * m) = false) ∧
   (∀ n m, 1 ≤ m → 3 ^ n ≤ oddProd123 n * m) ∧
   (∀ n m p, 2 ≤ n → 2 ≤ m →
      2 * oddProd123 n * m - (2 * n + 1) ≤ p →
