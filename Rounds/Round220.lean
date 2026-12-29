@@ -39,6 +39,8 @@ namespace GoldbachATG.Rounds.Round220
 open GoldbachATG.BearingGap220
 open GoldbachATG.WBenchmarkDichotomy204
 open GoldbachATG.ATG11Bridge209
+open GoldbachATG.IndependentScale182
+open GoldbachATG.InterfaceAmplification148
 
 def chain220 : List String :=
   ["atg_fulltext.txt Lemma 16.2", "Theorem 1.1 (1.1)",

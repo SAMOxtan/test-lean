@@ -95,6 +95,7 @@ open GoldbachATG.FiniteCoverObstruction214
 open GoldbachATG.InterfaceAmplification148
 open GoldbachATG.IndependentScale182
 open GoldbachATG.NewPrimeBatch219
+open GoldbachATG.BonferroniCeiling123
 
 /- ===== 221.1 THE MISSING COORDINATE: BetaBits / CongruenceBits ===== -/
 
@@ -232,7 +233,6 @@ theorem modular_flat_implies_density221 (P : Nat → Bool) (Q K M : Nat)
     (hflat : ModularFlatBound221 P Q K M) :
     DensityStability209 P Q K (LambdaBound221 (oddCount204 Q) M) 1 := by
   intro n
-  unfold DensityStability209 ModularFlatBound221 at *
   exact hflat n
 
 /-- **★ 221.E (THE RACE FIRES, CONDITIONALLY).** With the constructed
@@ -307,11 +307,11 @@ def Statement221 : Prop :=
   RepairCertificates221
 
 theorem statement221 : Statement221 := by
-  refine ⟨paired_amplification221, twoPow_even221,
+  exact ⟨paired_amplification221, twoPow_even221,
     tower_odd_not_dyadic221, lambda_le_W221, lambda_lt_W221,
-    modular_flat_implies_density221, paired_race_fires221, ?_,
+    modular_flat_implies_density221, paired_race_fires221,
+    fun Q hQ s M => ⟨(duality221 Q hQ s M).1,
+      (duality221 Q hQ s M).2.1⟩,
     repair_certificates221⟩
-  intro Q hQ s M
-  exact ⟨(duality221 Q hQ s M).1, (duality221 Q hQ s M).2.1⟩
 
 end GoldbachATG.ModularFlatRepair221

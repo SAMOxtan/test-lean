@@ -191,7 +191,7 @@ theorem primeB_three_odd_multiple_false224 (j : Nat) (hj : 1 ≤ j) :
     CoreAttack112.primeB (6 * j + 3) = false := by
   have h := crt_composite123 3 1 (j + 1) (by omega) (by omega) (by omega)
   have heq : 3 * (2 * 1 * (j + 1)) - 3 = 6 * j + 3 := by
-    simp [Nat.mul_assoc] <;> omega
+    simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_add] <;> omega
   rw [heq] at h
   exact h
 
