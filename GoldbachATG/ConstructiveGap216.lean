@@ -191,9 +191,25 @@ theorem tower_gap216 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
       have hAmul : 2 * (oddProd123 n * m) = 2 * oddProd123 n * m := by
         simp [Nat.mul_assoc]
       omega
-    let K : Nat := (2 * oddProd123 n * m - q) / 2
+    let A : Nat := oddProd123 n * m
+    have hAeq : 2 * A = 2 * oddProd123 n * m := by
+      dsimp [A]
+      simp [Nat.mul_assoc]
+    have hqeven_eq : q = 2 * (q / 2) := by
+      have h := Nat.mod_add_div q 2
+      omega
+    have hqleA : q / 2 ≤ A := by
+      have hprod := oddProd123_ge_pow3_216 n
+      have hgt := pow3_gt_linear216 n hn
+      have hAm : oddProd123 n ≤ A := by
+        dsimp [A]
+        have h := Nat.mul_le_mul_left (oddProd123 n) (show 1 ≤ m by omega)
+        simpa using h
+      omega
+    let K : Nat := A - q / 2
     have hKe : 2 * K = 2 * oddProd123 n * m - q := by
       dsimp [K]
+      rw [hAeq, hqeven_eq]
       omega
     rw [← hKe]
     apply primeB_even_false117
@@ -228,9 +244,10 @@ theorem slow_growth_blocks_supply216 (Bf : Nat → Nat) (K : Nat)
     have hpow := pow3_ge_succ216 n
     have hprod := oddProd123_ge_pow3_216 n
     have hA1 : oddProd123 n ≤ oddProd123 n * m := by
-      have h := Nat.mul_le_mul (show 1 ≤ oddProd123 n by omega) (show 1 ≤ m by omega)
+      have h := Nat.mul_le_mul_left (oddProd123 n) (show 1 ≤ m by omega)
       simpa using h
-    dsimp [n] at hpow
+    dsimp [n] at hpow hprod hA1 ⊢
+    dsimp [k]
     omega
   rcases hG k hgeK with ⟨q, hqB, hqle, hqodd, hpr, hpc⟩
   have hq3 : 3 ≤ q := by
