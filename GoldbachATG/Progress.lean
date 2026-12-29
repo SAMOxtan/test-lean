@@ -6769,4 +6769,30 @@ theorem progress195_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount195 status195
 #eval closureNum195 status195
 
+
+/- ===== Study 196: ROUTE A DISSECTION AFTER RE-READING THE TWO ARTEFACTS =====
+   result2_iff_two_class_witness196 (positive bone, exact iff),
+   single_class_no_baseHit196 + window_supply_irrelevant196
+   (window supply insufficient UNCONDITIONALLY),
+   real_scan_not_single_class196, euclid_rate_scale196.
+   chi by decide. -/
+def claims196 : List Claim := List.range 234
+def status196 : Claim -> Bool := fun c => status195 c || c == 233
+def frontierSize196 (s : Claim -> Bool) : Nat := (claims196.filter (fun c => !(s c))).length
+def provedCount196 (s : Claim -> Bool) : Nat := (claims196.filter (fun c => s c)).length
+def closureNum196 (s : Claim -> Bool) : Nat := 100 * provedCount196 s / claims196.length
+def history196 : List (Nat × Nat) := history195 ++ [(182, 78)]
+theorem progress196_frontier : frontierSize196 status196 = 51 := by decide
+theorem progress196_proved : provedCount196 status196 = 183 := by decide
+theorem progress196_closure : closureNum196 status196 = 78 := by decide
+theorem progress196_history : history196.length = 191 := by decide
+theorem progress196_partition : provedCount196 status196 + frontierSize196 status196 = claims196.length := by decide
+theorem progress196_chi_flat : closureNum195 status195 = closureNum196 status196 := by decide
+theorem progress196_proved_rises : provedCount195 status195 < provedCount196 status196 := by decide
+theorem progress196_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress195_dmin
+#eval frontierSize196 status196
+#eval provedCount196 status196
+#eval closureNum196 status196
+
 end GoldbachATG.Progress
