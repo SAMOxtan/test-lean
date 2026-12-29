@@ -50,7 +50,7 @@ theorem Z212_holds : Z212_ClassSplitDissolution := by
 theorem round212_thm1 : Statement212 := statement212
 
 /-- The shape law isolated: odd primes are 1 or 3 mod 4. -/
-theorem round212_thm2 : ∀ q, primeB q = true → q % 2 = 1 →
+theorem round212_thm2 : ∀ q, CoreAttack112.primeB q = true → q % 2 = 1 →
     q % 4 = 1 ∨ q % 4 = 3 := odd_prime_class212
 
 end GoldbachATG.Rounds.Round212

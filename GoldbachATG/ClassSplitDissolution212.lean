@@ -55,7 +55,7 @@ open GoldbachATG.CoreAttack112
     both prime in the real scan. -/
 def PlainWitness212 (N : Nat) : Prop :=
   ∃ q, q ≤ N / 2 ∧ q % 2 = 1 ∧
-    primeB q = true ∧ primeB (N - q) = true
+    CoreAttack112.primeB q = true ∧ CoreAttack112.primeB (N - q) = true
 
 /-- ★ 212.A (THE DISSOLUTION). For EVERY N, 196.A's two-class witness
     disjunction is EQUIVALENT to the plain witness. Forward: drop the
@@ -120,7 +120,7 @@ theorem frontier_equivalences212 :
     witness types", isolated as a predicate-independent consequence of
     the divisor scan's own spec. -/
 theorem odd_prime_class212 (q : Nat)
-    (hpq : primeB q = true) (hodd : q % 2 = 1) :
+    (hpq : CoreAttack112.primeB q = true) (hodd : q % 2 = 1) :
     q % 4 = 1 ∨ q % 4 = 3 := by
   have h := primeB_mod4_191 q hpq
   rcases h with h2 | h1 | h3
@@ -135,7 +135,7 @@ def Statement212 : Prop :=
   (Result2 ↔ ∃ K, ∀ k, K ≤ k → PlainWitness212 (2 * (k + 1))) ∧
   (Result2 ↔ SingleLayerHit195) ∧
   (UniformColumns198 ↔ Result2) ∧
-  (∀ q, primeB q = true → q % 2 = 1 → q % 4 = 1 ∨ q % 4 = 3)
+  (∀ q, CoreAttack112.primeB q = true → q % 2 = 1 → q % 4 = 1 ∨ q % 4 = 3)
 
 theorem statement212 : Statement212 := by
   exact ⟨class_split_is_free212, result2_iff_plain_witness212,

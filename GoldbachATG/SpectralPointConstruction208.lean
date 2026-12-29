@@ -198,10 +198,11 @@ theorem soft_upper208 (L : Nat → Nat) (hL : LogLike208 L)
   rcases hL with ⟨hmono, h0, h1, h2, hmul⟩
   have hab : a + b ≤ 2 * Nat.max a b := by
     by_cases h : a ≤ b
-    · rw [Nat.max_eq_right h]
-      omega
-    · rw [Nat.max_eq_left (by omega)]
-      omega
+    · have : a + b ≤ 2 * b := by omega
+      simpa [Nat.max_eq_right h] using this
+    · have hba : b ≤ a := by omega
+      have : a + b ≤ 2 * a := by omega
+      simpa [Nat.max_eq_left hba] using this
   have h1' : L (a + b) ≤ L (2 * Nat.max a b) := hmono _ _ hab
   have h2' : L (2 * Nat.max a b) ≤ L (Nat.max a b) + L 2 := hmul _
   have h3' : L (Nat.max a b) = Nat.max (L a) (L b) := by
