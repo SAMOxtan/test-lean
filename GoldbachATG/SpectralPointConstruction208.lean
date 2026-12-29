@@ -197,9 +197,11 @@ theorem soft_upper208 (L : Nat → Nat) (hL : LogLike208 L)
     Δ * L (a + b) ≤ Nat.max (Δ * L a) (Δ * L b) + Δ := by
   rcases hL with ⟨hmono, h0, h1, h2, hmul⟩
   have hab : a + b ≤ 2 * Nat.max a b := by
-    have ha' := Nat.le_max_left a b
-    have hb' := Nat.le_max_right a b
-    omega
+    by_cases h : a ≤ b
+    · rw [Nat.max_eq_right h]
+      omega
+    · rw [Nat.max_eq_left (by omega)]
+      omega
   have h1' : L (a + b) ≤ L (2 * Nat.max a b) := hmono _ _ hab
   have h2' : L (2 * Nat.max a b) ≤ L (Nat.max a b) + L 2 := hmul _
   have h3' : L (Nat.max a b) = Nat.max (L a) (L b) := by
@@ -251,7 +253,7 @@ theorem soft_sandwich208 (L : Nat → Nat) (hL : LogLike208 L)
   have hmb := hmono b (a + b) hbb
   have hmul_a := Nat.mul_le_mul_left Δ hma
   have hmul_b := Nat.mul_le_mul_left Δ hmb
-  exact Nat.max_le hmul_a hmul_b
+  exact (Nat.max_le).2 ⟨hmul_a, hmul_b⟩
 
 /- ===== 208.3 RESTRICTION MONOTONICITY, NONZERO LOWER BOUND ===== -/
 
