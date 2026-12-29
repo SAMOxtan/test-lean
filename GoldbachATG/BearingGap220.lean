@@ -183,8 +183,8 @@ theorem corpus_chain220_length : CorpusBearingChain220.length = 8 := by native_d
 
 /-- The chains differ exactly at the load-bearing positions 6 and 7. -/
 theorem bearing_chains_differ220 :
-    ATGBearingChain220.get? 5 ≠ CorpusBearingChain220.get? 5 ∧
-    ATGBearingChain220.get? 6 ≠ CorpusBearingChain220.get? 6 := by
+    ATGBearingChain220.drop 5 ≠ CorpusBearingChain220.drop 5 ∧
+    ATGBearingChain220.drop 6 ≠ CorpusBearingChain220.drop 6 := by
   native_decide
 
 /- ===== 220.4 STATEMENT AGGREGATE ===== -/
@@ -200,8 +200,8 @@ def Statement220 : Prop :=
      CertificateSide209 P Q K c → False) ∧
   (ATGBearingChain220.length = 8) ∧
   (CorpusBearingChain220.length = 8) ∧
-  (ATGBearingChain220.get? 5 ≠ CorpusBearingChain220.get? 5 ∧
-   ATGBearingChain220.get? 6 ≠ CorpusBearingChain220.get? 6)
+  (ATGBearingChain220.drop 5 ≠ CorpusBearingChain220.drop 5 ∧
+   ATGBearingChain220.drop 6 ≠ CorpusBearingChain220.drop 6)
 
 theorem statement220 : Statement220 := by
   exact ⟨race_requires_both220, amplification_breaks_race220,

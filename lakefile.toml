@@ -436,4 +436,6 @@ roots = [
   "Rounds.Round222",
   "GoldbachATG.DeficitProfile223",
   "Rounds.Round223",
+  "GoldbachATG.SparseColumnCertificate224",
+  "Rounds.Round224",
 ]

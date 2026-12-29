@@ -56,8 +56,8 @@ def Z220_BearingGap : Prop :=
   (∀ P Q K, DensityStability209 P Q K (oddCount204 Q) 0) ∧
   (ATGBearingChain220.length = 8) ∧
   (CorpusBearingChain220.length = 8) ∧
-  (ATGBearingChain220.get? 5 ≠ CorpusBearingChain220.get? 5 ∧
-   ATGBearingChain220.get? 6 ≠ CorpusBearingChain220.get? 6) ∧
+  (ATGBearingChain220.drop 5 ≠ CorpusBearingChain220.drop 5 ∧
+   ATGBearingChain220.drop 6 ≠ CorpusBearingChain220.drop 6) ∧
   chain220.length = 8
 
 theorem Z220_holds : Z220_BearingGap := by
