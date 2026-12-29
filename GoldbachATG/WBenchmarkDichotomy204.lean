@@ -123,12 +123,6 @@ def oddGap204 (P : Nat → Bool) (Q K : Nat) : Nat → Nat
   | 0 => 0
   | n + 1 => oddGap204 P Q K n + (oddCount204 Q - row197 P (K + n) Q)
 
-/-- The SAME quantity assembled from 200/201's certified column
-    objects: sum over odd q<=Q of holes200 P q K n. -/
-def colGapSum204 (P : Nat → Bool) (Q K : Nat) : Nat → Nat
-  | 0 => 0
-  | n + 1 => colGapSum204 P Q K n + colGapAt204 P Q (K + n)
-
 /-- One-position admissible-column shortfall. -/
 def colGapAt204 (P : Nat → Bool) (Q k : Nat) : Nat :=
   match Q with
@@ -136,6 +130,12 @@ def colGapAt204 (P : Nat → Bool) (Q k : Nat) : Nat :=
   | q + 1 =>
       colGapAt204 P q k +
         (if (q + 1) % 2 = 1 then 1 - colAtom198 P (q + 1) k else 0)
+
+/-- The SAME quantity assembled from 200/201's certified column
+    objects: sum over odd q<=Q of holes200 P q K n. -/
+def colGapSum204 (P : Nat → Bool) (Q K : Nat) : Nat → Nat
+  | 0 => 0
+  | n + 1 => colGapSum204 P Q K n + colGapAt204 P Q (K + n)
 
 /-- ATG certificate (UPPER) side, W-bench: hit mass <= (W-c)*n. -/
 def ATGCertW204 (P : Nat → Bool) (Q K n c : Nat) : Prop :=
@@ -170,8 +170,8 @@ theorem atom_le_one204 (P : Nat → Bool) (k q : Nat) :
     atom197 P k q ≤ 1 := by
   unfold atom197
   by_cases h : P q = true ∧ q % 2 = 1 ∧ P (2 * (k + 1) - q) = true
-  · rw [if_pos h]
-  · rw [if_neg h]
+  · simp [h]
+  · simp [h]
 
 /-- **★ 204.A.2.** `row197 <= W` for ANY predicate: the even-column
     holes cannot be removed. Shape-free (170/181.B'). -/
@@ -230,7 +230,7 @@ theorem colGapAt_eq204 (P : Nat → Bool) (Q k : Nat) :
       dsimp only [colGapAt204, oddCount204, row197]
       by_cases h : (Q + 1) % 2 = 1
       · simp [h]
-        rw [← colAtom_eq_atom198 P (Q + 1) k]
+        rw [ih, ← colAtom_eq_atom198 P (Q + 1) k]
         have ha := atom_le_one204 P k (Q + 1)
         omega
       · simp [h]
@@ -343,7 +343,8 @@ theorem colGapSum_ge_one204 (P : Nat → Bool) (Q K n q : Nat)
         unfold holes200
         simp only [blockMass200]
         have ha := atom_le_one204 P (K + n) q
-        rw [← colAtom_eq_atom198 P q (K + n)] at ha
+        have hbridge := colAtom_eq_atom198 P q (K + n)
+        rw [← hbridge] at ha
         omega
       rw [hunit] at hs
       dsimp only [colGapSum204]
@@ -361,7 +362,7 @@ theorem oddGap_unbounded204 (Q : Nat) (hQ : 31 ≤ Q) :
   refine ⟨A, ?_⟩
   have hbridge := oddGap_eq_colGapSum204 primePred182 Q 0 (twoPow148 A)
   rw [hbridge]
-  exact le_trans hA (colGapSum_ge_one204 primePred182 Q 0
+  exact Nat.le_trans hA (colGapSum_ge_one204 primePred182 Q 0
     (twoPow148 A) 3 (by omega) (by omega))
 
 /-- **★ 204.G ((1.1)-STABILITY IS IMPOSSIBLE IN THE CORPUS).**
@@ -378,6 +379,7 @@ theorem stability_false_real204 (Q : Nat) (hQ : 31 ≤ Q) :
   have hs : s ≤ oddCount204 Q * twoPow148 A := by
     have hpos := twoPow_pos148 A
     have hoc := oddCount_le_Q204 Q
+    have hpart := oddGap_partition204 primePred182 Q 0 (twoPow148 A)
     omega
   have hle := (stab_iff_oddGap204 primePred182 Q 0 (twoPow148 A) s hs).1 hstab
   omega

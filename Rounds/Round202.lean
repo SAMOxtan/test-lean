@@ -51,6 +51,18 @@ def forward202 : List Nat := forward201
 theorem chain202_real_length : chain202_real.length = 202 := by native_decide
 theorem forward202_length : forward202.length = 19 := by native_decide
 
+abbrev TowerCertificates202 : Prop :=
+  crtPoint123 1 1 = 12 ∧
+  crtPoint123 2 2 = 90 ∧
+  crtPoint123 3 3 = 840 ∧
+  crtPoint123 4 4 = 9450 ∧
+  crtPoint123 5 5 = 124740 ∧
+  towerWindow202 3 2 = 308 ∧
+  towerWindow202 3 3 = 413
+
+theorem tower_certificates202 : TowerCertificates202 := by
+  native_decide
+
 def Z202_TowerWindowCoordinates : Prop :=
   Statement202 ∧
   Statement200 ∧
@@ -78,16 +90,4 @@ theorem round202_thm2 :
 
 /- Closed finite certificates; computed by independent replication
    BEFORE statement (concrete Nat only, decidable). -/
-abbrev TowerCertificates202 : Prop :=
-  crtPoint123 1 1 = 12 ∧
-  crtPoint123 2 2 = 90 ∧
-  crtPoint123 3 3 = 840 ∧
-  crtPoint123 4 4 = 9450 ∧
-  crtPoint123 5 5 = 124740 ∧
-  towerWindow202 3 2 = 308 ∧
-  towerWindow202 3 3 = 413
-
-theorem tower_certificates202 : TowerCertificates202 := by
-  native_decide
-
 end GoldbachATG.Rounds.Round202
