@@ -6822,4 +6822,31 @@ theorem progress197_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount197 status197
 #eval closureNum197 status197
 
+
+/- ===== Study 198: CONSTRUCT THE COLUMN STRUCTURE INSTEAD OF
+   DESCRIBING THE GAP =====
+   colDepth_step198 (linear main term, rho=2, ANY q),
+   colDepth_isStep198 / colDepth_block198 (197.A's premises on a
+   column), layer_certificate_fires198 (197.A FIRES on every layer),
+   all_layers_certified198, uniform_columns_gives_residual198.
+   chi by decide. -/
+def claims198 : List Claim := List.range 236
+def status198 : Claim -> Bool := fun c => status197 c || c == 235
+def frontierSize198 (s : Claim -> Bool) : Nat := (claims198.filter (fun c => !(s c))).length
+def provedCount198 (s : Claim -> Bool) : Nat := (claims198.filter (fun c => s c)).length
+def closureNum198 (s : Claim -> Bool) : Nat := 100 * provedCount198 s / claims198.length
+def history198 : List (Nat × Nat) := history197 ++ [(184, 78)]
+theorem progress198_frontier : frontierSize198 status198 = 51 := by decide
+theorem progress198_proved : provedCount198 status198 = 185 := by decide
+theorem progress198_closure : closureNum198 status198 = 78 := by decide
+theorem progress198_history : history198.length = 193 := by decide
+theorem progress198_partition : provedCount198 status198 + frontierSize198 status198 = claims198.length := by decide
+theorem progress198_chi_flat : closureNum197 status197 = closureNum198 status198 := by decide
+theorem progress198_proved_rises : provedCount197 status197 < provedCount198 status198 := by decide
+theorem progress198_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress197_dmin
+#eval frontierSize198 status198
+#eval provedCount198 status198
+#eval closureNum198 status198
+
 end GoldbachATG.Progress
