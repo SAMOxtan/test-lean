@@ -159,29 +159,37 @@ theorem blockMass_succ205 (P : Nat → Bool) (q K n : Nat) :
   rw [blockMass_add200]
   simp [blockMass200]
 
+/-- One-position increment of `colMassSum205`, by Q-induction with no
+    dependence on the n-induction hypothesis (the previous in-line
+    induction generalised `ih` into `ihQ` and produced an unusable
+    implication-typed hypothesis; verbatim diagnostic :179). -/
+theorem colMassSum_succ205 (P : Nat → Bool) (Q K n : Nat) :
+    colMassSum205 P Q K (n + 1) =
+      colMassSum205 P Q K n + colAtomSum205 P Q (K + n) := by
+  induction Q with
+  | zero => simp [colMassSum205, colAtomSum205]
+  | succ Q ihQ =>
+      simp only [colMassSum205, colAtomSum205]
+      rw [ihQ, blockMass_succ205 P (Q + 1) K n]
+      omega
+
 /-- **★ 205.A (TRANSPOSE IDENTITY).** `colMassSum205 = jointMass203`
     EXACTLY, for ANY predicate. n-induction; the succ step is
-    colAtomSum_eq_row205 plus 197.D's row197. Shape-free (170/181.B'):
+    colMassSum_succ205 + colAtomSum_eq_row205. Shape-free (170/181.B'):
     the prime information is in the VALUES, not in the Fubini law. -/
 theorem colMassSum_eq_jointMass205 (P : Nat → Bool) (Q K : Nat) :
     ∀ n, colMassSum205 P Q K n = jointMass203 P Q K n := by
   intro n
   induction n with
-  | zero => simp [colMassSum205, jointMass203, blockMass200]
+  | zero =>
+      induction Q with
+      | zero => simp [colMassSum205, blockMass200, jointMass203]
+      | succ Q ihQ =>
+          simp [colMassSum205, blockMass200, jointMass203, ihQ]
   | succ n ih =>
-      dsimp only [jointMass203]
-      rw [← ih]
-      -- both sides gain one layer at K+n
-      have hsum : colMassSum205 P Q K (n + 1) =
-          colMassSum205 P Q K n + colAtomSum205 P Q (K + n) := by
-        induction Q with
-        | zero => simp [colMassSum205, colAtomSum205, blockMass200]
-        | succ Q ihQ =>
-            simp only [colMassSum205, colAtomSum205]
-            rw [ihQ]
-            rw [blockMass_succ205 P (Q + 1) K n]
-            omega
-      rw [hsum, colAtomSum_eq_row205]
+      rw [colMassSum_succ205 P Q K n]
+      rw [ih, colAtomSum_eq_row205 P (K + n) Q]
+      rfl
 
 /- ===== 205.2 THE HALF-MASS STABILITY CONDITION ===== -/
 
@@ -302,7 +310,18 @@ theorem gain_bounds205 (D0 C0 : Nat) :
   · omega
   constructor
   · omega
-  · omega
+  · by_cases hD : halfOverlap205 C0 ≤ D0
+    · have hsub : D0 - (D0 - halfOverlap205 C0) =
+          halfOverlap205 C0 := by omega
+      rw [hsub]
+      have hpar : 2 * halfOverlap205 C0 ≤ C0 + 1 := by
+        unfold halfOverlap205
+        have hdecomp := Nat.mod_add_div (C0 + 1) 2
+        omega
+      omega
+    · have hsub : D0 - (D0 - halfOverlap205 C0) = D0 := by omega
+      rw [hsub]
+      omega
 
 /-- §2.2: "When using just the isolated pivot sums as a lower bound,
     one must subtract the ENTIRE C0_p(a)/2". With Ccross=0 the
@@ -323,11 +342,11 @@ theorem i2_le_x205 (x d c : Nat) : i2_205 x d c ≤ x := by
 
 theorem i2_le_d205 (x d c : Nat) : i2_205 x d c ≤ d := by
   unfold i2_205
-  exact le_trans (Nat.min_le_right _ _) (Nat.min_le_left _ _)
+  exact Nat.le_trans (Nat.min_le_right _ _) (Nat.min_le_left _ _)
 
 theorem i2_le_2c205 (x d c : Nat) : i2_205 x d c ≤ 2 * c - x := by
   unfold i2_205
-  exact le_trans (Nat.min_le_right _ _) (Nat.min_le_right _ _)
+  exact Nat.le_trans (Nat.min_le_right _ _) (Nat.min_le_right _ _)
 
 /-- **★ 205.D.1 (PLATEAU).** `d <= x <= 2c-d` forces `I2 = d`:
     "I2(x) reaches d on [d, 2c-d]" (§1.2). -/
@@ -335,7 +354,9 @@ theorem i2_plateau205 (x d c : Nat)
     (hlo : d ≤ x) (hhi : x ≤ 2 * c - d) : i2_205 x d c = d := by
   unfold i2_205
   have hthird : d ≤ 2 * c - x := by omega
-  rw [Nat.min_eq_left hthird, Nat.min_eq_right hlo]
+  have hinner : Nat.min d (2 * c - x) = d := Nat.min_eq_left hthird
+  rw [hinner]
+  exact Nat.min_eq_right hlo
 
 /-- **★ 205.D.2 (DYADIC PLATEAU).** §1.2's "A single weight keeps
     u w_v there throughout [1,T) exactly when T*d <= 2c-d", on the
@@ -348,7 +369,8 @@ theorem i2_plateau_dyadic205 (A d c : Nat)
     i2_205 (twoPow148 A * d) d c = d := by
   apply i2_plateau205
   · have hm := Nat.mul_le_mul_left d hpos
-    omega
+    rw [Nat.mul_comm (twoPow148 A) d]
+    simpa [Nat.mul_comm] using hm
   · exact h
 
 /- ===== 205.5 THE CARRY STAIRCASE ===== -/

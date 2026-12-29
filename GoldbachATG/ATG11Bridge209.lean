@@ -58,6 +58,8 @@ open GoldbachATG.TruncatedCorrection201
 open GoldbachATG.ColumnCertificate198
 open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.SingleLayerDissolution195
+open GoldbachATG.InterfaceAmplification148
+open GoldbachATG.IndependentScale182
 open GoldbachATG.ATGAssemblageDichotomy203
 
 /- ===== 209.1 THE BORROWED LOAD-BEARING STATEMENT ===== -/
@@ -65,10 +67,15 @@ open GoldbachATG.ATGAssemblageDichotomy203
 /-- [ATG Thm 1.1, eq. (1.1); Cor 1.2, D_{Y^{⊗n}} = D_Y^n and
     P(Y^{⊗n}) = n·w(Y); Lemma 16.2 stability side]. Cleared of (1−α−β):
       w·n ≤ P(Z_n) + λ·n + C,
-    with λ the density loss and C the absolute cap. ONE axiom, exact
-    citation. Borrowed explicitly, never asserted as proved. -/
-axiom atg_1_1_stability209 (Phi : Nat → Nat) (w lam cap : Nat) :
+    with λ the density loss and C the absolute cap. The PROPOSITION is a
+    `def` (so it can appear as a binder type); the load-bearing source
+    statement is ONE axiom with the exact section/equation citation.
+    Borrowed explicitly, never asserted as proved. -/
+def ATG11_209 (Phi : Nat → Nat) (w lam cap : Nat) : Prop :=
   ∀ n, w * n ≤ Phi n + lam * n + cap
+
+axiom atg_1_1_stability209 (Phi : Nat → Nat) (w lam cap : Nat) :
+  ATG11_209 Phi w lam cap
 
 /- ===== 209.2 THE REPRESENTATION BRIDGE (explicit parameter) ===== -/
 
@@ -107,7 +114,7 @@ def DensityStability209 (P : Nat → Bool) (Q K lam cap : Nat) : Prop :=
     discharged by omega from the exact partition; no new axiom en route. -/
 theorem density_stability_of_atg11_209
     (Phi : Nat → Nat) (P : Nat → Bool) (Q K w lam cap : Nat)
-    (h11 : atg_1_1_stability209 Phi w lam cap)
+    (h11 : ATG11_209 Phi w lam cap)
     (hb : Bridge209 Phi P Q K w) :
     DensityStability209 P Q K lam cap := by
   rcases hb with ⟨hpart, _hphi, _hw⟩
@@ -186,7 +193,7 @@ theorem atg_contradiction209 (P : Nat → Bool) (Q K lam cap c : Nat)
 theorem no_certificate_of_atg11_209
     (Phi : Nat → Nat) (P : Nat → Bool) (Q K w lam cap c : Nat)
     (hlc : lam < c)
-    (h11 : atg_1_1_stability209 Phi w lam cap)
+    (h11 : ATG11_209 Phi w lam cap)
     (hb : Bridge209 Phi P Q K w) :
     ¬ CertificateSide209 P Q K c := by
   intro hcert
@@ -235,7 +242,7 @@ theorem result2_of_corpus_atg11_209
     (Phi : Nat → Nat) (P : Nat → Bool) (Q K w lam cap c : Nat)
     (hlc : lam < c)
     (_hC : CorpusAxioms)
-    (h11 : atg_1_1_stability209 Phi w lam cap)
+    (h11 : ATG11_209 Phi w lam cap)
     (hb : Bridge209 Phi P Q K w)
     (hiface : Result2Interface209 P Q K c) : Result2 := by
   have hds : DensityStability209 P Q K lam cap :=
@@ -274,10 +281,10 @@ theorem oddCount_mono209 (a b : Nat) (h : a ≤ b) :
 
 theorem nonvacuity_window209 (Q : Nat) (hQ : 31 ≤ Q) :
     1 ≤ oddCount204 Q ∧
-    (∀ cap, ¬ atg_1_1_stability209 (jointMass203 primePred182 Q 0)
+    (∀ cap, ¬ (atg_1_1_stability209 (jointMass203 primePred182 Q 0)
         (oddCount204 Q) 0 cap ∧
        Bridge209 (jointMass203 primePred182 Q 0)
-         primePred182 Q 0 (oddCount204 Q)) := by
+         primePred182 Q 0 (oddCount204 Q))) := by
   constructor
   · have hm := oddCount_mono209 31 Q hQ
     have hc := wbench_certificates204

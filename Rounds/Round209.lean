@@ -22,6 +22,7 @@ open GoldbachATG.ATG11Bridge209
 open GoldbachATG.WBenchmarkDichotomy204
 open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.ColumnCertificate198
+open GoldbachATG.ATGAssemblageDichotomy203
 
 /-- The chain, as a list of the exact objects used (no English restatement
     is load-bearing; the kernel checks the Lean declarations). -/
