@@ -6900,4 +6900,29 @@ theorem progress200_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount200 status200
 #eval closureNum200 status200
 
+
+/- ===== Study 201: TRUNCATED CORRECTION + GAP AMPLIFICATION =====
+   ATG (16.6)'s truncated correction and the binomial entropy bound
+   rebuilt as EXACT Nat inequalities (201.A-D), joined to 200.B/C
+   (201.E), and used to prove CONSTRUCTIVE unbounded gap growth on
+   the real divisor scan (201.F/G). chi by decide. -/
+def claims201 : List Claim := List.range 239
+def status201 : Claim -> Bool := fun c => status200 c || c == 238
+def frontierSize201 (s : Claim -> Bool) : Nat := (claims201.filter (fun c => !(s c))).length
+def provedCount201 (s : Claim -> Bool) : Nat := (claims201.filter (fun c => s c)).length
+def closureNum201 (s : Claim -> Bool) : Nat := 100 * provedCount201 s / claims201.length
+def history201 : List (Nat × Nat) := history200 ++ [(187, 78)]
+theorem progress201_frontier : frontierSize201 status201 = 51 := by decide
+theorem progress201_proved : provedCount201 status201 = 188 := by decide
+theorem progress201_closure : closureNum201 status201 = 78 := by decide
+theorem progress201_history : history201.length = 196 := by decide
+theorem progress201_partition : provedCount201 status201 + frontierSize201 status201 = claims201.length := by decide
+theorem progress201_chi_flat : closureNum200 status200 = closureNum201 status201 := by decide
+theorem progress201_proved_rises : provedCount200 status200 < provedCount201 status201 := by decide
+theorem progress201_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress200_dmin
+#eval frontierSize201 status201
+#eval provedCount201 status201
+#eval closureNum201 status201
+
 end GoldbachATG.Progress
