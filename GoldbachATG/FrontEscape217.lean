@@ -98,14 +98,11 @@ def TowerEscape217 (Bf : Nat → Nat) : Prop :=
 /- ===== 217.2 TOWER ARITHMETIC ===== -/
 
 /-- q=0: N itself is even and composite. -/
-theorem tower_even_composite217 (n m : Nat) (hm : 1 ≤ m) :
+theorem tower_even_composite217 (n m : Nat) (hm : 1 ≤ m)
+    (hA : 2 ≤ oddProd123 n * m) :
     CoreAttack112.primeB (2 * oddProd123 n * m) = false := by
-  have hp : 1 ≤ oddProd123 n := oddProd123_ge_one214 n
-  have hk : 2 ≤ oddProd123 n * m := by
-    have h := Nat.mul_le_mul hp hm
-    omega
   rw [show 2 * oddProd123 n * m = 2 * (oddProd123 n * m) by simp [Nat.mul_assoc]]
-  exact primeB_even_false117 (oddProd123 n * m) hk
+  exact primeB_even_false117 (oddProd123 n * m) hA
 
 /-- 217.C: 3^n <= oddProd123 n*m = (tower k)+1. The k-axis form of
     the CRT gap threshold. -/
@@ -143,8 +140,19 @@ theorem unique_escape_front217 (n m p : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
     rw [hpe] at hp
     by_cases hq0 : q = 0
     · subst q
-      have hf := tower_even_composite217 n m (by omega)
-      dsimp [N] at hp
+      have hA3 : 3 ≤ oddProd123 n := by
+        have h3 := oddProd123_ge_pow3_216 n
+        have hl := pow3_gt_linear216 n hn
+        omega
+      have hA : 2 ≤ oddProd123 n * m := by
+        have h := Nat.mul_le_mul hA3 (show 2 ≤ m by omega)
+        omega
+      have hf := tower_even_composite217 n m (by omega) hA
+      have hpeq : p = 2 * oddProd123 n * m := by
+        dsimp [N] at hq0 hpN
+        omega
+      rw [hpeq] at hp
+      simp [Nat.mul_assoc] at hp
       rw [hf] at hp
       cases hp
     · have hq2 : 2 ≤ q := by omega
@@ -171,6 +179,9 @@ theorem tower_boost217 (Bf : Nat → Nat) (K n m : Nat)
   let k : Nat := oddProd123 n * m - 1
   have hp : 1 ≤ oddProd123 n := oddProd123_ge_one214 n
   have hkk : k + 1 = oddProd123 n * m := by
+    have hmul : 1 ≤ oddProd123 n * m := by
+      have h := Nat.mul_le_mul (show 1 ≤ oddProd123 n by omega) (show 1 ≤ m by omega)
+      simpa using h
     dsimp [k]
     omega
   have hGk : K ≤ k := by dsimp [k] at hK ⊢; exact hK
@@ -296,6 +307,10 @@ theorem front_composite_of_divisor217 (n r s : Nat)
   have hmod : P % r = 0 := (Nat.dvd_iff_mod_eq_zero).1 hdvdP
   have hPlt_ok : r < P := by
     rw [hPexp, hPeq]
+    have hfpos : 2 ≤ 2 * oddProd123 n * s := by
+      have hpA : 1 ≤ oddProd123 n := oddProd123_ge_one214 n
+      have h := Nat.mul_le_mul (show 2 ≤ 2 * oddProd123 n by omega) hs
+      simpa [Nat.mul_assoc] using h
     have hc2 : 2 ≤ c + 2 * oddProd123 n * s := by omega
     have hmul := Nat.mul_le_mul_left r hc2
     omega

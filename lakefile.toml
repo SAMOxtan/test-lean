@@ -428,4 +428,6 @@ roots = [
   "Rounds.Round218",
   "GoldbachATG.NewPrimeBatch219",
   "Rounds.Round219",
+  "GoldbachATG.BearingGap220",
+  "Rounds.Round220",
 ]
