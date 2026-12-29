@@ -104,7 +104,7 @@ theorem tower_even_composite217 (n m : Nat) (hm : 1 ≤ m) :
   have hk : 2 ≤ oddProd123 n * m := by
     have h := Nat.mul_le_mul hp hm
     omega
-  rw [show 2 * oddProd123 n * m = 2 * (oddProd123 n * m) by omega]
+  rw [show 2 * oddProd123 n * m = 2 * (oddProd123 n * m) by simp [Nat.mul_assoc]]
   exact primeB_even_false117 (oddProd123 n * m) hk
 
 /-- 217.C: 3^n <= oddProd123 n*m = (tower k)+1. The k-axis form of
@@ -176,7 +176,9 @@ theorem tower_boost217 (Bf : Nat → Nat) (K n m : Nat)
   have hGk : K ≤ k := by dsimp [k] at hK ⊢; exact hK
   rcases window_necessary_condition216 Bf K k hG hGk with
     ⟨p, hlo, hi, hpp⟩
-  have hNk : 2 * (k + 1) = 2 * oddProd123 n * m := by rw [hkk]
+  have hNk : 2 * (k + 1) = 2 * oddProd123 n * m := by
+    rw [hkk]
+    simp [Nat.mul_assoc]
   by_cases hlt : 2 * n + 1 < Bf k
   · exact hlt
   · exfalso

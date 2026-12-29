@@ -125,11 +125,25 @@ theorem oddProd123_ge_pow3_216 (n : Nat) : 3 ^ n ≤ oddProd123 n := by
     smaller than its own modulus; used for the c >= 1 corner). -/
 theorem pow3_gt_linear216 (n : Nat) (hn : 2 ≤ n) :
     2 * n + 1 < 3 ^ n := by
-  induction n, hn using Nat.le_induction with
-  | base => native_decide
-  | succ n hn ih =>
+  revert hn
+  induction n with
+  | zero => intro hn; omega
+  | succ n ih =>
+      intro hn
+      by_cases hn2 : 2 ≤ n
+      · have ih' := ih hn2
+        rw [Nat.pow_succ]
+        omega
+      · have hne : n = 1 := by omega
+        subst n
+        native_decide
+
+/-- 3^n >= n+1 (kernel-grade helper for the k-axis bound). -/
+theorem pow3_ge_succ216 (n : Nat) : n + 1 ≤ 3 ^ n := by
+  induction n with
+  | zero => native_decide
+  | succ n ih =>
       rw [Nat.pow_succ]
-      have h3 : 3 ≤ 3 ^ n := by omega
       omega
 
 /- ===== 216.3 ★ 216.B: THE CONSTRUCTIVE GAP ===== -/
@@ -163,7 +177,6 @@ theorem tower_gap216 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
     rw [heq]
     exact hcomp
   · have hqeven : q % 2 = 0 := by omega
-    have hNeven : (2 * oddProd123 n * m - q) % 2 = 0 := by omega
     have hA : 2 ≤ oddProd123 n * m := by
       have hp := oddProd123_ge_one214 n
       have h := Nat.mul_le_mul hp hm
@@ -172,6 +185,11 @@ theorem tower_gap216 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
       have hqodd_le : q ≤ 2 * n + 1 := hqn
       have hprod := oddProd123_ge_pow3_216 n
       have hgt := pow3_gt_linear216 n hn
+      have hA3 : 3 ^ n ≤ oddProd123 n * m := by
+        have h := Nat.mul_le_mul hprod (show 1 ≤ m by omega)
+        simpa using h
+      have hAmul : 2 * (oddProd123 n * m) = 2 * oddProd123 n * m := by
+        simp [Nat.mul_assoc]
       omega
     let K : Nat := (2 * oddProd123 n * m - q) / 2
     have hKe : 2 * K = 2 * oddProd123 n * m - q := by
@@ -207,16 +225,23 @@ theorem slow_growth_blocks_supply216 (Bf : Nat → Nat) (K : Nat)
     dsimp [k]
     omega
   have hgeK : K ≤ k := by
+    have hpow := pow3_ge_succ216 n
     have hprod := oddProd123_ge_pow3_216 n
+    have hA1 : oddProd123 n ≤ oddProd123 n * m := by
+      have h := Nat.mul_le_mul (show 1 ≤ oddProd123 n by omega) (show 1 ≤ m by omega)
+      simpa using h
+    dsimp [n] at hpow
     omega
   rcases hG k hgeK with ⟨q, hqB, hqle, hqodd, hpr, hpc⟩
   have hq3 : 3 ≤ q := by
     have h2 := ((CoreAttack112.primeB_spec q).1 hpr).1
     omega
+  have hslow' : Bf k ≤ 2 * n + 1 := by dsimp [k]; exact hslow
   have hqn : q ≤ 2 * n + 1 := by omega
   have hf := tower_gap216 n m q hn hm2 (by omega) hqn
   have hNk : 2 * (k + 1) = 2 * oddProd123 n * m := by
     rw [hkk]
+    simp [Nat.mul_assoc]
   rw [hNk] at hpc
   rw [hf] at hpc
   cases hpc
