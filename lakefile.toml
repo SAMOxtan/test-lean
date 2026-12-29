@@ -432,4 +432,6 @@ roots = [
   "Rounds.Round220",
   "GoldbachATG.ModularFlatRepair221",
   "Rounds.Round221",
+  "GoldbachATG.TowerWindow222",
+  "Rounds.Round222",
 ]
