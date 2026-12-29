@@ -6729,18 +6729,44 @@ def status194 : Claim -> Bool := fun c => status193 c || c == 231
 def frontierSize194 (s : Claim -> Bool) : Nat := (claims194.filter (fun c => !(s c))).length
 def provedCount194 (s : Claim -> Bool) : Nat := (claims194.filter (fun c => s c)).length
 def closureNum194 (s : Claim -> Bool) : Nat := 100 * provedCount194 s / claims194.length
-def history194 : List (Nat × Nat) := history193 ++ [(180, 77)]
+def history194 : List (Nat × Nat) := history193 ++ [(180, 78)]
 theorem progress194_frontier : frontierSize194 status194 = 51 := by decide
 theorem progress194_proved : provedCount194 status194 = 181 := by decide
-theorem progress194_closure : closureNum194 status194 = 77 := by decide
+theorem progress194_closure : closureNum194 status194 = 78 := by decide
 theorem progress194_history : history194.length = 189 := by decide
 theorem progress194_partition : provedCount194 status194 + frontierSize194 status194 = claims194.length := by decide
-theorem progress194_chi_flat : closureNum193 status193 = closureNum194 status194 := by decide
+theorem progress194_chi_rises : closureNum193 status193 < closureNum194 status194 := by decide
 theorem progress194_proved_rises : provedCount193 status193 < provedCount194 status194 := by decide
 theorem progress194_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress193_dmin
 #eval frontierSize194 status194
 #eval provedCount194 status194
 #eval closureNum194 status194
+
+
+/- ===== Study 195: DISSOLVE THE 194 IMPASSE =====
+   precision_axis_exact195, hs_redundant195,
+   halfCount_iff_gramAtom195, result2_iff_single_layer195,
+   halfCount_bounded_window195, baseHit_implies_bertrand_window195,
+   euclid_lower_bound_supply195, supply_mismatch195.
+   chi by decide. -/
+def claims195 : List Claim := List.range 233
+def status195 : Claim -> Bool := fun c => status194 c || c == 232
+def frontierSize195 (s : Claim -> Bool) : Nat := (claims195.filter (fun c => !(s c))).length
+def provedCount195 (s : Claim -> Bool) : Nat := (claims195.filter (fun c => s c)).length
+def closureNum195 (s : Claim -> Bool) : Nat := 100 * provedCount195 s / claims195.length
+def history195 : List (Nat × Nat) := history194 ++ [(181, 78)]
+theorem progress195_frontier : frontierSize195 status195 = 51 := by decide
+theorem progress195_proved : provedCount195 status195 = 182 := by decide
+theorem progress195_closure : closureNum195 status195 = 78 := by decide
+theorem progress195_history : history195.length = 190 := by decide
+theorem progress195_partition : provedCount195 status195 + frontierSize195 status195 = claims195.length := by decide
+theorem progress195_chi_flat : closureNum194 status194 = closureNum195 status195 := by decide
+theorem progress195_proved_rises : provedCount194 status194 < provedCount195 status195 := by decide
+theorem progress195_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress194_dmin
+#eval frontierSize195 status195
+#eval provedCount195 status195
+#eval closureNum195 status195
 
 end GoldbachATG.Progress

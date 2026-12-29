@@ -132,7 +132,7 @@ theorem round194_thm2 :
     chain194_real.length = 194 /\
     forward194.length = 19 /\
     claims194.length = 232 /\ provedCount194 status194 = 181 /\
-    frontierSize194 status194 = 51 /\ closureNum194 status194 = 77 /\
+    frontierSize194 status194 = 51 /\ closureNum194 status194 = 78 /\
     history194.length = 189 /\
     provedCount194 status194 + frontierSize194 status194 = claims194.length := by
   exact ⟨chain194_real_length, forward194_length, by decide,
