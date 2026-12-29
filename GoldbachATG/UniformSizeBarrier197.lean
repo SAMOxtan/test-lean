@@ -301,7 +301,7 @@ theorem residualAt_mono197 (P : Nat → Bool) (N a b : Nat)
   | zero =>
       have he : a = 0 := by omega
       subst a
-      exact le_rfl
+      omega
   | succ b ih =>
       rw [residualAt183]
       by_cases ha : a ≤ b
@@ -314,7 +314,7 @@ theorem residualAt_mono197 (P : Nat → Bool) (N a b : Nat)
           omega
       · have he : a = b + 1 := by omega
         subst a
-        exact le_rfl
+        omega
 
 /-- Under an eventual period, the FIRST `k+1` fibres of the AP-tail
     scan at k+M equal those at k: the AP argument moves by 2M, i.e.
@@ -445,14 +445,18 @@ theorem step_alone_counterexample_finite197 :
     (∀ k, k < 40 → evenIndicator197 k ≤ evenIndicator197 (k + 2)) ∧
     ¬ FiniteBlock197 evenIndicator197 0 2 := by
   refine ⟨by native_decide, by native_decide, by native_decide,
-    by native_decide, ?_, by native_decide⟩
-  intro k hk
-  have heq : evenIndicator197 (k + 2) = evenIndicator197 k := by
-    unfold evenIndicator197
-    rw [Nat.add_mod]
-    simp
-  rw [heq]
-  exact le_rfl
+    by native_decide, ?_, ?_⟩
+  · intro k hk
+    have heq : evenIndicator197 (k + 2) = evenIndicator197 k := by
+      unfold evenIndicator197
+      rw [Nat.add_mod]
+      simp
+    rw [heq]
+    omega
+  · intro hf
+    have h1 := hf 1 (by omega)
+    unfold evenIndicator197 at h1
+    native_decide at h1
 
 theorem evenIndicator_FE197 : FEHit197 evenIndicator197 := by
   intro B
