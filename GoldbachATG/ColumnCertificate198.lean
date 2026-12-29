@@ -141,7 +141,6 @@ theorem colDepth_isStep198 (q : Nat) :
   intro k hk
   have hd : q + 2 ≤ 2 * (k + 1) := by omega
   have hs := colDepth_step198 q k hd
-  simp only [Nat.add_comm 1 k, Nat.add_assoc]
   omega
 
 /-- **★ 198.C.** 197.A's `FiniteBlock197` premise holds UNCONDITIONALLY
@@ -237,7 +236,8 @@ theorem residualAt_pos_of_atom198 (P : Nat → Bool) (N z q : Nat)
   | zero =>
       have hq0 : q = 0 := by omega
       subst q
-      omega
+      have hz : (0 : Nat) % 2 ≠ 1 := by decide
+      exact False.elim (hz ha.2.1)
   | succ z ih =>
       rw [residualAt183]
       by_cases hqz : q ≤ z
@@ -267,7 +267,8 @@ theorem uniform_columns_gives_residual198 (h : UniformColumns198) :
   rcases hK k hk with ⟨q, hqk, hqP, hqodd, hqv⟩
   have ha : primePred182 q = true ∧ q % 2 = 1 ∧
       primePred182 (2 * (k + 1) - q) = true :=
-    ⟨by simpa [primePred182] using hqP, hqodd, hqv⟩
+    ⟨by simpa [primePred182] using hqP, hqodd,
+      by simpa [colValue198] using hqv⟩
   have hpos : 0 < residual183 primePred182 k := by
     unfold residual183
     exact residualAt_pos_of_atom198 primePred182 (2 * (k + 1)) (k + 1)

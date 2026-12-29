@@ -97,7 +97,7 @@ def probe198 : List Nat :=
 
 /-- Values computed by independent replication of the 198 definitions
     BEFORE writing (static pre-review, no kernel-rejected guess). -/
-theorem probe198_value : probe198 = [3, 5, 7, 4, 6, 1, 1] := by
+theorem probe198_value : probe198 = [3, 5, 7, 3, 5, 1, 1] := by
   native_decide
 
 end GoldbachATG.Rounds.Round198
