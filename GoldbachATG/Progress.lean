@@ -6998,4 +6998,28 @@ theorem progress204_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount204 status204
 #eval closureNum204 status204
 
+
+/- ===== Study 205: SPECTRAL BALANCE STRUCTURE =====
+   Half-mass stability, half-overlap deduction, I2 plateau, carry
+   staircase, transpose identity. Built from continuous close reading
+   of the two December-14 papers. chi by decide. -/
+def claims205 : List Claim := List.range 243
+def status205 : Claim -> Bool := fun c => status204 c || c == 242
+def frontierSize205 (s : Claim -> Bool) : Nat := (claims205.filter (fun c => !(s c))).length
+def provedCount205 (s : Claim -> Bool) : Nat := (claims205.filter (fun c => s c)).length
+def closureNum205 (s : Claim -> Bool) : Nat := 100 * provedCount205 s / claims205.length
+def history205 : List (Nat × Nat) := history204 ++ [(191, 78)]
+theorem progress205_frontier : frontierSize205 status205 = 51 := by decide
+theorem progress205_proved : provedCount205 status205 = 192 := by decide
+theorem progress205_closure : closureNum205 status205 = 78 := by decide
+theorem progress205_history : history205.length = 200 := by decide
+theorem progress205_partition : provedCount205 status205 + frontierSize205 status205 = claims205.length := by decide
+theorem progress205_chi_flat : closureNum204 status204 = closureNum205 status205 := by decide
+theorem progress205_proved_rises : provedCount204 status204 < provedCount205 status205 := by decide
+theorem progress205_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress204_dmin
+#eval frontierSize205 status205
+#eval provedCount205 status205
+#eval closureNum205 status205
+
 end GoldbachATG.Progress
