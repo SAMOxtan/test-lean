@@ -29,6 +29,9 @@ open GoldbachATG.SACPlatformCertificate179
 open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.IndependentScale182
 open GoldbachATG.ATGAssemblageDichotomy203
+open GoldbachATG.ResidueClassRigidity191
+open GoldbachATG.RouteADissection196
+open GoldbachATG.ColumnCertificate198
 
 def chain211 : List String :=
   ["P211", "singleClass191", "single_class_no_baseHit196",

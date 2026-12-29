@@ -153,8 +153,8 @@ def SameHalfSupply213 (R1 R3 : Nat → Bool) (K : Nat) : Prop :=
 
 /-- 213.C. Each supply hypothesis injects into the bare frontier. -/
 theorem cross_supply_gives_plain_213 (R : Nat → Bool) (K : Nat)
-    (hK : 2 ≤ K)
     (h : FiniteCrossSupply213 R K) (k : Nat) (hk : K ≤ k)
+    (hK : 2 ≤ k)
     (hN0 : (2 * (k + 1)) % 4 = 0) :
     PlainWitness212 (2 * (k + 1)) := by
   rcases h k hk hN0 with ⟨r, _hR, hrle, hpr, hpc⟩
@@ -173,8 +173,8 @@ theorem cross_supply_gives_plain_213 (R : Nat → Bool) (K : Nat)
   exact ⟨r, by omega, hodd, hpr, hpc⟩
 
 theorem same_supply_gives_plain_213 (R1 R3 : Nat → Bool) (K : Nat)
-    (hK : 2 ≤ K)
     (h : SameHalfSupply213 R1 R3 K) (k : Nat) (hk : K ≤ k)
+    (hK : 2 ≤ k)
     (hN2 : (2 * (k + 1)) % 4 = 2) :
     PlainWitness212 (2 * (k + 1)) := by
   rcases h k hk hN2 with ⟨r, _hR, hrle, hpr, hpc⟩
@@ -207,9 +207,9 @@ theorem finite_supply_gives_result2_213
   intro k hk
   have hkK : K ≤ k := by omega
   by_cases hN0 : (2 * (k + 1)) % 4 = 0
-  · exact cross_supply_gives_plain_213 R0 K (by omega) h0 k hkK hN0
+  · exact cross_supply_gives_plain_213 R0 K h0 k hkK (by omega) hN0
   · have hN2 : (2 * (k + 1)) % 4 = 2 := by omega
-    exact same_supply_gives_plain_213 R1 R3 K (by omega) h2 k hkK hN2
+    exact same_supply_gives_plain_213 R1 R3 K h2 k hkK (by omega) hN2
 
 /- ===== 213.4 STATEMENT AGGREGATE ===== -/
 
