@@ -6795,4 +6795,31 @@ theorem progress196_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount196 status196
 #eval closureNum196 status196
 
+
+/- ===== Study 197: THE ATG/SAC COMMON PREMISE, PROVED POSITIVELY AND
+   PROVED TO FAIL ON THE CORPUS =====
+   bounded_certificate_upgrades197 (positive quantifier upgrade),
+   uniform_size_gives_step197 (the bridge),
+   primeB_not_eventually_periodic197 (exact failure point),
+   step_alone_insufficient197, mixed_difference_atom197.
+   chi by decide. -/
+def claims197 : List Claim := List.range 235
+def status197 : Claim -> Bool := fun c => status196 c || c == 234
+def frontierSize197 (s : Claim -> Bool) : Nat := (claims197.filter (fun c => !(s c))).length
+def provedCount197 (s : Claim -> Bool) : Nat := (claims197.filter (fun c => s c)).length
+def closureNum197 (s : Claim -> Bool) : Nat := 100 * provedCount197 s / claims197.length
+def history197 : List (Nat × Nat) := history196 ++ [(183, 78)]
+theorem progress197_frontier : frontierSize197 status197 = 51 := by decide
+theorem progress197_proved : provedCount197 status197 = 184 := by decide
+theorem progress197_closure : closureNum197 status197 = 78 := by decide
+theorem progress197_history : history197.length = 192 := by decide
+theorem progress197_partition : provedCount197 status197 + frontierSize197 status197 = claims197.length := by decide
+theorem progress197_chi_flat : closureNum196 status196 = closureNum197 status197 := by decide
+theorem progress197_proved_rises : provedCount196 status196 < provedCount197 status197 := by decide
+theorem progress197_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress196_dmin
+#eval frontierSize197 status197
+#eval provedCount197 status197
+#eval closureNum197 status197
+
 end GoldbachATG.Progress
