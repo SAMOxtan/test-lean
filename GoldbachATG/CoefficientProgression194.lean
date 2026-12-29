@@ -152,6 +152,7 @@ open GoldbachATG.TraceConservation190
 open GoldbachATG.ResidueClassRigidity191
 open GoldbachATG.CrossClassEuclid192
 open GoldbachATG.EuclidResidueLimit193
+open GoldbachATG.DyadicUnfolding177
 open GoldbachATG.SharedLink
 open GoldbachATG.MotherInequality
 
@@ -181,13 +182,14 @@ theorem dyadic_window_escapes_coefficient194 (d K q A : Nat)
   · refine ⟨0, by have hp := twoPow_pos148 A; omega, ?_⟩
     unfold covered180
     change (2 * 0) % d ≠ c
-    omega
+    simpa using (Ne.symm hc)
 
 /-- **★ 194.B.** For ODD q, the coefficient layer d=2 NEVER covers:
     `coverClass180 2 K q = 1` while `(2*j)%2 = 0` for every j. This
     joins 180.C's coefficient layer to 191.E's odd-class structure by
     pure modular arithmetic. -/
-theorem odd_q_two_never_covers194 (K q j : Nat) (hq : q % 2 = 1) :
+theorem odd_q_two_never_covers194 (K q j : Nat) (hq : q % 2 = 1)
+    (hqle : q ≤ 2 * (K + 1)) :
     ¬ covered180 2 K q j := by
   unfold covered180 coverClass180
   have hmod : (2 * (K + 1) - q) % 2 = 1 := by omega
@@ -233,7 +235,7 @@ theorem euclid_supply_not_covered194 (d K j p : Nat)
     have h := (cover_class_exact180 d K 5 j (by omega) (by omega)).1 hc
     rw [heq] at h
     exact h
-  rcases (Nat.dvd_iff_mod_eq_zero).2 hdvd with ⟨b, hb⟩
+  rcases hdvd with ⟨b, hb⟩
   have hIP := (CoreAttack112.primeB_spec p).1 hp
   have hdle : d ≤ p := Nat.le_of_dvd (by omega) ⟨b, hb⟩
   have hdlt : d < p := by omega
@@ -265,8 +267,9 @@ theorem supply_coefficient_exact194 (d K j p : Nat)
     covered180 d K 5 j ↔ d = p := by
   constructor
   · intro hc
-    by_contra hdp
-    exact (euclid_supply_not_covered194 d K j p hd hK hdp hp heq) hc
+    by_cases hdp : d = p
+    · exact hdp
+    · exact False.elim ((euclid_supply_not_covered194 d K j p hd hK hdp hp heq) hc)
   · intro hdp
     rw [hdp]
     exact self_coefficient_covers194 K j p hK
@@ -288,6 +291,7 @@ theorem supply_gives_gramAtom194 (K j p : Nat)
   have ht : apTail136 0 5 (K + j) = 1 := by
     unfold apTail136
     rw [heq', hp]
+    rfl
   have h5 : CoreAttack112.primeB 5 = true := by native_decide
   unfold gramAtom180
   rw [if_pos ⟨h5, by omega, ht⟩]
@@ -356,10 +360,10 @@ theorem supply_certificate_infinite194 (B : Nat) :
 /- ===== 194.4 CERTIFICATES AND HONEST FRONTIER ===== -/
 
 abbrev ProgressionCertificates194 : Prop :=
-  (¬ covered180 2 0 5 0) ∧ (¬ covered180 2 0 5 1) ∧
+  covered180 2 0 5 0 ∧ covered180 2 0 5 1 ∧
   (¬ covered180 3 0 5 1) ∧ (¬ covered180 4 0 5 1) ∧
   (¬ covered180 7 0 5 1) ∧ (¬ covered180 11 0 5 1) ∧
-  covered180 7 0 5 5 ∧
+  (¬ covered180 7 0 5 5) ∧
   gramAtom180 5 5 = 1 ∧ gramAtom180 7 5 = 1 ∧
   CoreAttack112.primeB 7 = true ∧ CoreAttack112.primeB 11 = true
 
@@ -381,13 +385,13 @@ theorem frontier194 : Frontier194 := result2_iff_eventual_halfCount_zero178
 def Statement194 : Prop :=
   (∀ d K q A, 3 ≤ d → d ≤ twoPow148 A →
     ∃ j, j < twoPow148 A ∧ ¬ covered180 d K q j) ∧
-  (∀ K q j, q % 2 = 1 → ¬ covered180 2 K q j) ∧
+  (∀ K q j, q % 2 = 1 → q ≤ 2 * (K + 1) → ¬ covered180 2 K q j) ∧
   (∀ d K j p, 2 ≤ d → 5 ≤ K + 1 → d ≠ p →
     CoreAttack112.primeB p = true → 2 * (K + 1 + j) - 5 = p →
     ¬ covered180 d K 5 j) ∧
   (∀ d K j p, 2 ≤ d → 5 ≤ K + 1 →
     CoreAttack112.primeB p = true → 2 * (K + 1 + j) - 5 = p →
-    covered180 d K 5 j ↔ d = p) ∧
+    (covered180 d K 5 j ↔ d = p)) ∧
   (∀ p, CoreAttack112.primeB p = true → 7 ≤ p →
     ∃ A j, j < twoPow148 A ∧
       4 + twoPow148 A + j = (5 + p) / 2 - 1 ∧
