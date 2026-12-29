@@ -350,10 +350,8 @@ theorem colGapSum_ge_one204 (P : Nat → Bool) (Q K n q : Nat)
         have ha := atom_le_one204 P (K + n) q
         have hbridge := colAtom_eq_atom198 P q (K + n)
         rw [← hbridge] at ha
-        have hc := colAtom198 P q (K + n)
-        have hcomp : (1 - hc) + hc = 1 := by
-          have hcle : hc ≤ 1 := by simpa [hc] using ha
-          omega
+        have heq0 : colAtom198 P q (K + n + 0) = colAtom198 P q (K + n) := by simp
+        rw [heq0]
         omega
       rw [hunit] at hs
       dsimp only [colGapSum204]
