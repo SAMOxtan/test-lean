@@ -122,6 +122,9 @@ theorem tower_atom_zero222 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
   · have hq2 : 2 ≤ q := ((CoreAttack112.primeB_spec q).1 h.1).1
     have hA : oddProd123 n * m - 1 + 1 = oddProd123 n * m := by
       have hp := oddProd123_pos189 n
+      have hAm : 1 ≤ oddProd123 n * m := by
+        have hmp : 0 < oddProd123 n * m := Nat.mul_pos hp (by omega)
+        omega
       omega
     have hterm : 2 * (oddProd123 n * m) - q = 2 * oddProd123 n * m - q := by
       simp [Nat.mul_assoc]
@@ -150,7 +153,6 @@ theorem tower_row_zero222 (n m Q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
         have hz := tower_atom_zero222 n m (Q + 1) hn hm (by omega)
         have hih := ih (by omega)
         rw [hz, hih]
-        simp
   exact hgen Q hQ
 
 /- ===== 222.3 ★ 222.B: THE TOWER ROW IS A WORST-CASE ROW ===== -/
@@ -209,6 +211,7 @@ theorem free_lambda_attains222 (n m : Nat) :
     DensityStability209 primePred182 (2 * n + 1)
       (oddProd123 n * m - 1) (oddCount204 (2 * n + 1)) 0 :=
   corpus_free_density_stability209 primePred182 (2 * n + 1)
+    (oddProd123 n * m - 1)
 
 /- ===== 222.5 ★ 222.E: THE CORRECTED BETA PAIRING ===== -/
 
