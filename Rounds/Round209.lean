@@ -23,6 +23,7 @@ open GoldbachATG.WBenchmarkDichotomy204
 open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.ColumnCertificate198
 open GoldbachATG.ATGAssemblageDichotomy203
+open GoldbachATG.IndependentScale182
 
 /-- The chain, as a list of the exact objects used (no English restatement
     is load-bearing; the kernel checks the Lean declarations). -/
@@ -53,7 +54,7 @@ theorem round209_thm1 : Statement209 := statement209
     while 1 ≤ oddCount204 31 (λ ≥ 1 available). -/
 theorem round209_thm2 :
     1 ≤ oddCount204 31 ∧
-    (∀ cap, ¬ (atg_1_1_stability209
+    (∀ cap, ¬ (ATG11_209
         (jointMass203 primePred182 31 0) (oddCount204 31) 0 cap ∧
        Bridge209 (jointMass203 primePred182 31 0)
          primePred182 31 0 (oddCount204 31))) := by
