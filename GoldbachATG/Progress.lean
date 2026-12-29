@@ -6849,4 +6849,29 @@ theorem progress198_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount198 status198
 #eval closureNum198 status198
 
+
+/- ===== Study 199: ALL PROVABLE PREREQUISITES IN ONE SHOT =====
+   all_prerequisites199 aggregated in statement199,
+   uniformColumns_iff_baseHit199 (BOTH directions),
+   uniformColumns_iff_result2_199 (the remaining statement IS the
+   target), layer_certificate_is_free199. chi by decide. -/
+def claims199 : List Claim := List.range 237
+def status199 : Claim -> Bool := fun c => status198 c || c == 236
+def frontierSize199 (s : Claim -> Bool) : Nat := (claims199.filter (fun c => !(s c))).length
+def provedCount199 (s : Claim -> Bool) : Nat := (claims199.filter (fun c => s c)).length
+def closureNum199 (s : Claim -> Bool) : Nat := 100 * provedCount199 s / claims199.length
+def history199 : List (Nat × Nat) := history198 ++ [(185, 78)]
+theorem progress199_frontier : frontierSize199 status199 = 51 := by decide
+theorem progress199_proved : provedCount199 status199 = 186 := by decide
+theorem progress199_closure : closureNum199 status199 = 78 := by decide
+theorem progress199_history : history199.length = 194 := by decide
+theorem progress199_partition : provedCount199 status199 + frontierSize199 status199 = claims199.length := by decide
+theorem progress199_chi_flat : closureNum198 status198 = closureNum199 status199 := by decide
+theorem progress199_proved_rises : provedCount198 status198 < provedCount199 status199 := by decide
+theorem progress199_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress198_dmin
+#eval frontierSize199 status199
+#eval provedCount199 status199
+#eval closureNum199 status199
+
 end GoldbachATG.Progress

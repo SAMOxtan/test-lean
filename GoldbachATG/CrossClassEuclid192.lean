@@ -268,7 +268,6 @@ theorem threeModFour_prime_above192 (n : Nat) :
       rcases dvd_fac117 (n + 1) p hp2 hple with ⟨w, hw⟩
       rcases hpm with ⟨b, hb⟩
       dsimp [m, F] at hb
-      dsimp [F] at hw
       rw [hw] at hb
       have hb' : p * (4 * w) - 1 = p * b := by
         rw [← hb]
