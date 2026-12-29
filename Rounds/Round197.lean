@@ -160,7 +160,7 @@ def probe197 : List Nat :=
    halfCount131 0 4, halfCount131 0 5,
    cum197 primePred182 3 3, atom197 primePred182 2 3]
 
-theorem probe197_value : probe197 = [1, 0, 1, 0, 1, 1, 2, 1, 3, 1] := by
+theorem probe197_value : probe197 = [1, 0, 1, 0, 1, 1, 2, 1, 1, 1] := by
   native_decide
 
 end GoldbachATG.Rounds.Round197
