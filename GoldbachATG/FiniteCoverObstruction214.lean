@@ -85,7 +85,6 @@ theorem oddProd123_odd214 (n : Nat) : oddProd123 n % 2 = 1 := by
       rw [oddProd123_succ123, Nat.mul_mod, ih]
       have hodd : (2 * (n + 1) + 1) % 2 = 1 := by omega
       rw [hodd]
-      omega
 
 /- ===== 214.2 THE CRT TOWER KILLS EVERY BOUNDED LEG AT ONCE ===== -/
 
@@ -224,7 +223,6 @@ theorem same_half_supply_false214 (R1 R3 : Nat → Bool) (B K : Nat)
   have hkodd : (k' + 1) % 2 = 1 := by dsimp [k']; omega
   have hprododd : (oddProd123 n * (k' + 1)) % 2 = 1 := by
     rw [Nat.mul_mod, oddProd123_odd214, hkodd]
-    omega
   have hN2 : (2 * (k + 1)) % 4 = 2 := by
     rw [hkk]
     omega
