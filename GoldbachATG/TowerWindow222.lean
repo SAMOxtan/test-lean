@@ -122,13 +122,14 @@ theorem tower_atom_zero222 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
     have hA : oddProd123 n * m - 1 + 1 = oddProd123 n * m := by
       have hp := oddProd123_pos189 n
       omega
-    rw [hA] at h
     have hterm : 2 * (oddProd123 n * m) - q = 2 * oddProd123 n * m - q := by
       simp [Nat.mul_assoc]
-    rw [hterm] at h
     have hcomp := tower_gap216 n m q hn hm hq2 hq
-    rw [hcomp] at h
-    simp at h
+    have htrue : CoreAttack112.primeB (2 * oddProd123 n * m - q) = true := by
+      rw [← hterm, hA]
+      exact h.2.2
+    rw [hcomp] at htrue
+    cases htrue
   · simp [h]
 
 /-- **★ 222.A.2.** Summing 222.A.1 along the row: a whole prefix of
@@ -146,6 +147,7 @@ theorem tower_row_zero222 (n m Q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
         have hz := tower_atom_zero222 n m (Q + 1) hn hm (by omega)
         have hih := ih (by omega)
         rw [hz, hih]
+        simp
   exact hgen Q hQ
 
 /- ===== 222.3 ★ 222.B: THE TOWER ROW IS A WORST-CASE ROW ===== -/
