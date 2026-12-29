@@ -161,7 +161,7 @@ theorem threeModFour_prime_factor192 :
       ∃ p, CoreAttack112.primeB p = true ∧ p % 4 = 3 ∧ p ∣ m := by
   intro m
   induction m using Nat.strongRecOn with
-  | h m ih =>
+  | ind m ih =>
       intro hm3 hmod
       let d := minDiv117 m
       have hm2 : 2 ≤ m := by omega
@@ -262,21 +262,22 @@ theorem threeModFour_prime_above192 (n : Nat) :
   rcases threeModFour_prime_factor192 m hm3 hmmod with ⟨p, hp, hp3, hpm⟩
   have hp2 : 2 ≤ p := ((CoreAttack112.primeB_spec p).1 hp).1
   have hpn : n < p := by
-    by_contra hle
-    have hple : p ≤ n + 1 := by omega
-    rcases dvd_fac117 (n + 1) p hp2 hple with ⟨w, hw⟩
-    rcases hpm with ⟨b, hb⟩
-    dsimp [m, F] at hb
-    dsimp [F] at hw
-    rw [hw] at hb
-    have hb' : p * (4 * w) - 1 = p * b := by
-      rw [← hb]
-      simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
-    have hrel : p * (4 * w - b) = 1 := by
-      rw [Nat.mul_sub_left_distrib]
+    by_cases hnp : n < p
+    · exact hnp
+    · have hple : p ≤ n + 1 := by omega
+      rcases dvd_fac117 (n + 1) p hp2 hple with ⟨w, hw⟩
+      rcases hpm with ⟨b, hb⟩
+      dsimp [m, F] at hb
+      dsimp [F] at hw
+      rw [hw] at hb
+      have hb' : p * (4 * w) - 1 = p * b := by
+        rw [← hb]
+        simp only [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      have hrel : p * (4 * w - b) = 1 := by
+        rw [Nat.mul_sub_left_distrib]
+        omega
+      have hple1 : p ≤ 1 := Nat.le_of_dvd (by omega) ⟨4 * w - b, hrel.symm⟩
       omega
-    have hple1 : p ≤ 1 := Nat.le_of_dvd (by omega) ⟨4 * w - b, hrel.symm⟩
-    omega
   exact ⟨p, hpn, hp, hp3⟩
 
 /- ===== 192.3 POPULATE THE CROSS-CLASS HALF ===== -/
