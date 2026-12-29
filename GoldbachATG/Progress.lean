@@ -7011,10 +7011,10 @@ def closureNum205 (s : Claim -> Bool) : Nat := 100 * provedCount205 s / claims20
 def history205 : List (Nat × Nat) := history204 ++ [(191, 78)]
 theorem progress205_frontier : frontierSize205 status205 = 51 := by decide
 theorem progress205_proved : provedCount205 status205 = 192 := by decide
-theorem progress205_closure : closureNum205 status205 = 78 := by decide
+theorem progress205_closure : closureNum205 status205 = 79 := by decide
 theorem progress205_history : history205.length = 200 := by decide
 theorem progress205_partition : provedCount205 status205 + frontierSize205 status205 = claims205.length := by decide
-theorem progress205_chi_flat : closureNum204 status204 = closureNum205 status205 := by decide
+theorem progress205_chi_rises : closureNum204 status204 < closureNum205 status205 := by decide
 theorem progress205_proved_rises : provedCount204 status204 < provedCount205 status205 := by decide
 theorem progress205_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
     dMinRank = 1 /\ dMinLEO_T = 2 := progress204_dmin
@@ -7036,7 +7036,7 @@ def closureNum206 (s : Claim -> Bool) : Nat := 100 * provedCount206 s / claims20
 def history206 : List (Nat × Nat) := history205 ++ [(192, 78)]
 theorem progress206_frontier : frontierSize206 status206 = 51 := by decide
 theorem progress206_proved : provedCount206 status206 = 193 := by decide
-theorem progress206_closure : closureNum206 status206 = 78 := by decide
+theorem progress206_closure : closureNum206 status206 = 79 := by decide
 theorem progress206_history : history206.length = 201 := by decide
 theorem progress206_partition : provedCount206 status206 + frontierSize206 status206 = claims206.length := by decide
 theorem progress206_chi_flat : closureNum205 status205 = closureNum206 status206 := by decide
@@ -7046,5 +7046,28 @@ theorem progress206_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval frontierSize206 status206
 #eval provedCount206 status206
 #eval closureNum206 status206
+
+
+/- ===== Study 207: DISTINGUISHED POSITION STRUCTURE =====
+   Continuous close reading of EMW, Beal, abc, Leopoldt; the ONE
+   cross-domain machine in five Nat-level pieces. chi by decide. -/
+def claims207 : List Claim := List.range 245
+def status207 : Claim -> Bool := fun c => status206 c || c == 244
+def frontierSize207 (s : Claim -> Bool) : Nat := (claims207.filter (fun c => !(s c))).length
+def provedCount207 (s : Claim -> Bool) : Nat := (claims207.filter (fun c => s c)).length
+def closureNum207 (s : Claim -> Bool) : Nat := 100 * provedCount207 s / claims207.length
+def history207 : List (Nat × Nat) := history206 ++ [(193, 79)]
+theorem progress207_frontier : frontierSize207 status207 = 51 := by decide
+theorem progress207_proved : provedCount207 status207 = 194 := by decide
+theorem progress207_closure : closureNum207 status207 = 79 := by decide
+theorem progress207_history : history207.length = 202 := by decide
+theorem progress207_partition : provedCount207 status207 + frontierSize207 status207 = claims207.length := by decide
+theorem progress207_chi_flat : closureNum206 status206 = closureNum207 status207 := by decide
+theorem progress207_proved_rises : provedCount206 status206 < provedCount207 status207 := by decide
+theorem progress207_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress206_dmin
+#eval frontierSize207 status207
+#eval provedCount207 status207
+#eval closureNum207 status207
 
 end GoldbachATG.Progress

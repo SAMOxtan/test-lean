@@ -10,7 +10,7 @@
   missing axiom is (iii) soft_W (log-sum-exp) direct-sum values,
   i.e. a genuine spectral point, plus the L-function zero spectrum
   behind Weil's explicit formula. Result2/Result1 remain OPEN.
-  P RISES to 193; chi FLAT at 78 (100*193/244 = 78), by decide.
+  P RISES to 193; chi FLAT at 79 (100*193/244 = 79), by decide.
 -/
 import GoldbachATG.SpectralPointAxioms206
 import GoldbachATG.SpectralBalanceStructure205
@@ -59,7 +59,7 @@ theorem round206_thm2 :
     chain206_real.length = 206 /\
     forward206.length = 19 /\
     claims206.length = 244 /\ provedCount206 status206 = 193 /\
-    frontierSize206 status206 = 51 /\ closureNum206 status206 = 78 /\
+    frontierSize206 status206 = 51 /\ closureNum206 status206 = 79 /\
     history206.length = 201 /\
     provedCount206 status206 + frontierSize206 status206 = claims206.length := by
   exact ⟨chain206_real_length, forward206_length, by decide,

@@ -64,7 +64,7 @@ theorem round205_thm2 :
     chain205_real.length = 205 /\
     forward205.length = 19 /\
     claims205.length = 243 /\ provedCount205 status205 = 192 /\
-    frontierSize205 status205 = 51 /\ closureNum205 status205 = 78 /\
+    frontierSize205 status205 = 51 /\ closureNum205 status205 = 79 /\
     history205.length = 200 /\
     provedCount205 status205 + frontierSize205 status205 = claims205.length := by
   exact ⟨chain205_real_length, forward205_length, by decide,
