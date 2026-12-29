@@ -50,6 +50,7 @@ open GoldbachATG.UniformSizeBarrier197
 open GoldbachATG.ColumnCertificate198
 open GoldbachATG.Rounds.Round197
 open GoldbachATG.SharedLink
+open GoldbachATG.IndependentScale182
 open GoldbachATG.MotherInequality
 
 set_option maxRecDepth 100000

@@ -101,6 +101,7 @@ open GoldbachATG.SingleLayerDissolution195
 open GoldbachATG.RouteADissection196
 open GoldbachATG.UniformSizeBarrier197
 open GoldbachATG.SharedLink
+open GoldbachATG.IndependentScale182
 open GoldbachATG.MotherInequality
 
 /- ===== 198.1 THE COLUMN STRUCTURE ===== -/

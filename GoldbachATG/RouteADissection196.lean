@@ -161,6 +161,7 @@ open GoldbachATG.EuclidResidueLimit193
 open GoldbachATG.CoefficientProgression194
 open GoldbachATG.SingleLayerDissolution195
 open GoldbachATG.SharedLink
+open GoldbachATG.DyadicUnfolding177
 open GoldbachATG.MotherInequality
 
 /- ===== 196.1 ROUTE A'S POSITIVE SKELETON (EXACT EQUIVALENCE) ===== -/

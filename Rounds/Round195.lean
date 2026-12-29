@@ -90,6 +90,7 @@ open GoldbachATG.EuclidResidueLimit193
 open GoldbachATG.CoefficientProgression194
 open GoldbachATG.SingleLayerDissolution195
 open GoldbachATG.SharedLink
+open GoldbachATG.InterfaceAmplification148
 open GoldbachATG.MotherInequality
 open GoldbachATG.Rounds.Round194
 

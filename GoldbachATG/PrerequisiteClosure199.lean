@@ -82,6 +82,8 @@ open GoldbachATG.DyadicUnfolding177
 open GoldbachATG.InterfaceAmplification148
 open GoldbachATG.SACGramCertificate180
 open GoldbachATG.SharedLink
+open GoldbachATG.APFibre136
+open GoldbachATG.IndependentScale182
 open GoldbachATG.MotherInequality
 
 /- ===== 199.1 THE NEW BACKWARD DIRECTION ===== -/
