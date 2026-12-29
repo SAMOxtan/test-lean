@@ -96,6 +96,7 @@ open GoldbachATG.PrerequisiteClosure199
 open GoldbachATG.MinPartnerFrontier189
 open GoldbachATG.APFibre136
 open GoldbachATG.DyadicUnfolding177
+open GoldbachATG.RankContraction131
 open GoldbachATG.IndependentScale182
 open GoldbachATG.SharedLink
 open GoldbachATG.MotherInequality
@@ -124,13 +125,15 @@ def holes200 (P : Nat → Bool) (q K n : Nat) : Nat :=
 theorem blockMass_add200 (P : Nat → Bool) (q K n m : Nat) :
     blockMass200 P q K (n + m) =
       blockMass200 P q K n + blockMass200 P q (K + n) m := by
-  induction n with
+  induction m with
   | zero =>
       simp [blockMass200]
-  | succ n ih =>
-      rw [Nat.succ_add]
+  | succ m ih =>
+      rw [Nat.add_succ]
       simp only [blockMass200]
       rw [ih]
+      have hassoc : K + (n + m) = (K + n) + m := by omega
+      rw [hassoc]
       omega
 
 /-- Each reading is 0 or 1, so the mass cannot exceed the length. -/
@@ -144,6 +147,7 @@ theorem blockMass_le200 (P : Nat → Bool) (q K n : Nat) :
         unfold colAtom198
         by_cases h : P q = true ∧ q % 2 = 1 ∧ colValue198 P q (K + n) = true
         · rw [if_pos h]
+          omega
         · rw [if_neg h]
           omega
       omega
@@ -227,6 +231,7 @@ theorem bad_point_kills_column200 (k q : Nat)
       by_cases hh : primePred182 q = true ∧ q % 2 = 1 ∧
           colValue198 primePred182 q k = true
       · rw [if_pos hh]
+        omega
       · rw [if_neg hh]
         omega
     omega
