@@ -209,7 +209,7 @@ theorem tower_gap216 (n m q : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
     let K : Nat := A - q / 2
     have hKe : 2 * K = 2 * oddProd123 n * m - q := by
       dsimp [K]
-      rw [hAeq, hqeven_eq]
+      rw [hqeven_eq, ← hAeq]
       omega
     rw [← hKe]
     apply primeB_even_false117
@@ -241,13 +241,13 @@ theorem slow_growth_blocks_supply216 (Bf : Nat → Nat) (K : Nat)
     dsimp [k]
     omega
   have hgeK : K ≤ k := by
+    have hn_def : n = K + 2 := by dsimp [n]
     have hpow := pow3_ge_succ216 n
     have hprod := oddProd123_ge_pow3_216 n
     have hA1 : oddProd123 n ≤ oddProd123 n * m := by
       have h := Nat.mul_le_mul_left (oddProd123 n) (show 1 ≤ m by omega)
       simpa using h
-    dsimp [n] at hpow hprod hA1 ⊢
-    dsimp [k]
+    have hkkm := hkk
     omega
   rcases hG k hgeK with ⟨q, hqB, hqle, hqodd, hpr, hpc⟩
   have hq3 : 3 ≤ q := by
