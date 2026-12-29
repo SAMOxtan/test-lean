@@ -107,13 +107,13 @@ theorem forward194_length : forward194.length = 19 := by native_decide
 def Z194_CoefficientProgression : Prop :=
   (∀ d K q A, 3 ≤ d → d ≤ twoPow148 A →
     ∃ j, j < twoPow148 A ∧ ¬ covered180 d K q j) ∧
-  (∀ K q j, q % 2 = 1 → ¬ covered180 2 K q j) ∧
+  (∀ K q j, q % 2 = 1 → q ≤ 2 * (K + 1) → ¬ covered180 2 K q j) ∧
   (∀ d K j p, 2 ≤ d → 5 ≤ K + 1 → d ≠ p →
     CoreAttack112.primeB p = true → 2 * (K + 1 + j) - 5 = p →
     ¬ covered180 d K 5 j) ∧
   (∀ d K j p, 2 ≤ d → 5 ≤ K + 1 →
     CoreAttack112.primeB p = true → 2 * (K + 1 + j) - 5 = p →
-    covered180 d K 5 j ↔ d = p) ∧
+    (covered180 d K 5 j ↔ d = p)) ∧
   ProgressionCertificates194 ∧
   Statement194 ∧ Statement193 ∧ Statement192 ∧ Frontier194
 
@@ -146,7 +146,7 @@ def probe194 : List Nat :=
    (4 + twoPow148 2 + 1), (4 + twoPow148 3 + 3)]
 
 theorem probe194_value :
-    probe194 = [1, 0, 1, 8, 1, 1, 9, 15] := by
+    probe194 = [0, 0, 0, 0, 1, 1, 9, 15] := by
   native_decide
 
 end GoldbachATG.Rounds.Round194

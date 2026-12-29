@@ -145,6 +145,8 @@ open GoldbachATG.CrossClassEuclid192
 open GoldbachATG.EuclidResidueLimit193
 open GoldbachATG.CoefficientProgression194
 open GoldbachATG.SharedLink
+open GoldbachATG.DyadicUnfolding177
+open GoldbachATG.CorrelationHierarchy137
 open GoldbachATG.MotherInequality
 
 /- ===== 195.1 DISSOLUTION OF THE PRECISION AXIS ===== -/
@@ -263,6 +265,7 @@ theorem halfCount_bounded_window195 (k : Nat)
     · rw [if_neg hc] at ha
       omega
   have hIP := (CoreAttack112.primeB_spec q).1 hcond.1
+  have hq2 : 2 ≤ q := hIP.1
   have hq3 : 3 ≤ q := by omega
   have ht := hcond.2.2
   unfold apTail136 at ht
