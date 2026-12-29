@@ -130,10 +130,12 @@ theorem oddProd123_ge_three215 (n : Nat) (hn : 1 ≤ n) :
       have hm := Nat.mul_le_mul_right (2 * (n + 1) + 1) (show 1 ≤ oddProd123 n by omega)
       omega
 
-theorem tower_k_upper215 (n m : Nat) :
+theorem tower_k_upper215 (n m : Nat) (hm : 1 ≤ m) :
     oddProd123 n * m - 1 + 1 = oddProd123 n * m := by
-  have hp := oddProd123_pos189 n
-  have hm := Nat.mul_le_mul_right m hp
+  have hp : 1 ≤ oddProd123 n := oddProd123_ge_one214 n
+  have hA : 1 ≤ oddProd123 n * m := by
+    have h := Nat.mul_le_mul hp hm
+    simpa using h
   omega
 
 theorem tower_point_eq_crt215 (n k' : Nat) :
@@ -246,7 +248,11 @@ theorem full_window_collapse215 (K : Nat) :
     exact ⟨q, by omega, hqodd, hpr, hpc⟩
   · intro h k hk
     rcases h k hk with ⟨q, hqle, hqodd, hpr, hpc⟩
-    exact ⟨q, by omega, hqle, hqodd, hpr, hpc⟩
+    have hhalf : 2 * (k + 1) / 2 = k + 1 := by
+      rw [Nat.mul_comm]
+      simp
+    have hqle' : q ≤ k + 1 := by omega
+    exact ⟨q, hqle', hqle', hqodd, hpr, hpc⟩
 
 /-- The full-window law escapes the CRT obstruction (consistency of
     215.D with 215.C: Result2 is not killed by 214's certificate). -/
@@ -268,7 +274,7 @@ theorem full_window_escapes215 : ClassUnbounded215 (fun k => k + 1) := by
     exceeds any feasible scan. -/
 theorem constant_law_obstructed215 :
     CRTObstruction215 (fun _ => 44) :=
-  bounded_gives_obstruction215 (fun _ => 44) 44 (by intro k; rfl)
+  bounded_gives_obstruction215 (fun _ => 44) 44 (by intro k; omega)
 
 /-- The leg range at B=44 is 91, but the tower modulus oddProd123 45
     is astronomically larger: dr228's scale reconciliation, kernel
@@ -280,6 +286,7 @@ def TowerScaleCertificates215 : Prop :=
   oddProd123 4 > 2 * 4 + 3
 
 theorem tower_scale_certificates215 : TowerScaleCertificates215 := by
+  unfold TowerScaleCertificates215
   native_decide
 
 /-- **★ 215.G (METHODOLOGICAL IDENTIFICATION).** 197.B's "no uniform
