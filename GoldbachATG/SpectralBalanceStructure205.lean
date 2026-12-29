@@ -306,6 +306,10 @@ theorem gain_bounds205 (D0 C0 : Nat) :
   unfold gain205
   have hle := halfOverlap_le205 C0
   have hge := halfOverlap_ge_half205 C0
+  have hpar : 2 * halfOverlap205 C0 ≤ C0 + 1 := by
+    unfold halfOverlap205
+    have hdecomp := Nat.mod_add_div (C0 + 1) 2
+    omega
   constructor
   · omega
   constructor
@@ -313,15 +317,15 @@ theorem gain_bounds205 (D0 C0 : Nat) :
   · by_cases hD : halfOverlap205 C0 ≤ D0
     · have hsub : D0 - (D0 - halfOverlap205 C0) =
           halfOverlap205 C0 := by omega
-      rw [hsub]
-      have hpar : 2 * halfOverlap205 C0 ≤ C0 + 1 := by
-        unfold halfOverlap205
-        have hdecomp := Nat.mod_add_div (C0 + 1) 2
-        omega
-      omega
+      calc
+        2 * (D0 - (D0 - halfOverlap205 C0)) =
+            2 * halfOverlap205 C0 := by rw [hsub]
+        _ ≤ C0 + 1 := hpar
     · have hsub : D0 - (D0 - halfOverlap205 C0) = D0 := by omega
-      rw [hsub]
-      omega
+      calc
+        2 * (D0 - (D0 - halfOverlap205 C0)) =
+            2 * D0 := by rw [hsub]
+        _ ≤ C0 + 1 := by omega
 
 /-- §2.2: "When using just the isolated pivot sums as a lower bound,
     one must subtract the ENTIRE C0_p(a)/2". With Ccross=0 the

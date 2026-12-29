@@ -150,7 +150,7 @@ theorem absolute_stability_impossible209 (Q : Nat) (hQ : 31 ≤ Q) (cap : Nat) :
     False on the real scan. So the borrowed hypothesis must have λ ≥ 1 to
     be non-vacuous; the honest chain below takes λ < c with λ ≥ 1 available. -/
 theorem atg11_zero_lam_impossible209 (Q : Nat) (hQ : 31 ≤ Q) (cap : Nat) :
-    ¬ (atg_1_1_stability209 (jointMass203 primePred182 Q 0)
+    ¬ (ATG11_209 (jointMass203 primePred182 Q 0)
          (oddCount204 Q) 0 cap ∧
        Bridge209 (jointMass203 primePred182 Q 0)
          primePred182 Q 0 (oddCount204 Q)) := by
@@ -281,7 +281,7 @@ theorem oddCount_mono209 (a b : Nat) (h : a ≤ b) :
 
 theorem nonvacuity_window209 (Q : Nat) (hQ : 31 ≤ Q) :
     1 ≤ oddCount204 Q ∧
-    (∀ cap, ¬ (atg_1_1_stability209 (jointMass203 primePred182 Q 0)
+    (∀ cap, ¬ (ATG11_209 (jointMass203 primePred182 Q 0)
         (oddCount204 Q) 0 cap ∧
        Bridge209 (jointMass203 primePred182 Q 0)
          primePred182 Q 0 (oddCount204 Q))) := by
@@ -299,7 +299,7 @@ def Statement209 : Prop :=
   (∀ P Q K, DensityStability209 P Q K (oddCount204 Q) 0) ∧
   (∀ Q, 31 ≤ Q → ∀ cap, ¬ DensityStability209 primePred182 Q 0 0 cap) ∧
   (∀ Q, 31 ≤ Q → ∀ cap,
-    ¬ (atg_1_1_stability209 (jointMass203 primePred182 Q 0)
+    ¬ (ATG11_209 (jointMass203 primePred182 Q 0)
         (oddCount204 Q) 0 cap ∧
        Bridge209 (jointMass203 primePred182 Q 0)
          primePred182 Q 0 (oddCount204 Q))) ∧
