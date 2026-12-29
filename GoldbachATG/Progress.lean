@@ -6949,4 +6949,28 @@ theorem progress202_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount202 status202
 #eval closureNum202 status202
 
+
+/- ===== Study 203: ATG ASSEMBLAGE DICHOTOMY (DIRECTION CHECK) =====
+   jointMass203 / jointGap203, trivial partition, gap-window step,
+   ATG two-side complement theorem and closed direction certificates.
+   chi by decide. -/
+def claims203 : List Claim := List.range 241
+def status203 : Claim -> Bool := fun c => status202 c || c == 240
+def frontierSize203 (s : Claim -> Bool) : Nat := (claims203.filter (fun c => !(s c))).length
+def provedCount203 (s : Claim -> Bool) : Nat := (claims203.filter (fun c => s c)).length
+def closureNum203 (s : Claim -> Bool) : Nat := 100 * provedCount203 s / claims203.length
+def history203 : List (Nat × Nat) := history202 ++ [(189, 78)]
+theorem progress203_frontier : frontierSize203 status203 = 51 := by decide
+theorem progress203_proved : provedCount203 status203 = 190 := by decide
+theorem progress203_closure : closureNum203 status203 = 78 := by decide
+theorem progress203_history : history203.length = 198 := by decide
+theorem progress203_partition : provedCount203 status203 + frontierSize203 status203 = claims203.length := by decide
+theorem progress203_chi_flat : closureNum202 status202 = closureNum203 status203 := by decide
+theorem progress203_proved_rises : provedCount202 status202 < provedCount203 status203 := by decide
+theorem progress203_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress202_dmin
+#eval frontierSize203 status203
+#eval provedCount203 status203
+#eval closureNum203 status203
+
 end GoldbachATG.Progress
