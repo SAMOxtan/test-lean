@@ -6973,4 +6973,29 @@ theorem progress203_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
 #eval provedCount203 status203
 #eval closureNum203 status203
 
+
+/- ===== Study 204: W-BENCHMARK DICHOTOMY =====
+   Correct benchmark W (odd columns), oddGap204, bridge to 200/201
+   certified column holes, constructive unboundedness, kernel-grade
+   impossibility of the (1.1) stability side, Result2 sandwich.
+   chi by decide. -/
+def claims204 : List Claim := List.range 242
+def status204 : Claim -> Bool := fun c => status203 c || c == 241
+def frontierSize204 (s : Claim -> Bool) : Nat := (claims204.filter (fun c => !(s c))).length
+def provedCount204 (s : Claim -> Bool) : Nat := (claims204.filter (fun c => s c)).length
+def closureNum204 (s : Claim -> Bool) : Nat := 100 * provedCount204 s / claims204.length
+def history204 : List (Nat × Nat) := history203 ++ [(190, 78)]
+theorem progress204_frontier : frontierSize204 status204 = 51 := by decide
+theorem progress204_proved : provedCount204 status204 = 191 := by decide
+theorem progress204_closure : closureNum204 status204 = 78 := by decide
+theorem progress204_history : history204.length = 199 := by decide
+theorem progress204_partition : provedCount204 status204 + frontierSize204 status204 = claims204.length := by decide
+theorem progress204_chi_flat : closureNum203 status203 = closureNum204 status204 := by decide
+theorem progress204_proved_rises : provedCount203 status203 < provedCount204 status204 := by decide
+theorem progress204_dmin : dMinSHA = 2 /\ dMinATG = 3 /\ dMinLEO = 3 /\
+    dMinRank = 1 /\ dMinLEO_T = 2 := progress203_dmin
+#eval frontierSize204 status204
+#eval provedCount204 status204
+#eval closureNum204 status204
+
 end GoldbachATG.Progress
