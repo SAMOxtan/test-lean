@@ -324,7 +324,7 @@ theorem explicit_threshold_shape230 :
 /-- The user's three types, as explicit labelled counts. Only the
     arithmetic is machine-checked (editorial ledger, as in
     `PaperAudit.Verdict`). `completeProofs` is 0 and is ENFORCED by the
-    CI guard against `theorem Result2 : ...`. -/
+    CI guard against an unconditional Result2 declaration. -/
 structure AuditClassification230 where
   structuralTheorems : Nat
   conditionalTheorems : Nat
