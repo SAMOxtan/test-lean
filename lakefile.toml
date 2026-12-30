@@ -442,4 +442,6 @@ roots = [
   "Rounds.Round225",
   "GoldbachATG.DiagonalBridge226",
   "Rounds.Round226",
+  "GoldbachATG.SpectralFidelity227",
+  "Rounds.Round227",
 ]
