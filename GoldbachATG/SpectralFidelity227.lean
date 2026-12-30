@@ -96,6 +96,8 @@
   axiom, no analytic input imported, no L-function zero spectrum, no
   finiteness/duality/compactness/choice, no Mathlib.
 -/
+import GoldbachATG.ATGAssemblageDichotomy203
+import GoldbachATG.RouteADissection196
 import GoldbachATG.DiagonalBridge226
 import GoldbachATG.PartnerDeficit225
 import GoldbachATG.SparseColumnCertificate224
@@ -113,6 +115,8 @@ import GoldbachATG.Basic
 
 namespace GoldbachATG.SpectralFidelity227
 
+open GoldbachATG.ATGAssemblageDichotomy203
+open GoldbachATG.RouteADissection196
 open GoldbachATG.DiagonalBridge226
 open GoldbachATG.PartnerDeficit225
 open GoldbachATG.SparseColumnCertificate224
