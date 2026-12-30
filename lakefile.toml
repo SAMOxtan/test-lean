@@ -458,4 +458,6 @@ roots = [
   "Rounds.Round233",
   "GoldbachATG.CompositeWitness234",
   "Rounds.Round234",
+  "GoldbachATG.SecondCoordinate235",
+  "Rounds.Round235",
 ]
