@@ -54,6 +54,8 @@
   README hard rules: no `theorem Result2`; registered in
   lakefile.toml roots. Result2 / Result1 remain OPEN.
 -/
+import GoldbachATG.ATGAssemblageDichotomy203
+import GoldbachATG.RouteADissection196
 import GoldbachATG.SpectralFidelity227
 import GoldbachATG.DiagonalBridge226
 import GoldbachATG.PartnerDeficit225
@@ -64,6 +66,8 @@ import Rounds.Round226
 
 namespace GoldbachATG.Rounds.Round227
 
+open GoldbachATG.ATGAssemblageDichotomy203
+open GoldbachATG.RouteADissection196
 open GoldbachATG.SpectralFidelity227
 open GoldbachATG.DiagonalBridge226
 open GoldbachATG.PartnerDeficit225
