@@ -85,6 +85,11 @@ import GoldbachATG.RelativeModel211
 import GoldbachATG.InterfaceEquivalence210
 import GoldbachATG.DiagonalBridge226
 import GoldbachATG.FinalChainAudit230
+import GoldbachATG.UniformSizeBarrier197
+import GoldbachATG.IndependentScale182
+import GoldbachATG.ATGAssemblageDichotomy203
+import GoldbachATG.WBenchmarkDichotomy204
+import GoldbachATG.RouteADissection196
 
 namespace GoldbachATG.CommonTensor231
 
@@ -96,6 +101,11 @@ open GoldbachATG.ATG11Bridge209
 open GoldbachATG.RelativeModel211
 open GoldbachATG.InterfaceEquivalence210
 open GoldbachATG.DiagonalBridge226
+open GoldbachATG.UniformSizeBarrier197
+open GoldbachATG.IndependentScale182
+open GoldbachATG.ATGAssemblageDichotomy203
+open GoldbachATG.WBenchmarkDichotomy204
+open GoldbachATG.RouteADissection196
 
 /- ===== 231.A AUDIT OF 229.D: THE PREMISE *IS* THE POSITIVITY ===== -/
 
@@ -113,6 +123,7 @@ theorem audit_229D_hgap_iff_hits231 (Q K n : Nat)
   have hsum := site_transfer_sum229 Q K n he
   rw [hprime] at hsum
   simp only [Nat.mul_one] at hsum
+  clear he hprime
   omega
 
 /-- **★ 231.A.2.** The premise is EXACTLY the existence of a lit ATOM in
@@ -179,7 +190,8 @@ theorem oddProd_satisfies231 :
     · omega
   · intro n
     rw [oddProd123_succ123]
-    omega
+    have h : 2 * (n + 1) + 1 = 2 * n + 3 := by omega
+    rw [h]
 
 /-- **★ 231.B.2 (UNIQUENESS OF THE UNIFORM SCALAR).** Any scalar with
     M 0 = 1, uniform step 2n+3, is EXACTLY `oddProd123`. So the user's
@@ -194,8 +206,8 @@ theorem unique_uniform_scalar231 (M : Nat → Nat) (h0 : M 0 = 1)
       rfl
   | succ n ih =>
       rw [hs n, ih, oddProd123_succ123]
-      congr 1
-      omega
+      have h : 2 * (n + 1) + 1 = 2 * n + 3 := by omega
+      rw [h]
 
 /-- **★ 231.B.3 (TASK 230.B GOAL, NEGATIVE ANSWER).** An LCM-style
     "uniform local cost" bound is formalised as: no fifth power of 3
@@ -253,10 +265,10 @@ def JumpSum231 (f : Nat → Nat → Nat) (K : Nat) : Nat → Nat
     on direct sums" supplied by a 0/1 additive lattice is the 159
     sum-of-jumps side, which ATG Section 2 says "does not suffice for a
     trace". -/
-theorem additive_is_jump_sum231 (Phi : Nat → Nat → Nat) (K : Nat)
-    (hzero : Phi K 0 = 0)
-    (hadd : ∀ n : Nat, Phi K (n + 1) = Phi K n + (Phi K (n + 1) - Phi K n)) :
-    ∀ n : Nat, Phi K n = JumpSum231 (fun K n => Phi K (n + 1) - Phi K n) K n := by
+theorem additive_is_jump_sum231 (Phi : Nat → Nat → Nat) (f : Nat → Nat → Nat)
+    (K : Nat) (hzero : Phi K 0 = 0)
+    (hadd : ∀ n : Nat, Phi K (n + 1) = Phi K n + f K n) :
+    ∀ n : Nat, Phi K n = JumpSum231 f K n := by
   intro n
   induction n with
   | zero => simp [JumpSum231, hzero]
@@ -317,10 +329,9 @@ def RouteVerdict231 : Prop :=
       ∃ j, j < n ∧ 0 < atom197 primePred182 (K + j) (Q + 2)) ∧
   (∀ M : Nat → Nat, M 0 = 1 → UniformStep231 M →
     ¬ (∀ n : Nat, ¬ (3 ^ 5 ∣ M n))) ∧
-  (∀ Phi : Nat → Nat → Nat, ∀ K : Nat, Phi K 0 = 0 →
-    (∀ n : Nat, Phi K (n + 1) = Phi K n + (Phi K (n + 1) - Phi K n)) →
-      ∀ n : Nat, Phi K n =
-        JumpSum231 (fun K n => Phi K (n + 1) - Phi K n) K n) ∧
+  (∀ (Phi : Nat → Nat → Nat) (f : Nat → Nat → Nat) (K : Nat), Phi K 0 = 0 →
+    (∀ n : Nat, Phi K (n + 1) = Phi K n + f K n) →
+      ∀ n : Nat, Phi K n = JumpSum231 f K n) ∧
   ((0 : Nat) < 0 + 1 * 1) ∧ ((1 + 1 : Nat) > 1 + 0 * 0) ∧
   (ShapeLawsOn211 ∧ ¬ BaseHitFor196 P211) ∧
   (GoldbachATG.Result2 ↔
@@ -331,7 +342,7 @@ def RouteVerdict231 : Prop :=
 theorem route_verdict231 : RouteVerdict231 := by
   exact ⟨fun Q K n he hp => audit_229D_circular231 Q K n he hp,
     fun M h0 hs hv => lcm_incompatible231 M h0 hs hv,
-    fun Phi K hzero hadd => additive_is_jump_sum231 Phi K hzero hadd,
+    fun Phi f K hzero hadd => additive_is_jump_sum231 Phi f K hzero hadd,
     jump_sum_lt_max231, jump_sum_gt_max231,
     ⟨shape_laws_on_211, P211_no_baseHit211⟩,
     result2_iff_diag_row_pos_direct226,
