@@ -155,6 +155,10 @@ theorem gap_decomposition225 (Q K n : Nat) :
       have hsplit := count_split224 Q
       have hc := sparse_rate_eq_composite224 Q
       have hr := row_le_oddPrimeCount224 (K + n) Q
+      have hsubW : oddCount204 Q - row197 primePred182 (K + n) Q +
+          row197 primePred182 (K + n) Q = oddCount204 Q := by omega
+      have hsubs : oddPrimeCount224 Q - row197 primePred182 (K + n) Q +
+          row197 primePred182 (K + n) Q = oddPrimeCount224 Q := by omega
       rw [Nat.mul_succ]
       omega
 
@@ -205,7 +209,6 @@ theorem certificate_rate_partner_duality225 (Q K d : Nat) :
     rw [hexp] at hc
     omega
   · intro h n
-    unfold CertificateSide209
     have hp := h n
     have hdec := gap_decomposition225 Q K n
     have hexp : (SparseRate224 Q + d) * n =
@@ -230,7 +233,6 @@ theorem stability_rate_partner_duality225 (Q K d cap : Nat) :
     rw [hexp] at hs
     omega
   · intro h n
-    unfold DensityStability209
     have hu := h n
     have hdec := gap_decomposition225 Q K n
     have hexp : (SparseRate224 Q + d) * n =
