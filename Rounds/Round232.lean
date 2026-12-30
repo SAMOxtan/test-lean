@@ -41,7 +41,7 @@ theorem chain232_length : chain232.length = 9 := by native_decide
 def Z232_CorrelationKernel : Prop :=
   (∀ N, epp232 N ≤ sumUpTo232 pp2I232 N + (N + 1)) ∧
   (∀ N, 2 * singDen232 N ≤ singNum232 N) ∧
-  (∀ M E B sup L2 : Nat, B + E < M → E ≤ sup * L2 → sup * L2 < M - B) ∧
+  (∀ M B sup L2 : Nat, B + sup * L2 < M → sup * L2 < M - B) ∧
   (∀ N, N % 4 = 0 → conv232 lam2_232 N = 0) ∧
   (∀ F n, telAux232 F n = (F (2 * n + 4) : Int) - (F 4 : Int)) ∧
   kernel_certificate232 ∧
@@ -50,7 +50,7 @@ def Z232_CorrelationKernel : Prop :=
 
 theorem Z232_holds : Z232_CorrelationKernel := by
   exact ⟨epp_le_support232, singNum_ge_twice_den232,
-    fun M E B sup L2 => threshold_algebra232 M E B sup L2,
+    fun M B sup L2 => threshold_algebra232 M B sup L2,
     lam2_conv_zero232, tel232, kernel_certificate232,
     agenda232_length, chain232_length⟩
 

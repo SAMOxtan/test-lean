@@ -53,7 +53,7 @@ def isPP2_232 (n : Nat) : Bool :=
   if h : isPP232 n = true ∧ n ≠ GoldbachATG.PrimeDensity117.minDiv117 n
   then true else false
 
-def ppI232 (n : Nat) : Nat := if h : isPP232 n = true then 1 else 0
+def ppI232 (n : Nat) : Nat := if _h : isPP232 n = true then 1 else 0
 def pp2I232 (n : Nat) : Nat := if h : isPP2_232 n = true then 1 else 0
 def pI232 (n : Nat) : Nat := if h : GoldbachATG.CoreAttack112.primeB n = true then 1 else 0
 
@@ -219,11 +219,13 @@ theorem eppTerm_le_pp2_232 : ∀ N m, eppTerm232 N m ≤ pp2I232 m + pp2I232 (N 
           (isPP2_232 m = true ∨ isPP2_232 (N - m) = true)
   · rcases h with ⟨_, _, _, _, hh⟩
     rcases hh with h1 | h2
-    · by_cases h2 : isPP2_232 (N - m) = true <;> simp [pp2I232, h1, h2] <;> omega
-    · by_cases h1 : isPP2_232 m = true <;> simp [pp2I232, h1, h2] <;> omega
-  · simp [h]
-    by_cases h1 : isPP2_232 m = true <;> by_cases h2 : isPP2_232 (N - m) = true <;>
-      simp [pp2I232, h1, h2]
+    · by_cases h2' : isPP2_232 (N - m) = true
+      · simp [pp2I232, h, h1, h2']
+      · simp [pp2I232, h, h1, h2']
+    · by_cases h1' : isPP2_232 m = true
+      · simp [pp2I232, h, h1', h2]
+      · simp [pp2I232, h, h1', h2]
+  · simp [eppTerm232, h]
 
 /-- General structural bound: contamination is controlled by TWICE the
     higher-prime-power support (up to the trivial (N+1) slack for the
@@ -306,12 +308,16 @@ theorem cauchy_l1_232 (f g : Nat → Nat) :
             ≤ f (k + 1) * sup + sup * sumUpTo232 f k :=
               Nat.add_le_add (Nat.mul_le_mul_left _ hs) hi
         _ = sup * (f (k + 1) + sumUpTo232 f k) := by
-              simp [Nat.mul_add, Nat.mul_comm, Nat.mul_left_comm, Nat.mul_assoc]
+              simp [Nat.mul_add, Nat.mul_comm]
 
-/-- The exact threshold algebra: M - E > B and E <= sup*L2 force
-    sup*L2 < M - B. Pure linear arithmetic, no analytic input. -/
-theorem threshold_algebra232 (M E B sup L2 : Nat) :
-    B + E < M → E ≤ sup * L2 → sup * L2 < M - B := by
+/-- The exact threshold algebra. CORRECTED STATEMENT (CI wave 37): with
+    E <= sup*L2, the implication 'B+E<M => sup*L2 < M-B' is FALSE (omega
+    produced an explicit counterexample: sup*L2 can exceed E). The honest
+    discrete form of the text's requirement is: if the ERROR BOUND itself
+    satisfies B + sup*L2 < M, then sup*L2 < M - B; since |E| <= sup*L2,
+    this also gives M - |E| > B. Pure linear arithmetic. -/
+theorem threshold_algebra232 (M B sup L2 : Nat) :
+    B + sup * L2 < M → sup * L2 < M - B := by
   omega
 
 /- ========= 232.6 The relative-model counterexample (text delivery 5) ========= -/
@@ -326,22 +332,22 @@ theorem lam2_conv_zero232 : ∀ N, N % 4 = 0 → conv232 lam2_232 N = 0 := by
   apply sumUpTo232_zero_of
   intro m hm
   by_cases h : 0 < m ∧ m < N
-  · rcases h with ⟨hm0, hmN⟩
-    simp only [h, ↓reduceIte]
+  · have hm0 : 0 < m := h.1
+    have hmN : m < N := h.2
     by_cases hm4 : m % 4 = 1
-    · by_cases hn4 : (N - m) % 4 = 1
-      · exfalso
+    · have hn4 : (N - m) % 4 ≠ 1 := by
+        intro hn
         have hle : m ≤ N := by omega
         have hadd : m + (N - m) = N := Nat.add_sub_of_le hle
         have hmod : N % 4 = 2 := by
           calc
             N % 4 = (m + (N - m)) % 4 := by rw [hadd]
             _ = ((m % 4) + ((N - m) % 4)) % 4 := by rw [Nat.add_mod]
-            _ = (1 + 1) % 4 := by rw [hm4, hn4]
+            _ = (1 + 1) % 4 := by rw [hm4, hn]
             _ = 2 := by decide
         omega
-      · simp [lam2_232, hm4, hn4]
-    · simp [lam2_232, hm4]
+      simp [h, lam2_232, hm4, hn4]
+    · simp [h, lam2_232, hm4]
   · simp [h]
 
 /- ========= 232.7 Increment telescope (text delivery 5, check-list screen) ========= -/
@@ -369,7 +375,7 @@ theorem tel232 (F : Nat → Nat) :
     prefix, the Lambda_2 mean and its counterexample, the non-sign-definite
     increment, the pseudo-Lambda_1 coherent peak, and the singular bound. -/
 theorem kernel_certificate232 :
-    allUpTo232 (fun N => if h : N ≤ 200 ∧ N % 2 = 0
+    allUpTo232 (fun N => if _h : N ≤ 200 ∧ N % 2 = 0
         then decide (epp232 N ≤ 2 * sqrt232 N * (log2_232 N + 1)) else true) 200 = true
     ∧ sumUpTo232 lam2_232 400 = 400
     ∧ conv232 lam2_232 400 = 0
