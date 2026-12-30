@@ -205,6 +205,10 @@ def MechCertificate233 : Prop :=
     ∧ omega233 106 = 2
     ∧ valuation_anticorr_cert233
 
+instance : Decidable valuation_anticorr_cert233 := by
+  unfold valuation_anticorr_cert233
+  infer_instance
+
 instance : Decidable MechCertificate233 := by
   unfold MechCertificate233
   infer_instance

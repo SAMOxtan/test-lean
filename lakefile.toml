@@ -456,4 +456,6 @@ roots = [
   "Rounds.Round232",
   "GoldbachATG.BealMechanism233",
   "Rounds.Round233",
+  "GoldbachATG.CompositeWitness234",
+  "Rounds.Round234",
 ]
