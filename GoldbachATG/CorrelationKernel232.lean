@@ -381,6 +381,10 @@ def KernelCertificate232 : Prop :=
     ∧ multiples232 10000 9 ≥ 1111
     ∧ 2 * singDen232 400 ≤ singNum232 400
 
+instance : Decidable KernelCertificate232 := by
+  unfold KernelCertificate232
+  infer_instance
+
 theorem kernel_certificate232 : KernelCertificate232 := by
   native_decide
 
