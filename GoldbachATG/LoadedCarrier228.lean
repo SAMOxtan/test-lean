@@ -206,7 +206,11 @@ theorem loaded_uniform_bound228 (Q K m j : Nat) :
     (m+1) copies of U. -/
 theorem loaded_carrier_at_zero228 (Q K m : Nat) :
     loadedCarrier228 Q K m 0 = (m + 1) * baseLoss228 Q K := by
-  unfold loadedCarrier228 probeLoss228 baseLoss228
+  have hprobe : probeLoss228 Q K 0 = baseLoss228 Q K := by
+    unfold probeLoss228 baseLoss228
+    simp
+  unfold loadedCarrier228
+  rw [hprobe]
   omega
 
 /- ===== 228.2 ★ 228.B: SELECT THE SMALL INCREMENT (abc (11.5)) ===== -/
@@ -312,7 +316,6 @@ theorem global_gives_separate228 (L : Nat → Nat) (Q K d cap : Nat) :
       SeparateLoadedBound228 L Q K d cap := by
   intro hg n
   have h := hg n
-  unfold SeparateLoadedBound228
   omega
 
 /- ===== 228.5 ★ 228.E: THE LOGARITHMIC SEPARATION IS STRICT ===== -/
