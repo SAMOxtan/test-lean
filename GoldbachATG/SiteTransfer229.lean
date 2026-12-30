@@ -235,7 +235,7 @@ theorem atom_le_primeIndicator229 (k q : Nat) :
       CoreAttack112.primeB (2 * (k + 1) - q) = true
   · have hp := h.1
     have ho := h.2.1
-    simp [h, hp, ho]
+    simp [h]
   · simp [h]
 
 /- ===== 229.2 ★ 229.B: ONE SCALAR SERVING TWO SITES (SAC Lemma 2.12) ===== -/
@@ -250,7 +250,7 @@ def simultaneousScalar229 (n : Nat) : Nat := oddProd123 n
     divides the one scalar. SAC's "the finite conditions are
     congruences ... Solve them by the Chinese remainder theorem"
     becomes `oddProd_factor123` with an EXPLICIT quotient. -/
-theorem simultaneous_sites229 (n i : Nat) (hi1 : 1 ≤ i) (hin : i ≤ n) :
+theorem simultaneous_sites229 (n i : Nat) (_hi1 : 1 ≤ i) (hin : i ≤ n) :
     ∃ c, simultaneousScalar229 n = (2 * i + 1) * c := by
   apply oddProd_factor123 n (2 * i + 1)
   · omega
@@ -325,6 +325,8 @@ theorem site_transfer_point229 (Q K j : Nat)
   have hcQ := probe_complement229 Q K j
   have hcQ2 := probe_complement229 (Q + 2) K j
   have ha := atom_le_primeIndicator229 (K + j) (Q + 2)
+  have hq2 : Q + 1 + 1 = Q + 2 := by omega
+  rw [hq2] at hs2 hr2
   omega
 
 /-- **★ 229.C.2 (THE SUMMED SITE-TRANSFER LAW).** Summing 229.C.1
@@ -406,6 +408,8 @@ theorem site_transfer_pointwise229 (Q K n : Nat)
     ⟨j, hj, hja⟩
   refine ⟨j, hj, ?_⟩
   have hr := row_step229 primePred182 (K + j) (Q + 1)
+  have hq2 : Q + 1 + 1 = Q + 2 := by omega
+  rw [hq2] at hr
   omega
 
 /- ===== 229.5 ★ 229.E: NOT A SHAPE LAW ===== -/
