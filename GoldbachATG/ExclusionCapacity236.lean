@@ -105,7 +105,7 @@ theorem witness_unique236 (N p q : Nat)
     calc
       p % q = (p % q + 0) % q := by simp
       _ = (p % q + (N - p) % q) % q := by rw [hmq]
-      _ = (p + (N - p)) % q := by rw [Nat.add_mod]
+      _ = (p + (N - p)) % q := (Nat.add_mod p (N - p) q).symm
       _ = N % q := by rw [hsum]
       _ = 0 := hNq
   by_cases hqp : q < p
@@ -174,12 +174,13 @@ theorem divisor_capacity236 (N q k : Nat) (hq2 : 2 ≤ q)
   · intro p hp
     have hif : predReal236 p = true ∧
         GoldbachATG.CompositeWitness234.witness234 N p q = true := by
-      dsimp [f] at hp
-      by_cases h : predReal236 p &&
-          GoldbachATG.CompositeWitness234.witness234 N p q = true
-      · simp only [Bool.and_eq_true] at h
-        exact h
-      · simp [h] at hp
+      change (if predReal236 p &&
+          GoldbachATG.CompositeWitness234.witness234 N p q then 1 else 0) ≠ 0 at hp
+      by_cases hP : predReal236 p = true
+      · by_cases hW : GoldbachATG.CompositeWitness234.witness234 N p q = true
+        · exact ⟨hP, hW⟩
+        · exfalso; simp [hP, hW] at hp
+      · exfalso; simp [hP] at hp
     rcases hif with ⟨hP, hW⟩
     unfold predReal236 at hP
     simp only [Bool.and_eq_true] at hP
