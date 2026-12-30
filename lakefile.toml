@@ -440,4 +440,6 @@ roots = [
   "Rounds.Round224",
   "GoldbachATG.PartnerDeficit225",
   "Rounds.Round225",
+  "GoldbachATG.DiagonalBridge226",
+  "Rounds.Round226",
 ]
