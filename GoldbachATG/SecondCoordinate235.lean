@@ -104,9 +104,6 @@ theorem allUpTo235_spec : ∀ (f : Nat → Bool) k,
   induction k with
   | zero =>
       simp [allUpTo235]
-      constructor
-      · intro h p hp; have : p = 0 := by omega; subst p; exact h
-      · intro h; exact h 0 (by omega)
   | succ k ih =>
       simp only [allUpTo235, Bool.and_eq_true]
       constructor
@@ -139,7 +136,10 @@ theorem sumUpTo235_le_one : ∀ (f : Nat → Nat) k,
   intro f k h
   induction k with
   | zero => simp [sumUpTo235, h]
-  | succ k ih => simp [sumUpTo235] at *; omega
+  | succ k ih =>
+      rw [show sumUpTo235 f (k + 1) = sumUpTo235 f k + f (k + 1) by rfl]
+      have hh := h (k + 1)
+      omega
 
 /-- 235.A: the three residue classes partition the candidate set. -/
 theorem ind_part235 : ∀ (P : Nat → Bool) p,
@@ -152,13 +152,13 @@ theorem ind_part235 : ∀ (P : Nat → Bool) p,
     rcases htrip with h0 | h1 | h2
     · have hn1 : ¬ p % 3 = 1 := by omega
       have hn2 : ¬ p % 3 = 2 := by omega
-      simp [hP, h0, hn1, hn2]
+      simp [hP, h0]
     · have hn0 : ¬ p % 3 = 0 := by omega
       have hn2 : ¬ p % 3 = 2 := by omega
-      simp [hP, h1, hn0, hn2]
+      simp [hP, h1]
     · have hn0 : ¬ p % 3 = 0 := by omega
       have hn1 : ¬ p % 3 = 1 := by omega
-      simp [hP, h2, hn0, hn1]
+      simp [hP, h2]
   · simp [hP]
 
 theorem partition235 : ∀ (P : Nat → Bool) k,
@@ -166,7 +166,7 @@ theorem partition235 : ∀ (P : Nat → Bool) k,
   intro P k
   have h1 : sumUpTo235 (fun p => ind235 P p 0 + ind235 P p 1 + ind235 P p 2) k =
       countR235 P k 0 + countR235 P k 1 + countR235 P k 2 := by
-    rw [← sumUpTo235_add]
+    rw [sumUpTo235_add]
     rw [sumUpTo235_add]
     rfl
   have h2 : sumUpTo235 (fun p => ind235 P p 0 + ind235 P p 1 + ind235 P p 2) k =
@@ -184,7 +184,8 @@ theorem sumUpTo235_boundBy235 : ∀ (f : Nat → Nat) K k,
   induction k with
   | zero =>
       intro hz hle
-      simp [sumUpTo235]
+      rw [show sumUpTo235 f 0 = f 0 by rfl]
+      have h0 := hle 0
       omega
   | succ k ih =>
       intro hz hle
@@ -194,6 +195,7 @@ theorem sumUpTo235_boundBy235 : ∀ (f : Nat → Nat) K k,
       · have z := hz (k + 1) hK (by omega)
         omega
       · have ub := sumUpTo235_le_one f k hle
+        have hd := hle (k + 1)
         omega
 
 /-- 235.B: no-multiple-of-3 hypothesis bounds the bad class by K+1. -/
@@ -248,7 +250,7 @@ theorem abc_margin_identity235 : ∀ h, 1 ≤ h →
 
 /-- 235.E: pigeonhole degree bound as linear arithmetic. -/
 theorem degree_pigeonhole235 : ∀ W nq d : Nat,
-    W ≤ nq * d → d * nq ≥ W := by
+    W ≤ nq * d → nq * d ≥ W := by
   intro W nq d h; omega
 
 /- ========= 235.4 one decidable certificate for every finite claim ========= -/
