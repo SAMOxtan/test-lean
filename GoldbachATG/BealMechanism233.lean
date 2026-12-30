@@ -123,7 +123,7 @@ def softCap233 (F beta r : Nat) : Nat :=
 def omegaAux233 (n d : Nat) : Nat → Nat
   | 0 => 0
   | f + 1 =>
-      if h : 2 ≤ d ∧ d ≤ n ∧ n % d = 0
+      if _h : 2 ≤ d ∧ d ≤ n ∧ n % d = 0
       then 1 + omegaAux233 (n / d) d f
       else omegaAux233 n (d + 1) f
 
@@ -139,7 +139,7 @@ def valuation_anticorr_cert233 : Prop :=
   allUpTo233 (fun N =>
     allUpTo233 (fun p =>
       allUpTo233 (fun m =>
-        if h : 2 ≤ p ∧ p ≤ 20 ∧ m ≤ N ∧ N ≤ 60 then
+        if _h : 2 ≤ p ∧ p ≤ 20 ∧ m ≤ N ∧ N ≤ 60 then
           decide ((N % p = 0 → ((m % p = 0) ↔ ((N - m) % p = 0))) ∧
                   (N % p ≠ 0 → ¬ (m % p = 0 ∧ (N - m) % p = 0)))
         else true) 60) 20) 60 = true
@@ -188,13 +188,13 @@ theorem profileR_X233 : ratEq233 (profileR233 [(1, 4, 2)]) (3, 2) = true := by
     migration theorem and its relative-model counterexample, the Omega=1
     fingerprint collision, additive valuation anticorrelation, and the
     Study 232 kernel certificate (which contains the corrected E_pp bound). -/
-theorem mech_certificate233 :
+def MechCertificate233 : Prop :=
     ratEq233 (profileR233 [(1, 2, 2), (2, 5, 1)]) (13, 10) = true
     ∧ ratEq233 (profileR233 [(1, 4, 2)]) (3, 2) = true
     ∧ allUpTo233 (fun c => allUpTo233 (fun z => decide (pivot233 z c ≤ c)) 60) 60 = true
     ∧ softCap233 13 3 4 ≤ 13
     ∧ allUpTo233 (fun F => allUpTo233 (fun r => decide (softCap233 F 0 r = F)) 20) 20 = true
-    ∧ GoldbachATG.CorrelationKernel232.kernel_certificate232
+    ∧ GoldbachATG.CorrelationKernel232.KernelCertificate232
     ∧ GoldbachATG.CorrelationKernel232.conv232
         GoldbachATG.CorrelationKernel232.lam2_232 400 = 0
     ∧ GoldbachATG.CorrelationKernel232.conv232
@@ -203,7 +203,9 @@ theorem mech_certificate233 :
         fingerprint233 n [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47] =
         fingerprint233 106 [2,3,5,7,11,13,17,19,23,29,31,37,41,43,47])) 200 = true
     ∧ omega233 106 = 2
-    ∧ valuation_anticorr_cert233 := by
+    ∧ valuation_anticorr_cert233
+
+theorem mech_certificate233 : MechCertificate233 := by
   native_decide
 
 /-- The four work packages of the reconstruction, as an explicit ledger

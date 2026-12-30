@@ -44,7 +44,7 @@ def Z232_CorrelationKernel : Prop :=
   (∀ M B sup L2 : Nat, B + sup * L2 < M → sup * L2 < M - B) ∧
   (∀ N, N % 4 = 0 → conv232 lam2_232 N = 0) ∧
   (∀ F n, telAux232 F n = (F (2 * n + 4) : Int) - (F 4 : Int)) ∧
-  kernel_certificate232 ∧
+  KernelCertificate232 ∧
   agenda232.length = 10 ∧
   chain232.length = 9
 

@@ -55,7 +55,7 @@ def Z233_Mechanism : Prop :=
   (∀ F r, softCap233 F 0 r = F) ∧
   ratEq233 (profileR233 [(1, 2, 2), (2, 5, 1)]) (13, 10) = true ∧
   ratEq233 (profileR233 [(1, 4, 2)]) (3, 2) = true ∧
-  mech_certificate233 ∧
+  MechCertificate233 ∧
   agenda233.length = 10 ∧
   chain233.length = 9
 

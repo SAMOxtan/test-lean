@@ -221,7 +221,7 @@ theorem eppTerm_le_pp2_232 : ∀ N m, eppTerm232 N m ≤ pp2I232 m + pp2I232 (N 
     rcases hh with h1 | h2
     · simp [pp2I232, hm0, hmN, hpm, hpn, h1] <;> omega
     · simp [pp2I232, hm0, hmN, hpm, hpn, h2] <;> omega
-  · simp [eppTerm232, h]
+  · simp [h]
 
 /-- General structural bound: contamination is controlled by TWICE the
     higher-prime-power support (up to the trivial (N+1) slack for the
@@ -370,7 +370,7 @@ theorem tel232 (F : Nat → Nat) :
     finite statements: the crude prime-power bound on a representative
     prefix, the Lambda_2 mean and its counterexample, the non-sign-definite
     increment, the pseudo-Lambda_1 coherent peak, and the singular bound. -/
-theorem kernel_certificate232 :
+def KernelCertificate232 : Prop :=
     allUpTo232 (fun N => if _h : N ≤ 200 ∧ N % 2 = 0
         then decide (epp232 N ≤ 2 * sqrt232 N * (log2_232 N + 1)) else true) 200 = true
     ∧ sumUpTo232 lam2_232 400 = 400
@@ -379,7 +379,9 @@ theorem kernel_certificate232 :
     ∧ anyUpTo232 (fun a => decide (dR232 (conv232 lam232) a < 0)) 30 = true
     ∧ anyUpTo232 (fun b => decide (dR232 (conv232 lam232) b > 0)) 30 = true
     ∧ multiples232 10000 9 ≥ 1111
-    ∧ 2 * singDen232 400 ≤ singNum232 400 := by
+    ∧ 2 * singDen232 400 ≤ singNum232 400
+
+theorem kernel_certificate232 : KernelCertificate232 := by
   native_decide
 
 /-- The four candidate mechanisms and the single remaining gap, as an
