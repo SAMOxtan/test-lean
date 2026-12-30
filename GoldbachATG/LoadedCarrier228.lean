@@ -211,7 +211,8 @@ theorem loaded_carrier_at_zero228 (Q K m : Nat) :
     simp
   unfold loadedCarrier228
   rw [hprobe]
-  omega
+  rw [Nat.add_mul]
+  simp
 
 /- ===== 228.2 ★ 228.B: SELECT THE SMALL INCREMENT (abc (11.5)) ===== -/
 
