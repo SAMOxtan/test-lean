@@ -56,8 +56,8 @@ theorem chain231_length : chain231.length = 9 := by native_decide
 def Z231_CommonTensor : Prop :=
   Statement231 ∧
   (∀ Q K n : Nat, (Q + 1) % 2 ≠ 1 → primeIndicator229 (Q + 2) = 1 →
-    (loadSum228 (Q + 2) K n < loadSum228 Q K n + n) ↔
-      ∃ j, j < n ∧ 0 < atom197 primePred182 (K + j) (Q + 2)) ∧
+    ((loadSum228 (Q + 2) K n < loadSum228 Q K n + n) ↔
+      (∃ j, j < n ∧ 0 < atom197 primePred182 (K + j) (Q + 2)))) ∧
   (∀ M : Nat → Nat, M 0 = 1 → UniformStep231 M →
     ¬ (∀ n : Nat, ¬ (3 ^ 5 ∣ M n))) ∧
   columnHits229 primePred182 0 5 3 = 0 ∧

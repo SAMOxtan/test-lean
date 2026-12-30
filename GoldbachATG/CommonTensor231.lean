@@ -325,8 +325,8 @@ theorem common_tensor_barrier231 :
     locate at the target itself. -/
 def RouteVerdict231 : Prop :=
   (∀ Q K n : Nat, (Q + 1) % 2 ≠ 1 → primeIndicator229 (Q + 2) = 1 →
-    (loadSum228 (Q + 2) K n < loadSum228 Q K n + n) ↔
-      ∃ j, j < n ∧ 0 < atom197 primePred182 (K + j) (Q + 2)) ∧
+    ((loadSum228 (Q + 2) K n < loadSum228 Q K n + n) ↔
+      (∃ j, j < n ∧ 0 < atom197 primePred182 (K + j) (Q + 2)))) ∧
   (∀ M : Nat → Nat, M 0 = 1 → UniformStep231 M →
     ¬ (∀ n : Nat, ¬ (3 ^ 5 ∣ M n))) ∧
   (∀ (Phi : Nat → Nat → Nat) (f : Nat → Nat → Nat) (K : Nat), Phi K 0 = 0 →
