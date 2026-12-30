@@ -136,7 +136,7 @@ def telAux232 (F : Nat → Nat) : Nat → Int
 /-- Multiples of q in 1..N: the coherent mass of the pseudo-Lambda_1 at a
     rational point a/q (Dirichlet kernel peak, discrete proxy). -/
 def multI232 (q : Nat) : Nat → Nat :=
-  fun m => if h : 0 < m ∧ m % q = 0 then 1 else 0
+  fun m => if _h : 0 < m ∧ m % q = 0 then 1 else 0
 
 def multiples232 (N q : Nat) : Nat := sumUpTo232 (multI232 q) N
 
@@ -217,14 +217,10 @@ theorem eppTerm_le_pp2_232 : ∀ N m, eppTerm232 N m ≤ pp2I232 m + pp2I232 (N 
   unfold eppTerm232
   by_cases h : 0 < m ∧ m < N ∧ isPP232 m = true ∧ isPP232 (N - m) = true ∧
           (isPP2_232 m = true ∨ isPP2_232 (N - m) = true)
-  · rcases h with ⟨_, _, _, _, hh⟩
+  · rcases h with ⟨hm0, hmN, hpm, hpn, hh⟩
     rcases hh with h1 | h2
-    · by_cases h2' : isPP2_232 (N - m) = true
-      · simp [pp2I232, h, h1, h2']
-      · simp [pp2I232, h, h1, h2']
-    · by_cases h1' : isPP2_232 m = true
-      · simp [pp2I232, h, h1', h2]
-      · simp [pp2I232, h, h1', h2]
+    · simp [pp2I232, hm0, hmN, hpm, hpn, h1] <;> omega
+    · simp [pp2I232, hm0, hmN, hpm, hpn, h2] <;> omega
   · simp [eppTerm232, h]
 
 /-- General structural bound: contamination is controlled by TWICE the
