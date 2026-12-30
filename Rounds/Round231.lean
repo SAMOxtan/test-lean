@@ -32,6 +32,8 @@ import GoldbachATG.LoadedCarrier228
 import GoldbachATG.BonferroniCeiling123
 import GoldbachATG.SpectralFidelity227
 import GoldbachATG.RelativeModel211
+import GoldbachATG.UniformSizeBarrier197
+import GoldbachATG.IndependentScale182
 import Rounds.Round230
 
 namespace GoldbachATG.Rounds.Round231
@@ -39,6 +41,8 @@ namespace GoldbachATG.Rounds.Round231
 open GoldbachATG.CommonTensor231
 open GoldbachATG.SiteTransfer229
 open GoldbachATG.LoadedCarrier228
+open GoldbachATG.UniformSizeBarrier197
+open GoldbachATG.IndependentScale182
 
 def chain231 : List String :=
   ["derive objects + independent computation before Lean",
