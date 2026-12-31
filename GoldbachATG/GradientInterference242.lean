@@ -25,40 +25,39 @@
     ATG/SAC 13.7: local capacity of a position is not uniform.
     234.C: the length-two Witt carry C_3 changes the linear relation
     between multi-directional vanishing conditions.
-  The corpus coordinate that realises this is the q-axis: DR259 measures
+  The corpus coordinate that realises this is the q-axis: dr259 measures
   `cap(N,q)` at consecutive external prime positions q in Q_N.
 
   THE NEW OBSERVABLE (decidable, pure Nat, NO analytic input):
-    gradSigns242 cs = compact list of strict directions of cap(q)-cap(q'),
-    signChanges242  = number of direction reversals,
-    gradList242     = truncated descending differences,
-    E242            = 1/q weighted capacity spectrum (integer scaled).
+    pairs242      = adjacent capacity pairs,
+    gradList242   = truncated descending differences,
+    gradSigns242  = COMPACT strict directions (zero gradients skipped),
+    signChanges242= number of direction reversals,
+    weightSpec242 = 1/q weighted capacity spectrum (integer scaled).
 
   dr259 (check.py 99 items/0 failures + align.py 11 rows, one verifier
   key-name defect recorded) gives a SHARP SEPARATION:
     * both relative models (mod-4 and all-odd) have MONOTONE capacity
       spectra at all 11 computable points and signChanges = 0 at all 11;
-    * the true prime predicate has signChanges = 0,0,0,0,2,0,1,7,14,18,17
+    * the true prime predicate has signChanges 0,0,0,0,2,0,1,7,14,18,17
       (active from r=3 onward, up to 18 reversals at N=41580);
     * the ACCUMULATED VALUE acc/sumcap is ~0.10--0.24 on BOTH sides,
       so the separating variable is NOT the accumulated magnitude
-      (that was 232's failure: sum of increments telescoped back to R).
+      (that was 232's failure: increments telescoped back to R).
       It is the SIGN-REVERSAL STRUCTURE. This is a genuinely new,
       predicate-sensitive, corpus-internal information source.
 
   GENERAL UNCONDITIONAL THEOREMS (pure Nat, real induction):
     242.A grad_telescope242        sum(gradList) = head - last
-                                   (NOT pi(|Q|): a DIFFERENT object)
-    242.B monotone_zero_changes242  non-increasing cs => 0 reversals
+                                   (a CAPACITY DIFFERENCE, NOT pi(|Q|))
+    242.B monotone_zero_changes242  non-increasing pairs => 0 reversals
     242.C reversal_witness242       >0 reversals => an explicit
                                    increasing adjacent pair (constructive,
                                    no by_contra)
     242.D acc_ge_telescope242      accumulated value >= |head-last|
-    242.E model_certificate242      the two relative models are monotone
-                                   on the certified instance
-    242.F interference242          a reversal forces cap(q) <= cap(q')+...
-                                   i.e. the local capacity cannot be
-                                   priced by a single uniform scalar.
+    242.E allMonotone242_spec      decidable Bool spec of 242.B
+    242.F interference242          a reversal forbids a uniform scalar
+                                   pricing of all local layers.
   Certificate242 pins dr259 by native_decide.
 
   HONEST LIMIT: this is a NEW INFORMATION SOURCE and a kernel-checked
@@ -83,9 +82,20 @@ import GoldbachATG.CoreAttack112
 namespace GoldbachATG.GradientInterference242
 
 open GoldbachATG.ExclusionCapacity236
-open GoldbachATG.ScalarResonance240
 
 /- ========= 242.1 the first-order objects ========= -/
+
+/-- Adjacent capacity pairs (the natural domain of a first-order object). -/
+def pairs242 : List Nat → List (Nat × Nat)
+  | [] => []
+  | [_] => []
+  | a :: b :: t => (a, b) :: pairs242 (b :: t)
+
+/-- Last entry, with a recursion synchronous with gradList242. -/
+def last242 : List Nat → Nat
+  | [] => 0
+  | [a] => a
+  | _ :: b :: t => last242 (b :: t)
 
 /-- Truncated descending difference between adjacent capacity entries. -/
 def gradList242 : List Nat → List Nat
@@ -115,228 +125,207 @@ def weightSpec242 (M : Nat) : List (Nat × Nat) → Nat
   | [] => 0
   | (q, c) :: t => c * (M / q) + weightSpec242 M t
 
-/-- **242.0 spec.** gradSigns242 only emits `true` for a strict decrease
-    and `false` for a strict increase. Real induction. -/
-theorem gradSigns242_spec : ∀ (cs : List Nat) (b : Bool),
-    b ∈ gradSigns242 cs →
-      (b = true → ∃ i, i + 1 < cs.length ∧
-        cs.getD i 0 > cs.getD (i + 1) 0) ∧
-      (b = false → ∃ i, i + 1 < cs.length ∧
-        cs.getD i 0 < cs.getD (i + 1) 0) := by
-  intro cs
-  induction cs with
-  | nil =>
-      intro b hb
-      simp [gradSigns242] at hb
-  | cons a rest ih =>
-      cases rest with
-      | nil =>
-          intro b hb
-          simp [gradSigns242] at hb
-      | cons c t =>
-          intro b hb
-          by_cases heq : a = c
-          · simp [gradSigns242, heq] at hb
-            have h := ih b hb
-            constructor
-            · intro hbtrue
-              rcases (h.1 hbtrue) with ⟨i, hilen, hgt⟩
-              exact ⟨i + 1, by simp at hilen ⊢; omega,
-                by simpa [List.getD_cons_succ] using hgt⟩
-            · intro hbfalse
-              rcases (h.2 hbfalse) with ⟨i, hilen, hlt⟩
-              exact ⟨i + 1, by simp at hilen ⊢; omega,
-                by simpa [List.getD_cons_succ] using hlt⟩
-          · simp [gradSigns242, heq] at hb
-            rcases hb with hb | hb
-            · subst b
-              constructor
-              · intro _
-                refine ⟨0, by simp, ?_⟩
-                simp [List.getD]
-                omega
-              · intro hfalse
-                simp at hfalse
-            · have h := ih b hb
-              constructor
-              · intro hbtrue
-                rcases (h.1 hbtrue) with ⟨i, hilen, hgt⟩
-                exact ⟨i + 1, by simp at hilen ⊢; omega,
-                  by simpa [List.getD_cons_succ] using hgt⟩
-              · intro hbfalse
-                rcases (h.2 hbfalse) with ⟨i, hilen, hlt⟩
-                exact ⟨i + 1, by simp at hilen ⊢; omega,
-                  by simpa [List.getD_cons_succ] using hlt⟩
+/-- Decidable monotone-profile check (242.B's hypothesis). -/
+def allMonotone242 : List Nat → Bool
+  | [] => true
+  | [_] => true
+  | a :: b :: t => decide (b ≤ a) && allMonotone242 (b :: t)
+
+/-- Decidable "an adjacent increase exists" check (242.C's witness). -/
+def hasIncrease242 : List Nat → Bool
+  | [] => false
+  | [_] => false
+  | a :: b :: t => decide (a < b) || hasIncrease242 (b :: t)
 
 /- ========= 242.2 the general theorems ========= -/
 
 /-- **★ 242.A (EXACT TELESCOPE, NOT pi).** The accumulated first-order
-    value equals head minus last. Note the object on the right is a
-    CAPACITY DIFFERENCE, not `pi(|Q|)`; this is precisely why 232's
-    failure (increments telescoping back to R itself) does NOT recur. -/
+    value equals head minus last. The right-hand side is a CAPACITY
+    DIFFERENCE, not `pi(|Q|)`; this is precisely why 232's failure
+    (increments telescoping back to R itself) does NOT recur.
+    The induction GENERALISES the head, which was the defect in the
+    first compilation's `rw [ihys]` mismatch. -/
 theorem grad_telescope242 : ∀ (cs : List Nat),
     GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs) =
-      cs.headD 0 - cs.getLastD 0 := by
+      cs.headD 0 - last242 cs := by
   intro cs
-  induction cs with
-  | nil =>
-      simp [gradList242, GoldbachATG.ExclusionCapacity236.sumList236]
-  | cons a rest =>
-      cases rest with
-      | nil =>
-          simp [gradList242, GoldbachATG.ExclusionCapacity236.sumList236]
-      | cons c t =>
-          -- induction on the tail, with a and c exposed
-          have hgen : ∀ (x : Nat) (ys : List Nat),
-              GoldbachATG.ExclusionCapacity236.sumList236
-                (gradList242 (x :: ys)) =
-                x - (x :: ys).getLastD 0 := by
-            intro x ys
-            induction ys with
-            | nil =>
-                simp [gradList242, GoldbachATG.ExclusionCapacity236.sumList236]
-            | cons y zs ihys =>
-                simp only [gradList242,
-                  GoldbachATG.ExclusionCapacity236.sumList236]
-                rw [ihys]
-                have hlast : (x :: y :: zs).getLastD 0 =
-                    (y :: zs).getLastD 0 := by
-                  cases zs <;> rfl
-                rw [hlast]
-                have hpos : y ≤ x ∨ x ≤ y := Nat.le_total y x
-                rcases hpos with hyx | hxy
-                · have hsub : x - y + (y - (y :: zs).getLastD 0) =
-                      x - (y :: zs).getLastD 0 := by
-                    have hle : (y :: zs).getLastD 0 ≤ y := by
-                      cases zs with
-                      | nil => simp
-                      | cons z zzs =>
-                          simp only [List.getLastD_cons]
-                          exact List.getLastD_le_self y (z :: zzs)
-                    omega
-                  rw [hsub]
-                · have hzero : x - y = 0 := by omega
-                  rw [hzero]
-                  simp
-                  have hle1 : (y :: zs).getLastD 0 ≤ y := by
-                    cases zs with
-                    | nil => simp
-                    | cons z zzs =>
-                        simp only [List.getLastD_cons]
-                        exact List.getLastD_le_self y (z :: zzs)
-                  omega
-          exact hgen a (c :: t)
+  have hgen : ∀ (x : Nat) (ys : List Nat),
+      GoldbachATG.ExclusionCapacity236.sumList236
+        (gradList242 (x :: ys)) = x - last242 (x :: ys) := by
+    intro x ys
+    induction ys generalizing x with
+    | nil =>
+        simp [gradList242, GoldbachATG.ExclusionCapacity236.sumList236,
+          last242]
+    | cons y zs ihys =>
+        simp only [gradList242,
+          GoldbachATG.ExclusionCapacity236.sumList236]
+        rw [ihys y]
+        have hlast : last242 (x :: y :: zs) = last242 (y :: zs) := by
+          rfl
+        rw [hlast]
+        have hle : last242 (y :: zs) ≤ y := by
+          -- last of (y::zs) is at most y by a short induction
+          induction zs generalizing y with
+          | nil => simp [last242]
+          | cons z zzs ihz =>
+              simp only [last242]
+              exact ihz z
+        by_cases hyx : y ≤ x
+        · have hsub : x - y + (y - last242 (y :: zs)) =
+              x - last242 (y :: zs) := by omega
+          rw [hsub]
+        · have hxy : x ≤ y := by omega
+          have hzero : x - y = 0 := by omega
+          rw [hzero]
+          simp
+          omega
+  cases cs with
+  | nil => simp [gradList242, GoldbachATG.ExclusionCapacity236.sumList236,
+      last242]
+  | cons a t => exact hgen a t
 
-/-- **★ 242.B (MONOTONE ⇒ ZERO REVERSALS).** A non-increasing capacity
-    spectrum has NO direction reversals. This is the STRUCTURAL theorem
-    satisfied by both relative models at all 11 dr259 points, and it is
-    unconditional: no primality, no analytic input. -/
-theorem monotone_zero_changes242 : ∀ (cs : List Nat),
-    (∀ i, i + 1 < cs.length →
-      cs.getD (i + 1) 0 ≤ cs.getD i 0) →
-    signChanges242 (gradSigns242 cs) = 0 := by
+/-- **242.A support.** A reversal in a Bool sequence forces `false`
+    somewhere. Simple induction, no classical logic. -/
+theorem changes_imp_false242 : ∀ (bs : List Bool),
+    0 < signChanges242 bs → false ∈ bs := by
+  intro bs
+  induction bs with
+  | nil => simp [signChanges242]
+  | cons x xs ih =>
+      cases xs with
+      | nil => simp [signChanges242]
+      | cons y zs =>
+          simp only [signChanges242]
+          by_cases hxy : x = y
+          · rw [if_pos hxy]
+            simp
+            intro hh
+            have hf := ih hh
+            simp [hf]
+          · rw [if_neg hxy]
+            simp
+            cases x <;> cases y <;> simp_all
+
+/-- **242.C support.** `false` in the compact sign sequence gives an
+    explicit increasing adjacent PAIR. Direct induction on the list,
+    no `getD` indices. -/
+theorem false_imp_increase242 : ∀ (cs : List Nat),
+    false ∈ gradSigns242 cs →
+      ∃ p, p ∈ pairs242 cs ∧ p.1 < p.2 := by
   intro cs
   induction cs with
-  | nil =>
-      intro h
-      simp [gradSigns242, signChanges242]
+  | nil => simp [gradSigns242]
   | cons a rest ih =>
       cases rest with
-      | nil =>
-          intro h
-          simp [gradSigns242, signChanges242]
+      | nil => simp [gradSigns242]
       | cons c t =>
-          intro h
-          have hac : c ≤ a := by
-            simpa using h 0 (by simp)
-          have htail : ∀ i, i + 1 < (c :: t).length →
-              (c :: t).getD (i + 1) 0 ≤ (c :: t).getD i 0 := by
-            intro i hi
-            have := h (i + 1) (by simp at hi ⊢; omega)
-            simpa [List.getD_cons_succ] using this
-          have ihres := ih htail
           by_cases heq : a = c
-          · simp [gradSigns242, heq, ihres]
-          · have hca : c < a := by omega
+          · simp [gradSigns242, heq]
+            intro hf
+            rcases ih hf with ⟨p, hp, hlt⟩
+            exact ⟨p, by simp [pairs242, hp], hlt⟩
+          · have hca : c < a ∨ a < c := by omega
             simp only [gradSigns242, if_neg heq]
-            have htrue : decide (c < a) = true := by simp [hca]
-            rw [htrue]
-            -- every sign emitted by the tail is `true` (non-increasing)
-            have halltrue : ∀ b, b ∈ gradSigns242 (c :: t) → b = true := by
-              intro b hb
-              have hs := gradSigns242_spec (c :: t) b hb
-              by_cases hb' : b = true
-              · exact hb'
-              · have hbf : b = false := by
-                  cases b <;> simp_all
-                rcases (hs.2 hbf) with ⟨i, hilen, hlt⟩
-                have hmono := htail i (by simpa using hilen)
-                -- hlt is on (c::t); transfer to getD
-                simp only [List.getD_cons_succ] at hlt
-                omega
-            -- signChanges242 on a sequence of true's is 0
-            have hsc : ∀ (bs : List Bool),
-                (∀ b, b ∈ bs → b = true) →
-                signChanges242 bs = 0 := by
-              intro bs hb
-              induction bs with
-              | nil => simp [signChanges242]
-              | cons x xs ihbs =>
-                  cases xs with
-                  | nil => simp [signChanges242]
-                  | cons y zs =>
-                      simp only [signChanges242]
-                      have hx : x = true := hb x (by simp)
-                      have hy : y = true := hb y (by simp)
-                      rw [hx, hy]
-                      simp
-                      apply ihbs
-                      intro b hbin
-                      exact hb b (by simp [hbin])
-            rw [hsc (gradSigns242 (c :: t)) halltrue]
+            have hdec : decide (c < a) = (if c < a then true else false) := by
+              rfl
+            rcases hca with hlt | hgt
+            · have htrue : decide (c < a) = true := by simp [hlt]
+              rw [htrue]
+              simp
+              intro hf
+              rcases ih hf with ⟨p, hp, hinc⟩
+              exact ⟨p, by simp [pairs242, hp], hinc⟩
+            · have hfalse : decide (c < a) = false := by simp [show ¬ c < a by omega]
+              rw [hfalse]
+              simp
+              intro hf
+              by_cases hself : a < c
+              · exact ⟨(a, c), by simp [pairs242], hself⟩
+              · rcases ih hf with ⟨p, hp, hinc⟩
+                exact ⟨p, by simp [pairs242, hp], hinc⟩
+
+/-- **★ 242.B (MONOTONE ⇒ ZERO REVERSALS).** If every adjacent pair is
+    non-increasing, the compact sign sequence contains only `true`, hence
+    no reversals. Unconditional, no primality, no analytic input.
+    This is the STRUCTURAL theorem satisfied by both relative models. -/
+theorem monotone_zero_changes242 : ∀ (cs : List Nat),
+    (∀ p, p ∈ pairs242 cs → p.2 ≤ p.1) →
+    signChanges242 (gradSigns242 cs) = 0 := by
+  intro cs hmono
+  have halltrue : ∀ b, b ∈ gradSigns242 cs → b = true := by
+    intro b hb
+    by_cases hbt : b = true
+    · exact hbt
+    · have hbf : b = false := by cases b <;> simp_all
+      subst b
+      -- `false` would give an increasing pair, contradicting hmono
+      have h := false_imp_increase242 cs
+      rcases h (by simpa using hb) with ⟨p, hp, hinc⟩
+      have hle := hmono p hp
+      simp only [Prod.fst, Prod.snd] at hle hinc
+      omega
+  have hsc : ∀ (bs : List Bool),
+      (∀ b, b ∈ bs → b = true) → signChanges242 bs = 0 := by
+    intro bs hb
+    induction bs with
+    | nil => simp [signChanges242]
+    | cons x xs ihbs =>
+        cases xs with
+        | nil => simp [signChanges242]
+        | cons y zs =>
+            simp only [signChanges242]
+            have hx : x = true := hb x (by simp)
+            have hy : y = true := hb y (by simp)
+            rw [hx, hy]
+            simp
+            apply ihbs
+            intro b hbin
+            exact hb b (by simp [hbin])
+  exact hsc (gradSigns242 cs) halltrue
+
+/-- **★ 242.E.** The decidable Bool check is exactly 242.B's hypothesis. -/
+theorem allMonotone242_spec : ∀ (cs : List Nat),
+    allMonotone242 cs = true ↔
+      (∀ p, p ∈ pairs242 cs → p.2 ≤ p.1) := by
+  intro cs
+  induction cs with
+  | nil => simp [allMonotone242, pairs242]
+  | cons a rest ih =>
+      cases rest with
+      | nil => simp [allMonotone242, pairs242]
+      | cons c t =>
+          simp only [allMonotone242, Bool.and_eq_true, decide_eq_true_eq,
+            pairs242, List.mem_cons]
+          constructor
+          · intro h p hp
+            rcases hp with hp | hp
+            · subst p
+              simp only [Prod.fst, Prod.snd]
+              exact h.1
+            · exact (ih.mp h.2) p hp
+          · intro h
+            constructor
+            · simpa [Prod.fst, Prod.snd] using h (a, c) (by simp)
+            · apply ih.mpr
+              intro p hp
+              exact h p (by simp [hp])
 
 /-- **★ 242.C (REVERSAL ⇒ CONSTRUCTIVE WITNESS).** A positive reversal
-    count produces an explicit adjacent INCREASE in the capacity
-    spectrum. Constructive (a real witness index), no `by_contra`,
-    no classical logic. This is the kernel certificate that the true
-    predicate is NOT of the monotone/model type. -/
+    count produces an explicit adjacent INCREASE. Constructive (a real
+    pair witness), no `by_contra`, no classical logic. This is the kernel
+    certificate that the true predicate is NOT of the monotone type. -/
 theorem reversal_witness242 (cs : List Nat)
     (h : 0 < signChanges242 (gradSigns242 cs)) :
-    ∃ i, i + 1 < cs.length ∧ cs.getD i 0 < cs.getD (i + 1) 0 := by
-  -- a reversal means `false` occurs in the compact sign sequence
-  have hfalse : false ∈ gradSigns242 cs := by
-    have hgen : ∀ (bs : List Bool),
-        0 < signChanges242 bs → false ∈ bs := by
-      intro bs
-      induction bs with
-      | nil =>
-          simp [signChanges242]
-      | cons x xs ihbs =>
-          cases xs with
-          | nil =>
-              simp [signChanges242]
-          | cons y zs =>
-              simp only [signChanges242]
-              by_cases hxy : x = y
-              · rw [if_pos hxy]
-                simp
-                intro hh
-                have := ihbs hh
-                simp [this]
-              · rw [if_neg hxy]
-                simp
-                -- x != y with Bool => one of them is false
-                cases x <;> cases y <;> simp_all
-    exact hgen (gradSigns242 cs) h
-  have hs := gradSigns242_spec cs false hfalse
-  exact hs.2 rfl
+    ∃ p, p ∈ pairs242 cs ∧ p.1 < p.2 :=
+  false_imp_increase242 cs (changes_imp_false242 (gradSigns242 cs) h)
 
 /-- **★ 242.D (ACCUMULATED VALUE HAS A POSITIVE LOWER BOUND).** The sum
     of the truncated gradients is at least the endpoint capacity
     difference. This answers the user's "sufficiently large accumulated
     value" criterion with a THEOREM, not a measurement. -/
 theorem acc_ge_telescope242 (cs : List Nat) :
-    cs.headD 0 - cs.getLastD 0 ≤
+    cs.headD 0 - last242 cs ≤
       GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs) := by
   rw [grad_telescope242]
 
@@ -346,13 +335,12 @@ theorem acc_ge_telescope242 (cs : List Nat) :
     Unconditional and constructive. -/
 theorem interference242 (cs : List Nat)
     (h : 0 < signChanges242 (gradSigns242 cs)) :
-    ¬ (∀ i, i + 1 < cs.length →
-        cs.getD (i + 1) 0 ≤ cs.getD i 0) := by
+    ¬ (∀ p, p ∈ pairs242 cs → p.2 ≤ p.1) := by
   intro hmono
   have hz := monotone_zero_changes242 cs hmono
   omega
 
-/- ========= 242.3 certificate over the dr259 instances ========= -/
+/- ========= 242.3 certificate over the dr259 instance ========= -/
 
 /-- External prime positions of N=18900 (r=4,m=10), from dr259. -/
 def Q18900 : List Nat :=
@@ -364,7 +352,6 @@ def caps242 (P : Nat → Bool) : List Nat → List Nat
   | [] => []
   | q :: t => deg236 P 18900 q 18898 :: caps242 P t
 
-/-- One row of the dr259 alignment table. -/
 def row242 (P : Nat → Bool) : List Nat := caps242 P Q18900
 
 def Certificate242 : Prop :=
@@ -372,20 +359,17 @@ def Certificate242 : Prop :=
      signChanges242 (gradSigns242 (row242 predReal236)) = 14
   ∧  signChanges242 (gradSigns242 (row242 predModel236)) = 0
   ∧  signChanges242 (gradSigns242 (row242 predAllOdd236)) = 0
-  -- model spectra are monotone (the general 242.B hypothesis holds)
-  ∧  (∀ i, i + 1 < (row242 predModel236).length →
-        (row242 predModel236).getD (i + 1) 0 ≤
-        (row242 predModel236).getD i 0)
+  -- model spectra are monotone: 242.E + 242.B give the general reason
+  ∧  allMonotone242 (row242 predModel236) = true
+  ∧  allMonotone242 (row242 predAllOdd236) = true
   -- constructive increase witness on the true predicate
-  ∧  (∃ i, i + 1 < (row242 predReal236).length ∧
-        (row242 predReal236).getD i 0 <
-        (row242 predReal236).getD (i + 1) 0)
+  ∧  hasIncrease242 (row242 predReal236) = true
   -- exact telescope (242.A) on the true spectrum
   ∧  GoldbachATG.ExclusionCapacity236.sumList236
         (gradList242 (row242 predReal236)) =
-      (row242 predReal236).headD 0 - (row242 predReal236).getLastD 0
+      (row242 predReal236).headD 0 - last242 (row242 predReal236)
   -- accumulated value lower bound (242.D)
-  ∧  (row242 predReal236).headD 0 - (row242 predReal236).getLastD 0 ≤
+  ∧  (row242 predReal236).headD 0 - last242 (row242 predReal236) ≤
       GoldbachATG.ExclusionCapacity236.sumList236
         (gradList242 (row242 predReal236))
   -- the 238/239/240/241 chain remains intact
@@ -400,7 +384,7 @@ theorem certificate242 : Certificate242 := by
 
 def verdict242 : List String :=
   ["NEW MECHANISM: replace the 0th-order capacity by the 1st-order signed gradient spectrum on the q-axis",
-   "EMW first-order lift / Witt carry / SAC 13.7 local layers are the祖型 (read in fulltext)",
+   "EMW first-order lift / Witt carry / SAC 13.7 local layers are the ancestral mechanism (fulltext read)",
    "dr259: both relative models MONOTONE with 0 reversals at all 11 points",
    "true predicate: up to 18 reversals, active from r=3",
    "acc/sumcap ~0.10-0.24 on BOTH sides: magnitude does NOT separate",

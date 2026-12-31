@@ -46,12 +46,12 @@ def Z242_GradientInterference : Prop :=
      GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs) =
        cs.headD 0 - cs.getLastD 0) ∧
   (∀ (cs : List Nat),
-     (∀ i, i + 1 < cs.length → cs.getD (i + 1) 0 ≤ cs.getD i 0) →
+     (∀ p, p ∈ pairs242 cs → p.2 ≤ p.1) →
      signChanges242 (gradSigns242 cs) = 0) ∧
   (∀ (cs : List Nat), 0 < signChanges242 (gradSigns242 cs) →
-     ∃ i, i + 1 < cs.length ∧ cs.getD i 0 < cs.getD (i + 1) 0) ∧
+     ∃ p, p ∈ pairs242 cs ∧ p.1 < p.2) ∧
   (∀ (cs : List Nat),
-     cs.headD 0 - cs.getLastD 0 ≤
+     cs.headD 0 - last242 cs ≤
        GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs)) ∧
   Certificate242 ∧
   verdict242.length = 14 ∧
