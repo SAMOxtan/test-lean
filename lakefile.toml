@@ -474,4 +474,6 @@ roots = [
   "Rounds.Round241",
   "GoldbachATG.GradientInterference242",
   "Rounds.Round242",
+  "GoldbachATG.InformationBarrier243",
+  "Rounds.Round243",
 ]
