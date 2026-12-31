@@ -2,11 +2,11 @@
   Round 239 (English). MAKING THE USER'S IDEA FEASIBLE: A CONSTRUCTIVE
   TOWER SIEVE. The 238 supply/demand comparison is optimised by replacing
   the trivial per-position bound with a local measurement priced by ONE
-  scalar, exactly the SAC 13.7 / Beal mechanism. General theorems:
-  sieve_period239, witness_cofactor_coprime239 (the (q, N-q, (N-q)/q)
-  structure proved in pure Nat), one_period_degeneracy239 and
-  external_scale_condition239. Verdict: the optimisation is FEASIBLE and
-  kernel-certified, but at the existing tower scale A ~ N forces the
+  scalar, the SAC 13.7 / Beal mechanism. General theorems:
+  coprimeAux239_spec, sieve_period239, witness_cofactor_coprime239 (the
+  (q, N-q, (N-q)/q) structure proved in pure Nat),
+  one_period_degeneracy239 and external_scale_condition239. Verdict: the
+  optimisation is FEASIBLE and kernel-certified, but A ~ N forces the
   cofactor range inside one period, so the bound collapses to phi(A) and
   cannot sharpen the supply. dr256: 26737 items / 0 failures / 15
   families, four of my own expectations refuted by data first.
@@ -25,7 +25,8 @@ open GoldbachATG.SieveOptimisation239
 def chain239 : List String :=
   ["dr256 compute the coprime-sieve optimisation before proving anything",
    "refute four expectations: small p, scale implication, degeneracy, ledgers",
-   "define towerCoprime239 and sieveCount239",
+   "define coprimeAux239 / towerCoprime239 / sieveCount239",
+   "prove coprimeAux239_spec by real induction",
    "prove sieve_period239 by Nat.add_mod",
    "prove witness_cofactor_coprime239: r|A and r|s gives r|p, forbidden",
    "prove one_period_degeneracy239: 2*m<q gives (N-2)/q < A",
@@ -35,18 +36,20 @@ def chain239 : List String :=
    "identify feasible continuation: small LCM-type scalar",
    "Result2 / Result1 remain OPEN"]
 
-theorem chain239_length : chain239.length = 11 := by native_decide
+theorem chain239_length : chain239.length = 12 := by native_decide
 
 def Z239_SieveOptimisation : Prop :=
-  (∀ n s, towerCoprime239 n
-     (s + GoldbachATG.BonferroniCeiling123.oddProd123 n) = towerCoprime239 n s) ∧
+  (∀ n s,
+     (towerCoprime239 n
+       (s + GoldbachATG.BonferroniCeiling123.oddProd123 n) = true ↔
+      towerCoprime239 n s = true)) ∧
   (∀ n m q, 2 * m < q →
      (2 * GoldbachATG.BonferroniCeiling123.oddProd123 n * m - 2) / q <
        GoldbachATG.BonferroniCeiling123.oddProd123 n) ∧
   (∀ n m q, 2 * n + 1 < q → 2 * m ≤ 2 * n + 1 → 2 * m < q) ∧
   Certificate239 ∧
   verdict239.length = 14 ∧
-  chain239.length = 11
+  chain239.length = 12
 
 theorem Z239_holds : Z239_SieveOptimisation := by
   exact ⟨sieve_period239, one_period_degeneracy239,
