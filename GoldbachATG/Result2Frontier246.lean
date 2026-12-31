@@ -99,14 +99,15 @@ theorem goal246_iff_result2 : Goal246 ↔ GoldbachATG.Result2 := by
 theorem atom_mono246 (P P' : Nat → Bool)
     (hsub : ∀ p, P p = true → P' p = true) (k q : Nat) :
     atom197 P k q ≤ atom197 P' k q := by
-  unfold atom197
   by_cases h : P q = true ∧ q % 2 = 1 ∧ P (2 * (k + 1) - q) = true
   · have h' : P' q = true ∧ q % 2 = 1 ∧ P' (2 * (k + 1) - q) = true :=
       ⟨hsub q h.1, h.2.1, hsub (2 * (k + 1) - q) h.2.2⟩
-    simp [h, h']
+    simp [atom197, h, h']
   · by_cases h' : P' q = true ∧ q % 2 = 1 ∧ P' (2 * (k + 1) - q) = true
-    · simp [h, h']
-    · simp [h, h']
+    · have hv : atom197 P k q = 0 := by simp [atom197, h]
+      have hv' : atom197 P' k q = 1 := by simp [atom197, h']
+      omega
+    · simp [atom197, h, h']
 
 /-- **246.B.2.** Real induction on the row bound Q. -/
 theorem row_mono246 (P P' : Nat → Bool)
@@ -182,7 +183,7 @@ theorem take_ones246 : ∀ (B n : Nat), B ≤ n →
       | zero => omega
       | succ n =>
           simp only [take246, ones246]
-          exact ih n (by omega)
+          rw [ih n (by omega)]
 
 theorem take_append_any246 : ∀ (B : Nat) (zs : List Bool),
     take246 B (ones246 B ++ zs) = ones246 B := by
