@@ -470,4 +470,6 @@ roots = [
   "Rounds.Round239",
   "GoldbachATG.ScalarResonance240",
   "Rounds.Round240",
+  "GoldbachATG.GapRelocation241",
+  "Rounds.Round241",
 ]
