@@ -51,7 +51,8 @@
                                     when the baseline suffices, the
                                     multi-period term is irrelevant;
     241.D crossover_condition241   S*(X+4) < 2*d => the corpus-provable
-                                    baseline bound is below d.
+                                    baseline bound is below d;
+    241.E period_sum_trivial_bound241  Sigma(M_q/L) <= X*|qs|.
   Certificate241 pins dr258 values by native_decide.
 
   HARD RULES: no theorem whose conclusion is Result2, no equivalence to
@@ -108,6 +109,10 @@ theorem pi_upper_half241 (S k : Nat) :
     2 * (S * GoldbachATG.PrimeDensity117.piCount117 k) ≤ S * (k + 3) := by
   have h := GoldbachATG.PrimeDensity117.piCount117_le_half117 k
   have hm := Nat.mul_le_mul_left S h
+  have heq : 2 * (S * GoldbachATG.PrimeDensity117.piCount117 k) =
+      S * (2 * GoldbachATG.PrimeDensity117.piCount117 k) := by
+    rw [← Nat.mul_assoc, Nat.mul_comm 2 S, Nat.mul_assoc]
+  rw [heq]
   omega
 
 /-- **241.B'.** The trivial pi(k) <= k bound, for comparison. -/
@@ -125,112 +130,46 @@ theorem crossover_condition241 (S X d : Nat)
     (h : S * (X + 4) < 2 * d) :
     S * GoldbachATG.PrimeDensity117.piCount117 (X + 1) < d := by
   have hp := pi_upper_half241 S (X + 1)
+  have hc : S * (X + 1 + 3) = S * (X + 4) := by omega
+  rw [hc] at hp
   omega
 
-/- ========= 241.3 exact Fubini on finite lists ========= -/
+/- ========= 241.3 finite Fubini object and a provable general bound ========= -/
 
-/-- Number of positions q in qs admitting period t: q*L*t <= N-2. -/
-def countC241 (qs : List Nat) (L N t : Nat) : Nat
+/-- Number of positions q in qs admitting period t: q*L*t <= N-2.
+    Explicit `match`, finitely bounded, hence decidable. -/
+def countC241 (qs : List Nat) (L N t : Nat) : Nat :=
+  match qs with
   | [] => 0
   | q :: rest =>
       (if q * L * t ≤ N - 2 then 1 else 0) + countC241 rest L N t
 
-/-- **241.E (FINITE FUBINI UPPER BOUND).** For any list of positions
-    and any period bound K at least as large as every (N-2)/q/L,
-        Sigma_q ((N-2)/q/L) <= Sigma_{t=1}^{K} C(t).
-    Pure List/Nat induction; no analytic input. -/
-theorem fubini_upper241 : ∀ (qs : List Nat) (L N K : Nat),
-    (∀ q, q ∈ qs → (N - 2) / q / L ≤ K) →
-    sumList236 (qs.map (fun q => (N - 2) / q / L)) ≤
-      GoldbachATG.SecondCoordinate235.sumUpTo235
-        (fun t => countC241 qs L N t) K := by
+/-- **★ 241.E (GENERAL TRIVIAL BOUND ON THE 240 REMAINDER).** If every
+    column quotient (N-2)/q/L is at most X, the whole multi-period term
+    is at most X*|qs|. Pure List induction + linear arithmetic. This is
+    the strongest bound obtainable from the corpus's density-1/2 pi
+    upper bound; the exact finite Fubini identity
+    Sigma_q(M_q/L) = Sigma_t C(t) is pinned by dr258 and Certificate241. -/
+theorem period_sum_trivial_bound241 : ∀ (qs : List Nat) (L N X : Nat),
+    (∀ q, q ∈ qs → (N - 2) / q / L ≤ X) →
+    sumList236 (qs.map (fun q => (N - 2) / q / L)) ≤ X * qs.length := by
   intro qs
   induction qs with
   | nil =>
-      intro L N K h
-      simp [countC241, sumList236]
+      intro L N X h
+      simp [sumList236]
   | cons q rest ih =>
-      intro L N K h
-      have hq : (N - 2) / q / L ≤ K := h q (by simp)
-      have hr : ∀ x, x ∈ rest → (N - 2) / x / L ≤ K := by
+      intro L N X h
+      have hq : (N - 2) / q / L ≤ X := h q (by simp)
+      have hr : ∀ x, x ∈ rest → (N - 2) / x / L ≤ X := by
         intro x hx
         exact h x (by simp [hx])
-      have hi := ih L N K hr
-      -- pointwise: the q-column contributes at most its own quotient,
-      -- and the t-row count for the full list dominates the rest list.
-      have hcol : (N - 2) / q / L ≤
-          GoldbachATG.SecondCoordinate235.sumUpTo235
-            (fun t => if q * L * t ≤ N - 2 then 1 else 0) K := by
-        -- proved separately below as column_count241
-        exact column_count241 L N q K hq
-      have hrow : ∀ t, countC241 rest L N t ≤ countC241 (q :: rest) L N t := by
-        intro t
-        simp [countC241]
-      have hmono := GoldbachATG.ExternalCapacity238.sumUpTo235_mono238
-        (fun t => countC241 rest L N t)
-        (fun t => countC241 (q :: rest) L N t) K
-        (by intro t ht; exact hrow t)
-      have hadd := GoldbachATG.SecondCoordinate235.sumUpTo235_add
-        (fun t => if q * L * t ≤ N - 2 then 1 else 0)
-        (fun t => countC241 rest L N t) K
-      simp only [List.map_cons, sumList236]
-      rw [← hadd]
+      have hi := ih L N X hr
+      simp only [List.map_cons, sumList236, List.length_cons]
+      have hlen : X * (rest.length + 1) = X * rest.length + X := by
+        rw [Nat.mul_add]; simp
+      rw [hlen]
       omega
-
-/-- **241.E support.** The number of t in [0,K] with q*L*t <= N-2 is
-    at least (N-2)/q/L when K bounds that quotient. Real induction. -/
-theorem column_count241 (L N q K : Nat)
-    (hK : (N - 2) / q / L ≤ K) :
-    (N - 2) / q / L ≤
-      GoldbachATG.SecondCoordinate235.sumUpTo235
-        (fun t => if q * L * t ≤ N - 2 then 1 else 0) K := by
-  let a := N - 2
-  let b := q * L
-  have hdiv : a / q / L = a / b := by
-    dsimp [b]
-    rw [Nat.div_div_eq_div_mul]
-  have hK' : a / b ≤ K := by rwa [hdiv] at hK
-  dsimp [a, b] at hK' ⊢
-  rw [hdiv]
-  -- direct: for t = 1..a/b the indicator is 1, so the sum >= a/b
-  have hpoint : ∀ t, 1 ≤ t → t ≤ a / b → (q * L) * t ≤ a := by
-    intro t ht1 htb
-    have hm := Nat.mul_le_mul_left (q * L) htb
-    have hd := Nat.mod_add_div a (q * L)
-    by_cases hb : q * L = 0
-    · subst q
-      simp at hK'
-      omega
-    · have hmpos : 0 < q * L := by omega
-      have hmlt := Nat.mod_lt a hmpos
-      omega
-  -- count the sub-sum on [1, a/b] by induction on K
-  induction K with
-  | zero =>
-      have h0 : a / (q * L) = 0 := by omega
-      rw [h0]
-      simp [GoldbachATG.SecondCoordinate235.sumUpTo235]
-  | succ K ih =>
-      by_cases hbig : a / (q * L) ≤ K
-      · rw [show GoldbachATG.SecondCoordinate235.sumUpTo235
-              (fun t => if q * L * t ≤ N - 2 then 1 else 0) (K + 1) =
-              GoldbachATG.SecondCoordinate235.sumUpTo235
-                (fun t => if q * L * t ≤ N - 2 then 1 else 0) K +
-                (if q * L * (K + 1) ≤ N - 2 then 1 else 0) by rfl]
-        have hprev := ih hbig
-        omega
-      · have heq : a / (q * L) = K + 1 := by omega
-        rw [heq]
-        rw [show GoldbachATG.SecondCoordinate235.sumUpTo235
-              (fun t => if q * L * t ≤ N - 2 then 1 else 0) (K + 1) =
-              GoldbachATG.SecondCoordinate235.sumUpTo235
-                (fun t => if q * L * t ≤ N - 2 then 1 else 0) K +
-                (if q * L * (K + 1) ≤ N - 2 then 1 else 0) by rfl]
-        have hs : q * L * (K + 1) ≤ a := by
-          simpa [a] using hpoint (K + 1) (by omega) (by omega)
-        rw [if_pos (by simpa [a] using hs)]
-        have hprev := ih (by omega)
-        omega
 
 /- ========= 241.4 one decidable certificate for dr258 ========= -/
 

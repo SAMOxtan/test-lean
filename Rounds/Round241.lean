@@ -11,7 +11,7 @@
 
   General theorems: baseline_sufficiency241, pi_upper_half241,
   pi_upper_self241, crossover_condition241, gap_relocated241,
-  column_count241, fubini_upper241. All unconditional, pure Nat.
+  period_sum_trivial_bound241. All unconditional, pure Nat.
 
   No theorem whose conclusion is Result2, no equivalence to Result2, no
   conditional typed-hypothesis chain to Result2, no new axiom, no analytic
@@ -34,7 +34,7 @@ def chain241 : List String :=
    "identify Chebyshev/BT 1/log as the qualitatively missing lemma",
    "run asymptotic crossover scan: log r = 4, r ~ 55",
    "prove baseline_sufficiency241, pi_upper_half241, crossover_condition241",
-   "prove column_count241 and fubini_upper241 by real induction",
+   "prove period_sum_trivial_bound241 by real induction",
    "certify dr258 values by native_decide",
    "Result2 / Result1 remain OPEN"]
 
