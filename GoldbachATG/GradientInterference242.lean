@@ -48,7 +48,8 @@
       predicate-sensitive, corpus-internal information source.
 
   GENERAL UNCONDITIONAL THEOREMS (pure Nat, real induction):
-    242.A grad_lower242            head - last <= sum(gradList) (the
+    242.A grad_lower242            head - last <= sum(gradList) (a
+                                   withdrawn exact version was FALSE;
                                    naive exact telescope is FALSE)
     242.A' monotone_telescope242   equality iff the profile is monotone
     242.B monotone_zero_changes242  non-increasing pairs => 0 reversals
@@ -140,18 +141,12 @@ def hasIncrease242 : List Nat → Bool
 
 /- ========= 242.2 the general theorems ========= -/
 
-/-- **242.0 support.** The last entry never exceeds the head. -/
-theorem last_le_head242 : ∀ (cs : List Nat), last242 cs ≤ cs.headD 0 := by
-  intro cs
-  induction cs with
-  | nil => simp [last242]
-  | cons a rest ih =>
-      cases rest with
-      | nil => simp [last242]
-      | cons c t =>
-          simp only [last242]
-          -- ih is about rest = c::t, whose head is c
-          exact le_trans (by simpa using ih) (by simp)
+/-- **242.0 (withdrawn).** An earlier draft asserted
+    `last242 cs <= cs.headD 0` for EVERY list; that is FALSE
+    (counterexample [1,5,2]: 2 > 1) and relied on `le_trans`, which is
+    not in scope here. WITHDRAWN before kernel certification. The
+    proofs below use only the induction hypothesis and linear Nat
+    arithmetic; no uniform last/head bound is needed. -/
 
 /-- **★ 242.A (LOWER BOUND, AND EXACT TELESCOPE ON MONOTONE SPECTRA).**
     First compilation claimed `sum(gradList) = head - last` for EVERY
@@ -174,18 +169,13 @@ theorem grad_lower242 : ∀ (cs : List Nat),
       | cons c t =>
           simp only [gradList242,
             GoldbachATG.ExclusionCapacity236.sumList236, last242]
-          have hL : last242 (c :: t) ≤ c := by
-            simpa using (last_le_head242 (c :: t))
-          by_cases hca : c ≤ a
-          · have hstep : a - last242 (c :: t) =
-                (a - c) + (c - last242 (c :: t)) := by omega
-            rw [hstep]
-            omega
-          · have hac : a ≤ c := by omega
-            have hz : a - c = 0 := by omega
-            rw [hz]
-            simp
-            omega
+          change a - last242 (c :: t) ≤
+            (a - c) + GoldbachATG.ExclusionCapacity236.sumList236
+              (gradList242 (c :: t))
+          change c - last242 (c :: t) ≤
+            GoldbachATG.ExclusionCapacity236.sumList236
+              (gradList242 (c :: t)) at ih
+          omega
 
 /-- **★ 242.A' (EXACT TELESCOPE FOR MONOTONE SPECTRA).** On a
     non-increasing capacity profile the first-order accumulated value
@@ -210,9 +200,12 @@ theorem monotone_telescope242 : ∀ (cs : List Nat),
           simp only [allMonotone242, Bool.and_eq_true, decide_eq_true_eq] at h
           simp only [gradList242,
             GoldbachATG.ExclusionCapacity236.sumList236, last242]
-          rw [ih h.2]
-          have hL : last242 (c :: t) ≤ c := by
-            simpa using (last_le_head242 (c :: t))
+          change (a - c) + GoldbachATG.ExclusionCapacity236.sumList236
+              (gradList242 (c :: t)) = a - last242 (c :: t)
+          have hi := ih h.2
+          change GoldbachATG.ExclusionCapacity236.sumList236
+              (gradList242 (c :: t)) = c - last242 (c :: t) at hi
+          rw [hi]
           omega
 
 /-- **242.C support.** A reversal in a Bool sequence forces `false`
@@ -227,14 +220,11 @@ theorem changes_imp_false242 : ∀ (bs : List Bool),
       | nil => simp [signChanges242]
       | cons y zs =>
           simp only [signChanges242]
+          intro h
           by_cases hxy : x = y
-          · rw [if_pos hxy]
-            simp
-            intro hh
-            have hf := ih hh
-            simp [hf]
-          · rw [if_neg hxy]
-            simp
+          · rw [if_pos hxy] at h
+            exact List.mem_cons_of_mem x (ih h)
+          · rw [if_neg hxy] at h
             cases x <;> cases y <;> simp_all
 
 /-- **242.C support.** `false` in the compact sign sequence gives an
