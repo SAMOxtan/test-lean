@@ -116,7 +116,6 @@ theorem predSmall_is_sub247 (p : Nat)
 def CriticalCertificate247 : Prop :=
      row197 predReal236 10 11 = 3
   ∧  row197 predSmall247 10 11 = 0
-  ∧  (∀ p, predSmall247 p = true → primePred182 p = true)
   ∧  predSmall247 3 = true
   ∧  predReal236 3 = true
 
@@ -224,7 +223,8 @@ def frontState247 (n m : Nat) : Nat :=
 theorem frontStates_distinct247 (n m m' : Nat) (hn : 2 ≤ n)
     (hm' : 1 ≤ m') (hlt : m' < m) (hmle : m ≤ stateCount247 n) :
     frontState247 n m ≠ frontState247 n m' := by
-  unfold frontState247 stateCount247
+  unfold frontState247
+  dsimp [stateCount247] at hmle
   exact front_batch_injective219 n m m' hn hm' hlt hmle
 
 /-- **★ 247.F.2 (UNBOUNDED CONSTRUCTIVE STATE).** For every bound B there
