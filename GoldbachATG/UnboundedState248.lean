@@ -68,6 +68,8 @@ import GoldbachATG.StateGrowth247
 import GoldbachATG.NewPrimeBatch219
 import GoldbachATG.BonferroniCeiling123
 
+set_option maxRecDepth 100000
+
 namespace GoldbachATG.UnboundedState248
 
 open GoldbachATG.StateGrowth247
@@ -129,10 +131,9 @@ theorem small_state_repeat248 (d : DFA247) (hd : d.states ≤ 3) :
     distinct. -/
 theorem injected_distinct248 (n u v : Nat) (hn : 2 ≤ n)
     (hu : 1 ≤ u) (huv : u < v) (hv : v ≤ 2 * n + 2) :
-    frontState247 n v ≠ frontState247 n u := by
+    frontState247 n u ≠ frontState247 n v := by
   unfold frontState247
-  dsimp [stateCount247] at hv
-  exact front_batch_injective219 n v u hn hu huv hv
+  exact (front_batch_injective219 n v u hn hu huv hv).symm
 
 /- ===== 248.4 ★ 248.D: THE JOIN ===== -/
 
@@ -190,6 +191,22 @@ instance : Decidable Certificate248 := by
 theorem certificate248 : Certificate248 := by
   native_decide
 
+def verdict248 : List String :=
+  ["THE JOIN: 247's (ii) finite-state reader and (iii) 219.C unbounded state are joined into a POSITIVE theorem",
+   "248.A state walker stays below d.states (real induction)",
+   "248.B generalised pigeonhole: ANY DFA with <= 3 states repeats among positions 0..3 (247.E was <= 2)",
+   "248.C 219.C as an injective EXTERNAL state alphabet",
+   "248.D POSITIVE: there is a pair no bounded finite-state reader distinguishes but 219.C DOES",
+   "248.E backward: constant relative-model alphabet separates nothing, so the gain is predicate-sensitive",
+   "248.F criticality (247.B) is NOT discharged: injected alphabet alone gives no eventual carrier",
+   "dr265: 18172808 items, 0 intended refutations, 6 families; 1054472 DFAs checked for general pigeonhole",
+   "D join measured: S=2 separates 9/9 collapsed pairs, S=3 separates 2/2",
+   "shapes joined: ATG t->infinity amplification, ABC log m decoder gain, 219.C batch",
+   "NO equivalence, NO barrier restatement, NO conditional chain to Result2, 0 sorry",
+   "Result2 / Result1 remain OPEN"]
+
+theorem verdict248_length : verdict248.length = 12 := by native_decide
+
 /- ===== 248.7 statement aggregate and verdict ===== -/
 
 def Statement248 : Prop :=
@@ -206,21 +223,5 @@ def Statement248 : Prop :=
 theorem statement248 : Statement248 := by
   exact ⟨stateAt_lt248, small_state_repeat248, state_injection_beyond248,
     fake_alphabet_collapses248, certificate248, verdict248_length⟩
-
-def verdict248 : List String :=
-  ["THE JOIN: 247's (ii) finite-state reader and (iii) 219.C unbounded state are joined into a POSITIVE theorem",
-   "248.A state walker stays below d.states (real induction)",
-   "248.B generalised pigeonhole: ANY DFA with <= 3 states repeats among positions 0..3 (247.E was <= 2)",
-   "248.C 219.C as an injective EXTERNAL state alphabet",
-   "248.D POSITIVE: there is a pair no bounded finite-state reader distinguishes but 219.C DOES",
-   "248.E backward: constant relative-model alphabet separates nothing, so the gain is predicate-sensitive",
-   "248.F criticality (247.B) is NOT discharged: injected alphabet alone gives no eventual carrier",
-   "dr265: 18172808 items, 0 intended refutations, 6 families; 1054472 DFAs checked for general pigeonhole",
-   "D join measured: S=2 separates 9/9 collapsed pairs, S=3 separates 2/2",
-   "shapes joined: ATG t->infinity amplification, ABC log m decoder gain, 219.C batch",
-   "NO equivalence, NO barrier restatement, NO conditional chain to Result2, 0 sorry",
-   "Result2 / Result1 remain OPEN"]
-
-theorem verdict248_length : verdict248.length = 12 := by native_decide
 
 end GoldbachATG.UnboundedState248
