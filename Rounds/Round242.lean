@@ -10,7 +10,7 @@
   the true predicate has up to 18; accumulated magnitude does NOT
   separate, so the new variable is sign-reversal structure.
 
-  General unconditional theorems: gradSigns242_spec, grad_telescope242,
+  General unconditional theorems: grad_lower242, monotone_telescope242,
   monotone_zero_changes242, reversal_witness242, acc_ge_telescope242,
   interference242. Pure Nat, real induction, no classical logic.
 
@@ -32,8 +32,8 @@ def chain242 : List String :=
    "dr259: monotone relative models => 0 reversals at all 11 points",
    "true predicate up to 18 reversals; acc/sumcap does NOT separate",
    "identify sign-reversal structure as the NEW predicate-sensitive variable",
-   "prove gradSigns242_spec and grad_telescope242 (capacity difference, not pi)",
-   "prove monotone_zero_changes242 for ANY non-increasing spectrum",
+   "find and CORRECT a false statement: exact telescope fails ([1,5,2])",
+   "prove grad_lower242, monotone_telescope242, monotone_zero_changes242",
    "prove reversal_witness242 constructively (no by_contra)",
    "prove acc_ge_telescope242 and interference242",
    "pin dr259 separation by native_decide",
@@ -43,13 +43,16 @@ theorem chain242_length : chain242.length = 12 := by native_decide
 
 def Z242_GradientInterference : Prop :=
   (∀ (cs : List Nat),
+     cs.headD 0 - last242 cs ≤
+       GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs)) ∧
+  (∀ (cs : List Nat), allMonotone242 cs = true →
      GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs) =
        cs.headD 0 - last242 cs) ∧
   (∀ (cs : List Nat),
      (∀ p, p ∈ pairs242 cs → p.2 ≤ p.1) →
      signChanges242 (gradSigns242 cs) = 0) ∧
   (∀ (cs : List Nat), 0 < signChanges242 (gradSigns242 cs) →
-     ∃ p, p ∈ pairs242 cs ∧ p.1 < p.2) ∧
+     ∃ (u v : Nat), (u, v) ∈ pairs242 cs ∧ u < v) ∧
   (∀ (cs : List Nat),
      cs.headD 0 - last242 cs ≤
        GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs)) ∧
@@ -58,8 +61,9 @@ def Z242_GradientInterference : Prop :=
   chain242.length = 12
 
 theorem Z242_holds : Z242_GradientInterference := by
-  exact ⟨grad_telescope242, monotone_zero_changes242,
-    reversal_witness242, acc_ge_telescope242, certificate242,
+  exact ⟨grad_lower242, monotone_telescope242,
+    monotone_zero_changes242, reversal_witness242,
+    acc_ge_telescope242, certificate242,
     verdict242_length, chain242_length⟩
 
 end GoldbachATG.Rounds.Round242
