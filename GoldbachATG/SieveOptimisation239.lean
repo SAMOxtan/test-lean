@@ -107,10 +107,12 @@ theorem coprimeAux239_spec (A n s K : Nat) :
         · exact (ih.mp h.1) r hr3 hle hodd hrn hAr
         · have hreq : r = K + 3 := by omega
           subst r
-          by_cases hc : (K + 3) % 2 = 1 ∧ K + 3 ≤ 2 * n + 1 ∧ A % (K + 3) = 0
-          · simp [hc] at h
-            exact of_decide_eq_true h.2
-          · omega
+          -- the three side conditions ARE the local hypotheses, so the
+          -- by_cases was redundant and had a dead branch (diagnostic 124).
+          have hc : (K + 3) % 2 = 1 ∧ K + 3 ≤ 2 * n + 1 ∧
+              A % (K + 3) = 0 := ⟨hodd, hrn, hAr⟩
+          simp [hc] at h
+          exact h.2
       · intro h
         simp only [coprimeAux239, Bool.and_eq_true]
         constructor
@@ -118,10 +120,9 @@ theorem coprimeAux239_spec (A n s K : Nat) :
           intro r hr3 hrle hodd hrn hAr
           exact h r hr3 (by omega) hodd hrn hAr
         · by_cases hc : (K + 3) % 2 = 1 ∧ K + 3 ≤ 2 * n + 1 ∧ A % (K + 3) = 0
-          · simp [hc]
-            apply decide_eq_true_eq.mpr
-            exact h (K + 3) (by omega) (by omega) hc.1 hc.2.1 hc.2.2
-          · simp [hc]
+          · rw [if_pos hc]
+            simp [h (K + 3) (by omega) (by omega) hc.1 hc.2.1 hc.2.2]
+          · rw [if_neg hc]
 
 /-- **239.A (PERIODICITY, Prop form).** Period A = oddProd123 n. -/
 theorem sieve_period239 (n s : Nat) :
