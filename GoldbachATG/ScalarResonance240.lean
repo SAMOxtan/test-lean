@@ -145,33 +145,15 @@ theorem same_divisor_set240 (L A r s K : Nat)
   induction K with
   | zero => rfl
   | succ K ih =>
-      simp only [coprimeAuxL240, coprimeAux239, Bool.and_eq_true]
-      have hi := ih (fun d hd => hiff d (by omega))
-      constructor
-      · intro h
-        rcases h with ⟨h1, h2⟩
-        refine ⟨hi.mp h1, ?_⟩
-        have hc := hiff (K + 3) (by omega)
-        by_cases hL : L % (K + 3) = 0
-        · have hA : A % (K + 3) = 0 := hc.mp hL
-          simp [hL, hA] at h2 ⊢
-          exact h2
-        · have hA : A % (K + 3) ≠ 0 := by
-            intro hA; exact hL (hc.mpr hA)
-          simp [hL, hA] at h2 ⊢
-          exact h2
-      · intro h
-        rcases h with ⟨h1, h2⟩
-        refine ⟨hi.mpr h1, ?_⟩
-        have hc := hiff (K + 3) (by omega)
-        by_cases hL : L % (K + 3) = 0
-        · have hA : A % (K + 3) = 0 := hc.mp hL
-          simp [hL, hA] at h2 ⊢
-          exact h2
-        · have hA : A % (K + 3) ≠ 0 := by
-            intro hA; exact hL (hc.mpr hA)
-          simp [hL, hA] at h2 ⊢
-          exact h2
+      simp only [coprimeAuxL240, coprimeAux239]
+      rw [ih (fun d hd => hiff d (by omega))]
+      have hc := hiff (K + 3) (by omega)
+      by_cases hL : L % (K + 3) = 0
+      · have hA : A % (K + 3) = 0 := hc.mp hL
+        simp [hL, hA]
+      · have hA : A % (K + 3) ≠ 0 := by
+          intro hA; exact hL (hc.mpr hA)
+        simp [hL, hA]
 
 /- ========= 240.2 multi-period arithmetic ========= -/
 
@@ -183,44 +165,33 @@ theorem multi_period_bound240 (M L : Nat) (h : 2 ≤ M / L) : 2 * L ≤ M := by
   · have hLp : 0 < L := by omega
     have hd := Nat.mod_add_div M L
     have hm := Nat.mod_lt M hLp
+    have hmul : L * 2 ≤ L * (M / L) := Nat.mul_le_mul_left L h
     omega
 
 /-- **★ 240.D (PERIOD ANTITONE).** A divisor scalar L' of L gives at
-    least as many periods: M/L <= M/L'. -/
+    least as many periods: M/L <= M/L'. Proof: M/(L'*c) = (M/L')/c
+    and division by a positive c cannot increase the value. -/
 theorem period_antitone240 (M L' L : Nat) (hdvd : ∃ c, L = L' * c) :
     M / L ≤ M / L' := by
   rcases hdvd with ⟨c, hc⟩
-  by_cases hLp : L' = 0
+  rw [hc]
+  by_cases hL0 : L' = 0
   · subst L'
-    simp [hc] 
-  · by_cases hc0 : c = 0
+    simp
+  · have hLp : 0 < L' := by omega
+    by_cases hc0 : c = 0
     · subst c
-      simp at hc
-      subst L
       simp
-  · have hcp : 0 < c := by omega
-    have hLpp : 0 < L' := by omega
-    have hle : L' ≤ L := by
-      rw [hc]
-      omega
-    have h1 := Nat.mod_add_div M L
-    have h2 := Nat.mod_add_div M L'
-    have hm1 := Nat.mod_lt M (by rw [hc]; omega)
-    have hm2 := Nat.mod_lt M hLpp
-    by_cases hbig : M / L ≤ M / L'
-    · exact hbig
-    · have hgt : M / L' + 1 ≤ M / L := by omega
-      have hmul : L' * (M / L' + 1) ≤ L' * (M / L) :=
-        Nat.mul_le_mul_left L' hgt
-      rw [hc] at hmul
-      omega
+    · have hcp : 0 < c := by omega
+      rw [Nat.div_div_eq_div_mul]
+      exact Nat.div_le_self _ _
 
 /- ========= 240.3 the exact supply split ========= -/
 
 /-- Sum of (M_q / L + 1)*S over a list of cofactor ranges. -/
 def supplyL240 (L S : Nat) : List Nat → Nat
   | [] => 0
-  | M :: t => (M / L + 1) * S + supplyL240 L S t
+  | M :: t => S * (M / L + 1) + supplyL240 L S t
 
 def periodSum240 (L : Nat) : List Nat → Nat
   | [] => 0
@@ -240,6 +211,11 @@ theorem supply_split240 : ∀ (Ms : List Nat) (L S : Nat),
       intro L S
       simp only [supplyL240, periodSum240, List.length_cons]
       rw [ih L S]
+      have hmul : S * (M / L + 1) = S * (M / L) + S := by
+        rw [Nat.mul_add]; simp
+      have hper : S * (M / L + periodSum240 L t) =
+          S * (M / L) + S * periodSum240 L t := by
+        rw [Nat.mul_add]
       omega
 
 /-- **★ 240.F (THE GAP IS ONE TERM).** Combining 238.F's demand with
@@ -286,11 +262,11 @@ def Certificate240 : Prop :=
   -- 240.E supply split on a concrete list
   ∧  supplyL240 315 144 [858, 727, 322, 290] =
         144 * 4 + 144 * periodSum240 315 [858, 727, 322, 290]
-  -- resonance band: (phi(L)/L) * loglog N ~ 1 is DATA, not a Lean theorem;
-  -- the certified part is the exact rational phi/L values of dr257
+  -- resonance band (phi/L)*loglogN ~ 1 is DATA, not a Lean theorem;
+  -- the certified part is the exact rational 0.457 < 144/315 < 0.458
   ∧  (2 : Nat) * 315 = 630
-  ∧  144 * 100 ≤ 457 * 315
-  ∧  457 * 315 ≤ 144 * 100 * 2
+  ∧  457 * 315 < 144 * 1000
+  ∧  144 * 1000 < 458 * 315
   -- the 238/239 chain remains intact
   ∧  GoldbachATG.SieveOptimisation239.Certificate239
 
