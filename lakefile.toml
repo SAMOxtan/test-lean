@@ -472,4 +472,6 @@ roots = [
   "Rounds.Round240",
   "GoldbachATG.GapRelocation241",
   "Rounds.Round241",
+  "GoldbachATG.GradientInterference242",
+  "Rounds.Round242",
 ]
