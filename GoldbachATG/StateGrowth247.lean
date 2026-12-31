@@ -73,6 +73,9 @@ namespace GoldbachATG.StateGrowth247
 open GoldbachATG.Result2Frontier246
 open GoldbachATG.NewPrimeBatch219
 open GoldbachATG.ExclusionCapacity236
+open GoldbachATG.IndependentScale182
+open GoldbachATG.UniformSizeBarrier197
+open GoldbachATG.BonferroniCeiling123
 
 /- ===== 247.1 ★ 247.A: monotonicity used FORWARD as a sufficiency route ===== -/
 
