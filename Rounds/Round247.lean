@@ -30,6 +30,7 @@ namespace GoldbachATG.Rounds.Round247
 
 open GoldbachATG.StateGrowth247
 open GoldbachATG.Result2Frontier246
+open GoldbachATG.IndependentScale182
 
 def chain247 : List String :=
   ["reverse 246: read 246.B monotonicity FORWARD",
