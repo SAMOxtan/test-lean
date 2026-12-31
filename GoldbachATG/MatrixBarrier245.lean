@@ -108,12 +108,17 @@ theorem anyUpTo234_false_spec245 : ∀ (f : Nat → Bool) (b : Nat),
       simpa [GoldbachATG.CompositeWitness234.anyUpTo234] using h
   | succ b ih =>
       intro h q hq
-      simp only [GoldbachATG.CompositeWitness234.anyUpTo234,
-        Bool.or_eq_false] at h
+      simp only [GoldbachATG.CompositeWitness234.anyUpTo234] at h
+      have h1 : GoldbachATG.CompositeWitness234.anyUpTo234 f b = false := by
+        cases hA : GoldbachATG.CompositeWitness234.anyUpTo234 f b <;>
+          cases hB : f (b + 1) <;> simp_all
+      have h2 : f (b + 1) = false := by
+        cases hA : GoldbachATG.CompositeWitness234.anyUpTo234 f b <;>
+          cases hB : f (b + 1) <;> simp_all
       by_cases hlast : q = b + 1
       · subst q
-        exact h.2
-      · exact ih h.1 q (by omega)
+        exact h2
+      · exact ih h1 q (by omega)
 
 /-- **245.B.** If `hasWit243` is false then EVERY q <= b is a
     non-witness. This is the exact reason a witness-free row is a ZERO
@@ -223,6 +228,11 @@ theorem telescope245 : ∀ (xs ys : List Nat), xs.length = ys.length →
             omega
           rw [ih u hl]
           simp only [natSum245]
+          have hb : Int.ofNat (b + natSum245 u) =
+              Int.ofNat b + Int.ofNat (natSum245 u) := by omega
+          have ha : Int.ofNat (a + natSum245 t) =
+              Int.ofNat a + Int.ofNat (natSum245 t) := by omega
+          rw [hb, ha]
           omega
 
 /- ========= 245.4 certificate ========= -/
