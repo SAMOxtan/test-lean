@@ -183,7 +183,7 @@ theorem period_antitone240 (M L' L : Nat) (hdvd : ∃ c, L = L' * c) :
     · subst c
       simp
     · have hcp : 0 < c := by omega
-      rw [Nat.div_div_eq_div_mul]
+      rw [← Nat.div_div_eq_div_mul]
       exact Nat.div_le_self _ _
 
 /- ========= 240.3 the exact supply split ========= -/
@@ -216,6 +216,9 @@ theorem supply_split240 : ∀ (Ms : List Nat) (L S : Nat),
       have hper : S * (M / L + periodSum240 L t) =
           S * (M / L) + S * periodSum240 L t := by
         rw [Nat.mul_add]
+      have hlen : S * (t.length + 1) = S * t.length + S := by
+        rw [Nat.mul_add]; simp
+      rw [hmul, hper, hlen]
       omega
 
 /-- **★ 240.F (THE GAP IS ONE TERM).** Combining 238.F's demand with
