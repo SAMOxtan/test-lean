@@ -141,12 +141,33 @@ def hasIncrease242 : List Nat → Bool
 
 /- ========= 242.2 the general theorems ========= -/
 
-/-- **242.0 (withdrawn).** An earlier draft asserted
+/- **242.0 (WITHDRAWN, NOT A DECLARATION).** An earlier draft asserted
     `last242 cs <= cs.headD 0` for EVERY list; that is FALSE
     (counterexample [1,5,2]: 2 > 1) and relied on `le_trans`, which is
-    not in scope here. WITHDRAWN before kernel certification. The
-    proofs below use only the induction hypothesis and linear Nat
-    arithmetic; no uniform last/head bound is needed. -/
+    not in scope here. The CORRECT version needs the MONOTONE hypothesis
+    and is proved immediately below as monotone_last_le_head242. -/
+
+/-- **★ 242.0' (CORRECT SUPPORT LEMMA).** For a NON-INCREASING spectrum
+    the last entry never exceeds the head. Pure List induction; this is
+    the premise that the withdrawn universal version was missing. -/
+theorem monotone_last_le_head242 : ∀ (cs : List Nat),
+    allMonotone242 cs = true → last242 cs ≤ cs.headD 0 := by
+  intro cs
+  induction cs with
+  | nil =>
+      intro _; simp [last242]
+  | cons a rest ih =>
+      cases rest with
+      | nil =>
+          intro _; simp [last242]
+      | cons c t =>
+          intro h
+          simp only [allMonotone242, Bool.and_eq_true, decide_eq_true_eq] at h
+          simp only [last242]
+          change last242 (c :: t) ≤ a
+          have hi := ih h.2
+          change last242 (c :: t) ≤ c at hi
+          omega
 
 /-- **★ 242.A (LOWER BOUND, AND EXACT TELESCOPE ON MONOTONE SPECTRA).**
     First compilation claimed `sum(gradList) = head - last` for EVERY
@@ -206,6 +227,9 @@ theorem monotone_telescope242 : ∀ (cs : List Nat),
           change GoldbachATG.ExclusionCapacity236.sumList236
               (gradList242 (c :: t)) = c - last242 (c :: t) at hi
           rw [hi]
+          have hL : last242 (c :: t) ≤ c := by
+            have hh := monotone_last_le_head242 (c :: t) h.2
+            simpa using hh
           omega
 
 /-- **242.C support.** A reversal in a Bool sequence forces `false`
@@ -223,7 +247,7 @@ theorem changes_imp_false242 : ∀ (bs : List Bool),
           intro h
           by_cases hxy : x = y
           · rw [if_pos hxy] at h
-            exact List.mem_cons_of_mem x (ih h)
+            exact List.mem_cons_of_mem x (ih (by simpa using h))
           · rw [if_neg hxy] at h
             cases x <;> cases y <;> simp_all
 
