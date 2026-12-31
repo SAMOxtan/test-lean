@@ -130,8 +130,8 @@ theorem crossover_condition241 (S X d : Nat)
     (h : S * (X + 4) < 2 * d) :
     S * GoldbachATG.PrimeDensity117.piCount117 (X + 1) < d := by
   have hp := pi_upper_half241 S (X + 1)
-  have hc : S * (X + 1 + 3) = S * (X + 4) := by omega
-  rw [hc] at hp
+  have hx : X + 1 + 3 = X + 4 := by omega
+  rw [hx] at hp
   omega
 
 /- ========= 241.3 finite Fubini object and a provable general bound ========= -/
