@@ -40,11 +40,11 @@ def chain240 : List String :=
 theorem chain240_length : chain240.length = 12 := by native_decide
 
 def Z240_ScalarResonance : Prop :=
-  (∀ L r s,
+  (∀ (L r s : Nat),
      (towerCoprimeL240 L r (s + L) = true ↔ towerCoprimeL240 L r s = true)) ∧
-  (∀ M L, 2 ≤ M / L → 2 * L ≤ M) ∧
-  (∀ M L' L, (∃ c, L = L' * c) → M / L ≤ M / L') ∧
-  (∀ (Ms : List Nat) L S,
+  (∀ (M L : Nat), 2 ≤ M / L → 2 * L ≤ M) ∧
+  (∀ (M L' L : Nat), (∃ c : Nat, L = L' * c) → M / L ≤ M / L') ∧
+  (∀ (Ms : List Nat) (L S : Nat),
      supplyL240 L S Ms = S * Ms.length + S * periodSum240 L Ms) ∧
   Certificate240 ∧
   verdict240.length = 14 ∧
