@@ -159,17 +159,22 @@ theorem capacity_invariance243 (P : Nat → Bool) (N b q k : Nat)
 theorem absent_zero243 (P : Nat → Bool) (N b q k : Nat)
     (hqb : q ≤ b) :
     deg236 (absent243 P N b) N q k = 0 := by
-  unfold deg236
-  rw [← sumUpTo235_zero243 k]
-  apply GoldbachATG.SecondCoordinate235.sumUpTo235_congr
-  intro p
-  by_cases hq : GoldbachATG.CompositeWitness234.witness234 N p q = true
-  · have hw : hasWit243 N p b = true :=
-      anyUpTo234_of_true243
-        (fun r => GoldbachATG.CompositeWitness234.witness234 N p r)
-        b q hqb hq
-    simp [absent243, hw, hq]
-  · simp [hq]
+  change GoldbachATG.SecondCoordinate235.sumUpTo235
+      (fun p => if absent243 P N b p &&
+          GoldbachATG.CompositeWitness234.witness234 N p q
+        then 1 else 0) k = 0
+  calc
+    _ = GoldbachATG.SecondCoordinate235.sumUpTo235 (fun _ => 0) k := by
+          apply GoldbachATG.SecondCoordinate235.sumUpTo235_congr
+          intro p
+          by_cases hq : GoldbachATG.CompositeWitness234.witness234 N p q = true
+          · have hw : hasWit243 N p b = true :=
+              anyUpTo234_of_true243
+                (fun r => GoldbachATG.CompositeWitness234.witness234 N p r)
+                b q hqb hq
+            simp [absent243, hw, hq]
+          · simp [hq]
+    _ = 0 := sumUpTo235_zero243 k
 
 /-- **★ 243.C (EXACT ORTHOGONAL SPLIT).** Candidate count splits into
     the witness-bearing and the absence carriers, exactly. -/
@@ -230,6 +235,7 @@ theorem barrier243 (P : Nat → Bool) (N b k : Nat) (Q : List Nat)
     allMonotone242 (caps243 (restrict243 P N b) N k Q) =
       allMonotone242 (caps243 P N k Q) := by
   rw [caps_invariance243 P N b k Q hQ]
+  exact ⟨rfl, rfl, rfl⟩
 
 /- ========= 243.3 certificate: the kernel counterexample ========= -/
 
