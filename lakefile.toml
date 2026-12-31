@@ -476,4 +476,6 @@ roots = [
   "Rounds.Round242",
   "GoldbachATG.InformationBarrier243",
   "Rounds.Round243",
+  "GoldbachATG.ConjunctiveReading244",
+  "Rounds.Round244",
 ]
