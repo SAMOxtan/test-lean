@@ -48,7 +48,7 @@ def Z241_GapRelocation : Prop :=
   (∀ (S X d : Nat), S * (X + 4) < 2 * d →
      S * GoldbachATG.PrimeDensity117.piCount117 (X + 1) < d) ∧
   (∀ (Ms : List Nat) (L S d : Nat), d ≤ S * Ms.length →
-     d ≤ 2 * (S * Ms.length) + S * periodSum240 L Ms) ∧
+     d ≤ 2 * (S * Ms.length) + S * GoldbachATG.ScalarResonance240.periodSum240 L Ms) ∧
   Certificate241 ∧
   verdict241.length = 14 ∧
   chain241.length = 12
