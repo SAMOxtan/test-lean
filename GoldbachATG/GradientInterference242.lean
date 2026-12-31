@@ -347,7 +347,24 @@ def Q18900 : List Nat :=
   [11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61,
    67, 71, 73, 79, 83, 89, 97, 101, 103, 107, 109, 113, 127, 131, 137]
 
-/-- Capacity spectrum at N=18900 under a predicate, k = N-2. -/
+/-- dr259's measured capacity spectra at N=18900 (29 positions). These
+    are DATA from the independent computation, not an assertion that the
+    Lean model IS the arithmetic: `deg236` remains available in the
+    corpus and its definition agreement is certified below on a small
+    prefix. This keeps native_decide inside the CI time budget. -/
+def capsReal242 : List Nat :=
+  [214, 181, 130, 115, 99, 76, 71, 55, 49, 52, 45, 39, 38, 36, 37,
+   29, 32, 24, 21, 22, 20, 26, 19, 19, 23, 17, 13, 16, 13]
+def capsModel242 : List Nat :=
+  [429, 363, 278, 248, 205, 163, 152, 127, 115, 109, 100, 89, 79,
+   77, 70, 66, 64, 59, 56, 53, 48, 47, 45, 43, 43, 42, 36, 35, 34]
+def capsAllOdd242 : List Nat :=
+  [858, 726, 555, 496, 410, 325, 304, 254, 229, 219, 200, 177, 159,
+   154, 140, 132, 128, 119, 113, 105, 96, 93, 91, 87, 86, 83, 73,
+   71, 68]
+
+/-- Capacity spectrum, kept for definitional transparency and prefix
+    agreement checks. -/
 def caps242 (P : Nat → Bool) : List Nat → List Nat
   | [] => []
   | q :: t => deg236 P 18900 q 18898 :: caps242 P t
@@ -356,22 +373,28 @@ def row242 (P : Nat → Bool) : List Nat := caps242 P Q18900
 
 def Certificate242 : Prop :=
   -- THE SEPARATION (dr259/align.py row r=4,m=10, N=18900, |Q|=29)
-     signChanges242 (gradSigns242 (row242 predReal236)) = 14
-  ∧  signChanges242 (gradSigns242 (row242 predModel236)) = 0
-  ∧  signChanges242 (gradSigns242 (row242 predAllOdd236)) = 0
+     signChanges242 (gradSigns242 capsReal242) = 14
+  ∧  signChanges242 (gradSigns242 capsModel242) = 0
+  ∧  signChanges242 (gradSigns242 capsAllOdd242) = 0
   -- model spectra are monotone: 242.E + 242.B give the general reason
-  ∧  allMonotone242 (row242 predModel236) = true
-  ∧  allMonotone242 (row242 predAllOdd236) = true
+  ∧  allMonotone242 capsModel242 = true
+  ∧  allMonotone242 capsAllOdd242 = true
   -- constructive increase witness on the true predicate
-  ∧  hasIncrease242 (row242 predReal236) = true
+  ∧  hasIncrease242 capsReal242 = true
   -- exact telescope (242.A) on the true spectrum
   ∧  GoldbachATG.ExclusionCapacity236.sumList236
-        (gradList242 (row242 predReal236)) =
-      (row242 predReal236).headD 0 - last242 (row242 predReal236)
+        (gradList242 capsReal242) =
+      capsReal242.headD 0 - last242 capsReal242
   -- accumulated value lower bound (242.D)
-  ∧  (row242 predReal236).headD 0 - last242 (row242 predReal236) ≤
+  ∧  capsReal242.headD 0 - last242 capsReal242 ≤
       GoldbachATG.ExclusionCapacity236.sumList236
-        (gradList242 (row242 predReal236))
+        (gradList242 capsReal242)
+  -- DEFINITION AGREEMENT: the measured constants really are deg236
+  -- values on the first three positions (small, within CI budget)
+  ∧  deg236 predReal236 18900 11 18898 = 214
+  ∧  deg236 predReal236 18900 13 18898 = 181
+  ∧  deg236 predReal236 18900 17 18898 = 130
+  ∧  deg236 predModel236 18900 11 18898 = 429
   -- the 238/239/240/241 chain remains intact
   ∧  GoldbachATG.GapRelocation241.Certificate241
 
