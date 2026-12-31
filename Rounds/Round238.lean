@@ -53,13 +53,13 @@ def Z238_ExternalCapacity : Prop :=
      (∀ q, q ∈ qs → q * q ≤ N) →
      (∀ q, q ∈ qs → q ≤ k) →
      (∀ q, q ∈ qs → N % q = 0) →
-     sumList236 (capList236 N k qs) = qs.length) ∧
+     GoldbachATG.ExclusionCapacity236.sumList236 (GoldbachATG.ExclusionCapacity236.capList236 N k qs) = qs.length) ∧
   (∀ N k (qs : List Nat),
      cnt1_238 N k qs + cnt2_238 N k qs ≤
        GoldbachATG.SecondCoordinate235.sumUpTo235
          (fun p => mult238 N p qs) k) ∧
   (∀ (qs : List Nat) N k,
-     sumList236 (capList236 N k qs) =
+     GoldbachATG.ExclusionCapacity236.sumList236 (GoldbachATG.ExclusionCapacity236.capList236 N k qs) =
        GoldbachATG.SecondCoordinate235.sumUpTo235
          (fun p => mult238 N p qs) k) ∧
   Certificate238 ∧
