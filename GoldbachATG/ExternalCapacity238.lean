@@ -160,7 +160,9 @@ theorem divisor_cofactor_rigidity238 (q c s p : Nat)
   unfold GoldbachATG.CoreAttack112.IsPrime112 at hspec
   rcases hspec with ⟨hp2, hnd⟩
   by_cases hu0 : c - s = 0
-  · omega
+  · rw [hu0] at hp
+    simp at hp
+    omega
   · by_cases hu1 : c - s = 1
     · exact hu1
     · have hu2 : 2 ≤ c - s := by omega
@@ -190,7 +192,7 @@ theorem divisor_capacity_exact238 (N q k : Nat) (hq2 : 2 ≤ q)
       omega
     · omega
   have h3q : 3 * q ≤ q * q := Nat.mul_le_mul_right q hq3
-  have h3qN : 3 * q ≤ N := le_trans h3q hsq
+  have h3qN : 3 * q ≤ N := by omega
   have hlt : q < N - q := by omega
   have hsum : q + (N - q) = N := Nat.add_sub_of_le (by omega)
   have h1 : (q + (N - q)) % q = (N - q) % q := by
@@ -272,9 +274,10 @@ theorem excess_decomposition238 (N k : Nat) (qs : List Nat) :
     dsimp [f1, f2]
     by_cases h1 : 1 ≤ mult238 N p qs
     · by_cases h2 : 2 ≤ mult238 N p qs
-      · simp [h1, h2]; omega
-      · simp [h1, h2]; omega
-    · simp [h1]; omega
+      · simp [h1, h2]
+      · simp [h1, h2]
+    · have hm0 : mult238 N p qs = 0 := by omega
+      simp [h1, hm0]
   calc
     cnt1_238 N k qs + cnt2_238 N k qs =
         GoldbachATG.SecondCoordinate235.sumUpTo235
