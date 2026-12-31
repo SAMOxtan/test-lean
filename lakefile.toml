@@ -468,4 +468,6 @@ roots = [
   "Rounds.Round238",
   "GoldbachATG.SieveOptimisation239",
   "Rounds.Round239",
+  "GoldbachATG.ScalarResonance240",
+  "Rounds.Round240",
 ]
