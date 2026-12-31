@@ -200,39 +200,34 @@ def sumInt245 : List Int → Int
   | [] => 0
   | x :: t => x + sumInt245 t
 
-def natSum245 : List Nat → Nat
-  | [] => 0
-  | x :: t => x + natSum245 t
+def intsOf245 : List Nat → List Int
+  | [] => []
+  | x :: t => Int.ofNat x :: intsOf245 t
 
 /-- **245.G (CROSS-N TELESCOPE).** Signed row-sum increments along any
     two spectra of equal length telescope back to the endpoint
     difference -- so they are a SHAPE LAW, not "extensive value". This
-    closes DIRECTION 3 at theorem level (dr262 E1, 7 pairs). Int core
-    only; no Mathlib. -/
+    closes DIRECTION 3 at theorem level (dr262 E1, 7 pairs). Stated
+    with a pure Int encoding of the spectra so that no opaque
+    `Int.ofNat (sum)` atom appears; Int core only, no Mathlib. -/
 theorem telescope245 : ∀ (xs ys : List Nat), xs.length = ys.length →
     sumInt245 (signedDeltas245 xs ys) =
-      Int.ofNat (natSum245 ys) - Int.ofNat (natSum245 xs) := by
+      sumInt245 (intsOf245 ys) - sumInt245 (intsOf245 xs) := by
   intro xs
   induction xs with
   | nil =>
       intro ys h
-      cases ys <;> simp [signedDeltas245, sumInt245, natSum245] at *
+      cases ys <;> simp [signedDeltas245, sumInt245, intsOf245] at *
   | cons a t ih =>
       intro ys h
       cases ys with
       | nil => simp at h
       | cons b u =>
-          simp only [signedDeltas245, sumInt245]
+          simp only [signedDeltas245, sumInt245, intsOf245]
           have hl : t.length = u.length := by
             simp at h
             omega
           rw [ih u hl]
-          simp only [natSum245]
-          have hb : Int.ofNat (b + natSum245 u) =
-              Int.ofNat b + Int.ofNat (natSum245 u) := by omega
-          have ha : Int.ofNat (a + natSum245 t) =
-              Int.ofNat a + Int.ofNat (natSum245 t) := by omega
-          rw [hb, ha]
           omega
 
 /- ========= 245.4 certificate ========= -/

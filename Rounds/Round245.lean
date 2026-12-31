@@ -47,7 +47,7 @@ def Z245_MatrixBarrier : Prop :=
        W245 P N Ps Qs) ∧
   (∀ (xs ys : List Nat), xs.length = ys.length →
      sumInt245 (signedDeltas245 xs ys) =
-       Int.ofNat (natSum245 ys) - Int.ofNat (natSum245 xs)) ∧
+       sumInt245 (intsOf245 ys) - sumInt245 (intsOf245 xs)) ∧
   Certificate245 ∧ verdict245.length = 12 ∧ chain245.length = 13
 
 theorem Z245_holds : Z245_MatrixBarrier := by
