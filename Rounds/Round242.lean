@@ -44,7 +44,7 @@ theorem chain242_length : chain242.length = 12 := by native_decide
 def Z242_GradientInterference : Prop :=
   (∀ (cs : List Nat),
      GoldbachATG.ExclusionCapacity236.sumList236 (gradList242 cs) =
-       cs.headD 0 - cs.getLastD 0) ∧
+       cs.headD 0 - last242 cs) ∧
   (∀ (cs : List Nat),
      (∀ p, p ∈ pairs242 cs → p.2 ≤ p.1) →
      signChanges242 (gradSigns242 cs) = 0) ∧
