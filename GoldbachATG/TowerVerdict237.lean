@@ -122,7 +122,9 @@ theorem tower_three_witness237 (n m : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m) :
     dsimp [N]
     calc
       60 ≤ 4 * A := h4A
-      _ = 2 * A * 2 := by simp [Nat.mul_assoc, Nat.mul_comm, Nat.mul_left_comm]
+      _ = 2 * A * 2 := by
+        rw [show 4 = 2 * 2 by decide, Nat.mul_assoc]
+        simp [Nat.mul_assoc, Nat.mul_comm]
       _ ≤ 2 * A * m := hmul'
   have hsub : 3 + (N - 3) = N := Nat.add_sub_of_le (by omega)
   have hN3 : (N - 3) % 3 = 0 := by
@@ -185,11 +187,15 @@ theorem tower_three_capacity237 (n m k : Nat) (hn : 2 ≤ n) (hm : 2 ≤ m)
        GoldbachATG.CompositeWitness234.witness234 N p 3 then 1 else 0
   have hf3 : f 3 = 1 := by
     dsimp [f]
-    have hw := tower_three_witness237 n m hn hm
+    have hw : GoldbachATG.CompositeWitness234.witness234 N 3 3 = true := by
+      dsimp [N]
+      exact tower_three_witness237 n m hn hm
     have hp3 : predReal236 3 = true := by native_decide
     simp [hp3, hw]
   have hlo : 1 ≤ GoldbachATG.SecondCoordinate235.sumUpTo235 f k :=
     sumUpTo235_ge_at237 f 3 k hk (by omega)
+  have hup' : GoldbachATG.SecondCoordinate235.sumUpTo235 f k ≤ 1 := by
+    simpa [deg236, f] using hup
   change GoldbachATG.SecondCoordinate235.sumUpTo235 f k = 1
   omega
 
