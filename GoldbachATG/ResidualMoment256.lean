@@ -126,6 +126,7 @@
 import GoldbachATG.CoefficientObject255
 import GoldbachATG.PeriodicDecision254
 import GoldbachATG.MultiplicativeGap251
+import GoldbachATG.FiniteSupportNecessity250
 import GoldbachATG.QuantitativeGap249
 import GoldbachATG.Result2Frontier246
 import GoldbachATG.UniformSizeBarrier197
@@ -139,6 +140,7 @@ namespace GoldbachATG.ResidualMoment256
 open GoldbachATG.CoefficientObject255
 open GoldbachATG.PeriodicDecision254
 open GoldbachATG.MultiplicativeGap251
+open GoldbachATG.FiniteSupportNecessity250
 open GoldbachATG.QuantitativeGap249
 open GoldbachATG.Result2Frontier246
 open GoldbachATG.UniformSizeBarrier197
@@ -301,6 +303,27 @@ theorem self_pair_sufficiency256 (n k : Nat) (hn : 2 ≤ n)
   exact carrier_mono246 (predInj249 n) primePred182
     (fun p hp => predInj_sub249 n p hn hp) k h
 
+/- ===== 256.7 verdict (declared BEFORE the aggregate) ===== -/
+
+def verdict256 : List String :=
+  ["SOURCE READ: ORIGINAL LaTeX VII/paper.tex (871308 bytes, 20154 lines), guide.tex, READMEs of the arithmetic tensor curve series; not the news abstract",
+   "thm:first [First traces]: first trace at all but finitely many degree-one places + one determinant test => unitary, irreducible, unique",
+   "first:orthogonal: sum |tr U(z_v)|^2 q_v^{-sigma} = (sum d_tau^2) log 1/(sigma-1) + O(1); matching first traces => zero in the representation ring",
+   "e-squeeze: e log <= log L^S_{pi x pi^v} <= 1 log => e = dim End V = 1 (irreducibility)",
+   "first:remainder: 'Its sign is unknown. Multiplying the quotient by P_d restores positivity' => no zero in Re s > 1/2",
+   "divisor:moment: residual second moment O(delta^{-1}); divisor:few: sum |b_t|^2 < infinity => ONLY FINITELY MANY b_t nonzero (trigonometric polynomial tests any finite set at once, integrality costs >= 1)",
+   "divisor:time [Positive time]: signed divisor explicit formula, point masses vs continuous density, mean square => all b_t = 0 => Lambda_pi = Lambda(V,.)",
+   "MIGRATION (245.F kills every f(W(P)); Paper VII never reads f(W)): residual second moment -> integrality -> separation at positive time -> finite defect upgraded to an UNBOUNDED conclusion",
+   "256.B finite_discrepancy256 (integrality), 256.C positive_time_separation256, 256.D eventual_trace_match256 (POSITIVE forall k>=K), 256.E second_moment_le_first_trace256 (e-squeeze lower side), 256.F self_pair_sufficiency256",
+   "dr273: 184727 items, 0 intended refutations, 6 families",
+   "dr273 A: residual second moment UNBOUNDED (n=2: S50=9962, S200=384587, S1000=32357698) => 256.D's premise is a genuine MISSING independent input, the corpus analogue of first:remainder's positivity restoration, NOT smuggled in as proved",
+   "dr273 C: P1 REFUTED (13th): self-pair max = 2 at (n=2,k=58), so the paper's e=1 irreducibility does NOT transfer; no irreducibility theorem claimed",
+   "dr273 D: self-pair sufficiency 0 violations over n=2..8, k=2..3000, non-vacuous; E: discrepancy NOT eventually zero (d256 2 999 = 297) but a constant relative model gives 0, so the premise is not a shape law",
+   "NOT a proof of Result2, NOT an equivalence, NOT a necessary condition, NOT a barrier, NOT a conditional chain; news caveat 'these proofs await further community checking' and history.md withdrawal / 42% formalization remain in force",
+   "Result2 / Result1 remain OPEN"]
+
+theorem verdict256_length : verdict256.length = 15 := by native_decide
+
 /- ===== 256.6 finite certificates (dr273 computed first) ===== -/
 
 def testSeq256 (k : Nat) : Nat := if k = 3 then 2 else 0
@@ -326,27 +349,6 @@ instance : Decidable Certificate256 := by
 
 theorem certificate256 : Certificate256 := by
   native_decide
-
-/- ===== 256.7 verdict (declared BEFORE the aggregate) ===== -/
-
-def verdict256 : List String :=
-  ["SOURCE READ: ORIGINAL LaTeX VII/paper.tex (871308 bytes, 20154 lines), guide.tex, READMEs of the arithmetic tensor curve series; not the news abstract",
-   "thm:first [First traces]: first trace at all but finitely many degree-one places + one determinant test => unitary, irreducible, unique",
-   "first:orthogonal: sum |tr U(z_v)|^2 q_v^{-sigma} = (sum d_tau^2) log 1/(sigma-1) + O(1); matching first traces => zero in the representation ring",
-   "e-squeeze: e log <= log L^S_{pi x pi^v} <= 1 log => e = dim End V = 1 (irreducibility)",
-   "first:remainder: 'Its sign is unknown. Multiplying the quotient by P_d restores positivity' => no zero in Re s > 1/2",
-   "divisor:moment: residual second moment O(delta^{-1}); divisor:few: sum |b_t|^2 < infinity => ONLY FINITELY MANY b_t nonzero (trigonometric polynomial tests any finite set at once, integrality costs >= 1)",
-   "divisor:time [Positive time]: signed divisor explicit formula, point masses vs continuous density, mean square => all b_t = 0 => Lambda_pi = Lambda(V,.)",
-   "MIGRATION (245.F kills every f(W(P)); Paper VII never reads f(W)): residual second moment -> integrality -> separation at positive time -> finite defect upgraded to an UNBOUNDED conclusion",
-   "256.B finite_discrepancy256 (integrality), 256.C positive_time_separation256, 256.D eventual_trace_match256 (POSITIVE forall k>=K), 256.E second_moment_le_first_trace256 (e-squeeze lower side), 256.F self_pair_sufficiency256",
-   "dr273: 184727 items, 0 intended refutations, 6 families",
-   "dr273 A: residual second moment UNBOUNDED (n=2: S50=9962, S200=384587, S1000=32357698) => 256.D's premise is a genuine MISSING independent input, the corpus analogue of first:remainder's positivity restoration, NOT smuggled in as proved",
-   "dr273 C: P1 REFUTED (13th): self-pair max = 2 at (n=2,k=58), so the paper's e=1 irreducibility does NOT transfer; no irreducibility theorem claimed",
-   "dr273 D: self-pair sufficiency 0 violations over n=2..8, k=2..3000, non-vacuous; E: discrepancy NOT eventually zero (d256 2 999 = 297) but a constant relative model gives 0, so the premise is not a shape law",
-   "NOT a proof of Result2, NOT an equivalence, NOT a necessary condition, NOT a barrier, NOT a conditional chain; news caveat 'these proofs await further community checking' and history.md withdrawal / 42% formalization remain in force",
-   "Result2 / Result1 remain OPEN"]
-
-theorem verdict256_length : verdict256.length = 15 := by native_decide
 
 /- ===== 256.8 statement aggregate ===== -/
 
