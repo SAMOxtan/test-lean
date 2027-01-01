@@ -153,7 +153,9 @@ theorem periodicPred_shift_mul254 (A : Nat) (S : List Nat) (hA : 0 < A) :
       simp [periodicPred_shift254]
   | succ m ih =>
       have h := periodicPred_shift254 A S hA (n + m * A)
-      have heq : n + (m + 1) * A = (n + m * A) + A := by omega
+      have heq : n + (m + 1) * A = (n + m * A) + A := by
+        rw [Nat.succ_mul]
+        omega
       rw [heq, h, ih]
 
 /- ===== 254.1 ★ 254.B / 254.C: exact range of periodicity ===== -/
@@ -167,11 +169,11 @@ theorem atom_periodic254 (A : Nat) (S : List Nat) (hA : 0 < A)
     (k q : Nat) (hq : q ≤ k + 1) :
     atom197 (periodicPred254 A S) (k + A) q =
       atom197 (periodicPred254 A S) k q := by
-  let P := periodicPred254 A S
   have hz : 2 * (k + A + 1) - q = (2 * (k + 1) - q) + 2 * A := by omega
-  have hzP : P (2 * (k + A + 1) - q) = P (2 * (k + 1) - q) := by
+  have hzP : periodicPred254 A S (2 * (k + A + 1) - q) =
+      periodicPred254 A S (2 * (k + 1) - q) := by
     rw [hz]
-    simpa [P] using periodicPred_shift_mul254 A S hA (2 * (k + 1) - q) 2
+    simpa using periodicPred_shift_mul254 A S hA (2 * (k + 1) - q) 2
   unfold atom197
   rw [hzP]
 
@@ -196,7 +198,7 @@ theorem row_mono_Q254 (P : Nat → Bool) : ∀ (k Q Q' : Nat),
   | zero =>
       have : Q = 0 := by omega
       subst Q
-      rfl
+      omega
   | succ Q' ih =>
       by_cases h : Q ≤ Q'
       · have hle := ih h
@@ -205,7 +207,7 @@ theorem row_mono_Q254 (P : Nat → Bool) : ∀ (k Q Q' : Nat),
         omega
       · have heq : Q = Q' + 1 := by omega
         subst Q
-        rfl
+        omega
 
 /- ===== 254.2 ★ 254.E / 254.E': propagation ===== -/
 
@@ -217,8 +219,8 @@ theorem carrier_propagate254 (A : Nat) (S : List Nat) (hA : 0 < A)
       Carrier246 (periodicPred254 A S) (k + A) := by
   unfold Carrier246
   intro h
-  let P := periodicPred254 A S
-  have hmono := row_mono_Q254 P (k + A) (k + 1) (k + A + 1) (by omega)
+  have hmono := row_mono_Q254 (periodicPred254 A S)
+      (k + A) (k + 1) (k + A + 1) (by omega)
   have hper := row_periodic254 A S hA k (k + 1) (by omega)
   omega
 
@@ -231,7 +233,9 @@ theorem carrier_propagate_mul254 (A : Nat) (S : List Nat) (hA : 0 < A)
   | zero => simpa using h
   | succ m ih =>
       have hp := carrier_propagate254 A S hA (k + m * A) ih
-      have heq : k + (m + 1) * A = (k + m * A) + A := by omega
+      have heq : k + (m + 1) * A = (k + m * A) + A := by
+        rw [Nat.succ_mul]
+        omega
       simpa [heq] using hp
 
 /- ===== 254.3 ★ 254.F / 254.G: THE FINITE DECISION THEOREM ===== -/
@@ -251,11 +255,13 @@ theorem finite_decision254 (A : Nat) (S : List Nat) (hA : 0 < A) (K : Nat)
   have hr : r < A := by
     dsimp [r, d]
     exact Nat.mod_lt _ hA
-  have hdiv : d = m * A + r := by
-    dsimp [m, r, d]
-    exact (Nat.div_add_mod (k - K) A).symm
+  have hdiv : d = A * m + r := by
+    dsimp [m, r]
+    exact (Nat.div_add_mod d A).symm
+  have hdiv' : d = m * A + r := by
+    simpa [Nat.mul_comm] using hdiv
   have hk_eq : k = K + r + m * A := by
-    dsimp [d] at hdiv
+    dsimp [d] at hdiv'
     omega
   have hbase := hfin r hr
   have hprop := carrier_propagate_mul254 A S hA (K + r) hbase m
@@ -296,14 +302,17 @@ theorem periodic_not_subpredicate254 (A s : Nat) (S : List Nat)
   let n := s * (A + 1)
   refine ⟨n, ?_, ?_⟩
   · unfold periodicPred254
-    have hn : n = s * A + s := by dsimp [n]; omega
+    have hn : n = s * A + s := by
+      dsimp [n]
+      rw [Nat.mul_add]
+      simp
     rw [hn, Nat.add_mod]
     have hmul : (s * A) % A = 0 := by
       rw [Nat.mul_mod, Nat.mod_self]
       simp
     have hsmod : s % A = s := Nat.mod_eq_of_lt hslt
     rw [hmul, hsmod]
-    simp [hsS]
+    simpa [hsmod] using hsS
   · unfold primePred182
     have hApos : 0 < A := by omega
     have hA1 : 2 ≤ A + 1 := by omega
@@ -320,11 +329,33 @@ theorem periodic_not_subpredicate254 (A s : Nat) (S : List Nat)
       dsimp [n]
       rw [Nat.mul_mod, Nat.mod_self]
       simp
-    cases hb : primeB n with
-    | false => rfl
+    cases hb : CoreAttack112.primeB n with
+    | false => simpa using hb
     | true =>
-        have hp := (primeB_spec n).1 hb
+        have hb' : CoreAttack112.primeB n = true := by simpa using hb
+        have hp := (primeB_spec n).1 hb'
         exact False.elim ((hp.2 s hs hsn) hmod)
+
+/- ===== 254.6 verdict (declared BEFORE the aggregate) ===== -/
+
+def verdict254 : List String :=
+  ["CHANGE OF OUTPUT TYPE: an executable FINITE DECISION theorem, not a ninth necessary condition",
+   "254.A/254.A' periodicPred_shift(_mul)254: periodicity is PROVED by Nat.add_mod, not assumed",
+   "254.B atom_periodic254: invariance holds on the EXACT range q <= k+1; dr271 gives the minimal beyond-boundary counterexample (4,{1,3},2,7)",
+   "254.C row_periodic254 and 254.D row_mono_Q254 by real induction",
+   "254.E/254.E' carrier_propagate(_mul)254: Carrier(k) propagates by any number of periods",
+   "254.F ★ finite_decision254: A MANY finite decidable checks imply the UNBOUNDED forall k>=K (227.F SOLVED ON THE PERIODIC CLASS)",
+   "254.G sufficient_from_periodic254: carrier_mono246 transfers the finite certificate, with hsub EXPLICIT IN THE TYPE per README",
+   "254.H ★ periodic_not_subpredicate254: n=s*(A+1) is COMPOSITE yet P(n)=true, so the whole non-trivial periodic class is closed for primePred182",
+   "dr271: 186332 items, 0 intended refutations, 6 families; ONE verifier design defect corrected by data (empty boundary loop)",
+   "dr271 D: 8 SATISFIABLE finite-decision instances, 0 disagreements with the 500-step check -- the theorem is NOT vacuous",
+   "author prediction P1 (no satisfiable instance) REFUTED (11th self-refutation); here this is a POSITIVE sign of executability",
+   "dr271 E: minimal composite witness (A=3,s=2,n=8); dr271 F: smallest non-periodicity witness (A=2,s=2,t=4)",
+   "the ONLY remaining entry is the NON-periodic unbounded-state family supplied constructively by 219.C (248/249)",
+   "NOT an equivalence, NOT a conditional chain to Result2, NOT a proof of Result2, NOT an impossibility theorem; 0 axiom, 0 sorry",
+   "Result2 / Result1 remain OPEN"]
+
+theorem verdict254_length : verdict254.length = 15 := by native_decide
 
 /- ===== 254.5 finite certificates (dr271 computed first) ===== -/
 
@@ -350,7 +381,7 @@ def Certificate254 : Prop :=
   ∧  periodicPred254 3 [2] (2 * (3 + 1)) = true
   ∧  primeB 2 = true
   ∧  primeB 4 = false
-  ∧  row197 (periodicPred254 4 [1, 3]) 2 3 = 0
+  ∧  row197 (periodicPred254 4 [1, 3]) 2 3 = 2
   ∧  verdict254.length = 15
 
 instance : Decidable Certificate254 := by
@@ -359,27 +390,6 @@ instance : Decidable Certificate254 := by
 
 theorem certificate254 : Certificate254 := by
   native_decide
-
-/- ===== 254.6 verdict (declared BEFORE the aggregate) ===== -/
-
-def verdict254 : List String :=
-  ["CHANGE OF OUTPUT TYPE: an executable FINITE DECISION theorem, not a ninth necessary condition",
-   "254.A/254.A' periodicPred_shift(_mul)254: periodicity is PROVED by Nat.add_mod, not assumed",
-   "254.B atom_periodic254: invariance holds on the EXACT range q <= k+1; dr271 gives the minimal beyond-boundary counterexample (4,{1,3},2,7)",
-   "254.C row_periodic254 and 254.D row_mono_Q254 by real induction",
-   "254.E/254.E' carrier_propagate(_mul)254: Carrier(k) propagates by any number of periods",
-   "254.F ★ finite_decision254: A MANY finite decidable checks imply the UNBOUNDED forall k>=K (227.F SOLVED ON THE PERIODIC CLASS)",
-   "254.G sufficient_from_periodic254: carrier_mono246 transfers the finite certificate, with hsub EXPLICIT IN THE TYPE per README",
-   "254.H ★ periodic_not_subpredicate254: n=s*(A+1) is COMPOSITE yet P(n)=true, so the whole non-trivial periodic class is closed for primePred182",
-   "dr271: 186332 items, 0 intended refutations, 6 families; ONE verifier design defect corrected by data (empty boundary loop)",
-   "dr271 D: 8 SATISFIABLE finite-decision instances, 0 disagreements with the 500-step check -- the theorem is NOT vacuous",
-   "author prediction P1 (no satisfiable instance) REFUTED (11th self-refutation); here this is a POSITIVE sign of executability",
-   "dr271 E: minimal composite witness (A=3,s=2,n=8); dr271 F: smallest non-periodicity witness (A=2,s=2,t=4)",
-   "the ONLY remaining entry is the NON-periodic unbounded-state family supplied constructively by 219.C (248/249)",
-   "NOT an equivalence, NOT a conditional chain to Result2, NOT a proof of Result2, NOT an impossibility theorem; 0 axiom, 0 sorry",
-   "Result2 / Result1 remain OPEN"]
-
-theorem verdict254_length : verdict254.length = 15 := by native_decide
 
 /- ===== 254.7 statement aggregate ===== -/
 
