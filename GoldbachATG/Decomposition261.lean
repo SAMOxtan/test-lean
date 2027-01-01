@@ -75,9 +75,9 @@ open GoldbachATG.Result2Frontier246
 open GoldbachATG.UniformSizeBarrier197
 open GoldbachATG.IndependentScale182
 open GoldbachATG.CoreAttack112
+open GoldbachATG.BonferroniCeiling123
 open GoldbachATG.QuantitativeGap249
 open GoldbachATG.GrowthLawPhase215
-open GoldbachATG.ApplicationAudit259
 open GoldbachATG.ResidualMoment256
 
 /- ===== 261.1 THE TWO HETEROGENEOUS MODULES ===== -/
@@ -342,8 +342,6 @@ theorem coverUpTo_spec261 (J K B : Nat) :
         · intro h
           exact h 0 hK (by omega)
       · simp only [coverUpTo261, hK, Bool.and_eq_true]
-        intro k hk hkB
-        omega
   | succ B ih =>
       simp only [coverUpTo261, Bool.and_eq_true]
       constructor
@@ -414,17 +412,9 @@ def Statement261 : Prop :=
   degenerateWitness261 ∧ noWitnessAtZero261
 
 theorem statement261 : Statement261 := by
-  refine ⟨errorBudget261_is_zero, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro K J hM1 hM2
-    exact decomposition261 K J hM1 hM2
-  · intro K J hM1 hM2
-    exact result2_of_modules261 K J hM1 hM2
-  · intro n u v hn hu hv hvu
-    exact gap_as_strict_descent261 n u v hn hu hv hvu
-  · intro J K B
-    exact coverUpTo_spec261 J K B
-  · exact module_independence261.1
-  · exact module_independence261.2
+  exact ⟨errorBudget261_is_zero, decomposition261, result2_of_modules261,
+    gap_as_strict_descent261, coverUpTo_spec261,
+    module_independence261.1, module_independence261.2⟩
 
 def verdict261 : List String := [
   "261.A: GLUE proved unconditionally (pair_carrier_at261); exact affine equality + distinctness => Carrier246 primePred182 k, zero tolerance",
