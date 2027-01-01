@@ -512,4 +512,6 @@ roots = [
   "Rounds.Round260",
   "GoldbachATG.Decomposition261",
   "Rounds.Round261",
+  "GoldbachATG.ATCDiagonal262",
+  "Rounds.Round262",
 ]

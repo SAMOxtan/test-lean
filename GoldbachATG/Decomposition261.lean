@@ -250,6 +250,7 @@ theorem strict_descent_from_new_layer261 (n u v : Nat) (hn : 2 ≤ n)
     dsimp [P, plusProbe260]
     have hAv : 1 ≤ A * v := Nat.mul_le_mul (by omega : 1 ≤ A) hv
     have h2 : 2 ≤ 2 * (A * v) := Nat.mul_le_mul_left 2 hAv
+    simp only [Nat.mul_assoc]
     omega
   have hmul : FrontForm218 A W = FrontForm218 A u * P := by
     dsimp [W, A, P]
