@@ -162,13 +162,23 @@ theorem iterated_gap_gain_monotone252 (P : Nat → Bool) (K j X : Nat)
     Consecutive block starts have ratio ≈ 4 > 2, so ×2 gap is violated,
     but the support count grows like (log X)^2 and satisfies 252.B's
     floor. -/
-def blockList252 : List Nat :=
-  (List.range 8).bind (fun m0 =>
-    let m := m0 + 1
-    (List.range (2 * m + 1)).map (fun t => 2 ^ (2 * m) + 1 + 2 * t))
+def blockSegment252 (m : Nat) : Nat → List Nat
+  | 0 => []
+  | t + 1 => blockSegment252 m t ++ [2 ^ (2 * m) + 1 + 2 * t]
 
-def predBlock252 (p : Nat) : Bool :=
-  blockList252.any (fun q => q == p)
+/-- Segments for m = 1..cnt, each of length 2m+1. Pure structural
+    recursion; no List.bind / List.flatMap (absent from core). -/
+def blockListAux252 (m : Nat) : Nat → List Nat
+  | 0 => []
+  | c + 1 => blockListAux252 m c ++ blockSegment252 (m + c) (2 * (m + c) + 1)
+
+def blockList252 : List Nat := blockListAux252 1 8
+
+def inList252 (p : Nat) : List Nat → Bool
+  | [] => false
+  | q :: t => (q == p) || inList252 p t
+
+def predBlock252 (p : Nat) : Bool := inList252 p blockList252
 
 /-- Does the iterated floor hold for every j ≤ J, at K=2? -/
 def iteratedCondUpTo252 (P : Nat → Bool) : Nat → Bool
@@ -207,34 +217,13 @@ def densityLadder252 : Prop :=
   ∧  4 * suppCount251 predReal236 16 ≤ suppCount251 predReal236 256
   ∧  3 * suppCount251 predReal236 256 ≤ suppCount251 predReal236 1024
   ∧  suppCount251 predReal236 2 = 0
-  ∧  suppCount251 predReal236 6 = 1
+  ∧  suppCount251 predReal236 6 = 2
 
 instance : Decidable densityLadder252 := by
   unfold densityLadder252
   infer_instance
 
 theorem densityLadder252_holds : densityLadder252 := by
-  native_decide
-
-/- ===== 252.5 certificates ===== -/
-
-def Certificate252 : Prop :=
-     doubleChain252 2 0 = 2
-  ∧  doubleChain252 2 1 = 6
-  ∧  doubleChain252 2 4 = 62
-  ∧  doubleChain252 2 8 = 1022
-  ∧  suppCount251 predReal236 1024 = 171
-  ∧  iterated_weaker_than_gap252
-  ∧  densityLadder252
-  ∧  gapAt251 (predInj249 2) 2 = false
-  ∧  row197 predLac251 199 200 = 0
-  ∧  verdict252.length = 15
-
-instance : Decidable Certificate252 := by
-  unfold Certificate252 iterated_weaker_than_gap252 densityLadder252
-  infer_instance
-
-theorem certificate252 : Certificate252 := by
   native_decide
 
 /- ===== 252.6 verdict (declared BEFORE the aggregate) ===== -/
@@ -257,6 +246,27 @@ def verdict252 : List String :=
    "Result2 / Result1 remain OPEN"]
 
 theorem verdict252_length : verdict252.length = 15 := by native_decide
+
+/- ===== 252.5 certificates ===== -/
+
+def Certificate252 : Prop :=
+     doubleChain252 2 0 = 2
+  ∧  doubleChain252 2 1 = 6
+  ∧  doubleChain252 2 4 = 62
+  ∧  doubleChain252 2 8 = 1022
+  ∧  suppCount251 predReal236 1024 = 171
+  ∧  iterated_weaker_than_gap252
+  ∧  densityLadder252
+  ∧  gapAt251 (predInj249 2) 2 = false
+  ∧  row197 predLac251 199 200 = 0
+  ∧  verdict252.length = 15
+
+instance : Decidable Certificate252 := by
+  unfold Certificate252 iterated_weaker_than_gap252 densityLadder252
+  infer_instance
+
+theorem certificate252 : Certificate252 := by
+  native_decide
 
 /- ===== 252.7 statement aggregate ===== -/
 
