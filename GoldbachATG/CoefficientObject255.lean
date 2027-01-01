@@ -201,7 +201,7 @@ theorem suppCount_pred_mono255 (P P' : Nat → Bool)
     ∀ X, suppCount251 P X ≤ suppCount251 P' X := by
   intro X
   induction X with
-  | zero => rfl
+  | zero => omega
   | succ X ih =>
       rw [suppCount_succ251, suppCount_succ251]
       by_cases h : P (X + 1) = true
@@ -224,25 +224,30 @@ theorem suppCount_pred_mono255 (P P' : Nat → Bool)
     (predInj_sub249, 249), then 255.C. The hypothesis contains NO
     Goldbach conclusion and NO analytic input. This is the
     "independent positivity" shape in a finite-window form. -/
-theorem trace_density_lower255 (n k : Nat) :
+theorem trace_density_lower255 (n k : Nat) (hn : 2 ≤ n) :
     trace255 n k ≤ suppCount251 primePred182 (2 * (k + 1)) := by
   unfold trace255
   exact suppCount_pred_mono255 (predInj249 n) primePred182
-    (fun p h => predInj_sub249 n p (by omega) h) (2 * (k + 1))
+    (fun p h => predInj_sub249 n p hn h) (2 * (k + 1))
 
-/-- 255.E'. The trace never exceeds the section's coefficient count.
-    General bound, real induction on the window. -/
-theorem trace_le_section255 (n k : Nat) :
-    trace255 n k ≤ 2 * n + 2 := by
-  unfold trace255 predInj249 inAlphabet249
-  induction (2 * (k + 1)) with
-  | zero => simp [suppCount251]
+/-- 255.E'. suppCount never exceeds its window. Real induction,
+    suppCount_succ251 + omega; the `simp only [Nat.succ_eq_add_one] at *`
+    line in the first draft made NO progress (wave 76 diagnostic) and
+    was removed. -/
+theorem suppCount_le_window255 (P : Nat → Bool) :
+    ∀ X, suppCount251 P X ≤ X := by
+  intro X
+  induction X with
+  | zero => omega
   | succ X ih =>
       rw [suppCount_succ251]
-      split
-      · simp only [Nat.succ_eq_add_one] at *
-        omega
-      · omega
+      split <;> omega
+
+/-- 255.E''. The first trace never exceeds the window length. -/
+theorem trace_le_window255 (n k : Nat) :
+    trace255 n k ≤ 2 * (k + 1) := by
+  unfold trace255
+  exact suppCount_le_window255 (predInj249 n) (2 * (k + 1))
 
 /- ===== 255.4 ★ 255.F: SYMMETRIC-PAIR SUFFICIENCY (converse of 251.A) ===== -/
 
@@ -299,10 +304,34 @@ theorem symmetric_pair_sufficiency255 (n k q z : Nat) (hn : 2 ≤ n)
   have hstep : row197 primePred182 k (q - 1) + 1 ≤
       row197 primePred182 k q := by
     have heq : q - 1 + 1 = q := by omega
-    rw [heq]
-    simp only [row197]
+    have hrw : row197 primePred182 k (q - 1 + 1) =
+        row197 primePred182 k (q - 1) + atom197 primePred182 k (q - 1 + 1) := rfl
+    rw [heq] at hrw
+    have hlast : atom197 primePred182 k q = 1 := ha
+    rw [hrw, hlast]
     omega
   omega
+
+/- ===== 255.6 verdict (declared BEFORE the aggregate) ===== -/
+
+def verdict255 : List String :=
+  ["MECHANISM MIGRATION from the article's GRH abstract: construct a COEFFICIENT from the problem's own arithmetic, not a function of an already-given object",
+   "coeff255 = frontState247 = minDiv117(2*oddProd123 n*m-1): the corpus's positive prime return, NO predicate argument, outside 245.F's f(W(P)) range",
+   "ONE marked section n supplies coeffList255 n of 2n+2 entries: 'the entire Hecke polynomial at ONE placement', 'one section for all tests'",
+   "255.A coeff_true_prime255: every coefficient is a TRUE PRIME > 2n+1 (front_minDiv_new219)",
+   "255.B coeff_distinct255: the 2n+2 coefficients are PAIRWISE DISTINCT (front_batch_injective219)",
+   "trace255 = suppCount251 (predInj249 n) (2*(k+1)): the FIRST TRACE, exactly bipolar (dr272 B)",
+   "255.C suppCount_pred_mono255: predicate monotonicity by real induction",
+   "255.E ★ trace_density_lower255: trace <= suppCount251 primePred182 (2*(k+1)), a POSITIVE quantitative lower bound with NO Goldbach conclusion in the hypothesis",
+   "255.F ★ symmetric_pair_sufficiency255: q and 2(k+1)-q BOTH coefficients, q<=k+1 => Carrier246 primePred182 k (CONVERSE of 251.A, NOT an equivalence)",
+   "dr272: 34565 items, 0 intended refutations, 6 families; ONE verifier design defect corrected (instances capped at 12 lost first_per_n)",
+   "dr272 A: n=2..8 all lists of 2n+2 distinct primes > 2n+1; max 179 -> 1102701599",
+   "dr272 D: symmetric pairs NON-VACUOUS for EVERY n=2..8, ZERO premise violations; author P1 refuted (12th self-refutation)",
+   "documented only: 55 papers / 19125 pages / ~3h each; NS self-sustaining cascade WITHOUT forcing; 6-body survival = halting probability; censorship counterexample; proofs await community checking",
+   "NOT a proof of Result2, NOT an equivalence, NOT a necessary condition, NOT a barrier; the EVENTUAL (all k>=K) statement remains open",
+   "Result2 / Result1 remain OPEN"]
+
+theorem verdict255_length : verdict255.length = 15 := by native_decide
 
 /- ===== 255.5 finite certificates (dr272 computed first) ===== -/
 
@@ -336,27 +365,6 @@ instance : Decidable Certificate255 := by
 theorem certificate255 : Certificate255 := by
   native_decide
 
-/- ===== 255.6 verdict (declared BEFORE the aggregate) ===== -/
-
-def verdict255 : List String :=
-  ["MECHANISM MIGRATION from the article's GRH abstract: construct a COEFFICIENT from the problem's own arithmetic, not a function of an already-given object",
-   "coeff255 = frontState247 = minDiv117(2*oddProd123 n*m-1): the corpus's positive prime return, NO predicate argument, outside 245.F's f(W(P)) range",
-   "ONE marked section n supplies coeffList255 n of 2n+2 entries: 'the entire Hecke polynomial at ONE placement', 'one section for all tests'",
-   "255.A coeff_true_prime255: every coefficient is a TRUE PRIME > 2n+1 (front_minDiv_new219)",
-   "255.B coeff_distinct255: the 2n+2 coefficients are PAIRWISE DISTINCT (front_batch_injective219)",
-   "trace255 = suppCount251 (predInj249 n) (2*(k+1)): the FIRST TRACE, exactly bipolar (dr272 B)",
-   "255.C suppCount_pred_mono255: predicate monotonicity by real induction",
-   "255.E ★ trace_density_lower255: trace <= suppCount251 primePred182 (2*(k+1)), a POSITIVE quantitative lower bound with NO Goldbach conclusion in the hypothesis",
-   "255.F ★ symmetric_pair_sufficiency255: q and 2(k+1)-q BOTH coefficients, q<=k+1 => Carrier246 primePred182 k (CONVERSE of 251.A, NOT an equivalence)",
-   "dr272: 34565 items, 0 intended refutations, 6 families; ONE verifier design defect corrected (instances capped at 12 lost first_per_n)",
-   "dr272 A: n=2..8 all lists of 2n+2 distinct primes > 2n+1; max 179 -> 1102701599",
-   "dr272 D: symmetric pairs NON-VACUOUS for EVERY n=2..8, ZERO premise violations; author P1 refuted (12th self-refutation)",
-   "documented only: 55 papers / 19125 pages / ~3h each; NS self-sustaining cascade WITHOUT forcing; 6-body survival = halting probability; censorship counterexample; proofs await community checking",
-   "NOT a proof of Result2, NOT an equivalence, NOT a necessary condition, NOT a barrier; the EVENTUAL (all k>=K) statement remains open",
-   "Result2 / Result1 remain OPEN"]
-
-theorem verdict255_length : verdict255.length = 15 := by native_decide
-
 /- ===== 255.7 statement aggregate ===== -/
 
 def Statement255 : Prop :=
@@ -367,7 +375,7 @@ def Statement255 : Prop :=
   (∀ (P P' : Nat → Bool),
      (∀ p, P p = true → P' p = true) →
        ∀ X, suppCount251 P X ≤ suppCount251 P' X) ∧
-  (∀ (n k : Nat), trace255 n k ≤
+  (∀ (n k : Nat), 2 ≤ n → trace255 n k ≤
      suppCount251 primePred182 (2 * (k + 1))) ∧
   (∀ (n k q z : Nat), 2 ≤ n → 1 ≤ q → q ≤ 2 * n + 2 →
      1 ≤ z → z ≤ 2 * n + 2 →

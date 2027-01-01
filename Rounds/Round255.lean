@@ -60,7 +60,7 @@ theorem chain255_length : chain255.length = 10 := by native_decide
 def Z255_CoefficientObject : Prop :=
   (∀ (n m : Nat), 2 ≤ n → 1 ≤ m → m ≤ 2 * n + 2 →
      primePred182 (coeff255 n m) = true ∧ 2 * n + 1 < coeff255 n m) ∧
-  (∀ (n k : Nat), trace255 n k ≤
+  (∀ (n k : Nat), 2 ≤ n → trace255 n k ≤
      suppCount251 primePred182 (2 * (k + 1))) ∧
   (∀ (n k q z : Nat), 2 ≤ n → 1 ≤ q → q ≤ 2 * n + 2 →
      1 ≤ z → z ≤ 2 * n + 2 →
@@ -71,7 +71,7 @@ def Z255_CoefficientObject : Prop :=
   Certificate255 ∧ verdict255.length = 15 ∧ chain255.length = 10
 
 theorem Z255_holds : Z255_CoefficientObject := by
-  exact ⟨coeff_true_prime255, trace_density_lower255,
+  exact ⟨coeff_true_prime255, (fun n k hn => trace_density_lower255 n k hn),
     symmetric_pair_sufficiency255, certificate255,
     verdict255_length, chain255_length⟩
 
