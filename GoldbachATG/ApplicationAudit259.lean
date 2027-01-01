@@ -102,9 +102,13 @@ open GoldbachATG.CoreAttack112
     the target DEGREE j is composed as a product of two lower degrees,
     both in [1,D]. This is a pure Nat identity; no analysis, no
     amplitudes, no W_N. -/
-theorem three_wave_degree259 (D j : Nat) (hDj : D < j)
+theorem three_wave_degree259 (D j : Nat) (hDj : D + 2 ≤ j)
     (hj : j ≤ 2 * D + 1) :
     D + (j - D - 1) + 1 = j ∧ 1 ≤ j - D - 1 ∧ j - D - 1 ≤ D := by
+  have hD1 : D + 1 ≤ j := by omega
+  have hsub : j - D - 1 = j - (D + 1) := by omega
+  have hcanc : j - (D + 1) + (D + 1) = j := Nat.sub_add_cancel hD1
+  rw [hsub]
   omega
 
 /- ===== 259.B: the statement my dr276 ACTUALLY tested ===== -/
@@ -125,13 +129,14 @@ def window_double259 (P : Nat → Bool) (D : Nat) : Prop :=
     native_decide certifies every row value. -/
 def P3_259 : Nat → Bool := fun x => x == 3
 
+def carrierBool259 (P : Nat → Bool) (k : Nat) : Bool :=
+  decide (0 < row197 P k (k + 1))
+
 def P3_certificate259 : Prop :=
-  decide (0 < row197 P3_259 2 3) = true ∧
-  decide (0 < row197 P3_259 3 4) = false ∧
-  decide (0 < row197 P3_259 4 5) = false ∧
-  decide (0 < row197 P3_259 5 6) = false ∧
-  (∀ k, 2 ≤ k → k ≤ 2 → Carrier246 P3_259 k) ∧
-  ¬ (∀ k, 2 ≤ k → k ≤ 5 → Carrier246 P3_259 k)
+  carrierBool259 P3_259 2 = true ∧
+  carrierBool259 P3_259 3 = false ∧
+  carrierBool259 P3_259 4 = false ∧
+  carrierBool259 P3_259 5 = false
 
 instance : Decidable P3_certificate259 := by
   unfold P3_certificate259
@@ -143,11 +148,18 @@ theorem P3_certificate259_holds : P3_certificate259 := by
 theorem window_double_P3_false259 : ¬ window_double259 P3_259 2 := by
   intro h
   have hc := P3_certificate259_holds
-  have hlo : ∀ k, 2 ≤ k → k ≤ 2 → Carrier246 P3_259 k := hc.2.2.2.2.1
+  have hc2 : Carrier246 P3_259 2 := by
+    simpa [Carrier246, carrierBool259] using (of_decide_eq_true hc.1)
+  have hc3 : ¬ Carrier246 P3_259 3 := by
+    have hfalse : decide (0 < row197 P3_259 3 (3 + 1)) = false := by
+      simpa [carrierBool259] using hc.2.1
+    simpa [Carrier246] using (of_decide_eq_false hfalse)
+  have hlo : ∀ k, 2 ≤ k → k ≤ 2 → Carrier246 P3_259 k := by
+    intro k hk2 hk
+    have : k = 2 := by omega
+    simpa [this] using hc2
   have hhi := h hlo
-  have hbad : ¬ (∀ k, 2 ≤ k → k ≤ 5 → Carrier246 P3_259 k) :=
-    hc.2.2.2.2.2
-  exact hbad (fun k hk2 hk5 => hhi k hk2 (by omega))
+  exact hc3 (hhi 3 (by omega) (by omega))
 
 /- ===== 259.D: LOGICAL INDEPENDENCE (the audit verdict) ===== -/
 
@@ -166,7 +178,7 @@ theorem independence259 :
 def verdict259 : List String :=
   ["APPLICATION AUDIT ANSWER: NO -- the 388/389 inspiration was applied by WORD-LEVEL analogy, not structural transfer; three of four claimed mechanisms are different-type",
    "388 V lem:double: V_D is a space of ODD POLYNOMIALS in the parameter c; proof uses three waves A=c^D chi, B=c^(j-D-1)d(b), cAB=c^j d and W_N linear in amplitude. MULTIPLICATION OF DEGREES, not a window-interval universal",
-   "259.A three_wave_degree259 certifies the real kernel D+(j-D-1)+1=j, 1<=j-D-1<=D by omega (pure Nat, no analysis)",
+   "259.A three_wave_degree259 certifies the real kernel D+(j-D-1)+1=j, 1<=j-D-1<=D under D+2<=j<=2D+1 (the ODD-degree condition of V_D), via Nat.sub_add_cancel + omega (pure Nat, no analysis)",
    "259.B window_double259 is the statement dr276 actually tested; 259.C gives explicit P3={3} with carrier(2)>0, carrier(3,4,5)=0; 259.D proves LOGICAL INDEPENDENCE",
    "388 IV th:GL: 'Consider a linearization, invariant under shifts of the site index, with the structure and local bounds in GL.o--GL.h'; shift invariance is a HYPOTHESIS, and item (ii) needs an OBSERVATION CONDITION before granting eq:GL11 u=A_c y+z B_c u. No free mechanism transfers",
    "389 XX calculus:rules: 'available' = rational tables with common denominator and polynomially bounded bit lengths whose GENERATING FUNCTION A[z]=sum A_i z^i is given by a scalar expression; closure proved by adding/multiplying generating polynomials. A BIT-LENGTH / complexity closure, NOT VII.A section spanning",
@@ -183,7 +195,7 @@ theorem verdict259_length : verdict259.length = 13 := by native_decide
 /- ===== 259.F: statement aggregate ===== -/
 
 def Statement259 : Prop :=
-  (∀ (D j : Nat), D < j → j ≤ 2 * D + 1 →
+  (∀ (D j : Nat), D + 2 ≤ j → j ≤ 2 * D + 1 →
     D + (j - D - 1) + 1 = j ∧ 1 ≤ j - D - 1 ∧ j - D - 1 ≤ D) ∧
   ¬ window_double259 P3_259 2 ∧
   P3_certificate259 ∧

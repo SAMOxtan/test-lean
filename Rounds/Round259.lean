@@ -49,7 +49,7 @@ def chain259 : List String :=
 theorem chain259_length : chain259.length = 8 := by native_decide
 
 def Z259_ApplicationAudit : Prop :=
-  (∀ (D j : Nat), D < j → j ≤ 2 * D + 1 →
+  (∀ (D j : Nat), D + 2 ≤ j → j ≤ 2 * D + 1 →
     D + (j - D - 1) + 1 = j ∧ 1 ≤ j - D - 1 ∧ j - D - 1 ≤ D) ∧
   ¬ window_double259 P3_259 2 ∧
   P3_certificate259 ∧
