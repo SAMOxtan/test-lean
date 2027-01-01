@@ -46,6 +46,7 @@ open GoldbachATG.PeriodicDecision254
 open GoldbachATG.Result2Frontier246
 open GoldbachATG.StateGrowth247
 open GoldbachATG.NewPrimeBatch219
+open GoldbachATG.IndependentScale182
 open GoldbachATG.BonferroniCeiling123
 
 def chain257 : List String :=
