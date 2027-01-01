@@ -504,4 +504,6 @@ roots = [
   "Rounds.Round256",
   "GoldbachATG.BootstrapTower257",
   "Rounds.Round257",
+  "GoldbachATG.CoefficientPairs258",
+  "Rounds.Round258",
 ]
