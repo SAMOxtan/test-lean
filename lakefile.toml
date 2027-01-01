@@ -492,4 +492,6 @@ roots = [
   "Rounds.Round250",
   "GoldbachATG.MultiplicativeGap251",
   "Rounds.Round251",
+  "GoldbachATG.IteratedGapGain252",
+  "Rounds.Round252",
 ]
