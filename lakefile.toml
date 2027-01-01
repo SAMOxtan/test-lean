@@ -496,4 +496,6 @@ roots = [
   "Rounds.Round252",
   "GoldbachATG.MarginEvolution253",
   "Rounds.Round253",
+  "GoldbachATG.PeriodicDecision254",
+  "Rounds.Round254",
 ]
