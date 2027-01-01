@@ -508,4 +508,6 @@ roots = [
   "Rounds.Round258",
   "GoldbachATG.ApplicationAudit259",
   "Rounds.Round259",
+  "GoldbachATG.MultiplicativeDecomposition260",
+  "Rounds.Round260",
 ]
