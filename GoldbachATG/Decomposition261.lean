@@ -250,7 +250,7 @@ theorem strict_descent_from_new_layer261 (n u v : Nat) (hn : 2 ≤ n)
     dsimp [P, plusProbe260]
     have hAv : 1 ≤ A * v := Nat.mul_le_mul (by omega : 1 ≤ A) hv
     have h2 : 2 ≤ 2 * (A * v) := Nat.mul_le_mul_left 2 hAv
-    simp only [Nat.mul_assoc]
+    rw [← Nat.mul_assoc] at h2
     omega
   have hmul : FrontForm218 A W = FrontForm218 A u * P := by
     dsimp [W, A, P]
@@ -271,15 +271,16 @@ theorem strict_descent_from_new_layer261 (n u v : Nat) (hn : 2 ≤ n)
   have hqeq : q = minDiv117 (FrontForm218 A W) := by
     simp [q, W, A, coeff255, frontState247, FrontMinDiv219]
   have hqd : q ≤ d := by
-    -- minimality of minDiv117(F(W)): d cannot be < q
-    have hnlt : ¬ d < q := by
+    rw [hqeq]
+    -- minimality of minDiv117(F(W)): d cannot be < that minimum
+    have hnlt : ¬ d < minDiv117 (FrontForm218 A W) := by
       intro hlt
-      exact (hleastW d hd2 (by simpa [hqeq] using hlt)) hmodW
+      exact (hleastW d hd2 hlt) hmodW
     omega
   have hdltz : d < z := by
     simpa [d, P, A, z] using hnew
-  change q < z
-  omega
+  have hqz : q < z := by omega
+  simpa [q, z, W, A] using hqz
 
 /-- **★ 261.E (ATG DESCENT REFORMULATION OF M2).** By 260.E (ATG
     restriction monotonicity / coefficient descent) the composite
