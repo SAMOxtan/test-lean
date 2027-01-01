@@ -201,7 +201,7 @@ theorem suppCount_pred_mono255 (P P' : Nat → Bool)
     ∀ X, suppCount251 P X ≤ suppCount251 P' X := by
   intro X
   induction X with
-  | zero => omega
+  | zero => simp [suppCount251]
   | succ X ih =>
       rw [suppCount_succ251, suppCount_succ251]
       by_cases h : P (X + 1) = true
@@ -238,7 +238,7 @@ theorem suppCount_le_window255 (P : Nat → Bool) :
     ∀ X, suppCount251 P X ≤ X := by
   intro X
   induction X with
-  | zero => omega
+  | zero => simp [suppCount251]
   | succ X ih =>
       rw [suppCount_succ251]
       split <;> omega
