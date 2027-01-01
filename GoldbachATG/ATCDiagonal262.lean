@@ -115,7 +115,8 @@ theorem diag_carrier262 (n u v k : Nat) (hn : 2 ≤ n)
   let z := coeff255 n u
   have hWge : u ≤ W := by
     dsimp [W, A]
-    exact compParam_ge_u260 (oddProd123 n) u v (by omega) hu hv hvu
+    exact compParam_ge_u260 (oddProd123 n) u v
+      (by have h3 := oddProd123_ge_three215 n (by omega); omega) hu hv hvu
   have hW1 : 1 ≤ W := Nat.le_trans hu hWge
   have hqprime : primePred182 q = true ∧ 2 * n + 1 < q := by
     have h := front_minDiv_new219 n W hn hW1
@@ -217,6 +218,7 @@ def diagonalCertificate262 : Prop :=
   0 < row197 primePred182 28 29
 
 theorem diagonal_certificate262 : diagonalCertificate262 := by
+  unfold diagonalCertificate262
   native_decide
 
 /- ===== 262.5 AGGREGATE / ADJUDICATION ===== -/
@@ -229,7 +231,7 @@ def Statement262 : Prop :=
       2 * (k + 1) → Carrier246 primePred182 k) ∧
   (∀ J k, coverAt261 J k = true → Carrier246 primePred182 k) ∧
   diagonalCertificate262 ∧
-  (finite_readout_sound262)
+  coverAt261 8 28 = true
 
 theorem statement262 : Statement262 := by
   exact ⟨result2_of_cover262, goal_of_cover262,
