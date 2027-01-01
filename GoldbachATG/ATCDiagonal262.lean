@@ -116,7 +116,7 @@ theorem diag_carrier262 (n u v k : Nat) (hn : 2 ≤ n)
   have hWge : u ≤ W := by
     dsimp [W, A]
     exact compParam_ge_u260 (oddProd123 n) u v (by omega) hu hv hvu
-  have hW1 : 1 ≤ W := by omega
+  have hW1 : 1 ≤ W := Nat.le_trans hu hWge
   have hqprime : primePred182 q = true ∧ 2 * n + 1 < q := by
     have h := front_minDiv_new219 n W hn hW1
     simpa [primePred182, q, W, A, coeff255, frontState247] using h
@@ -200,7 +200,8 @@ theorem coverAt_carrier262 (J k : Nat) (h : coverAt261 J k = true) :
     VII.A's "compatible already at each finite resolution". -/
 theorem finite_readout_sound262 :
     (List.range 40).all (fun k =>
-      decide (coverAt261 8 k = true → Carrier246 primePred182 k)) = true := by
+      decide (coverAt261 8 k = true →
+        0 < row197 primePred182 k (k + 1))) = true := by
   native_decide
 
 /- ===== 262.4 KERNEL CERTIFICATE OF THE DIAGONAL CLASS ===== -/
@@ -213,7 +214,7 @@ def diagonalCertificate262 : Prop :=
   coeff255 2 1 = 29 ∧
   coeff255 2 (compParam260 (oddProd123 2) 1 1) + coeff255 2 1 =
     2 * (28 + 1) ∧
-  Carrier246 primePred182 28
+  0 < row197 primePred182 28 29
 
 theorem diagonal_certificate262 : diagonalCertificate262 := by
   native_decide

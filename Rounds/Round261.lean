@@ -60,6 +60,7 @@ import Rounds.Round260
 namespace GoldbachATG.Rounds.Round261
 
 open GoldbachATG.Decomposition261
+open GoldbachATG.BonferroniCeiling123
 open GoldbachATG.MultiplicativeDecomposition260
 open GoldbachATG.CoefficientObject255
 
