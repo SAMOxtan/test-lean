@@ -60,7 +60,7 @@ def Z260_MultiplicativeDecomposition : Prop :=
       FrontForm218 A u * plusProbe260 A v) ∧
   (∀ (n u v : Nat), 2 ≤ n → 1 ≤ u → 1 ≤ v → v ≤ u →
     coeff255 n (compParam260 (oddProd123 n) u v) ≤ coeff255 n u) ∧
-  verdict260.length = 11 ∧
+  verdict260.length = 12 ∧
   chain260.length = 7
 
 theorem Z260_holds : Z260_MultiplicativeDecomposition := by

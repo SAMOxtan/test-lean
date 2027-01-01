@@ -309,7 +309,7 @@ theorem composite_carrier260 (n u v : Nat) (hn : 2 ≤ n)
   have hpart : 2 * (q / 2 + z / 2 + 1) - q = z := by omega
   have hatch : atom197 primePred182
       ((q / 2 + z / 2 + 1) - 1) q = 1 := by
-    simp [atom197, hqP, hqodd, hpart]
+    simp [atom197, hqP, hqodd, hpart, hzP]
   have hrow := atom_one_pos_row258 primePred182
       ((q / 2 + z / 2 + 1) - 1) q
       (((q / 2 + z / 2 + 1) - 1) + 1)
@@ -355,10 +355,11 @@ def verdict260 : List String :=
    "dr278: 686 items / 7 families; identity 324 triples 0 violations; minDiv descent 90 cases 53 STRICT (P1 degenerate-composition REFUTED); 53 composite-generated carrier windows all positive, kmax 810809; relative models real 53/53, mod4 29/53, allodd 53/53",
    "wave 86: 20 verbatim diagnostics, ALL code / namespace / interface defects (two primeB declarations, frontState247 namespace, oddProd123_ge_three215 namespace, by_contra unavailable in core, rewrite directions, omega on opaque composite atoms); fixed by compParam_ge_u260 and explicit namespace opens; MATHEMATICAL CLAIMS unchanged",
    "wave 87: 3 residual diagnostics (two 'No goals to be solved' from an extra ac_rfl, and hatch needed hpart in the NON-truncated form 2*(q/2+z/2+1)-q=z); fixed, MATHEMATICAL CLAIMS unchanged",
+   "wave 88: one residual goal primePred182 z = true -- hzP had been dropped from the simp list when hpart was restated; restored. MATHEMATICAL CLAIMS unchanged",
    "HONEST LIMIT: NEW unconditional mechanism, NOT Result2, NOT Goal246, NOT an equivalence, NOT an impossibility theorem; 0 sorry, no new axiom, no analytic input, no Mathlib",
    "Result2 / Result1 remain OPEN"]
 
-theorem verdict260_length : verdict260.length = 11 := by native_decide
+theorem verdict260_length : verdict260.length = 12 := by native_decide
 
 /- ===== 260.I: statement aggregate ===== -/
 
@@ -368,7 +369,7 @@ def Statement260 : Prop :=
       FrontForm218 A u * plusProbe260 A v) ∧
   (∀ (n u v : Nat), 2 ≤ n → 1 ≤ u → 1 ≤ v → v ≤ u →
     coeff255 n (compParam260 (oddProd123 n) u v) ≤ coeff255 n u) ∧
-  verdict260.length = 11
+  verdict260.length = 12
 
 theorem statement260 : Statement260 := by
   exact ⟨compose_mul260, coeff_composite_le260, verdict260_length⟩
