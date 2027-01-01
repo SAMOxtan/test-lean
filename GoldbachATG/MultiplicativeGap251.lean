@@ -116,7 +116,9 @@ theorem suppCount_mono251 (P : Nat → Bool) : ∀ a b, a ≤ b →
       simp [this]
   | succ b ih =>
       by_cases hab : a ≤ b
-      · exact le_trans (ih hab) (suppCount_step251 P b)
+      · have h1 := ih hab
+        have h2 := suppCount_step251 P b
+        omega
       · have : a = b + 1 := by omega
         simp [this]
 
@@ -212,8 +214,32 @@ theorem gap_violation_kills_eventual251 (P : Nat → Bool) (K B : Nat)
     cannot have an eventual carrier; this EXPLAINS 250.G's verdict for
     this family. native_decide on a finite instance, matching dr268 B's
     first failure B=2 for U_2. -/
-theorem injected_gap_fails251 :
-    ¬ ∃ q, 2 < q ∧ q ≤ 2 * (2 + 1) ∧ predInj249 2 q = true := by
+/-- **251.0.4.** A false `scan251` certifies P is false on the whole
+    scanned interval. Real induction, no classical logic. -/
+theorem scan_false_spec251 : ∀ (P : Nat → Bool) (lo c q : Nat),
+    scan251 P lo c = false → lo ≤ q → q < lo + c → P q = false := by
+  intro P lo c
+  induction c with
+  | zero =>
+      intro q h hlo hhi
+      omega
+  | succ c ih =>
+      intro q hscan hlo hhi
+      simp only [scan251] at hscan
+      by_cases hp : P (lo + c) = true
+      · simp [hp] at hscan
+      · have hp0 : P (lo + c) = false := by
+          cases hv : P (lo + c) <;> simp_all
+        have hrest : scan251 P lo c = false := by
+          simp [hp0] at hscan
+          exact hscan
+        by_cases hqc : q = lo + c
+        · have hpq0 : P q = false := by simpa [hqc] using hp0
+          exact hpq0
+        · have hq' : q < lo + c := by omega
+          exact ih q hrest hlo hq'
+
+theorem injected_gap_fails251 : gapAt251 (predInj249 2) 2 = false := by
   native_decide
 
 /-- Explicit corollary: the n=2 injected predicate has no eventual
@@ -222,10 +248,9 @@ theorem injected_no_eventual251 :
     ¬ (∀ k, 2 ≤ k → 0 < row197 (predInj249 2) k (k + 1)) := by
   apply gap_violation_kills_eventual251 (predInj249 2) 2 2 (by omega)
   intro q hqB hqU
-  by_cases hp : predInj249 2 q = true
-  · exfalso
-    exact injected_gap_fails251 ⟨q, hqB, hqU, hp⟩
-  · cases hp' : predInj249 2 q <;> simp_all
+  have hscan : scan251 (predInj249 2) (2 + 1) (2 + 2) = false := by
+    simpa [gapAt251] using injected_gap_fails251
+  exact scan_false_spec251 (predInj249 2) 3 4 q hscan (by omega) (by omega)
 
 /- ===== 251.7 necessity is NOT sufficient (finite certificate) ===== -/
 
@@ -257,6 +282,9 @@ def gapCondUpTo251 (P : Nat → Bool) : Nat → Bool
     199-long prefix, yet its carrier at k=199 is ZERO. So 251.B is NOT
     an equivalence; no Result2 conclusion is smuggled in.
     This is a finite certificate, NOT a universal counterexample. -/
+def gap_window_twice_true251 : Prop := 2 * (20 + 1) = 42
+
+/-- Explicit values measured by dr268, native-decided here. -/
 def Certificate251 : Prop :=
      gapCondUpTo251 predLac251 199 = true
   ∧  row197 predLac251 199 200 = 0
@@ -272,9 +300,6 @@ def Certificate251 : Prop :=
 instance : Decidable Certificate251 := by
   unfold Certificate251
   infer_instance
-
--- separate small decidable atom (statement-level, cited above)
-def gap_window_twice_true251 : Prop := 2 * (20 + 1) = 42
 
 theorem certificate251 : Certificate251 := by
   native_decide
@@ -315,7 +340,7 @@ def Statement251 : Prop :=
   (∀ (P : Nat → Bool) (K B : Nat), K ≤ B →
      (∀ q, B < q → q ≤ 2 * (B + 1) → P q = false) →
        ¬ (∀ k, K ≤ k → 0 < row197 P k (k + 1))) ∧
-  (¬ ∃ q, 2 < q ∧ q ≤ 2 * (2 + 1) ∧ predInj249 2 q = true) ∧
+  (gapAt251 (predInj249 2) 2 = false) ∧
   Certificate251 ∧ verdict251.length = 15
 
 theorem statement251 : Statement251 := by

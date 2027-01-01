@@ -63,7 +63,7 @@ def Z251_MultiplicativeGap : Prop :=
   (∀ (P : Nat → Bool) (K B : Nat),
      (∀ k, K ≤ k → 0 < row197 P k (k + 1)) → K ≤ B →
        suppCount251 P B + 1 ≤ suppCount251 P (2 * (B + 1))) ∧
-  (¬ ∃ q, 2 < q ∧ q ≤ 2 * (2 + 1) ∧ predInj249 2 q = true) ∧
+  (gapAt251 (predInj249 2) 2 = false) ∧
   Certificate251 ∧ verdict251.length = 15 ∧ chain251.length = 11
 
 theorem Z251_holds : Z251_MultiplicativeGap := by
