@@ -90,6 +90,32 @@ open GoldbachATG.IndependentScale182
 open GoldbachATG.ExclusionCapacity236
 
 /- ===== 251.1 support counting (pure Nat recursion) ===== -/
+/- ===== 251.1.5 support predicates and gap scans (used by 251.6/251.7) ===== -/
+
+/-- A lacunarity-compatible but carrier-poor predicate: support = odd
+    numbers of the form 2^j+1 on a finite list (dr268 E). Satisfies the
+    ×2 gap condition on a long prefix yet has NO eventual carrier. -/
+def lacSupp251 : List Nat :=
+  [3, 5, 9, 17, 33, 65, 129, 257, 513, 1025, 2049, 4097, 8193]
+
+def predLac251 (p : Nat) : Bool :=
+  decide (p ∈ lacSupp251) && decide (p % 2 = 1)
+
+/-- Does [lo, lo+cnt) contain a true position of P? Pure Bool recursion. -/
+def scan251 (P : Nat → Bool) (lo : Nat) : Nat → Bool
+  | 0 => false
+  | c + 1 => (if P (lo + c) = true then true else scan251 P lo c)
+
+/-- The ×2 gap condition at B (window [B+1, 2B+2], exactly B+2 values). -/
+def gapAt251 (P : Nat → Bool) (B : Nat) : Bool :=
+  scan251 P (B + 1) (B + 2)
+
+/-- The ×2 gap condition on every B in [1,M]. -/
+def gapCondUpTo251 (P : Nat → Bool) : Nat → Bool
+  | 0 => true
+  | m + 1 => gapCondUpTo251 P m && gapAt251 P (m + 1)
+
+def gap_window_twice_true251 : Prop := 2 * (20 + 1) = 42
 
 /-- Number of true positions of P in [1,X]. Pure structural recursion. -/
 def suppCount251 (P : Nat → Bool) : Nat → Nat
@@ -209,11 +235,6 @@ theorem gap_violation_kills_eventual251 (P : Nat → Bool) (K B : Nat)
 
 /- ===== 251.6 ★ 251.F: 219.C alphabet violates ×2 (kernel certificate) ===== -/
 
-/-- **★ 251.F.** The n=2 injected alphabet has NO support position in
-    the ×2 window (2, 6] — its smallest member is 7. Hence by 251.E it
-    cannot have an eventual carrier; this EXPLAINS 250.G's verdict for
-    this family. native_decide on a finite instance, matching dr268 B's
-    first failure B=2 for U_2. -/
 /-- **251.0.4.** A false `scan251` certifies P is false on the whole
     scanned interval. Real induction, no classical logic. -/
 theorem scan_false_spec251 : ∀ (P : Nat → Bool) (lo c q : Nat),
@@ -239,6 +260,9 @@ theorem scan_false_spec251 : ∀ (P : Nat → Bool) (lo c q : Nat),
         · have hq' : q < lo + c := by omega
           exact ih q hrest hlo hq'
 
+/-- **★ 251.F.** The n=2 injected alphabet has NO support position in
+    the x2 window (2,6] -- its smallest member is 7. Finite Bool
+    certificate matching dr268 B's first failure B=2 for U_2. -/
 theorem injected_gap_fails251 : gapAt251 (predInj249 2) 2 = false := by
   native_decide
 
@@ -252,39 +276,11 @@ theorem injected_no_eventual251 :
     simpa [gapAt251] using injected_gap_fails251
   exact scan_false_spec251 (predInj249 2) 3 4 q hscan (by omega) (by omega)
 
-/- ===== 251.7 necessity is NOT sufficient (finite certificate) ===== -/
-
-/-- A lacunarity-compatible but carrier-poor predicate: support = odd
-    numbers of the form 2^j+1 on a finite list (dr268 E). Satisfies the
-    ×2 gap condition on a long prefix yet has NO eventual carrier. -/
-def lacSupp251 : List Nat :=
-  [3, 5, 9, 17, 33, 65, 129, 257, 513, 1025, 2049, 4097, 8193]
-
-def predLac251 (p : Nat) : Bool :=
-  decide (p ∈ lacSupp251) && decide (p % 2 = 1)
-
-/-- Does [lo, lo+cnt) contain a true position of P? Pure Bool recursion. -/
-def scan251 (P : Nat → Bool) (lo : Nat) : Nat → Bool
-  | 0 => false
-  | c + 1 => (if P (lo + c) = true then true else scan251 P lo c)
-
-/-- The ×2 gap condition at B (window [B+1, 2B+2], exactly B+2 values). -/
-def gapAt251 (P : Nat → Bool) (B : Nat) : Bool :=
-  scan251 P (B + 1) (B + 2)
-
-/-- The ×2 gap condition on every B in [1,M]. -/
-def gapCondUpTo251 (P : Nat → Bool) : Nat → Bool
-  | 0 => true
-  | m + 1 => gapCondUpTo251 P m && gapAt251 P (m + 1)
-
 /-- **251.F.2 (NECESSARY BUT NOT SUFFICIENT, finite instance).** The
-    lacunary-support predicate satisfies the ×2 gap condition on a
+    lacunarity-support predicate satisfies the x2 gap condition on a
     199-long prefix, yet its carrier at k=199 is ZERO. So 251.B is NOT
     an equivalence; no Result2 conclusion is smuggled in.
     This is a finite certificate, NOT a universal counterexample. -/
-def gap_window_twice_true251 : Prop := 2 * (20 + 1) = 42
-
-/-- Explicit values measured by dr268, native-decided here. -/
 def Certificate251 : Prop :=
      gapCondUpTo251 predLac251 199 = true
   ∧  row197 predLac251 199 200 = 0
