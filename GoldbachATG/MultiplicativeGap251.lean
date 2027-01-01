@@ -294,7 +294,7 @@ def Certificate251 : Prop :=
   ∧  gap_window_twice_true251
 
 instance : Decidable Certificate251 := by
-  unfold Certificate251
+  unfold Certificate251 gap_window_twice_true251
   infer_instance
 
 theorem certificate251 : Certificate251 := by
