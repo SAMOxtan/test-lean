@@ -60,7 +60,7 @@
    the ERROR BUDGET, and the tool-side breakthroughs on the modules.
    It does NOT prove Result2, and it is not an impossibility theorem.
 -/
-import GoldbachATG.Basic
+import GoldbachATG.MultiplicativeDecomposition260
 
 namespace GoldbachATG.Decomposition261
 
@@ -332,26 +332,28 @@ theorem coverUpTo_spec261 (J K B : Nat) :
       (∀ k, K ≤ k → k ≤ B → coverAt261 J k = true) := by
   induction B with
   | zero =>
-      simp [coverUpTo261]
-      constructor
-      · intro h k hk hkB
-        have hk0 : k = 0 := by omega
-        subst k
-        have hK0 : K ≤ 0 := by omega
-        simpa [hK0] using h
-      · intro h
-        by_cases hK : K ≤ 0
-        · simpa [hK] using h 0 hK (by omega)
-        · simp [hK]
+      by_cases hK : K ≤ 0
+      · simp only [coverUpTo261, hK, Bool.and_eq_true]
+        constructor
+        · intro h k hk hkB
+          have hk0 : k = 0 := by omega
+          subst k
+          exact h
+        · intro h
+          exact h 0 hK (by omega)
+      · simp only [coverUpTo261, hK, Bool.and_eq_true]
+        intro k hk hkB
+        omega
   | succ B ih =>
       simp only [coverUpTo261, Bool.and_eq_true]
       constructor
       · rintro ⟨hprev, hcur⟩ k hk hkB
         by_cases hlast : k ≤ B
         · exact (ih.mp hprev) k hk hlast
-        · have hkB' : k = B + 1 := by omega
+        · have hkEq : k = B + 1 := by omega
           subst k
-          simpa using hcur
+          have hK : K ≤ B + 1 := by omega
+          simpa [hK] using hcur
       · intro h
         constructor
         · apply ih.mpr
@@ -384,6 +386,7 @@ def noWitnessAtZero261 : Prop := coverAt261 3 0 = false
     independently. This certifies that the decomposition is not two
     names for one proposition. -/
 theorem module_independence261 : degenerateWitness261 ∧ noWitnessAtZero261 := by
+  unfold degenerateWitness261 noWitnessAtZero261
   native_decide
 
 /- ===== 261.7 ZERO-TOLERANCE BUDGET (explicit) ===== -/
