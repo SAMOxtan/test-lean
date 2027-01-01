@@ -272,9 +272,13 @@ theorem row_le_suppCount256 (P : Nat → Bool) :
         simp [hp]
         omega
       · have h01 : atom197 P k (Q + 1) = 0 := by
-          unfold atom197 at ha
-          split at ha
-          · omega
+          unfold atom197
+          split
+          · rename_i c
+            have hv : atom197 P k (Q + 1) = 1 := by
+              unfold atom197
+              simp [c]
+            exact False.elim (ha hv)
           · rfl
         rw [h01]
         have hstep := suppCount_step251 P Q
