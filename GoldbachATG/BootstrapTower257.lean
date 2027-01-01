@@ -266,9 +266,7 @@ theorem finite_bootstrap_check257 (n K T : Nat) (hn : 2 ≤ n) :
       simp [allUpTo254] at h
       have hprev :
           allUpTo254 (fun t => decide (symOk257 (boot257 n t) (K + t))) T = true := h.1
-      have hlast : decide (symOk257 (boot257 n T) (K + T)) = true := h.2
-      have hsym_last : symOk257 (boot257 n T) (K + T) :=
-        of_decide_eq_true hlast
+      have hsym_last : symOk257 (boot257 n T) (K + T) := h.2
       intro t ht
       by_cases htT : t < T
       · exact ih hprev t htT
