@@ -243,9 +243,10 @@ theorem coeff_pair_atom258 (n a b : Nat) (hn : 2 ≤ n)
   have hPz : predInj249 n (coeff255 n b) = true :=
     predInj_of_coeff258 n b hb1 hb2
   unfold atom197
+  have hqodd' : coeff255 n a % 2 = 1 := by simpa [q] using hqodd
   have hpart2 : 2 * (coeff255 n a / 2 + coeff255 n b / 2 + 1)
         - coeff255 n a = coeff255 n b := by omega
-  simp [hPq, hqodd, hpart2, hPz]
+  simp [hPq, hqodd', hpart2, hPz]
 
 /- ===== 258.5 ★ 258.G: any two distinct coefficients SUPPLY a carrier ===== -/
 
