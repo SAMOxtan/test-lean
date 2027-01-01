@@ -147,7 +147,9 @@ theorem inAlphabet_of_pos258 (n p M u : Nat)
         simp [h]
       · have hueq : u = M + 1 := by omega
         rw [inAlphabet249]
-        simp [hueq, hval]
+        simp only [Bool.or_eq_true, decide_eq_true_eq]
+        left
+        simpa [hueq] using hval
 
 /-- **258.B.** Each coefficient of section n is in predInj249 n. -/
 theorem predInj_of_coeff258 (n m : Nat) (hm1 : 1 ≤ m) (hm2 : m ≤ 2 * n + 2) :
@@ -241,9 +243,9 @@ theorem coeff_pair_atom258 (n a b : Nat) (hn : 2 ≤ n)
   have hPz : predInj249 n (coeff255 n b) = true :=
     predInj_of_coeff258 n b hb1 hb2
   unfold atom197
-  have hpart : 2 * ((coeff255 n a / 2 + coeff255 n b / 2 + 1 - 1) + 1)
+  have hpart2 : 2 * (coeff255 n a / 2 + coeff255 n b / 2 + 1)
         - coeff255 n a = coeff255 n b := by omega
-  simp [hPq, hqodd, hpart, hPz]
+  simp [hPq, hqodd, hpart2, hPz]
 
 /- ===== 258.5 ★ 258.G: any two distinct coefficients SUPPLY a carrier ===== -/
 
