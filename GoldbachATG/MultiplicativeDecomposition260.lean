@@ -139,7 +139,6 @@ theorem compParam_ge_u260 (A u v : Nat) (hA : 1 ≤ A)
     have hle : v ≤ 2 * v := by omega
     have heq : (2 * (A * u)) * v = 2 * A * u * v := by
       simp only [Nat.mul_assoc]
-      ac_rfl
     rw [heq] at h
     omega
   omega
@@ -206,7 +205,6 @@ theorem compose_mul2_260 (A u v v2 : Nat) (hA : 1 ≤ A)
   change FrontForm218 A (compParam260 A W v2) =
     FrontForm218 A u * plusProbe260 A v * plusProbe260 A v2
   rw [hstep, hfirst]
-  ac_rfl
 
 /- ===== 260.D: minDiv DESCENDS under composition ===== -/
 
@@ -308,10 +306,10 @@ theorem composite_carrier260 (n u v : Nat) (hn : 2 ≤ n)
   rcases hhalf with ⟨hs, h2k, hqle, hzle, hc1⟩
   have hqP : primePred182 q = true := hqprime.1
   have hzP : primePred182 z = true := hzprime.1
-  have hpart : 2 * (((q / 2 + z / 2 + 1) - 1) + 1) - q = z := by omega
+  have hpart : 2 * (q / 2 + z / 2 + 1) - q = z := by omega
   have hatch : atom197 primePred182
       ((q / 2 + z / 2 + 1) - 1) q = 1 := by
-    simp [atom197, hqP, hqodd, hpart, hzP]
+    simp [atom197, hqP, hqodd, hpart]
   have hrow := atom_one_pos_row258 primePred182
       ((q / 2 + z / 2 + 1) - 1) q
       (((q / 2 + z / 2 + 1) - 1) + 1)
@@ -356,10 +354,11 @@ def verdict260 : List String :=
    "260.G triple_divisors260: three explicit divisors of the threefold composite; dr278 found Omega>=3 in 48/60 and a distinct triple in 35/60, so NO unconditional Omega>=3 claim is smuggled in",
    "dr278: 686 items / 7 families; identity 324 triples 0 violations; minDiv descent 90 cases 53 STRICT (P1 degenerate-composition REFUTED); 53 composite-generated carrier windows all positive, kmax 810809; relative models real 53/53, mod4 29/53, allodd 53/53",
    "wave 86: 20 verbatim diagnostics, ALL code / namespace / interface defects (two primeB declarations, frontState247 namespace, oddProd123_ge_three215 namespace, by_contra unavailable in core, rewrite directions, omega on opaque composite atoms); fixed by compParam_ge_u260 and explicit namespace opens; MATHEMATICAL CLAIMS unchanged",
+   "wave 87: 3 residual diagnostics (two 'No goals to be solved' from an extra ac_rfl, and hatch needed hpart in the NON-truncated form 2*(q/2+z/2+1)-q=z); fixed, MATHEMATICAL CLAIMS unchanged",
    "HONEST LIMIT: NEW unconditional mechanism, NOT Result2, NOT Goal246, NOT an equivalence, NOT an impossibility theorem; 0 sorry, no new axiom, no analytic input, no Mathlib",
    "Result2 / Result1 remain OPEN"]
 
-theorem verdict260_length : verdict260.length = 10 := by native_decide
+theorem verdict260_length : verdict260.length = 11 := by native_decide
 
 /- ===== 260.I: statement aggregate ===== -/
 
@@ -369,7 +368,7 @@ def Statement260 : Prop :=
       FrontForm218 A u * plusProbe260 A v) ∧
   (∀ (n u v : Nat), 2 ≤ n → 1 ≤ u → 1 ≤ v → v ≤ u →
     coeff255 n (compParam260 (oddProd123 n) u v) ≤ coeff255 n u) ∧
-  verdict260.length = 10
+  verdict260.length = 11
 
 theorem statement260 : Statement260 := by
   exact ⟨compose_mul260, coeff_composite_le260, verdict260_length⟩
