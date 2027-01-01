@@ -488,4 +488,6 @@ roots = [
   "Rounds.Round248",
   "GoldbachATG.QuantitativeGap249",
   "Rounds.Round249",
+  "GoldbachATG.FiniteSupportNecessity250",
+  "Rounds.Round250",
 ]
