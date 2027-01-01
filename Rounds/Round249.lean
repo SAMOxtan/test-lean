@@ -28,6 +28,7 @@ namespace GoldbachATG.Rounds.Round249
 open GoldbachATG.QuantitativeGap249
 open GoldbachATG.StateGrowth247
 open GoldbachATG.Result2Frontier246
+open GoldbachATG.IndependentScale182
 
 def chain249 : List String :=
   ["attack (i) directly, forward and backward, no fourth localisation",
