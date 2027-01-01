@@ -78,8 +78,8 @@ def Z261_Decomposition : Prop :=
   errorBudget261 = 0 ∧
   (∀ K J, Cover261 K J → Gap261 K J → GoldbachATG.Result2) ∧
   (∀ n u v, 2 ≤ n → 1 ≤ u → 1 ≤ v → v ≤ u →
-      coeff255 n (compParam260 (oddProd123 n) u v) ≠ coeff255 n u ↔
-      coeff255 n (compParam260 (oddProd123 n) u v) < coeff255 n u) ∧
+      (coeff255 n (compParam260 (oddProd123 n) u v) ≠ coeff255 n u ↔
+        coeff255 n (compParam260 (oddProd123 n) u v) < coeff255 n u)) ∧
   (∀ J K B, coverUpTo261 J K B = true ↔
       (∀ k, K ≤ k → k ≤ B → coverAt261 J k = true)) ∧
   degenerateWitness261 ∧ noWitnessAtZero261 ∧

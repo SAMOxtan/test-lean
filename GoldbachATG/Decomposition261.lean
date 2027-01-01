@@ -78,6 +78,7 @@ open GoldbachATG.CoreAttack112
 open GoldbachATG.BonferroniCeiling123
 open GoldbachATG.QuantitativeGap249
 open GoldbachATG.GrowthLawPhase215
+open GoldbachATG.StateGrowth247
 open GoldbachATG.ResidualMoment256
 
 /- ===== 261.1 THE TWO HETEROGENEOUS MODULES ===== -/
@@ -247,6 +248,9 @@ theorem strict_descent_from_new_layer261 (n u v : Nat) (hn : 2 ≤ n)
     front_form_ge_two219 A W hA2 hW1
   have hP2 : 2 ≤ P := by
     dsimp [P, plusProbe260]
+    have hAv : 1 ≤ A * v := Nat.mul_le_mul (by omega : 1 ≤ A) hv
+    have h2 : 2 ≤ 2 * (A * v) := Nat.mul_le_mul_left 2 hAv
+    simp only [Nat.mul_assoc] at h2
     omega
   have hmul : FrontForm218 A W = FrontForm218 A u * P := by
     dsimp [W, A, P]
@@ -254,9 +258,10 @@ theorem strict_descent_from_new_layer261 (n u v : Nat) (hn : 2 ≤ n)
   have hdP : P % d = 0 := (minDiv117_props117 P hP2).2.2.1
   have hd2 : 2 ≤ d := (minDiv117_props117 P hP2).1
   have hdvdP : d ∣ P := (Nat.dvd_iff_mod_eq_zero).2 hdP
-  have hdvdW : d ∣ FrontForm218 A W := by
-    rw [hmul]
-    exact Nat.dvd_mul_of_dvd_right hdvdP (FrontForm218 A u)
+  have hdvdPW : P ∣ FrontForm218 A W := by
+    refine ⟨FrontForm218 A u, ?_⟩
+    rw [hmul, Nat.mul_comm]
+  have hdvdW : d ∣ FrontForm218 A W := Nat.dvd_trans hdvdP hdvdPW
   have hmodW : FrontForm218 A W % d = 0 :=
     (Nat.dvd_iff_mod_eq_zero).1 hdvdW
   have hleastW := (minDiv117_props117 (FrontForm218 A W) hF2W).2.2.2
@@ -272,9 +277,7 @@ theorem strict_descent_from_new_layer261 (n u v : Nat) (hn : 2 ≤ n)
       exact (hleastW d hd2 hlt) hmodW
     omega
   have hdltz : d < z := by
-    dsimp [d, P, A] at hnew
-    simpa [z] using hnew
-  dsimp [q, z]
+    simpa [d, P, A, z] using hnew
   omega
 
 /-- **★ 261.E (ATG DESCENT REFORMULATION OF M2).** By 260.E (ATG
@@ -341,7 +344,11 @@ theorem coverUpTo_spec261 (J K B : Nat) :
           exact h
         · intro h
           exact h 0 hK (by omega)
-      · simp only [coverUpTo261, hK, Bool.and_eq_true]
+      · constructor
+        · intro _ k hk hkB
+          omega
+        · intro _
+          simp [coverUpTo261, hK]
   | succ B ih =>
       simp only [coverUpTo261, Bool.and_eq_true]
       constructor
@@ -405,8 +412,8 @@ def Statement261 : Prop :=
   (∀ K J, Cover261 K J → Gap261 K J → Goal246) ∧
   (∀ K J, Cover261 K J → Gap261 K J → GoldbachATG.Result2) ∧
   (∀ n u v, 2 ≤ n → 1 ≤ u → 1 ≤ v → v ≤ u →
-      coeff255 n (compParam260 (oddProd123 n) u v) ≠ coeff255 n u ↔
-      coeff255 n (compParam260 (oddProd123 n) u v) < coeff255 n u) ∧
+      (coeff255 n (compParam260 (oddProd123 n) u v) ≠ coeff255 n u ↔
+        coeff255 n (compParam260 (oddProd123 n) u v) < coeff255 n u)) ∧
   (∀ J K B, coverUpTo261 J K B = true ↔
       (∀ k, K ≤ k → k ≤ B → coverAt261 J k = true)) ∧
   degenerateWitness261 ∧ noWitnessAtZero261
