@@ -153,7 +153,10 @@ theorem interval_gain_ge_one253 (P : Nat → Bool) (K j : Nat)
     (h : ∀ k, K ≤ k → 0 < row197 P k (k + 1)) :
     1 ≤ intervalCount253 P (doubleChain252 K j)
         (doubleChain252 K j + 2) := by
-  have hgain := gap_two_single_gain251 P K (doubleChain252 K j) h
+  have hgain : suppCount251 P (doubleChain252 K j) + 1 ≤
+      suppCount251 P (doubleChain252 K (j + 1)) := by
+    rw [doubleChain_step252]
+    exact gap_two_single_gain251 P K (doubleChain252 K j) h
       (doubleChain_ge_K252 K j)
   have hdec := suppCount_add_interval253 P (doubleChain252 K j)
       (doubleChain252 K j + 2)
@@ -211,7 +214,6 @@ theorem dense_carrier_mod4_253 (k : Nat)
   rw [← hsum]
   rw [Nat.add_mod]
   rw [hq4, hz4]
-  rfl
 
 /-- **★ 253.D (GENERAL THEOREM: BACKWARD INSUFFICIENCY).** The dense
     q=1 mod 4 predicate has NO eventual carrier, for ANY K. Take
