@@ -21,6 +21,33 @@ measurements); SAC 13.7 (one scalar prices every local layer); VII.A
 (translate a survival probability into a halting probability so the
 freedom becomes visible).
 
+REV-1 (tri-axial, Study 263; user asked whether the PROPERTIES of ATG,
+SAC and ATC were combined): the original frozen plan mentioned ATG ZERO
+times — it was ATC's move + SAC's scalar. The missing axis is now a PROVED
+ledger, see GoldbachATG/TriAxial263.lean and dr282/report.json. The three
+properties couple on ONE decomposition, not as three labels:
+  oddProd123 (z+1) = oddProd123 z * modulusStep152 z
+is simultaneously (a) ATG's tensor product at a fixed site: the price
+"d log rank M" ADDS by modulusStep152 (cost263, cost_succ263), and a
+separated read cannot increase it (costPrefix_le263); (b) ATC's product on
+disjoint measurement sets: the readout is a union263 of hit lists,
+compatible at EVERY finite resolution (union_mono263,
+union_length_le263); (c) the object priced by SAC's ONE scalar: 219.C gives
+cap263 n = 2n+2 distinct new prime sites, each of capacity EXACTLY 1
+(236.B/237.E), with cap_distinct263 certifying distinctness.
+Their coupling is the product structure d * log rank M:
+  d = SAC sites (cap263), log rank = ATC parameter layers (J),
+  cost = ATG additive ledger (cost263).
+triAxial_readout_bound263 is a FORWARD pricing theorem: the ATC readout is
+bounded by pairCap263 n J = cap263 n * J. ledger263 (n+1) = ledger263 n +
+(modulusStep152 n + 2) is additive, with no rounding, at every finite
+resolution. dr282: cost (ceil log2 surrogate) -> 47, cap -> 176, readout
+-> 69/121; Delta <= cap held on 10/11 layers, and the single violation
+(n=2, Delta=19 > cap=6) is the SIGNAL that a single-site capacity does NOT
+price a parameter-layer readout. Hence P4's decisive target is the JOINT
+(site, layer) readout priced by the additive tri-axial ledger, amplified
+by the ATG gap_amplification160 / power_beats_poly160 interface.
+
 FORBIDDEN (these produced the "variant of the original proposition" rounds):
 * cutting the CONCLUSION into conjuncts and calling them modules;
 * labels "GRH-shaped" / "spectral-hypothesis-shaped"; family 384 (ERH for
@@ -76,6 +103,21 @@ generates k up to ~1e11 yet hits only 69/121 windows below 120 exactly;
 max gap 6; union over n<=12 = 69, multi-place gain 49. So the obstruction
 is ALIGNMENT OF RESIDUE CLASSES, not supply volume.
 
+TOOL-PROPERTY ASSIGNMENT (rev-1, binding; each FD is killed by a PROPERTY,
+not by a theorem name):
+  FD1 -> ATG additivity (tower switch is a tensor product at a fixed site;
+         cost263 grows by modulusStep152) + ATC "first Hecke operator at
+         the other places" (219.C gives 2n+2 new sites).
+  FD2 -> SAC ONE scalar prices all J layers (cap263, exact-tap radius) +
+         ATG "log rank" factor (the number of states readable per site,
+         unbounded m in front_minDiv_new219).
+  FD3 -> ATC disjoint-measurement products at finite resolution +
+         389 XX available / affine-equality closure.
+  FD4 -> ATC diagonal identification (self-return j=1, 262.A) +
+         SAC 13.7 layer comparison (q<z <=> minDiv(P(v)) < z).
+The joint budget is pairCap263 = d * log rank M. Any stage that prices a
+layer readout with a single-site capacity repeats the n=2 error of dr282.
+
 ## 3. Stages (each: forward attempt + reverse falsification; compute first,
    then prove; kernel certification; CI two guards)
 
@@ -100,14 +142,21 @@ P3 KILL FD2/FD3 (uniform radius). Strengthen 261.G to
    max J(k)=12 at B=120. If J(k) is unbounded and no operator kills it,
    go to P4 (do not restate P3 with new words).
 
-P4 RESIDUE-CLASS OPERATOR (decisive stage). Because A(n) | A(n+1)
-   (oddProd_factor123), the return set of F_{A(n+1)} and that of F_{A(n)}
-   are divisibility-coupled; imitate "one Hecke polynomial at one place"
-   by proving a computable coverage increment Delta(n) of the tower switch
-   on the coefficient return set, priced by ONE scalar for all v-layers
-   (SAC 13.7). Forward: Delta(n) accumulates to cover every sufficiently
-   large k => M1 obtained. Reverse: Delta(n) identically empty or J(k)
-   unbounded with no killer => FALSIFY the plan itself and apply 231.E
+P4 RESIDUE-CLASS OPERATOR (decisive stage, rev-1 tri-axial). Because
+   A(n) | A(n+1) (oddProd_factor123), the return set of F_{A(n+1)} and
+   that of F_{A(n)} are divisibility-coupled; imitate "one Hecke polynomial
+   at one place" by proving a computable JOINT (site, layer) coverage
+   increment Delta(n,J) of the tower switch on the coefficient return set.
+   It must be priced by the tri-axial ledger, NOT by a single-site cap:
+      Delta(n,J) <= pairCap263 n J = cap263 n * J  (SAC sites * ATC layers),
+      cost of the switch = modulusStep152 n (ATG additivity),
+      ledger263 (n+1) = ledger263 n + modulusStep152 n + 2.
+   Forward: the ATG amplification interface (gap_amplification160,
+   power_beats_poly160, price_amplifies263) makes the accumulated joint
+   readout dominate the constant error L_c, so Delta covers every
+   sufficiently large k => M1 obtained. Reverse: Delta(n,J) identically
+   empty, or J(k) unbounded with no killer, or the joint readout violates
+   the pairCap ledger => FALSIFY the plan itself and apply 231.E
    (theorem-level closure of this coordinate, no new round number).
 
 P5 GLUE AND CLOSE. M1 + 262.A (diagonal) + 261.A (zero-tolerance)
@@ -136,3 +185,9 @@ CI 53195613677 (feef13f) completed success, two guards passed; waves 89-93
 verbatim code defects, mathematical claims unchanged. M1, Result2, Result1
 OPEN. The words "GRH-shaped module of Li--Liu" in the 262/281 write-up are
 RETRACTED AS RHETORIC (see section 0) and must not be used again.
+
+REV-1 state: plan commit 4f09b80 CI 53253295186 success. Study 263
+(GoldbachATG/TriAxial263.lean, Rounds/Round263.lean) supplies the ATG axis
+as unconditional ledgers; dr282 is the independent tri-axial computation.
+This is a COMPLETION OF THE DECOMPOSITION, not progress toward Result2:
+no Result2 claim, no equivalence, 0 sorry, no analytic input.
