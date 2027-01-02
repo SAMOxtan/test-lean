@@ -234,15 +234,15 @@ theorem price_amplifies263 (n c : Nat) :
 def Certificate263 : Prop :=
   cost263 12 = 168 ∧ cap263 12 = 26 ∧ ledger263 12 = 194 ∧
   pairCap263 2 12 = 72 ∧
-  union263 [] [3; 5; 3; 7] = [7; 5; 3] ∧
-  (union263 [] (concat263 [[1; 2]; [2; 3]; [4]])).length ≤ pairCap263 2 12
+  union263 [] [3, 5, 3, 7] = [7, 5, 3] ∧
+  (union263 [] (concat263 [[1, 2], [2, 3], [4]])).length ≤ pairCap263 2 12
 
 theorem certificate263 : Certificate263 := by native_decide
 
 def Statement263 : Prop :=
   cost_step263 3 = modulusStep152 3 ∧
   (cap_distinct263 2 (by omega) 5 3 (by omega) (by omega) (by omega)) ∧
-  triAxial_readout_bound263 2 12 [[1; 2]; [2; 3]; [4]] (by omega) (by
+  triAxial_readout_bound263 2 12 [[1, 2], [2, 3], [4]] (by omega) (by
     intro l hl; simp at hl; rcases hl with rfl | rfl | rfl <;> omega) ∧
   ledger_step263 2 = ledger263 2 + (modulusStep152 2 + 2) ∧
   certificate263
@@ -251,7 +251,7 @@ theorem statement263 : Statement263 := by
   refine ⟨?_, ?_, ?_, ?_, certificate263⟩
   · simp [cost263]
   · exact cap_distinct263 2 (by omega) 5 3 (by omega) (by omega) (by omega)
-  · exact triAxial_readout_bound263 2 12 [[1; 2]; [2; 3]; [4]] (by omega) (by
+  · exact triAxial_readout_bound263 2 12 [[1, 2], [2, 3], [4]] (by omega) (by
       intro l hl; simp at hl; rcases hl with rfl | rfl | rfl <;> omega)
   · exact ledger_step263 2
 

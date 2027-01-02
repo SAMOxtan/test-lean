@@ -191,3 +191,18 @@ REV-1 state: plan commit 4f09b80 CI 53253295186 success. Study 263
 as unconditional ledgers; dr282 is the independent tri-axial computation.
 This is a COMPLETION OF THE DECOMPOSITION, not progress toward Result2:
 no Result2 claim, no equivalence, 0 sorry, no analytic input.
+
+FIDELITY BOUNDARY of the tri-axial coupling: cost263 / pairCap263 /
+union263 are DISCRETE CORPUS SURROGATES, not formalisations of the original
+geometric theorems. ATG's "d log rank M" is replaced by the additive Nat
+ledger modulusStep152; SAC's single scalar is cap263 together with the
+corpus-derived capacity-exactly-1 (236.B/237.E), not SAC Thm 1.3 itself;
+ATC's "products of sections for disjoint measurement sets compatible at
+every finite resolution" (VII.A README: "In the generic category", "We
+CHOOSE the spaces...") is replaced by union263 of finite hit lists — a
+construction choice, not an equivalence. The coupling is a STRUCTURAL
+CORRESPONDENCE on one factorisation, which is why it is a pricing device
+rather than a new certificate. dr282/reverse.json: pairCap263 n 12 >=
+Delta(n) on all 11 layers, but predicate sensitivity is PARTIAL (real 69 /
+mod4 22 / allOdd 69), so the ledger does not separate the all-odd model.
+No claim that any ATG/SAC/ATC theorem was re-proved or imported.
