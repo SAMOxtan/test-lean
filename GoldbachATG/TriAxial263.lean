@@ -53,6 +53,8 @@ import GoldbachATG.ATGPricing160
 
 namespace GoldbachATG.TriAxial263
 
+set_option maxRecDepth 100000
+
 open GoldbachATG.NewPrimeBatch219
 open GoldbachATG.ModulusAxis152
 open GoldbachATG.BonferroniCeiling123
@@ -145,7 +147,7 @@ theorem union_length_le263 (l m : List Nat) :
       | false =>
           simp [insert263, hmem]
           have h' := ih (b :: l)
-          omega
+          simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using h'
 
 theorem union_mono263 (l m : List Nat) :
     l.length ≤ (union263 l m).length := by
@@ -189,9 +191,8 @@ theorem triAxial_readout_bound263 (n J : Nat) (L : List (List Nat))
     | nil => simp [concat263]
     | cons l t ih =>
         have hl : l.length ≤ cap263 n := hcap l (by simp)
-        simp [concat263]
-        rw [Nat.add_mul, Nat.one_mul]
-        omega
+        simpa [concat263, Nat.add_mul, Nat.one_mul, Nat.add_comm,
+          Nat.add_left_comm, Nat.add_assoc] using Nat.add_le_add hl ih
   have h2 := union_length_le263 [] (concat263 L)
   simp at h2
   have h3 : L.length * cap263 n ≤ J * cap263 n := Nat.mul_le_mul_right (cap263 n) hlen
@@ -246,14 +247,14 @@ def Statement263 : Prop :=
   (FrontMinDiv219 (oddProd123 2) 5 ≠ FrontMinDiv219 (oddProd123 2) 3) ∧
   ((union263 [] (concat263 [[1, 2], [2, 3], [4]])).length ≤ pairCap263 2 12) ∧
   (ledger263 (2 + 1) = ledger263 2 + (modulusStep152 2 + 2)) ∧
-  certificate263
+  Certificate263
 
 theorem statement263 : Statement263 := by
   refine ⟨?_, ?_, ?_, ?_, certificate263⟩
   · simp [cost263]
-  · exact cap_distinct263 2 (by omega) 5 3 (by omega) (by omega) (by omega)
+  · exact cap_distinct263 2 (by omega) 5 3 (by omega) (by omega) (by simp [cap263])
   · exact triAxial_readout_bound263 2 12 [[1, 2], [2, 3], [4]] (by omega) (by
-      intro l hl; simp at hl; rcases hl with rfl | rfl | rfl <;> omega)
+      intro l hl; simp at hl; rcases hl with rfl | rfl | rfl <;> simp [cap263])
   · exact ledger_step263 2
 
 def verdict263 : List String := [
