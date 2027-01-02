@@ -191,8 +191,11 @@ theorem triAxial_readout_bound263 (n J : Nat) (L : List (List Nat))
     | nil => simp [concat263]
     | cons l t ih =>
         have hl : l.length ≤ cap263 n := hcap l (by simp)
+        simp only [List.length_cons] at hlen
+        have htlen : t.length ≤ J := by omega
+        have ih' := ih htlen (by intro x hx; exact hcap x (by simp [hx]))
         simpa [concat263, Nat.add_mul, Nat.one_mul, Nat.add_comm,
-          Nat.add_left_comm, Nat.add_assoc] using Nat.add_le_add hl ih
+          Nat.add_left_comm, Nat.add_assoc] using Nat.add_le_add hl ih'
   have h2 := union_length_le263 [] (concat263 L)
   simp at h2
   have h3 : L.length * cap263 n ≤ J * cap263 n := Nat.mul_le_mul_right (cap263 n) hlen
@@ -240,7 +243,7 @@ def Certificate263 : Prop :=
   union263 [] [3, 5, 3, 7] = [7, 5, 3] ∧
   (union263 [] (concat263 [[1, 2], [2, 3], [4]])).length ≤ pairCap263 2 12
 
-theorem certificate263 : Certificate263 := by native_decide
+theorem certificate263 : Certificate263 := by unfold Certificate263; native_decide
 
 def Statement263 : Prop :=
   (cost263 (3 + 1) - cost263 3 = modulusStep152 3) ∧
@@ -253,7 +256,7 @@ theorem statement263 : Statement263 := by
   refine ⟨?_, ?_, ?_, ?_, certificate263⟩
   · simp [cost263]
   · exact cap_distinct263 2 (by omega) 5 3 (by omega) (by omega) (by simp [cap263])
-  · exact triAxial_readout_bound263 2 12 [[1, 2], [2, 3], [4]] (by omega) (by
+  · exact triAxial_readout_bound263 2 12 [[1, 2], [2, 3], [4]] (by simp) (by
       intro l hl; simp at hl; rcases hl with rfl | rfl | rfl <;> simp [cap263])
   · exact ledger_step263 2
 
