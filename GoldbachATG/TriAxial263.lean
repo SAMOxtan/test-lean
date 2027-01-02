@@ -54,6 +54,7 @@ import GoldbachATG.ATGPricing160
 namespace GoldbachATG.TriAxial263
 
 open GoldbachATG.NewPrimeBatch219
+open GoldbachATG.ModulusAxis152
 
 /- ---------- AXIS 1: ATG ADDITIVE PRICE LEDGER ---------- -/
 
@@ -199,7 +200,10 @@ theorem triAxial_readout_bound263 (n J : Nat) (L : List (List Nat))
   have h3 : L.length * cap263 n ≤ J * cap263 n := Nat.mul_le_mul_right (cap263 n) hlen
   unfold pairCap263
   rw [Nat.mul_comm (cap263 n) J]
-  exact le_trans h2 (le_trans h1 h3)
+  calc
+    (union263 [] (concat263 L)).length ≤ (concat263 L).length := h2
+    _ ≤ L.length * cap263 n := h1
+    _ ≤ J * cap263 n := h3
 
 /-- ★ TRI-AXIAL ADDITIVE LEDGER. Going up one tower level, the combined
     budget grows by exactly the ATG tensor factor plus the SAC capacity
