@@ -55,6 +55,7 @@ namespace GoldbachATG.TriAxial263
 
 open GoldbachATG.NewPrimeBatch219
 open GoldbachATG.ModulusAxis152
+open GoldbachATG.BonferroniCeiling123
 
 /- ---------- AXIS 1: ATG ADDITIVE PRICE LEDGER ---------- -/
 
@@ -136,15 +137,15 @@ theorem union_length_le263 (l m : List Nat) :
   | nil => simp [union263]
   | cons b t ih =>
       dsimp [union263]
-      by_cases h : mem263 b l = true
-      · have hf : mem263 b l = true := h
-        simp [insert263, hf]
-        have h' := ih l
-        omega
-      · have hf : mem263 b l = false := by cases mem263 b l <;> simp_all
-        simp [insert263, hf]
-        have h' := ih (b :: l)
-        omega
+      cases hmem : mem263 b l with
+      | true =>
+          simp [insert263, hmem]
+          have h' := ih l
+          omega
+      | false =>
+          simp [insert263, hmem]
+          have h' := ih (b :: l)
+          omega
 
 theorem union_mono263 (l m : List Nat) :
     l.length ≤ (union263 l m).length := by
@@ -184,15 +185,11 @@ theorem triAxial_readout_bound263 (n J : Nat) (L : List (List Nat))
     (hcap : ∀ l ∈ L, l.length ≤ cap263 n) :
     (union263 [] (concat263 L)).length ≤ pairCap263 n J := by
   have h1 : (concat263 L).length ≤ L.length * cap263 n := by
-    revert hcap
     induction L with
-    | nil =>
-        intro hcap; simp [concat263]
+    | nil => simp [concat263]
     | cons l t ih =>
-        intro hcap
+        have hl : l.length ≤ cap263 n := hcap l (by simp)
         simp [concat263]
-        have hl := hcap l (by simp)
-        have ih' := ih (by intro x hx; exact hcap x (by simp [hx]))
         rw [Nat.add_mul, Nat.one_mul]
         omega
   have h2 := union_length_le263 [] (concat263 L)
@@ -230,7 +227,8 @@ theorem price_amplifies263 (n c : Nat) :
   induction c with
   | zero => simp
   | succ c ih =>
-      have h := ledger_step263 (n + c)
+      have heq : n + (c + 1) = (n + c) + 1 := by omega
+      rw [heq, ledger_step263]
       omega
 
 /- ---------- FINITE CERTIFICATES (kernel-checked) ---------- -/
@@ -244,11 +242,10 @@ def Certificate263 : Prop :=
 theorem certificate263 : Certificate263 := by native_decide
 
 def Statement263 : Prop :=
-  cost_step263 3 = modulusStep152 3 ∧
-  (cap_distinct263 2 (by omega) 5 3 (by omega) (by omega) (by omega)) ∧
-  triAxial_readout_bound263 2 12 [[1, 2], [2, 3], [4]] (by omega) (by
-    intro l hl; simp at hl; rcases hl with rfl | rfl | rfl <;> omega) ∧
-  ledger_step263 2 = ledger263 2 + (modulusStep152 2 + 2) ∧
+  (cost263 (3 + 1) - cost263 3 = modulusStep152 3) ∧
+  (FrontMinDiv219 (oddProd123 2) 5 ≠ FrontMinDiv219 (oddProd123 2) 3) ∧
+  ((union263 [] (concat263 [[1, 2], [2, 3], [4]])).length ≤ pairCap263 2 12) ∧
+  (ledger263 (2 + 1) = ledger263 2 + (modulusStep152 2 + 2)) ∧
   certificate263
 
 theorem statement263 : Statement263 := by
